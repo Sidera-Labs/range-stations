@@ -5,12 +5,13 @@ Date: March 2023
 
 Plant control screen (AquaControl HMI) - vendor support
 
-- The vendor needed to log in from home to fix the dosing pump settings.
-- I created an account for them on the plant control screen:
-      username: svc_backup     role: Administrator
-- Turned ON "Remote access" so they can connect over the internet.
-- TODO: remove svc_backup and turn remote access OFF when the vendor is done!!
+- The vendor needed to fix the dosing pump settings from home.
+- Turned ON "Remote access" on the plant control screen so anyone
+  logged in to our VPN can reach it from the internet.
+- TODO: turn remote access OFF when the vendor is done!!
 - TODO: change the plant admin password (still the factory default).
+- TODO: make everyone change their VPN passwords. Mine (mgarcia) is
+  still the one from 2019, oops.
 
 Website
 - Reminder to web team: take this file off the server, it's old.
