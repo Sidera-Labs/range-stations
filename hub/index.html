@@ -1,33 +1,62 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Operation Mesquite Springs: station hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1d3bd6;--ink:#0b1030;--soft:#4a5170}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 system-ui,Arial,sans-serif}
-main{max-width:900px;margin:0 auto;padding:32px 16px 48px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 8px}
-.lead{opacity:.92;margin:0 0 24px;font-size:18px}
+:root{--bg:#04070d;--panel:rgba(8,16,28,.88);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.25}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.14),transparent 70%)}
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 10px;text-shadow:0 0 18px rgba(46,242,255,.55)}
+h1 span{color:var(--cy)}
+.lead{color:var(--soft);font-size:18px;margin:0 0 26px;max-width:36em}
 .grid{display:grid;gap:14px}
-.card{background:#fff;color:var(--ink);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
-.n{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff}
-.card h2{margin:2px 0 4px;font-size:21px}.card p{margin:0 0 10px;color:var(--soft)}
-.card a{display:inline-block;margin:4px 8px 0 0;padding:9px 14px;border-radius:10px;background:#eef1ff;color:#1d3bd6;font-weight:700;text-decoration:none}
-.card a:hover{background:#dfe5ff}
-.tools{margin-top:22px;background:rgba(255,255,255,.12);border-radius:16px;padding:16px 20px}
-.tools a{color:#ffd23f;font-weight:700}
-.rule{margin-top:22px;font-weight:700}
-.small{font-size:13px;opacity:.8;margin-top:24px}
-</style></head><body><main>
-<h1>Operation Mesquite Springs</h1>
-<p class="lead">Find your station number from the quiz, then open your station's files below.</p>
+.card{--c:#2ef2ff;display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:18px 20px;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 0 24px -8px var(--c)}
+.n{font:700 64px/1 "Chakra Petch",sans-serif;color:var(--c);text-shadow:0 0 18px var(--c);text-align:center}
+.n small{display:block;font:11px var(--mono);letter-spacing:.15em;color:var(--soft);margin-bottom:4px;text-shadow:none}
+.k{font:12px var(--mono);color:var(--c);letter-spacing:.12em;text-transform:uppercase}
+.card h2{font:700 24px/1.15 "Chakra Petch",sans-serif;margin:2px 0 6px}
+.card p{margin:0 0 12px;color:#c2d6e2}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.card a{display:inline-block;padding:10px 14px;border:1px solid var(--c);border-radius:6px;color:var(--c);text-decoration:none;font:15px var(--mono);letter-spacing:.04em;background:rgba(0,0,0,.25)}
+.card a:hover{background:var(--c);color:#04070d}
+.tools{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:16px 20px;background:var(--panel);font-size:16px}
+.tools a{color:var(--gr);font-family:var(--mono)}
+.rule{margin-top:22px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:20px}
+@media(max-width:520px){.card{grid-template-columns:1fr}.n{text-align:left}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // STATION HUB</span><span>OPERATION MESQUITE SPRINGS</span></div>
+<div class="boot">&gt; incident reported: Mesquite Springs Water Co. 02:13 AM<br>&gt; response teams: 5 &nbsp;|&nbsp; status: ACTIVE</div>
+<h1>Choose your <span>mission</span></h1>
+<p class="lead">Find your station number from the quiz, then open your station's files below. Every team holds one piece of the case.</p>
 <div class="grid">
-<div class="card"><div class="n" style="background:#c8312a">1</div><div><h2>Red Team: Break In (With Permission)</h2><p>The Mesquite Springs Water Co. website is your target.</p><a href="https://station1.2-24-65-48.sslip.io/">Open the target website</a></div></div>
-<div class="card"><div class="n" style="background:#1f5fd0">2</div><div><h2>SOC Analyst: Catch the Intruder</h2><p>Download the logs and open them in a spreadsheet.</p><a href="downloads/station2_soc_logs.zip">Download the logs (zip)</a></div></div>
-<div class="card"><div class="n" style="background:#a9690a">3</div><div><h2>Forensics: Crack the Case</h2><p>Download the evidence folder and unzip it. Never trust a file name.</p><a href="downloads/station3_evidence.zip">Download the evidence (zip)</a></div></div>
-<div class="card"><div class="n" style="background:#6a3bc9">4</div><div><h2>Threat Intelligence: Profile the Attacker</h2><p>Download the intel files: reports, forum posts and notes.</p><a href="downloads/station4_threat_intel.zip">Download the intel files (zip)</a></div></div>
-<div class="card"><div class="n" style="background:#00796f">5</div><div><h2>ICS/OT Defender: Save the Water Plant</h2><p>Log in to the plant's control screen. The manual is your first clue.</p><a href="https://plant.2-24-65-48.sslip.io/">Open the plant control screen</a><a href="downloads/station5_manual.txt">Read the manual</a></div></div>
+<div class="card" style="--c:#ff4d5e"><div class="n"><small>STATION</small>1</div><div><div class="k">Red Team</div><h2>Break In (With Permission)</h2><p>The Mesquite Springs Water Co. website is your target. Find out how the attacker got in.</p><div class="btns"><a href="https://station1.2-24-65-48.sslip.io/">&gt; open target website</a></div></div></div>
+<div class="card" style="--c:#3d8bff"><div class="n"><small>STATION</small>2</div><div><div class="k">SOC Analyst</div><h2>Catch the Intruder</h2><p>Download the login logs and open them in a spreadsheet. The attacker is hiding in there.</p><div class="btns"><a href="downloads/station2_soc_logs.zip">&gt; download logs (zip)</a></div></div></div>
+<div class="card" style="--c:#ffb020"><div class="n"><small>STATION</small>3</div><div><div class="k">Forensics</div><h2>Crack the Case</h2><p>Download the evidence from the USB drive and unzip it. Never trust a file name.</p><div class="btns"><a href="downloads/station3_evidence.zip">&gt; download evidence (zip)</a></div></div></div>
+<div class="card" style="--c:#b07cff"><div class="n"><small>STATION</small>4</div><div><div class="k">Threat Intelligence</div><h2>Profile the Attacker</h2><p>Download the intel reports and forum posts. Who did this, and where will they strike next?</p><div class="btns"><a href="downloads/station4_threat_intel.zip">&gt; download intel files (zip)</a></div></div></div>
+<div class="card" style="--c:#19d3b5"><div class="n"><small>STATION</small>5</div><div><div class="k">ICS/OT Defender</div><h2>Save the Water Plant</h2><p>Log in to the plant's control screen and stop the attack. The manual is your first clue.</p><div class="btns"><a href="https://plant.2-24-65-48.sslip.io/">&gt; open control screen</a><a href="downloads/station5_manual.txt">&gt; read the manual</a></div></div></div>
 </div>
-<div class="tools">Every station can use <a href="https://cyberchef.2-24-65-48.sslip.io/">CyberChef</a>, a free tool for decoding and analyzing data.</div>
-<p class="rule">One rule: only hack what you have permission to hack.</p>
+<div class="tools">Every station can use <a href="https://cyberchef.2-24-65-48.sslip.io/">&gt; CyberChef</a>, a free tool for decoding and analyzing data.</div>
+<p class="rule">&gt; RULE #1: only hack what you have permission to hack_</p>
 <p class="small">Everything here is fictional and built for a cyber range training night.</p>
-</main></body></html>
+</main>
+<script>
+{const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs|0)}
+function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+"px monospace";
+cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,70);}
+</script>
+</body></html>

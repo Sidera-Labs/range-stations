@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Employee Portal - Mesquite Springs Water Co.</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Employee Portal - Mesquite Springs Water Co.</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><h1>Mesquite Springs Water Co.</h1><nav><a href="index.html">Home</a><a href="about.html">About Us</a><a href="portal.html">Employee Portal</a></nav></header>
-<main>
-<div class="box" id="box"><h2>Employee Portal Login</h2>
-<p>Password:<br><input type="password" id="pw"></p>
+<div class="alert">Scheduled maintenance: Well #2 will be offline Thursday 9 AM to noon.</div>
+<nav class="nav"><a class="brand" href="index.html"><i></i>Mesquite Springs Water Co.</a><div class="links"><a href="index.html">Home</a><a href="about.html">About Us</a><a class="cta" href="portal.html">Employee Portal</a></div></nav>
+<main class="wrap">
+<div class="box login" id="box"><h2 style="margin-top:0;color:#0b3a5c">Employee Portal Login</h2>
+<p style="color:#5b7186;margin-top:0">Staff only. Use the shared employee password.</p>
+<label for="pw">Password</label>
+<input type="password" id="pw">
 <button id="go">Log in</button>
 <p id="msg" style="color:#b00020"></p></div>
 </main>
-<footer>Mesquite Springs Water Co. is a fictional company for a cyber range training exercise.</footer>
+<footer>Mesquite Springs Water Co. · Serving the valley since 1987<br>Mesquite Springs Water Co. is a fictional company for a cyber range training exercise.</footer>
 <script>
 // "secure" login check (it only runs in the browser... is that a problem?)
 var k = "YmlzY3VpdDE5ODc=";
