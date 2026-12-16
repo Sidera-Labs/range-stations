@@ -97,10 +97,10 @@ function draw(){
  if(S.failed){a.innerHTML='<div class="panel" style="text-align:center;padding:30px"><div class="alarm" style="font-size:24px">CONTAMINATED WATER HAS REACHED THE TOWN</div><p style="font-size:18px">The dangerous lye level was not fixed in time. Ask your station lead to reset and try again.</p></div>';return;}
  if(!S.logged){a.innerHTML='<div class="panel login"><div class="stripe"></div><h3>Operator login</h3><p class="warn" style="margin:0 0 12px;font:13px var(--mono)">AUTHORIZED PERSONNEL ONLY. ALL ACTIVITY IS LOGGED.</p><p>Username<br><input id="u" autocomplete="off" style="width:100%"></p><p>Password<br><input id="p" type="password" style="width:100%"></p><button id="lg" style="width:100%;padding:11px">Log in</button><p id="lm" class="bad"></p><p class="small">Forgot your password? See the AquaControl quick start manual.</p></div>';
   $("lg").onclick=function(){var u=$("u").value.trim(),p=$("p").value;
-   if(u==="admin"&&p===S.adminPw){S.logged=true;S.user="admin";add("admin (local)","Login successful","good");draw();}
+   if(u==="admin"&&p===S.adminPw){S.logged=true;S.user="admin";if(p==="admin")S.bronze=true;add("admin (local)","Login successful","good");draw();}
    else{$("lm").textContent="ACCESS DENIED";}};return;}
  a.innerHTML=
- (S.adminPw==="admin"?'<div class="flag">'+F(FL.b)+'</div><p class="warn" style="margin:-4px 0 12px">You logged in with the factory default password. So could anyone who read the manual!</p>':'')+
+ (S.bronze?'<div class="flag">'+F(FL.b)+'</div>'+(S.adminPw==="admin"?'<p class="warn" style="margin:-4px 0 12px">You logged in with the factory default password. So could anyone who read the manual!</p>':''):'')+
  (S.silver?'<div class="flag">'+F(FL.s)+'</div>':'')+(S.gold?'<div class="flag">'+F(FL.g)+'</div><p class="good" style="margin:-4px 0 12px">Attacker locked out. Setpoint is safe, remote access is off, the backdoor account is gone and the default password is changed. That\'s defense in depth.</p>'+recov():'')+
  '<div class="grid"><div>'+
  '<div class="panel"><h3>Process overview</h3><div id="st">'+(hot()?'<div class="alarm">ALARM: NaOH (LYE) LEVEL DANGEROUS</div>':'<div class="ok">ALL SYSTEMS NORMAL</div>')+'</div><div id="dg" style="margin-top:10px">'+diagram()+'</div>'+
@@ -152,7 +152,7 @@ function tick(){$("clk").textContent="PLANT TIME "+now();if(!S||!S.logged||S.fai
  save();var f=document.activeElement&&document.activeElement.id;
  if(sig()!==last&&(!f||["sp","np","u","p"].indexOf(f)<0))draw(); else update();}
 function save(){try{localStorage.setItem("aquahmi",JSON.stringify(S));}catch(e){}}
-try{S=JSON.parse(localStorage.getItem("aquahmi"))}catch(e){} if(!S)S=fresh(); if(S.pipe===undefined){S.pipe=11.8;S.town=true;S.drain=false;S.pump=false;S.plat=false;}
+try{S=JSON.parse(localStorage.getItem("aquahmi"))}catch(e){} if(!S)S=fresh(); if(S.bronze===undefined)S.bronze=S.logged; if(S.pipe===undefined){S.pipe=11.8;S.town=true;S.drain=false;S.pump=false;S.plat=false;}
 $("reset").onclick=function(e){e.preventDefault();S=fresh();save();draw();};
 draw();tick();setInterval(tick,1000);
 })();
