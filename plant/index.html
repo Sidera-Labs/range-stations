@@ -55,10 +55,10 @@ svg text{font-family:"Share Tech Mono",monospace}
 <script>
 (function(){
 var F=function(s){return atob(s.split('').reverse().join(''))};
-var FL={b:"==QfzRmcvd3czFGcfRHb1FmZlR2Xldmbhh2Y7V0ROFkU",s:"==Qfud3b09VZoR3XkVmdhN3X19We7V0ROFkU",g:"=0Ha0BXZk9lbp9VZz5WZmVGZ7V0ROFkU"};
+var FL={b:"==QfzRmcvd3czFGcfRHb1FmZlR2Xldmbhh2Y7V0ROFkU",s:"==Qfud3b09VZoR3XkVmdhN3X19We7V0ROFkU",g:"=0Ha0BXZk9lbp9VZz5WZmVGZ7V0ROFkU",p:"9JXZkJ3bf5WaflHblZWYz9VZy9GdzVmc7V0ROFkU"};
 var S;
 function fresh(){return{logged:false,user:null,adminPw:"admin",remote:true,users:["admin","operator1","svc_backup"],
- sp:11100,level:11100,timer:480,silver:false,gold:false,attackIn:null,failed:false,
+ sp:11100,level:11100,timer:480,silver:false,gold:false,pipe:11.8,town:true,drain:false,pump:false,plat:false,attackIn:null,failed:false,
  log:[["02:13:41","svc_backup (203.0.113.66)","REMOTE: NaOH setpoint changed 100 -> 11100 ppm","bad"],
       ["02:13:05","svc_backup (203.0.113.66)","REMOTE session opened","warn"],
       ["02:12:20","svc_backup (203.0.113.66)","Login successful","warn"],
@@ -90,7 +90,7 @@ function diagram(){
  '<text x="680" y="210" fill="'+(hot()?"#ff4b55":"#3dff9a")+'" font-size="13" text-anchor="middle">'+(hot()?"TOWN AT RISK":"TOWN OK")+'</text>'+
  '<text x="375" y="'+(y-10)+'" fill="#fff" font-size="15" text-anchor="middle" filter="url(#g)">'+Math.round(S.level)+' ppm</text></svg>';
 }
-function sig(){return [S.logged,S.failed,S.silver,S.gold,S.adminPw==="admin",S.remote,S.users.join(),S.log.length,hot(),safe()].join("|");}
+function sig(){return [S.logged,S.failed,S.silver,S.gold,S.adminPw==="admin",S.remote,S.users.join(),S.log.length,hot(),safe(),S.town,S.drain,S.pump,S.plat,S.pipe<=7.8].join("|");}
 var last="";
 function draw(){
  last=sig();var a=$("app");$("who").innerHTML=S.logged?("OPERATOR: <b>"+S.user.toUpperCase()+"</b>"):"OPERATOR: —";
@@ -101,7 +101,7 @@ function draw(){
    else{$("lm").textContent="ACCESS DENIED";}};return;}
  a.innerHTML=
  (S.adminPw==="admin"?'<div class="flag">'+F(FL.b)+'</div><p class="warn" style="margin:-4px 0 12px">You logged in with the factory default password. So could anyone who read the manual!</p>':'')+
- (S.silver?'<div class="flag">'+F(FL.s)+'</div>':'')+(S.gold?'<div class="flag">'+F(FL.g)+'</div><p class="good" style="margin:-4px 0 12px">Attacker locked out. Setpoint is safe, remote access is off, the backdoor account is gone and the default password is changed. That\'s defense in depth.</p>':'')+
+ (S.silver?'<div class="flag">'+F(FL.s)+'</div>':'')+(S.gold?'<div class="flag">'+F(FL.g)+'</div><p class="good" style="margin:-4px 0 12px">Attacker locked out. Setpoint is safe, remote access is off, the backdoor account is gone and the default password is changed. That\'s defense in depth.</p>'+recov():'')+
  '<div class="grid"><div>'+
  '<div class="panel"><h3>Process overview</h3><div id="st">'+(hot()?'<div class="alarm">ALARM: NaOH (LYE) LEVEL DANGEROUS</div>':'<div class="ok">ALL SYSTEMS NORMAL</div>')+'</div><div id="dg" style="margin-top:10px">'+diagram()+'</div>'+
  '<div class="readouts"><div class="ro"><small>Measured NaOH</small><b id="lv" class="'+(hot()?"bad":"good")+'">'+Math.round(S.level)+'</b><small>ppm · safe 50-150</small></div><div class="ro"><small>Water pH</small><b id="ph" class="'+(hot()?"bad":"good")+'">'+ph()+'</b><small>normal 7.0-7.8</small></div><div class="ro"><small>Reaches town in</small><b id="tm" class="timer">'+(hot()&&!safe()?tm():"--:--")+'</b><small>at current flow</small></div></div></div>'+
@@ -118,8 +118,29 @@ function draw(){
  $("ra").onclick=function(){S.remote=!S.remote;add(S.user+" (local)","Remote access turned "+(S.remote?"ON":"OFF"),S.remote?"warn":"good");check();draw();};
  $("cp").onclick=function(){var p=$("np").value;if(p.length<8){alert2("Use at least 8 characters.");return;}if(p==="admin")return;S.adminPw=p;add(S.user+" (local)","Admin password changed","good");check();draw();};
  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"),function(b){b.onclick=function(){var u=b.getAttribute("data-del");S.users=S.users.filter(function(x){return x!==u;});add(S.user+" (local)","User account removed: "+u,u==="svc_backup"?"good":"warn");check();draw();};});
+ wire();
 }
-function update(){if(!$("lv"))return;$("lv").textContent=Math.round(S.level);$("ph").textContent=ph();$("tm").textContent=hot()&&!safe()?tm():"--:--";$("spv").textContent=S.sp;$("dg").innerHTML=diagram();}
+function recov(){
+ var clean=S.pipe<=7.8;
+ if(S.plat)return '<div class="flag">'+F(FL.p)+'</div><p class="good" style="margin:-4px 0 12px">Plant restored. Contaminated water was flushed to the drain, never to town, and the town is back on clean water. Now write your 3-sentence report for the plant manager.</p>';
+ return '<div class="panel" style="border-color:#b07cff"><h3 style="color:#b07cff">PLATINUM: restore the plant</h3>'+
+ '<p>You stopped the attack, but the pipe to town still holds water with too much lye in it. Get rid of it <b>without</b> sending any of it to town, then put the plant back to normal.</p>'+
+ '<div class="readouts"><div class="ro"><small>Pipe P-301 pH</small><b id="pp" class="'+(clean?"good":"bad")+'">'+S.pipe.toFixed(1)+'</b><small>normal 7.0-7.8</small></div></div>'+
+ '<p>Town valve V-301: <b class="'+(S.town?"warn":"good")+'">'+(S.town?"OPEN":"CLOSED")+'</b> <button id="vt" class="gray">'+(S.town?"Close":"Open")+'</button></p>'+
+ '<p>Drain valve V-302: <b>'+(S.drain?"OPEN":"CLOSED")+'</b> <button id="vd" class="gray">'+(S.drain?"Close":"Open")+'</button></p>'+
+ '<p style="margin-bottom:0">Flush pump P-302: <b>'+(S.pump?"RUNNING":"OFF")+'</b> <button id="fp" class="gray">'+(S.pump?"Stop":"Start")+'</button></p>'+
+ '<p class="small">Hint: the AquaControl manual has a section on flushing the line.</p></div>';}
+function wire(){
+ if(!$("vt"))return;
+ $("vt").onclick=function(){if(!S.town&&S.pipe>7.8){alert2("STOP: the pipe still has lye in it. Opening the town valve now sends it to people's homes.");add(S.user+" (local)","BLOCKED: tried to open town valve while pipe pH "+S.pipe.toFixed(1),"bad");draw();return;}
+  S.town=!S.town;add(S.user+" (local)","Town valve V-301 "+(S.town?"OPENED":"CLOSED"),S.town?"warn":"good");pcheck();draw();};
+ $("vd").onclick=function(){S.drain=!S.drain;add(S.user+" (local)","Drain valve V-302 "+(S.drain?"OPENED":"CLOSED"),"");pcheck();draw();};
+ $("fp").onclick=function(){if(!S.pump&&!S.drain){alert2("The flush pump has nowhere to push the water. Open the drain valve first.");return;}
+  if(!S.pump&&S.town){alert2("DANGER: flushing with the town valve open pushes lye into town. Close the town valve first.");add(S.user+" (local)","BLOCKED: flush started with town valve open","bad");draw();return;}
+  S.pump=!S.pump;add(S.user+" (local)","Flush pump P-302 "+(S.pump?"STARTED":"STOPPED"),"");pcheck();draw();};
+}
+function pcheck(){if(S.gold&&S.pipe<=7.8&&S.town&&!S.drain&&!S.pump&&!S.plat){S.plat=true;add(S.user+" (local)","Plant restored to normal service","good");}save();}
+function update(){if(!$("lv"))return;$("lv").textContent=Math.round(S.level);$("ph").textContent=ph();$("tm").textContent=hot()&&!safe()?tm():"--:--";$("spv").textContent=S.sp;$("dg").innerHTML=diagram();if($("pp")){$("pp").textContent=S.pipe.toFixed(1);}}
 function alert2(m){var p=document.createElement("div");p.className="alarm";p.textContent=m;$("app").prepend(p);setTimeout(function(){p.remove();},2500);}
 function check(){if(safe()&&!S.remote&&S.users.indexOf("svc_backup")<0&&S.adminPw!=="admin"){S.gold=true;S.attackIn=null;}save();}
 function tick(){$("clk").textContent="PLANT TIME "+now();if(!S||!S.logged||S.failed)return;
@@ -127,10 +148,11 @@ function tick(){$("clk").textContent="PLANT TIME "+now();if(!S||!S.logged||S.fai
  if(!safe()&&S.level>150){S.timer--;if(S.timer<=0){S.failed=true;}}
  if(S.attackIn!==null){S.attackIn--;if(S.attackIn<=0){S.attackIn=null;
   if(S.remote&&S.users.indexOf("svc_backup")>=0){S.sp=11100;add("svc_backup (203.0.113.66)","REMOTE: NaOH setpoint changed to 11100 ppm","bad");}}}
+ if(S.gold&&S.pump&&S.drain&&!S.town&&S.pipe>7.2){S.pipe=Math.max(7.2,S.pipe-0.12);if(S.pipe<=7.8&&S.pipe+0.12>7.8)add("P-301 sensor","Pipe pH back to normal: "+S.pipe.toFixed(1),"good");}
  save();var f=document.activeElement&&document.activeElement.id;
  if(sig()!==last&&(!f||["sp","np","u","p"].indexOf(f)<0))draw(); else update();}
 function save(){try{localStorage.setItem("aquahmi",JSON.stringify(S));}catch(e){}}
-try{S=JSON.parse(localStorage.getItem("aquahmi"))}catch(e){} if(!S)S=fresh();
+try{S=JSON.parse(localStorage.getItem("aquahmi"))}catch(e){} if(!S)S=fresh(); if(S.pipe===undefined){S.pipe=11.8;S.town=true;S.drain=false;S.pump=false;S.plat=false;}
 $("reset").onclick=function(e){e.preventDefault();S=fresh();save();draw();};
 draw();tick();setInterval(tick,1000);
 })();

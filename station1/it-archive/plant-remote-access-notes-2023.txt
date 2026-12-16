@@ -1,0 +1,19 @@
+MESQUITE SPRINGS WATER CO. - IT NOTES (INTERNAL)
+Written by: Marco Garcia, IT
+Date: March 2023
+==================================================
+
+Plant control screen (AquaControl HMI) - vendor support
+
+- The vendor needed to log in from home to fix the dosing pump settings.
+- I created an account for them on the plant control screen:
+      username: svc_backup     role: Administrator
+- Turned ON "Remote access" so they can connect over the internet.
+- TODO: remove svc_backup and turn remote access OFF when the vendor is done!!
+- TODO: change the plant admin password (still the factory default).
+
+Website
+- Reminder to web team: take this file off the server, it's old.
+
+Archive tag (encoded so the interns don't read it):
+UkFOR0V7c2l0ZW1hcHNfc3BpbGxfc2VjcmV0c30=

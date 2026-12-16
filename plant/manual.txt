@@ -22,3 +22,14 @@ AquaControl HMI v4.2 - Quick Start Manual
 4. USER ACCOUNTS
    Settings > Users shows every account that can log in.
    Remove any account you don't recognize.
+
+5. FLUSHING THE LINE (after a chemical overdose)
+   If too much NaOH got into the water, the pipe to town (P-301) still
+   holds unsafe water even after the setpoint is fixed.
+   NEVER push unsafe water to town. Order matters:
+     a. CLOSE the town valve (V-301) so nothing reaches homes.
+     b. OPEN the drain valve (V-302).
+     c. START the flush pump (P-302). Watch the pipe pH.
+     d. When pipe pH is back to normal (7.0 to 7.8): STOP the pump,
+        CLOSE the drain valve, then OPEN the town valve.
+   Write down what happened and tell the plant manager.
