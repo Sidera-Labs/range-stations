@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Station walkthroughs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:9}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.18}
+main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:22px;white-space:nowrap;overflow:hidden}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(34px,8.5vw,62px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+.lead{font-size:18px;color:var(--soft);max-width:36em;margin:0 0 20px}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.jump{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin:0 0 18px;background:linear-gradient(var(--bg) 80%,transparent)}@media(max-width:700px){.jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.jump::-webkit-scrollbar{display:none}}
+.jump a{flex:none;font:13px var(--mono);color:var(--c,var(--cy));border:1px solid var(--c,var(--cy));border-radius:999px;padding:7px 12px;text-decoration:none;background:rgba(4,7,13,.9)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+h2{font:700 26px/1.15 "Chakra Petch",sans-serif;margin:0 0 4px}
+h3{font:14px var(--mono);color:var(--c,var(--cy));letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.step{border-top:3px solid var(--cy);padding-top:10px}
+.step b{display:block;font:700 18px "Chakra Petch",sans-serif;color:#fff}
+.step small{display:block;font:12px var(--mono);color:var(--gr);letter-spacing:.08em;margin-bottom:2px}
+.step ul,.career ul{margin:6px 0 0;padding-left:18px;color:#cfe1ea}
+.step li,.career li{margin:3px 0}
+@media(max-width:760px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.path{grid-template-columns:1fr}}
+.career{--c:var(--cy);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:20px;margin:0 0 18px;box-shadow:0 0 28px -12px var(--c)}
+.ch{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.num{font:700 60px/1 "Chakra Petch",sans-serif;color:var(--c);text-shadow:0 0 16px var(--c);text-align:center}
+.num small{display:block;font:10px var(--mono);letter-spacing:.15em;color:var(--soft);text-shadow:none;margin-bottom:4px}
+.k{font:12px var(--mono);color:var(--c);letter-spacing:.12em;text-transform:uppercase}
+.tag{margin:0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.certs{display:grid;gap:6px}
+.cert{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.25)}
+.cert span{flex:none;width:76px;font:12px var(--mono);color:var(--c);letter-spacing:.08em;text-transform:uppercase}
+.now{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.res a{font:14px var(--mono);color:var(--c,var(--gr));border:1px solid var(--c,var(--gr));border-radius:8px;padding:8px 12px;text-decoration:none;background:rgba(0,0,0,.3)}
+.links a:hover,.res a:hover{background:var(--c,var(--gr));color:#04070d}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.res{grid-template-columns:1fr}}
+.r{border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(0,0,0,.25)}
+.r b{display:block;font:700 18px "Chakra Petch",sans-serif}
+.r p{margin:4px 0 10px;color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft)}
+.rule{font:17px var(--mono);color:var(--gr);margin:24px 0 6px}
+.foot{font:12px var(--mono);color:var(--soft)}
+@media(max-width:600px){.top span:last-child{display:none}}
+
+.st{border-left:4px solid var(--c)}
+.sth{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.num{font:700 54px/1 "Chakra Petch",sans-serif;color:var(--c);text-align:center;min-width:70px;text-shadow:0 0 14px var(--c)}
+.num small{display:block;font:11px var(--mono);color:var(--soft);letter-spacing:.1em}
+.kick{font:13px var(--mono);color:var(--c);letter-spacing:.08em;text-transform:uppercase}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btns a{font:13px var(--mono);color:var(--gr);border:1px solid var(--gr);border-radius:8px;padding:6px 10px;text-decoration:none}
+.lvl{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:rgba(0,0,0,.25)}
+.lh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lh b{font:700 18px "Chakra Petch",sans-serif}
+.badge{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#04070d;background:var(--b);border-radius:6px;padding:2px 8px}
+details{margin-top:8px}
+summary{cursor:pointer;font:14px var(--mono);color:var(--cy);list-style:none}
+summary::-webkit-details-marker{display:none}
+details.walk summary{color:#ffb020}
+details[open] summary{margin-bottom:6px}
+.lvl p{margin:0;color:#cfe1ea}
+.lvl ol{margin:6px 0 0;padding-left:22px;color:#cfe1ea}
+.lvl li{margin:4px 0}
+.lvl a{color:var(--gr)}
+code{font-family:var(--mono);color:var(--gr);background:rgba(57,255,136,.08);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+.rule{font:15px var(--mono);color:var(--gr);text-align:center;margin-top:24px}
+.note{font-size:14px;color:var(--soft)}
+
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // WALKTHROUGHS</span><span>OPERATION MESQUITE SPRINGS</span></div>
+<p class="boot">&gt; help.exe loaded<br>&gt; try it yourself first. real analysts get stuck too.</p>
+<h1>Station <span>walkthroughs</span></h1>
+<p class="lead">Stuck? Open a <b>hint</b> first. If you're still stuck, open the <b>step by step</b>. The steps lead you to each flag, but you still have to find it yourself.</p>
+<nav class="jump" aria-label="Jump to a station"><a href="../">&lt; back to the hub</a><a href="#s1" style="--c:#ff4d5e">1 · Red Team</a><a href="#s2" style="--c:#3d8bff">2 · SOC Analyst</a><a href="#s3" style="--c:#ffb020">3 · Forensics</a><a href="#s4" style="--c:#b07cff">4 · Threat Intelligence</a><a href="#s5" style="--c:#19d3b5">5 · ICS / OT</a></nav>
+<section class="panel st" id="s1" style="--c:#ff4d5e">
+<div class="sth"><div class="num"><small>STATION</small>1</div><div><div class="kick">Red Team</div><h2>Break In (With Permission)</h2><div class="btns"><a href="https://station1.2-24-65-48.sslip.io/" target="_blank" rel="noopener">&gt; open target website</a></div></div></div>
+<div class="lvl"><div class="lh"><span class="badge" style="--b:#d08a4a">Bronze</span><b>Read what the page is hiding</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Websites are made of code. Developers sometimes leave notes in that code. How do you see a page's code?</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Open the <a href="https://station1.2-24-65-48.sslip.io/" target="_blank" rel="noopener">water company website</a>.</li><li>Press <b>Ctrl+U</b> (Mac: <b>Cmd+Option+U</b>). A new tab shows the page's code.</li><li>Press <b>Ctrl+F</b> (Mac: <b>Cmd+F</b>) and search for <code>RANGE</code>.</li><li>It's inside a comment that starts with <code>&lt;!--</code>. That's your flag.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#c9d6df">Silver</span><b>Ask the robots</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Most websites have a file that tells search engines which pages NOT to show. Its name has "robots" in it.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Click in the address bar and add <code>/robots.txt</code> to the end of the address. Press Enter.</li><li>Look for the line that starts with <code>Disallow:</code>. That's a folder the site wants to hide. (Ignore the <code>Sitemap:</code> line for now. It's for Platinum.)</li><li>Change the end of the address to that folder, <code>/staff-only/</code>, and press Enter.</li><li>Grab the flag, and read the IT reminders carefully. They explain how the portal password is made.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#ffc83d">Gold</span><b>Get into the Employee Portal</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>The staff page says the password is the plant manager's dog's name plus the year the company opened. Which page of the website talks about the people and the history?</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Click <b>About Us</b>. Find the year the company opened and the name of the plant manager's dog.</li><li>Put them together: dog's name + year, all lowercase, no spaces.</li><li>Click <b>Employee Portal</b>, type that password, and click <b>Log in</b>.</li><li>Grab the flag and read the internal note. Your team must share that clue at the debrief.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#39ff88">Bonus</span><b>Read the password from the code</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>The portal checks your password inside your own browser. That means the answer is somewhere in its code.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>On the Employee Portal page, press <b>Ctrl+U</b> to see the code.</li><li>Find the line that starts with <code>var k =</code>. The text in quotes is the password, encoded.</li><li>Copy it into <a href="https://cyberchef.2-24-65-48.sslip.io/" target="_blank" rel="noopener">CyberChef</a>'s Input box and add the <b>From Base64</b> operation.</li><li>Talk it over: why is checking passwords in the browser a terrible idea?</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#b07cff">Platinum</span><b>The forgotten file</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Websites often publish a map of all their pages for search engines. robots.txt tells you where it is.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Open <code>/robots.txt</code> again and read the last line.</li><li>Open <code>/sitemap.xml</code>. One page in the list isn't linked anywhere on the website. Open it.</li><li>Copy the archive tag at the bottom into <a href="https://cyberchef.2-24-65-48.sslip.io/" target="_blank" rel="noopener">CyberChef</a> and use <b>From Base64</b>.</li><li>Tell your lead: what three mistakes in the old note let the attacker reach the water plant?</li></ol></details></div></section><section class="panel st" id="s2" style="--c:#3d8bff">
+<div class="sth"><div class="num"><small>STATION</small>2</div><div><div class="kick">SOC Analyst</div><h2>Catch the Intruder</h2><div class="btns"><a href="../downloads/station2_soc_logs.zip" target="_blank" rel="noopener">&gt; download logs (zip)</a></div></div></div>
+<div class="lvl setup"><div class="lh"><span class="badge" style="--b:#9fc3d6">Setup</span><b>Open the logs</b></div><ol><li>Download the logs zip from the hub and unzip it.</li><li>Open <code>vpn_logins.csv</code> in Excel or Google Sheets.</li><li>Click cell A1 and turn on filters: <b>Data &gt; Filter</b> (Excel) or <b>Data &gt; Create a filter</b> (Google Sheets).</li></ol></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#d08a4a">Bronze</span><b>Find the attacker</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Hundreds of logins failed. Do they all come from different places, or from one place?</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Click the filter arrow on the <b>result</b> column and show only <b>FAILED</b>.</li><li>Look at the <b>source_ip</b> column. Sorting by it helps. One address shows up again and again.</li><li>Your flag is that IP address, written like this: <code>RANGE{the.ip.address.here}</code>.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#c9d6df">Silver</span><b>Did they get in?</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Look only at that one address. Did any of its logins work?</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Clear the result filter. Filter <b>source_ip</b> to show only the attacker's address.</li><li>Scroll to the bottom. Look for a <b>SUCCESS</b>.</li><li>Write the username and the time (hours and minutes) as your flag: <code>RANGE{username_HHMM}</code>.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#ffc83d">Gold</span><b>What did they do once inside?</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>There's a second file. It records what each account did on the plant's system.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Open <code>plant_admin_actions.csv</code>.</li><li>Find the first action from the attacker's IP address, right after the successful login.</li><li>Read down. The attacker <b>created something</b> so they could come back later. Its name is your flag: <code>RANGE{name}</code>.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#39ff88">Bonus</span><b>Stop it next time</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>What would happen after 5 wrong passwords? What if a password alone wasn't enough?</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Name two security settings that would have stopped this attack.</li><li>Hint: one locks an account after too many wrong tries. The other asks for a second proof, like a code on your phone.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#b07cff">Platinum</span><b>Size up the attack</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>How many different accounts did the attacker try?</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Filter to the attacker's IP address.</li><li>Make a pivot table: <b>Insert &gt; Pivot table</b>. Put <b>username</b> under Rows. Count the rows. (Or copy the usernames to a new column and use <b>Remove duplicates</b>.)</li><li>Which of those usernames aren't people? What does that tell you about the attacker's real target?</li><li>Write a 3-sentence report for the plant manager: what happened, when, and what to fix first. Read it to your lead.</li></ol></details></div></section><section class="panel st" id="s3" style="--c:#ffb020">
+<div class="sth"><div class="num"><small>STATION</small>3</div><div><div class="kick">Forensics</div><h2>Crack the Case</h2><div class="btns"><a href="../downloads/station3_evidence.zip" target="_blank" rel="noopener">&gt; download evidence (zip)</a></div></div></div>
+<div class="lvl setup"><div class="lh"><span class="badge" style="--b:#9fc3d6">Setup</span><b>Open the evidence</b></div><ol><li>Download the evidence zip from the hub and unzip it (Windows: right-click &gt; <b>Extract All</b>).</li><li>On Windows, turn on file extensions: in File Explorer click <b>View &gt; Show &gt; File name extensions</b>. You'll need this for Gold.</li><li>Open <a href="https://cyberchef.2-24-65-48.sslip.io/" target="_blank" rel="noopener">CyberChef</a> in another tab.</li></ol></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#d08a4a">Bronze</span><b>Who took this photo?</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Photos carry hidden information called metadata: the camera, the time, sometimes the photographer and the location.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Drag <code>IMG_0420.jpg</code> into <a href="https://cyberchef.2-24-65-48.sslip.io/" target="_blank" rel="noopener">CyberChef</a>'s Input box.</li><li>Search the operations list for <b>Extract EXIF</b> and drag it into the Recipe.</li><li>Read the output. The <b>Artist</b> line is the photographer's hacker name. The <b>ImageDescription</b> line is your flag.</li><li>On Windows you can also right-click the photo &gt; <b>Properties</b> &gt; <b>Details</b>.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#c9d6df">Silver</span><b>Where were they?</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>The metadata also has GPS numbers. Maps need them as decimals.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>In the EXIF output, find <b>GPSLatitude</b> and <b>GPSLongitude</b>. They are in degrees, minutes and seconds.</li><li>Convert each one: degrees + minutes/60 + seconds/3600.</li><li>Longitude is West, so make it negative.</li><li>Type the two numbers into Google Maps, like <code>33.43, -112.01</code>. Where was the attacker?</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#ffc83d">Gold</span><b>The song that won't play</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>File names can lie. The first few letters inside a file tell you what it really is.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Try to play <code>road_trip_playlist.mp3</code>. It doesn't work.</li><li>Drag it into CyberChef and add <b>Detect File Type</b>. What is it really?</li><li>Make a copy and rename the copy's ending from <code>.mp3</code> to what it really is. Open it.</li><li>Read the file inside. The flag is at the bottom. Tell the room what Step 4 of the plan says.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#39ff88">Bonus</span><b>Make a timeline</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Put the photo's time and the plan's steps in order.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>List what the attacker did, in order, with times.</li><li>Use the photo's time (from the metadata) and every step of the plan.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#b07cff">Platinum</span><b>Was the evidence tampered with?</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>A hash is a file's fingerprint. If one letter changes, the whole hash changes.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Open <code>evidence_custody_log.txt</code>. It lists a hash for each file, recorded when police seized the drive.</li><li>In CyberChef, drag one evidence file into Input and add <b>SHA2</b>. Set <b>Size</b> to <b>256</b> (it starts at 512, which won't match).</li><li>Compare the first few characters with the log. Do this for every file. Which one doesn't match?</li><li>Check that file's <b>Date modified</b> (Windows: right-click &gt; Properties. Mac: Get Info). Who had the evidence at that time?</li><li>Tell your lead which file changed and when. Can it be trusted in court?</li></ol></details></div></section><section class="panel st" id="s4" style="--c:#b07cff">
+<div class="sth"><div class="num"><small>STATION</small>4</div><div><div class="kick">Threat Intelligence</div><h2>Profile the Attacker</h2><div class="btns"><a href="../downloads/station4_threat_intel.zip" target="_blank" rel="noopener">&gt; download intel files (zip)</a></div></div></div>
+<div class="lvl setup"><div class="lh"><span class="badge" style="--b:#9fc3d6">Setup</span><b>Open the intel</b></div><ol><li>Download the intel zip from the hub, unzip it, and open the text files.</li><li>Open <a href="https://cyberchef.2-24-65-48.sslip.io/" target="_blank" rel="noopener">CyberChef</a> beside them.</li></ol></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#d08a4a">Bronze</span><b>Decode the brag</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>One forum post is a long jumble of letters ending in <code>==</code>. That's a sign of Base64.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>In <code>intercepted_chatter.txt</code>, find the 2:20 AM post by D3s3rtF0x.</li><li>Copy only the jumbled part (it starts with <code>TWVz</code> and ends with <code>==</code>).</li><li>Paste it into CyberChef's Input and add <b>From Base64</b>. The flag is in the message.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#c9d6df">Silver</span><b>Which group did it?</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Compare what you know about the attack with each group's habits.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>From <code>incident_notes.txt</code>, list the clues: the IP address, the hacker name, how they got in, the time, and the account they made.</li><li>Read the three groups in <code>intel_reports.txt</code>. Check off which clues match each one.</li><li>The group that matches the most clues is your flag: <code>RANGE{GROUP_NAME}</code>.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#ffc83d">Gold</span><b>Predict the next attack</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>The group's report says how they hide their plans. A Caesar cipher shifts every letter.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Find the 2:31 AM post. It starts with <code>QHAW WDUJHW</code>.</li><li>Paste it into CyberChef and add <b>ROT13</b>.</li><li>The report says the shift is 3. To undo a shift of 3, set <b>Amount</b> to <b>23</b>.</li><li>Read the message. The target's name is your flag: <code>RANGE{TARGET_NAME}</code>. Write a 3-sentence warning for them.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#39ff88">Bonus</span><b>Speak MITRE ATT&amp;CK</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Analysts everywhere use the same list of hacker techniques, each with an ID.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Open <code>mitre_attack_cheatsheet.txt</code>.</li><li>Match each step of the attack (password spraying, logging in, making an account, using the VPN, changing the setting) to an ID.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#b07cff">Platinum</span><b>Warn the next target</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>There's one post you probably skipped. It only uses 0-9 and a-f.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Find the 5:42 AM post from Sc0rp10n.</li><li>Paste it into CyberChef and add <b>From Hex</b>. Read the message and find the flag.</li><li>Fill in <code>gila_flats_advisory_template.txt</code>: who, when, how (with ATT&amp;CK IDs), what to block (both IP addresses!), and the top 3 fixes.</li><li>Read your advisory to your lead.</li></ol></details></div></section><section class="panel st" id="s5" style="--c:#19d3b5">
+<div class="sth"><div class="num"><small>STATION</small>5</div><div><div class="kick">ICS / OT</div><h2>Save the Water Plant</h2><div class="btns"><a href="https://plant.2-24-65-48.sslip.io/" target="_blank" rel="noopener">&gt; open plant control screen</a><a href="../downloads/station5_manual.txt" target="_blank" rel="noopener">&gt; read the manual</a></div></div></div>
+<div class="lvl"><div class="lh"><span class="badge" style="--b:#d08a4a">Bronze</span><b>Get in</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>Plant equipment often ships with a factory password. Where would that be written down?</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Open the plant control screen and the manual.</li><li>The manual's first section lists the default username and password.</li><li>Log in with them. The flag appears. So could anyone who read the manual!</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#c9d6df">Silver</span><b>Stop the poison</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>The alarm says the lye level is dangerous. The manual says what's safe.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Read the alarm and the Event Log. Who changed the setting, and to what?</li><li>The manual says the safe range is 50 to 150 ppm, and normal is 100.</li><li>Type <code>100</code> in the dosing control box and click <b>Apply setpoint</b>. Flag!</li><li>Keep watching for about 25 seconds. What happens?</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#ffc83d">Gold</span><b>Lock them out for good</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>The attacker is still inside. How are they getting in? Find every open door.</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>Click <b>Turn off</b> next to Remote access.</li><li>Click <b>Remove</b> next to the account the attacker made.</li><li>Type a new admin password (8+ characters) and click <b>Change</b>.</li><li>Make sure the setpoint is back to <code>100</code>. When all four doors are closed, the flag appears.</li></ol></details></div><div class="lvl"><div class="lh"><span class="badge" style="--b:#b07cff">Platinum</span><b>Restore the plant</b></div>
+<details class="hint"><summary>&gt; need a hint?</summary><p>The attack is over, but the pipe to town still holds unsafe water. Order matters!</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol><li>A purple panel appears after Gold. Read section 5 of the manual: "Flushing the line."</li><li>Close the town valve. Open the drain valve. Start the flush pump.</li><li>Watch the pipe pH drop back to normal (7.0 to 7.8).</li><li>Stop the pump, close the drain, then open the town valve. Flag!</li><li>Write a 3-sentence report for the plant manager and read it to your lead.</li></ol></details></div></section>
+<p class="rule">&gt; RULE #1: only hack what you have permission to hack_</p>
+<p class="note" style="text-align:center">Operation Mesquite Springs and everything in it are fictional.</p>
+</main>
+<script>
+{const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs|0)}
+function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+"px monospace";
+cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,80);}
+</script>
+</body></html>
