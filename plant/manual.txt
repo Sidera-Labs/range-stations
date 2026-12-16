@@ -1,0 +1,24 @@
+AquaControl HMI v4.2 - Quick Start Manual
+==========================================
+(Fictional product for a cyber range training exercise.)
+
+1. LOGGING IN
+   Default username: admin
+   Default password: admin
+   >> IMPORTANT: Change the default password the first time you log in! <<
+
+2. CHEMICAL DOSING
+   Sodium hydroxide (NaOH, also called lye) is added in small amounts to
+   balance the water's pH.
+   SAFE setpoint range: 50 to 150 ppm.
+   Normal setpoint: 100 ppm.
+   Anything above 150 ppm is DANGEROUS and can burn skin and make people sick.
+
+3. REMOTE ACCESS
+   Remote access lets technicians control the plant from home.
+   Turn it OFF when nobody needs it. Any account with remote access can
+   change setpoints from anywhere in the world.
+
+4. USER ACCOUNTS
+   Settings > Users shows every account that can log in.
+   Remove any account you don't recognize.
