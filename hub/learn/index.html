@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your cyber career starter kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:9}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.18}
+main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:22px;white-space:nowrap;overflow:hidden}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(34px,8.5vw,62px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+.lead{font-size:18px;color:var(--soft);max-width:36em;margin:0 0 20px}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.jump{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:0 0 18px;background:linear-gradient(var(--bg) 70%,transparent)}
+.jump a{flex:none;font:13px var(--mono);color:var(--c,var(--cy));border:1px solid var(--c,var(--cy));border-radius:999px;padding:7px 12px;text-decoration:none;background:rgba(4,7,13,.9)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+h2{font:700 26px/1.15 "Chakra Petch",sans-serif;margin:0 0 4px}
+h3{font:14px var(--mono);color:var(--c,var(--cy));letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.step{border-top:3px solid var(--cy);padding-top:10px}
+.step b{display:block;font:700 18px "Chakra Petch",sans-serif;color:#fff}
+.step small{display:block;font:12px var(--mono);color:var(--gr);letter-spacing:.08em;margin-bottom:2px}
+.step ul,.career ul{margin:6px 0 0;padding-left:18px;color:#cfe1ea}
+.step li,.career li{margin:3px 0}
+@media(max-width:760px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.path{grid-template-columns:1fr}}
+.career{--c:var(--cy);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:20px;margin:0 0 18px;box-shadow:0 0 28px -12px var(--c)}
+.ch{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.num{font:700 60px/1 "Chakra Petch",sans-serif;color:var(--c);text-shadow:0 0 16px var(--c);text-align:center}
+.num small{display:block;font:10px var(--mono);letter-spacing:.15em;color:var(--soft);text-shadow:none;margin-bottom:4px}
+.k{font:12px var(--mono);color:var(--c);letter-spacing:.12em;text-transform:uppercase}
+.tag{margin:0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.certs{display:grid;gap:6px}
+.cert{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.25)}
+.cert span{flex:none;width:76px;font:12px var(--mono);color:var(--c);letter-spacing:.08em;text-transform:uppercase}
+.now{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.res a{font:14px var(--mono);color:var(--c,var(--gr));border:1px solid var(--c,var(--gr));border-radius:8px;padding:8px 12px;text-decoration:none;background:rgba(0,0,0,.3)}
+.links a:hover,.res a:hover{background:var(--c,var(--gr));color:#04070d}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.res{grid-template-columns:1fr}}
+.r{border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(0,0,0,.25)}
+.r b{display:block;font:700 18px "Chakra Petch",sans-serif}
+.r p{margin:4px 0 10px;color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft)}
+.rule{font:17px var(--mono);color:var(--gr);margin:24px 0 6px}
+.foot{font:12px var(--mono);color:var(--soft)}
+@media(max-width:600px){.top span:last-child{display:none}}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // CAREER STARTER KIT</span><span>OPERATION MESQUITE SPRINGS</span></div>
+<div class="boot">&gt; mission complete. nice work, defender.<br>&gt; loading your next mission ...</div>
+<h1>Your cyber career <span>starter kit</span></h1>
+<p class="lead">Everything from tonight in one place: what each cyber job is really like, where people work, the skills and certifications to aim for, and free ways to start practicing this week.</p>
+<nav class="jump" aria-label="Jump to a career"><a href="#path">Learning path</a><a href="#red" style="--c:#ff4d5e">1 · Penetration Tester</a><a href="#blue" style="--c:#3d8bff">2 · SOC Analyst</a><a href="#forensics" style="--c:#ffb020">3 · Forensics Investigator</a><a href="#intel" style="--c:#b07cff">4 · Threat Intelligence Analyst</a><a href="#ot" style="--c:#19d3b5">5 · ICS / OT Security Engineer</a><a href="#free">Free resources</a></nav>
+
+<section class="panel" id="path">
+<h2>Your learning path</h2>
+<p class="tag" style="color:var(--soft)">You don't need to be a genius coder. You need curiosity and practice. Here's a path that works for every job below.</p>
+<div class="path">
+<div class="step"><small>STEP 1 · NOW</small><b>Get curious</b><ul><li>Solve picoCTF puzzles</li><li>Learn basic Python</li><li>Try the Linux command line</li></ul></div>
+<div class="step"><small>STEP 2 · HIGH SCHOOL</small><b>Compete and build</b><ul><li>Join CyberPatriot or the National Cyber League</li><li>Take computer science or cyber classes</li><li>Build a home lab on an old laptop</li></ul></div>
+<div class="step"><small>STEP 3 · AFTER HIGH SCHOOL</small><b>Train and certify</b><ul><li>Community college, university, or the military</li><li>Earn CompTIA Security+</li><li>Look for internships and apprenticeships</li></ul></div>
+<div class="step"><small>STEP 4 · FIRST JOB</small><b>Get your foot in the door</b><ul><li>IT help desk or support is a common start</li><li>Move into SOC or your specialty</li><li>Keep learning: cyber changes every year</li></ul></div>
+</div>
+</section>
+
+<section class="career" id="red" style="--c:#ff4d5e">
+<div class="ch"><div class="num"><small>STATION</small>1</div><div><div class="k">Red Team Hacker</div><h2>Penetration Tester</h2><p class="tag">Break in with permission, so the real criminals can&#x27;t.</p></div></div>
+<div class="cols">
+<div><h3>// a day on the job</h3><ul><li>Plan a test with a company: what you&#x27;re allowed to hack, and when</li><li>Scan for weak spots in websites, networks and apps</li><li>Try to break in, carefully, with written permission</li><li>Write a report that explains each problem and how to fix it</li></ul></div>
+<div><h3>// where you could work</h3><ul><li>Cybersecurity consulting firms</li><li>Banks, tech companies and defense contractors</li><li>Government and military red teams</li><li>Bug bounty programs, where companies pay you for each bug you find</li></ul></div>
+<div><h3>// skills to build</h3><ul><li>Linux command line</li><li>How networks and websites work</li><li>Python scripting</li><li>Clear writing (the report is the product)</li></ul></div>
+<div><h3>// certifications</h3><div class="certs"><div class="cert"><span>Start</span>CompTIA Security+</div><div class="cert"><span>Next</span>CompTIA PenTest+ or INE eJPT</div><div class="cert"><span>Advanced</span>OffSec OSCP+ (18+)</div></div></div>
+</div>
+<div class="now"><h3>// start now</h3><div class="links"><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF</a><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">&gt; OverTheWire Bandit</a><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; TryHackMe</a></div></div>
+</section>
+<section class="career" id="blue" style="--c:#3d8bff">
+<div class="ch"><div class="num"><small>STATION</small>2</div><div><div class="k">Cyber Defender</div><h2>SOC Analyst</h2><p class="tag">Spot the one bad thing hiding in a million normal things.</p></div></div>
+<div class="cols">
+<div><h3>// a day on the job</h3><ul><li>Watch security alerts from thousands of computers</li><li>Investigate weird logins, emails and downloads</li><li>Decide what&#x27;s a false alarm and what&#x27;s a real attack</li><li>Jump in to contain attacks and hand off big incidents</li></ul></div>
+<div><h3>// where you could work</h3><ul><li>Security Operations Centers (SOCs) at big companies</li><li>Managed security companies that protect many clients</li><li>Hospitals, banks, schools and city governments</li><li>Military and government cyber units</li></ul></div>
+<div><h3>// skills to build</h3><ul><li>Networking basics (IP addresses, ports)</li><li>Reading Windows and Linux logs</li><li>Spreadsheets and searching big data</li><li>Staying calm and communicating clearly</li></ul></div>
+<div><h3>// certifications</h3><div class="certs"><div class="cert"><span>Start</span>CompTIA Security+</div><div class="cert"><span>Next</span>CompTIA CySA+</div><div class="cert"><span>Advanced</span>GIAC GCIH or GCIA</div></div></div>
+</div>
+<div class="now"><h3>// start now</h3><div class="links"><a href="https://www.uscyberpatriot.org" target="_blank" rel="noopener">&gt; CyberPatriot</a><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; National Cyber League</a><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; TryHackMe</a></div></div>
+</section>
+<section class="career" id="forensics" style="--c:#ffb020">
+<div class="ch"><div class="num"><small>STATION</small>3</div><div><div class="k">Digital Detective</div><h2>Forensics Investigator</h2><p class="tag">Find out exactly what happened, and prove it.</p></div></div>
+<div class="cols">
+<div><h3>// a day on the job</h3><ul><li>Copy evidence from computers and phones without changing it</li><li>Recover deleted files, photos and messages</li><li>Build a timeline of everything an attacker did</li><li>Write reports, and sometimes explain them in court</li></ul></div>
+<div><h3>// where you could work</h3><ul><li>Police departments and state crime labs</li><li>Federal agencies like the FBI and Secret Service</li><li>Incident response companies</li><li>Law firms and big companies&#x27; security teams</li></ul></div>
+<div><h3>// skills to build</h3><ul><li>How files, file systems and metadata work</li><li>Windows and phone basics</li><li>Careful note-taking and attention to detail</li><li>Patience: cases can take weeks</li></ul></div>
+<div><h3>// certifications</h3><div class="certs"><div class="cert"><span>Start</span>CompTIA Security+</div><div class="cert"><span>Next</span>GIAC GCFE</div><div class="cert"><span>Advanced</span>GIAC GCFA</div></div></div>
+</div>
+<div class="now"><h3>// start now</h3><div class="links"><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF (Forensics challenges)</a><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">&gt; CyberChef</a><a href="https://www.autopsy.com" target="_blank" rel="noopener">&gt; Autopsy (free forensics tool)</a></div></div>
+</section>
+<section class="career" id="intel" style="--c:#b07cff">
+<div class="ch"><div class="num"><small>STATION</small>4</div><div><div class="k">Hacker Tracker</div><h2>Threat Intelligence Analyst</h2><p class="tag">Know who the attackers are and what they&#x27;ll do next.</p></div></div>
+<div class="cols">
+<div><h3>// a day on the job</h3><ul><li>Read threat reports, news and hacker forums</li><li>Track hacker groups and learn their habits</li><li>Connect clues from attacks around the world</li><li>Write warnings that help leaders decide what to protect</li></ul></div>
+<div><h3>// where you could work</h3><ul><li>Security companies that track hackers worldwide</li><li>Big companies and banks</li><li>FBI, NSA, CISA and the military, including National Guard cyber units</li><li>Information sharing centers for industries like water and energy</li></ul></div>
+<div><h3>// skills to build</h3><ul><li>Research and reading a lot</li><li>Writing short, clear briefings</li><li>Critical thinking: what&#x27;s fact and what&#x27;s a guess?</li><li>History, world news, and other languages help</li></ul></div>
+<div><h3>// certifications</h3><div class="certs"><div class="cert"><span>Start</span>CompTIA Security+</div><div class="cert"><span>Next</span>CompTIA CySA+</div><div class="cert"><span>Advanced</span>GIAC GCTI</div></div></div>
+</div>
+<div class="now"><h3>// start now</h3><div class="links"><a href="https://attack.mitre.org" target="_blank" rel="noopener">&gt; MITRE ATT&amp;CK</a><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">&gt; CISA news and advisories</a><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; National Cyber League</a></div></div>
+</section>
+<section class="career" id="ot" style="--c:#19d3b5">
+<div class="ch"><div class="num"><small>STATION</small>5</div><div><div class="k">Infrastructure Guardian</div><h2>ICS / OT Security Engineer</h2><p class="tag">Protect the machines that keep the lights on and the water clean.</p></div></div>
+<div class="cols">
+<div><h3>// a day on the job</h3><ul><li>Visit power plants, water plants and factories</li><li>Make a map of every machine and controller</li><li>Keep plant networks separated from the internet</li><li>Work with engineers to fix things safely, without stopping the plant</li></ul></div>
+<div><h3>// where you could work</h3><ul><li>Electric, water and gas utilities</li><li>Factories, oil and gas, and transportation</li><li>Companies that build industrial security tools</li><li>National labs, CISA and the Department of Energy</li></ul></div>
+<div><h3>// skills to build</h3><ul><li>Networking basics</li><li>How machines are controlled (PLCs, SCADA)</li><li>Electricity and engineering basics</li><li>A safety-first mindset</li></ul></div>
+<div><h3>// certifications</h3><div class="certs"><div class="cert"><span>Start</span>CompTIA Security+</div><div class="cert"><span>Next</span>GIAC GICSP</div><div class="cert"><span>Advanced</span>GIAC GRID or ISA/IEC 62443 certificates</div></div></div>
+</div>
+<div class="now"><h3>// start now</h3><div class="links"><a href="https://www.arduino.cc" target="_blank" rel="noopener">&gt; Arduino projects</a><a href="https://projects.raspberrypi.org" target="_blank" rel="noopener">&gt; Raspberry Pi projects</a><a href="https://attack.mitre.org/matrices/ics/" target="_blank" rel="noopener">&gt; MITRE ATT&amp;CK for ICS</a></div></div>
+</section>
+
+
+<section class="panel" id="free">
+<h2>Free ways to start this week</h2>
+<p class="note" style="margin-top:0">Many sites need a parent's OK if you're under 18. Hack The Box, for example, requires a parent or guardian consent form for ages 13 to 17. Check each site's age rules with a parent first.</p>
+<div class="res">
+<div class="r"><b>picoCTF</b><p>Free hacking puzzles from Carnegie Mellon, built for middle and high school students.</p><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoctf.org</a></div>
+<div class="r"><b>CyberPatriot</b><p>The national youth cyber defense competition. Ask your school, JROTC or Civil Air Patrol about starting a team.</p><a href="https://www.uscyberpatriot.org" target="_blank" rel="noopener">&gt; uscyberpatriot.org</a></div>
+<div class="r"><b>National Cyber League</b><p>Hands-on competition seasons for high school and college students, free to join.</p><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; nationalcyberleague.org</a></div>
+<div class="r"><b>TryHackMe</b><p>Guided hacking labs that run in your browser, with lots of free beginner rooms.</p><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; tryhackme.com</a></div>
+<div class="r"><b>Hack The Box</b><p>Hacking machines and capture-the-flag challenges, plus HTB Academy courses with free modules.</p><a href="https://www.hackthebox.com" target="_blank" rel="noopener">&gt; hackthebox.com</a></div>
+<div class="r"><b>OverTheWire: Bandit</b><p>A free game that teaches the Linux command line one level at a time.</p><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">&gt; overthewire.org</a></div>
+<div class="r"><b>CyberChef</b><p>The decoding tool you used tonight. Free, in your browser.</p><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">&gt; CyberChef</a></div>
+<div class="r"><b>CyberSeek</b><p>An interactive map of cyber jobs, what they pay, and how people move between them.</p><a href="https://www.cyberseek.org" target="_blank" rel="noopener">&gt; cyberseek.org</a></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>About certifications</h2>
+<p style="margin:0 0 8px;color:#cfe1ea">Certifications are exams that prove you know a skill. Employers look for them. <b>CompTIA Security+</b> is the most common first one. After that, each career has its own next steps (listed in each career above).</p>
+<p class="note" style="margin:0">Most certifications cost money, and some have age limits (OffSec, for example, generally requires students to be 18). You don't need any of them yet. Free practice now makes them much easier later.</p>
+</section>
+
+<p class="rule">&gt; RULE #1: only hack what you have permission to hack_</p>
+<p class="foot">Made for a youth cyber range night. Operation Mesquite Springs and everything in it are fictional.</p>
+</main>
+<script>
+{const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs|0)}
+function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+"px monospace";
+cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,80);}
+</script>
+</body></html>
