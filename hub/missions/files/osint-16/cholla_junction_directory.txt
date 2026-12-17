@@ -1,0 +1,12 @@
+CHOLLA JUNCTION BUSINESS DIRECTORY (public, from the town website)
+A fictional town for this exercise.
+
+BUSINESS                     ADDRESS                     NEAR
+Copper Kettle Diner          214 Ironwood St             Old Town
+Copper Canyon Cafe           88 Saguaro Blvd             Saguaro Mall
+Kettle Corn Express          5 Mesquite Ave              Fairgrounds
+Byte Arcade - Old Town       17 Ironwood St              Old Town
+Byte Arcade - Saguaro Mall   Saguaro Mall, Level 2       Saguaro Mall
+Pixel Den Gaming Lounge      402 Palo Verde Rd           College District
+Desert Bloom Florist         61 Ocotillo Ave             Old Town
+Cholla Public Library        1 Civic Plaza               Downtown

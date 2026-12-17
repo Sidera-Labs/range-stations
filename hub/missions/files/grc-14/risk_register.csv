@@ -1,0 +1,9 @@
+risk_id,risk,likelihood_1to5,impact_1to5,owner
+R-01,Fans lose their tickets if the ticket app goes down,2,4,Ticketing
+R-02,Stolen admin password used to change ticket prices,3,4,IT
+R-03,Scoreboard hijacked again through the old vendor key,4,4,Stadium Ops
+R-04,Fake ticket sellers outside the gates,5,2,Security
+R-05,Payment card data stolen from the ticket app,3,5,Finance
+R-06,Concession stand card readers stop working,2,2,Concessions
+R-07,Staff click a phishing email about game-day schedules,4,3,HR
+R-08,Power outage during a night game,1,5,Stadium Ops

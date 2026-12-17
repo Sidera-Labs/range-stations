@@ -1,0 +1,9 @@
+PUBLIC PROFILES (what anyone can see without logging in)
+Each profile: site | handle | bio | avatar | joined
+
+speedrun.example | quartz_kid    | Starfall Racers speedrunner. PB 3:41. | pixel cactus wearing sunglasses | 2021-06-30
+codehub.example  | qk_builds     | building mods for Starfall Racers. PB 3:41 btw | pixel cactus wearing sunglasses | 2021-07-02
+codehub.example  | quartzite_dev | rocks + rust. Tucson. | photo of a geode | 2019-03-14
+codehub.example  | kid_quartz99  | minecraft redstone stuff | blocky creeper | 2023-01-09
+pixpost.example  | quartzkid_art | digital art, commissions open | paint palette | 2022-11-20
+pixpost.example  | racer_qk      | Starfall Racers clips!! PB 3:52 | pixel race car | 2024-05-05

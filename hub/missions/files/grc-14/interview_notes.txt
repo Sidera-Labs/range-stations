@@ -1,0 +1,17 @@
+AUDITOR INTERVIEW NOTES - April 2, 2027
+
+Box office manager:
+  "We lock laptops when we walk away. The screens go dark after 10 minutes anyway."
+
+Control room supervisor:
+  "Visitors always come in with one of us. We log every visit."
+
+Box office staff (3 people interviewed):
+  "There's one login for the ticket window, boxoffice / Sidewinders1. Whoever is working
+   that shift just uses it. It's easier than everyone having their own."
+
+Security desk:
+  "Lost badges get reported right away. We turned one off in 20 minutes last week."
+
+Marketing:
+  "Fan emails stay in the ticketing system. We don't keep our own spreadsheets anymore."

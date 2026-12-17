@@ -1,0 +1,7 @@
+SONORAN SIDEWINDERS - INFORMATION SECURITY POLICY (version 3, 2026)
+
+Section 2.1  Laptops must lock after 10 minutes of no use.
+Section 3.4  Visitors must be escorted in the control room.
+Section 4.2  Every person uses their own account. Sharing logins is not allowed.
+Section 5.1  Lost badges must be reported within 1 hour.
+Section 6.3  Customer data may only be stored in the ticketing system.

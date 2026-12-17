@@ -1,0 +1,9 @@
+control,evidence_from_the_team,date_checked
+C1,Password settings screenshot: minimum length = 8,2027-04-02
+C2,Admin list: 6 admin accounts; MFA turned on for 4,2027-04-02
+C3,Backup restore test log: last test 12 days ago (success),2027-04-02
+C4,Account list: sbk-vendor-2019 still active; that contract ended in 2020,2027-04-02
+C5,Network diagram: scoreboard on its own network (VLAN 40); guest Wi-Fi on VLAN 90,2027-04-02
+C6,Training report: 212 of 212 staff completed,2027-04-02
+C7,Patch report: average 9 days; longest 13 days,2027-04-02
+C8,Incident response plan: last reviewed February 2027,2027-04-02

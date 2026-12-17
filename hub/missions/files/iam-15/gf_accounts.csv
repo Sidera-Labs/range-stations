@@ -1,0 +1,17 @@
+username,full_name,department,status,last_login
+mgarcia,Marco Garcia,IT,active,2026-12-19
+tnguyen,Tina Nguyen,Operations,active,2026-12-15
+mlopez,Maria Lopez,Finance,active,2026-12-22
+jreyes,Jorge Reyes,Web team,active,2026-12-23
+kpatel,Kiran Patel,Front desk,active,2026-12-21
+dsmith,Dana Smith,HR,active,2026-12-23
+acruz,Ana Cruz,Operations,active,2026-12-19
+bwhite,Ben White,Engineering,active,2026-12-20
+rkim,Rachel Kim,Engineering,active,2026-12-14
+rortega,Ruben Ortega,Engineering,active,2026-12-21
+lchen,Lily Chen,Finance,active,2026-12-22
+pwalsh,Pat Walsh,IT,active,2026-12-20
+dramos,Diego Ramos,Operations,active,2026-12-20
+sjones,Sam Jones,Front desk,active,2026-12-18
+hwilson,Hank Wilson,Operations,disabled,2026-06-30
+gfadmin,(shared admin account),IT,active,2026-12-23

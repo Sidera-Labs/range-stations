@@ -1,0 +1,11 @@
+SIDEWINDERS SECURITY AUDIT CHECKLIST
+(The league requires every team to pass this before the next home game.)
+
+C1  Passwords must be at least 12 characters long.
+C2  Every admin account must use multi-factor authentication (MFA).
+C3  Backups must be tested at least once every 30 days.
+C4  Vendor accounts must be removed within 7 days after a contract ends.
+C5  The scoreboard network must be separate from guest Wi-Fi.
+C6  All staff must finish security training once a year.
+C7  Security updates must be installed within 14 days.
+C8  The incident response plan must be reviewed every year.
