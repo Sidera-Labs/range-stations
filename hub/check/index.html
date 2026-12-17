@@ -73,12 +73,16 @@ h3{font:14px var(--mono);color:var(--c,var(--cy));letter-spacing:.06em;text-tran
 .lv.done .st8{color:var(--gr)}
 .badge{font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#04070d;background:var(--b);border-radius:6px;padding:2px 8px;min-width:78px;text-align:center}
 .foot{font:13px var(--mono);color:var(--soft);text-align:center;margin-top:20px}
+.acctbar{font:13px var(--mono);color:var(--soft);margin:-12px 0 14px;text-align:right}
+.acctbar b{color:var(--gr)}
+.acctbar a{color:var(--cy)}
 .foot button{font:12px var(--mono);color:var(--soft);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
 
 </style></head><body>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main>
 <div class="top"><span><span class="dot"></span>CYBER RANGE // FLAG CHECKER</span><span>OPERATION MESQUITE SPRINGS</span></div>
+<div class="acctbar" id="acctbar"></div>
 <p class="boot">&gt; flag verification online<br>&gt; your progress is saved on this device</p>
 <h1>Flag <span>checker</span></h1>
 <p class="lead">Found a flag? Type it into your station's box to see if it's right. You can type it with or without <b>RANGE{ }</b>, in capitals or lowercase.</p>
@@ -96,6 +100,7 @@ h3{font:14px var(--mono);color:var(--c,var(--cy));letter-spacing:.06em;text-tran
 <div class="lvls"><div class="lv" id="l5-0"><span class="badge" style="--b:#d08a4a">Bronze</span><span>Get in</span><b class="st8">&#9744;</b></div><div class="lv" id="l5-1"><span class="badge" style="--b:#c9d6df">Silver</span><span>Stop the poison</span><b class="st8">&#9744;</b></div><div class="lv" id="l5-2"><span class="badge" style="--b:#ffc83d">Gold</span><span>Lock them out for good</span><b class="st8">&#9744;</b></div><div class="lv" id="l5-3"><span class="badge" style="--b:#b07cff">Platinum</span><span>Restore the plant</span><b class="st8">&#9744;</b></div></div></section>
 <p class="foot">Stuck? Try the <a href="../walkthrough/">walkthroughs</a>. <br><br><button id="reset">reset my progress on this device</button></p>
 </main>
+<script src="../account/acct.js"></script>
 <script>
 const D=[{"n": 1, "levels": [{"name": "Bronze", "title": "Read what the page is hiding", "ans": ["642a73580674d7abc3b00c28ff2ed50681551d8ce60608ab605fb7b04253241a"]}, {"name": "Silver", "title": "Ask the robots", "ans": ["3b7b030cb60b8cd170f33f13ea8bba00a60209609e0fcdce70cd3faafc6b72f3"]}, {"name": "Gold", "title": "Get into the Employee Portal", "ans": ["ac83f9729589c629b2ba7a2cb531fa6c822e2f48cb5e0583517deac905941664"]}, {"name": "Bonus", "title": "The password, decoded", "ans": ["41d799e4f7c50a5f455fa6cdd8a76fdfe83cc9bc3383b775d3d244f8b91b27ef"]}, {"name": "Platinum", "title": "The forgotten file", "ans": ["22c31022c5ea6c3196a0ffa139873c8035adb09fab52157af4dfdd13e2fcc994"]}]}, {"n": 2, "levels": [{"name": "Bronze", "title": "Find the attacker", "ans": ["a6353bfbe92ae34a8544b367820743d0175595f96dcad8b904c39583f24c3eec"]}, {"name": "Silver", "title": "Did they get in?", "ans": ["6211a9d5b3cf48fa34b462b72c29282bba13659121c5c7f114c72567d0917ae1"]}, {"name": "Gold", "title": "What did they do once inside?", "ans": ["a2a034b6201259d7d4b7c1a40f0fb60b3832660c78b7f2ff31fa149bb92bf097"]}, {"name": "Platinum", "title": "How many accounts were targeted?", "ans": ["e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb", "c463967e5708cab7f980855e14042ddbcfd1c3556d520ad4dacdfb4a115c67a5"]}]}, {"n": 3, "levels": [{"name": "Bronze", "title": "Who took this photo?", "ans": ["7d8311168c7ccd669d3adbb0a6a5a552dac9f0ede0ade6dfed933c40c3474555"]}, {"name": "Silver", "title": "Where were they? (type the place)", "ans": ["20f19e4e8307cadebb90ef40c2e80003e3b6d7e4074d2b027cedf37567b8c071", "cfb67ce29742e481bdba8dd13cede64164bff179fe517faff45def4403a35c30", "9a5875d40b4f156353025f1b07b1a303aef71d9d01a5d5e0ab3310b937cd65b0", "180f4418d29152c11870d78975c50de10da9936a572cff34854d9bac36b5be12", "89cba055343dc1d766729c05d5043e5e187cb6c77e1f9e240694a6723c4b4eba", "dc5ce78f8b129cd041aab65df3c23b61357cf5a496e70ad0edc55d02eabc72be", "6d3ad88cba02740d798db79d97a05ab4b7b20a1854588a0c30c9dc9cd723ea02"]}, {"name": "Gold", "title": "The song that won't play", "ans": ["883577187182ae9f87931c077acf8593629e6b7bc9046b6b65ac952973e7c1b2"]}, {"name": "Platinum", "title": "Which file was tampered with? (type the file name)", "ans": ["aaa442f405f985e6c3528cd9754e58714b5293e60814c09e9bbd919251a22774", "7e29ea42eaab5679dfe462011623f853506ad366eb487b4f23e7977264c93b1b", "7e29ea42eaab5679dfe462011623f853506ad366eb487b4f23e7977264c93b1b"]}]}, {"n": 4, "levels": [{"name": "Bronze", "title": "Decode the brag", "ans": ["809a61504073e4449884538cb5d4c4da7b7e9e458a2931ea08c93a1ef369b75c"]}, {"name": "Silver", "title": "Which group did it?", "ans": ["2a3072ca73ce655e55a81b544fc2d35466c277096b4eaaf5478a71b18449fad0"]}, {"name": "Gold", "title": "Predict the next attack", "ans": ["b667f233352d1c54e67e786f459ce47b0a6f6a836827beea1e6b1fb34cf8abc6"]}, {"name": "Platinum", "title": "Warn the next target", "ans": ["88cce2766f606521922f3d634e80a3d2d81358dd51d865db9c9b9e8165922abc"]}]}, {"n": 5, "levels": [{"name": "Bronze", "title": "Get in", "ans": ["b803ed22821c656a36adae9270ae2402e28732c75e3807747221f083e91a1293"]}, {"name": "Silver", "title": "Stop the poison", "ans": ["4e312ef8dffb1b0395233840c46448c604346024a14c414469eb05a2a41e7285"]}, {"name": "Gold", "title": "Lock them out for good", "ans": ["1d6f51021c1e1b07ef7bab7aac605dbea48ca10a564e4649a6d7ef033dcc31eb"]}, {"name": "Platinum", "title": "Restore the plant", "ans": ["3620d9d5b6c0ab4cde0ae84c9d7b1684d1cf6a0dfa32da5830c0a8e99b895df1"]}]}];
 let P={};try{P=JSON.parse(localStorage.getItem('flag_progress')||'{}')}catch(e){}
@@ -106,11 +111,23 @@ function paint(){D.forEach(s=>{let d=0;s.levels.forEach((l,i)=>{const on=P[s.n+'
 async function check(n){const s=D.find(x=>x.n===n),inp=document.getElementById('in'+n),m=document.getElementById('m'+n);const v=norm(inp.value);if(!v){m.className='msg wa';m.textContent='Type a flag first.';return}
 const hv=await sha(v);const i=s.levels.findIndex(l=>l.ans.includes(hv));
 if(i<0){m.className='msg no';m.textContent='Not a flag for this station. Check spelling, or try another station.';return}
-const was=P[n+'-'+i];P[n+'-'+i]=true;save();paint();m.className='msg ok';m.textContent=(was?'Already found: ':'Correct! ')+s.levels[i].name+' - '+s.levels[i].title;inp.value=''}
+const was=P[n+'-'+i];P[n+'-'+i]=true;save();keep(n+'-'+i,n,inp.value);if(window.RA)RA.record({kind:'flag',station:n,answer:inp.value});paint();m.className='msg ok';m.textContent=(was?'Already found: ':'Correct! ')+s.levels[i].name+' - '+s.levels[i].title;inp.value=''}
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>check(+b.dataset.s));
 document.querySelectorAll('.ans input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')check(+i.id.slice(2))});
-let armed=false;document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='click again to erase your progress';setTimeout(()=>{armed=false;e.target.textContent='reset my progress on this device'},4000);return}P={};save();paint();armed=false;e.target.textContent='reset my progress on this device'};
+let armed=false;document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='click again to erase your progress';setTimeout(()=>{armed=false;e.target.textContent='reset my progress on this device'},4000);return}P={};save();try{localStorage.removeItem('flag_answers')}catch(e){}paint();armed=false;e.target.textContent='reset my progress on this device'};
 paint();
+function keep(k,n,a){try{const A=JSON.parse(localStorage.getItem('flag_answers')||'{}');A[k]={n,a};localStorage.setItem('flag_answers',JSON.stringify(A))}catch(e){}}
+async function sync(){
+  if(!window.RA)return;
+  const bar=document.getElementById('acctbar');bar.innerHTML=RA.barHTML();RA.wire(bar);
+  if(!RA.signedIn())return;
+  await RA.flush();const me=await RA.me();if(!me){bar.innerHTML=RA.barHTML();RA.wire(bar);return}
+  let A={};try{A=JSON.parse(localStorage.getItem('flag_answers')||'{}')}catch(e){}
+  const on=new Set(me.flags);
+  for(const k of Object.keys(P))if(P[k]&&!on.has(k)&&A[k])RA.record({kind:'flag',station:A[k].n,answer:A[k].a});
+  me.flags.forEach(k=>{P[k]=true});save();paint();
+}
+sync();
 </script>
 <script>
 {const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;

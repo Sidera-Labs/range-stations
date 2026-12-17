@@ -1,0 +1,58 @@
+/* Cyber Range accounts: shared client for the missions site and the flag checker.
+   Guests never touch the server; signed-in players also save solves to /api. */
+(function () {
+  "use strict";
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const RA = {
+    get token() { return LS.get('range_token', ''); },
+    get user() { return LS.get('range_user', ''); },
+    signedIn() { return !!(this.token && this.user); },
+    save(token, user) { LS.set('range_token', token); LS.set('range_user', user); },
+    clear() { LS.del('range_token'); LS.del('range_user'); },
+    async api(path, method, body) {
+      const h = { 'Content-Type': 'application/json' };
+      if (this.token) h.Authorization = 'Bearer ' + this.token;
+      const r = await fetch('/api' + path, { method: method || 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, credentials: 'omit', cache: 'no-store' });
+      let j = {}; try { j = await r.json(); } catch (e) {}
+      if (r.status === 401 && path !== '/login') this.clear();
+      return { status: r.status, ...j };
+    },
+    async me() { if (!this.signedIn()) return null; try { const r = await this.api('/me'); return r.ok ? r : null; } catch (e) { return null; } },
+    queue() { try { return JSON.parse(LS.get('range_queue', '[]')); } catch (e) { return []; } },
+    setQueue(q) { LS.set('range_queue', JSON.stringify(q.slice(-200))); },
+    async send(item) {
+      try {
+        const r = item.kind === 'flag' ? await this.api('/flag', 'POST', { station: item.station, answer: item.answer })
+                                        : await this.api('/solve', 'POST', { id: item.id, answer: item.answer });
+        return r.status === 200 || r.status === 400 || r.status === 404 || r.status === 401;  // done (or not retryable)
+      } catch (e) { return false; }
+    },
+    async record(item) {                // fire-and-forget; keeps a retry queue if the network drops
+      if (!this.signedIn()) return;
+      const ok = await this.send(item);
+      if (!ok) { const q = this.queue(); q.push(item); this.setQueue(q); }
+      else this.flush();
+    },
+    async flush() {
+      if (!this.signedIn()) return;
+      const q = this.queue(); if (!q.length) return;
+      const left = [];
+      for (const it of q) { if (!(await this.send(it))) left.push(it); }
+      this.setQueue(left);
+    },
+    async logout() { try { await this.api('/logout', 'POST'); } catch (e) {} this.clear(); },
+    barHTML() {
+      if (this.signedIn()) return `<span class="acct">signed in as <b>${esc(this.user)}</b> · <a href="/account/leaderboard.html">leaderboard</a> · <a href="#" data-logout>logout</a></span>`;
+      return `<span class="acct">guest · <a href="/account/?next=${encodeURIComponent(location.pathname)}">sign in to save your score</a></span>`;
+    },
+    wire(root) {
+      (root || document).querySelectorAll('[data-logout]').forEach(a => a.onclick = async e => { e.preventDefault(); await RA.logout(); location.reload(); });
+    }
+  };
+  window.RA = RA;
+})();

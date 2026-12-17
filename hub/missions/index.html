@@ -89,11 +89,15 @@ table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
 .progress{font:13px var(--mono);color:var(--soft)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
 .foot{font:13px var(--mono);color:var(--soft);text-align:center;margin-top:26px}
+.acctbar{font:13px var(--mono);color:var(--soft);margin:-8px 0 14px;text-align:right}
+.acctbar b{color:var(--gr)}
+.acctbar a{color:var(--cy)}
 .foot button{font:12px var(--mono);color:var(--soft);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
 </style></head><body>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main id="app"></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><div class="mhead"><span id="mtitle"></span><div><a class="fbtn" id="mdl" download>download</a><button class="fbtn" id="mcopy">copy</button><button class="fbtn" id="mclose">close</button></div></div><div class="mbody" id="mbody"></div></div></div>
+<script src="../account/acct.js"></script>
 <script src="data/tracks.js"></script>
 <script>
 "use strict";
@@ -112,7 +116,7 @@ function home(){
   location.hash = '';
   let total = 0, done = 0; D.tracks.forEach(t => { total += t.challenges.length; done += trackDone(t); });
   $('app').innerHTML = `
-<div class="top"><span><span class="dot"></span>CYBER RANGE // MISSIONS</span><a href="../">&lt; range hub</a></div>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // MISSIONS</span><a href="../">&lt; range hub</a></div>${acctBar()}
 <p class="boot">&gt; new missions unlocked<br>&gt; progress saved on this device: ${done}/${total} challenges</p>
 <h1>Cyber range <span>missions</span></h1>
 <p class="lead">Pick a station and a mission. Every mission has <b>beginner</b> and <b>advanced</b> challenges. Type your answer to check it right away. Stuck? Each challenge has a hint and a step-by-step walkthrough.</p>
@@ -122,7 +126,7 @@ function home(){
 <div class="tracks">${D.tracks.filter(t => t.station === s.n).map(t => { const d = trackDone(t), n = t.challenges.length; return `<button class="tbtn" data-t="${t.id}"><span>${esc(t.name)}</span><small class="${d===n?'done':''}">${d===n?'&#10003; done':d+'/'+n}</small></button>`; }).join('')}</div></section>`).join('')}</div>
 <p class="foot">Operation Mesquite Springs, Cactus League and Pixel Heist are fictional. Rule #1: only hack what you have permission to hack.<br><br><button id="reset">reset my progress on this device</button></p>`;
   document.querySelectorAll('.tbtn').forEach(b => b.onclick = () => { location.hash = b.dataset.t; });
-  $('reset').onclick = () => { if (confirmReset()) { P = {}; save(); home(); } };
+  $('reset').onclick = () => { if (confirmReset()) { P = {}; save(); try { localStorage.removeItem('ms_answers'); } catch (e) {} home(); } };
   window.scrollTo(0,0);
 }
 let resetArmed = false;
@@ -148,7 +152,7 @@ ${c.widget ? `<div class="widget" id="w-${c.id}"></div>` : ''}
 <details><summary>&gt; need a hint?</summary><p>${c.hint}</p></details>
 <details class="walk"><summary>&gt; still stuck? show step by step</summary><ol>${c.steps.map(x => `<li>${x}</li>`).join('')}</ol></details></div>`;
   $('app').innerHTML = `
-<div class="top"><span><span class="dot"></span>STATION ${s.n} // ${esc(s.k.toUpperCase())}</span><a href="../">&lt; range hub</a></div>
+<div class="top"><span><span class="dot"></span>STATION ${s.n} // ${esc(s.k.toUpperCase())}</span><a href="../">&lt; range hub</a></div>${acctBar()}
 <button class="back" id="back">&lt; all missions</button>
 <section class="panel story" style="--c:${s.c}"><div class="kick">Station ${s.n} · ${esc(s.career)}</div><h2>${esc(t.name)}</h2>${t.intro}
 <div class="legend"><span class="progress" id="prog"></span></div></section>
@@ -167,7 +171,7 @@ async function check(t, cid){
   const c = t.challenges.find(x => x.id === cid), inp = $('a-'+cid), m = $('m-'+cid);
   const v = norm(inp.value); if (!v) { m.className='msg wa'; m.textContent='Type an answer first.'; return; }
   const h = await sha(v);
-  if (c.answers.includes(h)) { P[cid] = true; save(); const el = $('c-'+cid); el.classList.add('solved'); m.className='msg ok'; m.textContent = 'Nice work, analyst.'; prog(t); }
+  if (c.answers.includes(h)) { P[cid] = true; save(); keepAnswer(cid, inp.value); if (window.RA) RA.record({kind:'m', id:cid, answer:inp.value}); const el = $('c-'+cid); el.classList.add('solved'); m.className='msg ok'; m.textContent = 'Nice work, analyst.'; prog(t); }
   else { m.className='msg no'; m.textContent = (c.close && c.close.some(x => v.includes(x))) ? 'Close! Check the exact wording or format.' : 'Not quite. Try again, or open the hint.'; }
 }
 async function openFile(path, name){
@@ -271,9 +275,23 @@ W.branch = (c, box) => {
   };
   draw();
 };
-function route(){ const h = decodeURIComponent(location.hash.slice(1)); if (h) track(h); else home(); }
+function route(){ const h = decodeURIComponent(location.hash.slice(1)); if (h) track(h); else home(); if (window.RA) RA.wire($('app')); }
+/* ---------- optional accounts: guests keep everything local; signed-in players also save to the server ---------- */
+function acctBar(){ return window.RA ? `<div class="acctbar">${RA.barHTML()}</div>` : ''; }
+function keepAnswer(id, a){ try { const A = JSON.parse(localStorage.getItem('ms_answers') || '{}'); A[id] = a; localStorage.setItem('ms_answers', JSON.stringify(A)); } catch (e) {} }
+async function syncAccount(){
+  if (!window.RA || !RA.signedIn()) return;
+  await RA.flush();
+  const me = await RA.me(); if (!me) { route(); return; }
+  let A = {}; try { A = JSON.parse(localStorage.getItem('ms_answers') || '{}'); } catch (e) {}
+  const onServer = new Set(me.missions);
+  for (const id of Object.keys(P)) if (P[id] && !onServer.has(id) && A[id]) RA.record({kind:'m', id, answer:A[id]});   // guest progress moves to the account
+  let changed = false; me.missions.forEach(id => { if (!P[id]) { P[id] = true; changed = true; } });
+  if (changed) { save(); route(); }
+}
 window.addEventListener('hashchange', route);
 route();
+syncAccount();
 /* code rain */
 (function(){const c=$('rain'),x=c.getContext('2d');let w,h,cols,y;const r=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);y=Array(cols).fill(0).map(()=>Math.random()*h/18|0)};r();addEventListener('resize',r);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{x.fillStyle='rgba(4,7,13,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39ff88';x.font='15px monospace';for(let i=0;i<cols;i++){x.fillText('0123456789ABCDEF'[Math.random()*16|0],i*18,y[i]*18);if(y[i]*18>h&&Math.random()>.975)y[i]=0;y[i]++}},70)})();

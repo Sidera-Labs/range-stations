@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in - Cyber Range</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:50}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.16}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:18px 16px 60px}
+a{color:var(--gr)}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px;white-space:nowrap;overflow:hidden}
+.top a{color:var(--cy);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(30px,8vw,46px)/1.05 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 10px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{font:14px var(--mono);color:var(--cy);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tab.on{color:#04070d;background:var(--cy);border-color:var(--cy)}
+label{display:block;font:13px var(--mono);color:var(--soft);margin:10px 0 4px}
+input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px}
+.go{margin-top:14px;font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{font:14px var(--mono);min-height:1.4em;margin-top:10px}
+.ok{color:var(--gr)} .no{color:var(--bad)} .wa{color:var(--warn)}
+.note{font-size:14px;color:var(--soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rules{margin:6px 0 0;padding-left:20px;color:#cfe1ea;font-size:14px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--warn);border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // ACCOUNT</span><a href="/">&lt; range hub</a></div>
+<p class="boot">&gt; identity check<br>&gt; accounts are optional. guests can play everything.</p>
+<h1>Player <span>sign in</span></h1>
+
+<section class="panel" id="signedin" hidden>
+  <p>You're signed in as <b id="who"></b>. <span class="note" id="pts"></span></p>
+  <p><a href="/missions/">&gt; go to the missions</a> · <a href="/check/">&gt; event flag checker</a> · <a href="leaderboard.html">&gt; leaderboard</a></p>
+  <button class="go" id="out" style="background:#1c3348;color:#e6f6ff">sign out</button>
+</section>
+
+<section class="panel" id="forms">
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="in" role="tab">Sign in</button>
+    <button class="tab" data-tab="up" role="tab">Create account</button>
+    <button class="tab" data-tab="guest" role="tab">Play as guest</button>
+  </div>
+
+  <form id="f-in" autocomplete="on">
+    <label for="iu">username</label><input type="text" id="iu" autocomplete="username" required>
+    <label for="ip">password</label><input type="password" id="ip" autocomplete="current-password" required>
+    <button class="go" type="submit">sign in</button>
+    <div class="msg" id="m-in"></div>
+    <p class="note">Forgot your password? Ask a station lead to reset it for you.</p>
+  </form>
+
+  <form id="f-up" autocomplete="off" hidden>
+    <p class="note"><b>Before you sign up:</b></p>
+    <ul class="rules">
+      <li>We only store a <b>username and password</b>. No email, no real name.</li>
+      <li><b>Don't use your real name</b> or anything that identifies you in your username.</li>
+      <li>Your username can appear on the leaderboard (you can hide it any time).</li>
+      <li>Keep it friendly. Rude usernames get removed.</li>
+    </ul>
+    <label for="uu">pick a username (3-20 letters, numbers or _)</label><input type="text" id="uu" maxlength="20" autocomplete="off" required>
+    <label for="up">password (8+ characters)</label><input type="password" id="up" autocomplete="new-password" required>
+    <label for="up2">type the password again</label><input type="password" id="up2" autocomplete="new-password" required>
+    <div class="hp" aria-hidden="true"><label for="website">leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <button class="go" type="submit" id="upbtn">create account</button>
+    <div class="msg" id="m-up"></div>
+    <p class="note">Write your password down somewhere safe. We can't email it to you.</p>
+  </form>
+
+  <div id="f-guest" hidden>
+    <p>Guests can play every mission. Your progress is saved <b>only in this browser</b>, and you won't appear on the leaderboard.</p>
+    <p><a href="/missions/">&gt; play the missions as a guest</a><br><a href="/check/">&gt; check event flags as a guest</a></p>
+  </div>
+</section>
+</main>
+<script src="acct.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const next = (() => { const n = new URLSearchParams(location.search).get('next') || '/missions/'; return /^\/(?!\/)[A-Za-z0-9_\-\/.]*$/.test(n) ? n : '/missions/'; })();
+function tab(t){ document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); $('f-in').hidden = t !== 'in'; $('f-up').hidden = t !== 'up'; $('f-guest').hidden = t !== 'guest'; }
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => tab(b.dataset.tab));
+if (location.hash === '#signup') tab('up'); else if (location.hash === '#guest') tab('guest');
+const escH = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function msg(id, cls, html){ const m = $(id); m.className = 'msg ' + cls; m.innerHTML = html; }
+
+async function showMe(){
+  if (!RA.signedIn()) return;
+  const me = await RA.me();
+  if (!me) return;
+  $('who').textContent = me.username; $('pts').textContent = `${me.points} points · ${me.solved} solved`;
+  $('signedin').hidden = false; $('forms').hidden = true;
+}
+$('out').onclick = async () => { await RA.logout(); location.reload(); };
+
+$('f-in').onsubmit = async e => {
+  e.preventDefault();
+  msg('m-in', 'wa', 'signing in...');
+  try {
+    const r = await RA.api('/login', 'POST', { username: $('iu').value.trim(), password: $('ip').value });
+    if (r.ok) { RA.save(r.token, r.username); msg('m-in', 'ok', 'Welcome back, ' + escH(r.username) + '!'); setTimeout(() => location.href = next, 500); }
+    else msg('m-in', 'no', escH(r.error || 'Sign-in failed.'));
+  } catch (err) { msg('m-in', 'no', "Can't reach the server right now. You can still play as a guest."); }
+};
+
+/* proof of work: find a nonce so sha256(salt + nonce) starts with `bits` zero bits */
+function zeroBits(buf){ const a = new Uint8Array(buf); let n = 0; for (const b of a) { if (b === 0) { n += 8; continue; } return n + Math.clz32(b) - 24; } return n; }
+async function solvePow(ch, onProgress){
+  const enc = new TextEncoder(); const B = 256; let base = 0;
+  for (;;) {
+    const tries = [];
+    for (let i = 0; i < B; i++) tries.push(crypto.subtle.digest('SHA-256', enc.encode(ch.salt + (base + i))));
+    const res = await Promise.all(tries);
+    for (let i = 0; i < B; i++) if (zeroBits(res[i]) >= ch.bits) return String(base + i);
+    base += B; if (base % 8192 === 0 && onProgress) onProgress(base);
+    if (base > 50000000) throw new Error('too long');
+  }
+}
+$('f-up').onsubmit = async e => {
+  e.preventDefault();
+  const u = $('uu').value.trim(), p = $('up').value;
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(u)) return msg('m-up', 'no', 'Usernames are 3-20 letters, numbers or underscores.');
+  if (p.length < 8) return msg('m-up', 'no', 'Passwords need at least 8 characters.');
+  if (p !== $('up2').value) return msg('m-up', 'no', "The two passwords don't match.");
+  $('upbtn').disabled = true;
+  try {
+    msg('m-up', 'wa', '<span class="spin"></span>checking you\'re human...');
+    const ch = await RA.api('/challenge');
+    if (!ch.salt) { msg('m-up', 'no', escH(ch.error || 'Try again in a minute.')); $('upbtn').disabled = false; return; }
+    const nonce = await solvePow(ch, n => msg('m-up', 'wa', `<span class="spin"></span>checking you're human... (${n.toLocaleString()} tries)`));
+    msg('m-up', 'wa', '<span class="spin"></span>creating your account...');
+    const r = await RA.api('/signup', 'POST', { username: u, password: p, website: $('website').value, pow: { salt: ch.salt, bits: ch.bits, expires: ch.expires, sig: ch.sig, nonce } });
+    if (r.ok) { RA.save(r.token, r.username); msg('m-up', 'ok', 'Account created! Taking you to the missions...'); setTimeout(() => location.href = next, 700); }
+    else { msg('m-up', 'no', escH(r.error || 'Sign-up failed.')); $('upbtn').disabled = false; }
+  } catch (err) { msg('m-up', 'no', "Can't reach the server right now. You can still play as a guest."); $('upbtn').disabled = false; }
+};
+showMe();
+(function(){const c=$('rain'),x=c.getContext('2d');let w,h,cols,y;const r=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);y=Array(cols).fill(0).map(()=>Math.random()*h/18|0)};r();addEventListener('resize',r);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{x.fillStyle='rgba(4,7,13,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39ff88';x.font='15px monospace';for(let i=0;i<cols;i++){x.fillText('0123456789ABCDEF'[Math.random()*16|0],i*18,y[i]*18);if(y[i]*18>h&&Math.random()>.975)y[i]=0;y[i]++}},70)})();
+</script>
+</body></html>

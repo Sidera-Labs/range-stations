@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaderboard - Cyber Range</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:50}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.16}
+main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:18px 16px 60px}
+a{color:var(--gr)}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px;white-space:nowrap;overflow:hidden}
+.top a{color:var(--cy);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(30px,8vw,46px)/1.05 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 10px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{font:14px var(--mono);color:var(--cy);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tab.on{color:#04070d;background:var(--cy);border-color:var(--cy)}
+label{display:block;font:13px var(--mono);color:var(--soft);margin:10px 0 4px}
+input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px}
+.go{margin-top:14px;font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{font:14px var(--mono);min-height:1.4em;margin-top:10px}
+.ok{color:var(--gr)} .no{color:var(--bad)} .wa{color:var(--warn)}
+.note{font-size:14px;color:var(--soft)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rules{margin:6px 0 0;padding-left:20px;color:#cfe1ea;font-size:14px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--warn);border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font:12px var(--mono);color:var(--cy);text-transform:uppercase}td.r{font:18px "Chakra Petch",sans-serif;color:var(--cy);width:48px}tr.me td{background:rgba(57,255,136,.08)}.tg{font:13px var(--mono);border-radius:7px;padding:5px 10px;cursor:pointer;border:1px solid var(--gr);color:var(--gr);background:transparent}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // LEADERBOARD</span><a href="/">&lt; range hub</a></div>
+<p class="boot">&gt; top players<br>&gt; usernames only. points come from the server, not your browser.</p>
+<h1>Leader<span>board</span></h1>
+<section class="panel" id="mine"></section>
+<section class="panel"><table><thead><tr><th>#</th><th>player</th><th>points</th><th>solved</th></tr></thead><tbody id="rows"><tr><td colspan="4" class="note">loading...</td></tr></tbody></table>
+<p class="note">Points: beginner mission challenges 100, advanced 200, event flags 50. Only signed-in players appear here.</p></section>
+<p class="note"><a href="/missions/">&gt; missions</a> · <a href="/check/">&gt; event flag checker</a> · <a href="./">&gt; account</a></p>
+</main>
+<script src="acct.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){
+  let me = null;
+  if (RA.signedIn()) me = await RA.me();
+  $('mine').innerHTML = me
+    ? `<p>Signed in as <b>${esc(me.username)}</b>: <b>${me.points}</b> points, ${me.solved} solved.</p><p class="note">${me.hidden ? 'You are hidden from the leaderboard.' : 'You appear on the leaderboard (if you have points).'} <button class="tg" id="hide">${me.hidden ? 'show me' : 'hide me'}</button></p>`
+    : `<p class="note">You're playing as a guest. <a href="./?next=/account/leaderboard.html">Sign in or create an account</a> to get on the board.</p>`;
+  if (me) $('hide').onclick = async () => { await RA.api('/me/hide', 'POST', { hidden: !me.hidden }); load(); };
+  try {
+    const r = await RA.api('/leaderboard');
+    $('rows').innerHTML = (r.top && r.top.length) ? r.top.map((p, i) => `<tr class="${me && p.username === me.username ? 'me' : ''}"><td class="r">${i + 1}</td><td>${esc(p.username)}</td><td>${p.points}</td><td>${p.solved}</td></tr>`).join('')
+      : '<tr><td colspan="4" class="note">No scores yet. Be the first!</td></tr>';
+  } catch (e) { $('rows').innerHTML = '<tr><td colspan="4" class="note">Can\'t reach the server right now.</td></tr>'; }
+}
+load();
+(function(){const c=$('rain'),x=c.getContext('2d');let w,h,cols,y;const r=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);y=Array(cols).fill(0).map(()=>Math.random()*h/18|0)};r();addEventListener('resize',r);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{x.fillStyle='rgba(4,7,13,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39ff88';x.font='15px monospace';for(let i=0;i<cols;i++){x.fillText('0123456789ABCDEF'[Math.random()*16|0],i*18,y[i]*18);if(y[i]*18>h&&Math.random()>.975)y[i]=0;y[i]++}},70)})();
+</script>
+</body></html>
