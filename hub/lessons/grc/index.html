@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Governance, Risk &amp; Compliance Analyst: lesson - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+main{max-width:820px}
+.crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+.meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+.hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+.big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+.big .kick{color:var(--c);display:block;margin-bottom:4px}
+section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+section p{margin:0 0 12px}
+main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+.ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+.ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+.tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+.law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+.q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+.q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+.q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+.q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+#score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+:root{--c:#c9b28a}</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main><div class="top"><a href="../../"><span class="dot"></span>CYBER RANGE // LESSON</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="../../">home</a> / station 14 / lesson</div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Governance, Risk &amp; Compliance Analyst</h1>
+<p class="meta">Station 14 · GRC · about 5 min read</p>
+<p class="hook">Every company says it's secure. GRC analysts are the people who politely ask, "Can you prove it?" Then they help leaders decide which problems to fix first, and write rules people can actually follow.</p>
+<div class="big"><span class="kick">The big idea</span>Trust the evidence, not the promise. Rank risks so the worst get fixed first, and write every risk decision down with an owner.</div>
+<section><h2>What a GRC analyst does</h2><p>GRC stands for <b>governance, risk and compliance</b>. Governance is the rules and who's in charge of them. Risk is what could go wrong. Compliance is proving you follow the rules, including laws about data.</p><p>A GRC analyst checks whether a company really follows its own security rules, ranks risks, writes clear <b>policies</b> (official rules), and helps leaders decide which fixes to pay for first. It's careful reading, simple math and lots of talking with people.</p></section><section><h2>Audits: show me the evidence</h2><p>An <b>audit</b> compares a list of <b>controls</b> (security rules or protections, like "passwords must be at least 12 characters") with <b>evidence</b>: screenshots, settings, logs or records that prove each control is met.</p><p>Auditors go one control at a time and mark each pass or fail. Close isn't good enough: if the rule says 12 characters and the setting says 8, that's a fail. They also interview staff, because a policy only protects you if people follow it. If everyone shares one login, nobody can tell who did what, even when the written policy says every person gets their own account.</p></section><section><h2>Ranking risks</h2><p>Companies can't fix everything at once. A <b>risk register</b> is a list of risks, each scored for <b>likelihood</b> (how likely it is to happen) and <b>impact</b> (how much it would hurt). A common method rates each from 1 to 5 and multiplies them, so the highest possible score is 25.</p><p>A spreadsheet makes this easy: add a score column, multiply the two numbers, and sort from biggest to smallest. The top of the list is where the time and money should go first.</p></section><section><h2>Four ways to handle a risk</h2><p>Once a risk is ranked, someone has to decide what to do about it. There are four choices:</p><ul><li><b>Accept:</b> live with it, usually because it's small or rare.</li><li><b>Mitigate (reduce):</b> add protections so it's less likely or less harmful.</li><li><b>Transfer:</b> share the cost with someone else, like buying insurance.</li><li><b>Avoid:</b> stop doing the risky thing altogether.</li></ul></section>
+<section><h2>Words to know</h2><dl><dt>GRC</dt><dd>Governance, risk and compliance: the rules, risks and checklists that keep a company safe.</dd><dt>Policy</dt><dd>An official written rule that everyone in the organization must follow.</dd><dt>Control</dt><dd>A specific safeguard or rule, like requiring MFA or long passwords.</dd><dt>Evidence</dt><dd>Proof that a control is really in place, like a screenshot or a log.</dd><dt>Audit</dt><dd>A careful check of controls against evidence.</dd><dt>Risk register</dt><dd>A list of risks with scores, owners and plans.</dd><dt>Likelihood x impact</dt><dd>A simple risk score: how likely something is, times how bad it would be.</dd><dt>Risk exception</dt><dd>A signed, written decision to live with a risk for a while, with an owner and an end date.</dd></dl></section>
+<section><h2>See it in action</h2><div class="ex"><h3>The rec center's audit</h3><p>The fictional Tempe Valley Rec Center must pass a security check before it can take online sign-ups. You're the analyst.</p><ol><li>Control 1 says staff laptops must lock after 5 minutes. The evidence screenshot shows 15. That's a fail, even though it's "close."</li><li>Your risk register has three risks. Old Wi-Fi password: likelihood 4, impact 3, score 12. Lost USB stick: 2 x 4 = 8. Fake invoice email: 3 x 3 = 9. The Wi-Fi goes to the top.</li><li>The camera vendor can't patch its cameras for two months. You recommend mitigating: move the cameras onto their own network with no internet access, and watch their logs.</li><li>Leadership signs a risk exception: Facilities owns the risk, and the vendor must patch by June 1.</li><li>Your report lists each failed control, each top risk, and who owns the fix.</li></ol><p class="take"><b>Takeaway:</b> Nothing here needed hacking. Careful reading, simple math and clear write-ups turned a messy situation into a plan everyone could follow.</p></div></section>
+<section><h2>Try it at home</h2><div class="tip"><ul><li>Read a NIST Cybersecurity Framework quick start guide (https://www.nist.gov/cyberframework/quick-start-guides) and notice how it groups security work.</li><li>Make a risk register for your home in a spreadsheet: list five risks (lost phone, weak Wi-Fi password, and so on), score likelihood and impact from 1 to 5, multiply, and sort.</li><li>Skim CISA's Cyber Essentials (https://www.cisa.gov/cyber-essentials), a plain-language starter list for small organizations.</li></ul></div><div class="law"><b>Stay legal:</b> Auditors see private records and company weaknesses. Keep findings confidential, report honestly even when the news is bad, and never mark a control as passing without real evidence. Your signature has to mean something.</div></section>
+<section><h2>Quick check</h2><form id="quiz" data-lesson="grc"><fieldset class="q" data-a="1"><p>1. The rule says 12-character passwords. The evidence shows the setting is 10. What do you mark?</p><label><input type="radio" name="q0" value="0">Pass, it's close</label><label><input type="radio" name="q0" value="1">Fail</label><label><input type="radio" name="q0" value="2">Pass if staff promise to use 12</label><label><input type="radio" name="q0" value="3">Skip it</label><div class="why"><b></b> A control passes only when evidence proves the rule is fully met.</div></fieldset><fieldset class="q" data-a="2"><p>2. Risk A is likelihood 5, impact 2. Risk B is likelihood 3, impact 4. Which ranks higher?</p><label><input type="radio" name="q1" value="0">Risk A, because likelihood is 5</label><label><input type="radio" name="q1" value="1">They're tied</label><label><input type="radio" name="q1" value="2">Risk B, with a score of 12</label><label><input type="radio" name="q1" value="3">You can't compare them</label><div class="why"><b></b> A scores 5 x 2 = 10 and B scores 3 x 4 = 12, so B is higher.</div></fieldset><fieldset class="q" data-a="0"><p>3. Buying cyber insurance is an example of which risk response?</p><label><input type="radio" name="q2" value="0">Transfer</label><label><input type="radio" name="q2" value="1">Avoid</label><label><input type="radio" name="q2" value="2">Accept</label><label><input type="radio" name="q2" value="3">Mitigate</label><div class="why"><b></b> Insurance shifts some of the cost of a bad event to someone else.</div></fieldset><fieldset class="q" data-a="3"><p>4. Leaders decide to live with a risk for three months. What should happen next?</p><label><input type="radio" name="q3" value="0">Nothing, everyone will remember</label><label><input type="radio" name="q3" value="1">Delete it from the register</label><label><input type="radio" name="q3" value="2">Tell only the vendor</label><label><input type="radio" name="q3" value="3">Write a risk exception with an owner, an end date and sign-off</label><div class="why"><b></b> Undocumented decisions get forgotten; an owner and an end date keep the risk from lasting forever.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Now try it</h2><p>In the Station 14 missions you'll check an audit checklist against evidence, score a risk register, catch staff breaking a policy, and decide how to handle a vendor's risk.</p><div class="next"><a class="btn solid" href="../../missions/#grc-14">&gt; play the station 14 missions</a><a class="btn" href="../../learn/#grc">&gt; career guide: skills, certs, free practice</a><a class="btn" href="../iam/">&gt; next lesson: Identity &amp; Access Management Engineer</a></div></section></main>
+<script src="../../assets/rain.js"></script><script src="../../account/acct.js"></script><script src="../../lessons/lesson.js"></script>
+</body></html>

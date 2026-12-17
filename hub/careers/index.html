@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-CWJo8aa6EzAhv4pGsu2jYwl/0ZkRfxeNTwNLC8n8K0E=' 'sha256-uYgYWpsa6XCvi+GHasIz+lBb8+H1cdXpbkgp3zhB2Q4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-t8WG1pZaEk9OEupWZuaPn1SKDjntuiwhZJ607V+xJr0=' 'sha256-uYgYWpsa6XCvi+GHasIz+lBb8+H1cdXpbkgp3zhB2Q4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find your cyber career</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -55,7 +55,7 @@ h1 span{color:var(--cy)}
 </style></head><body>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main>
-<div class="top"><span><span class="dot"></span>CYBER RANGE // CAREER SCAN</span><a href="../">&lt; RANGE HUB</a></div>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // CAREER SCAN</span><a href="../">&lt; RANGE HOME</a></div>
 
 <section id="intro">
 <div class="boot">&gt; scanning interests ...<br>&gt; 20 cyber careers loaded</div>
@@ -110,7 +110,7 @@ function score(){
   ans.forEach((a,qi)=>{const w=QS[qi].o[a].w;for(const k in w){s[k]+=w[k];if(qi>=QS.length-4)last[k]+=w[k]}});
   return CAREERS.map((c,n)=>({c,s:s[c.id],l:last[c.id],n})).sort((a,b)=>b.s-a.s||b.l-a.l||a.n-b.n);
 }
-function btns(c){return '<div class="acts"><a class="mbtn" href="../missions/#'+c.track+'">Play this station\'s missions</a><a class="mbtn o" href="../learn/#'+c.id+'">Learn more</a></div>'}
+function btns(c){return '<div class="acts"><a class="mbtn" href="../lessons/'+c.id+'/">Read the 5-minute lesson</a><a class="mbtn o" href="../missions/#'+c.track+'">Play the missions</a><a class="mbtn o" href="../learn/#'+c.id+'">Career guide</a></div>'}
 function finish(){
   const r=score(),t=r[0].c,max=r[0].s||1;
   $("top").innerHTML='<div class="match" style="--c:'+t.c+'"><div class="kick">YOUR TOP MATCH // STATION '+t.n+'</div><h2>'+esc(t.title)+'</h2><p>'+esc(t.tag)+'</p>'+btns(t)+'</div>';

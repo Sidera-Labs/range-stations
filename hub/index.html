@@ -1,65 +1,139 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-31yEWlMxEi4FTSV+0BEkOHTAP+x2R6V5km1hxlZMMJk='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Operation Mesquite Springs: station hub</title>
-<style>
-:root{--bg:#04070d;--panel:rgba(8,16,28,.88);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Range: learn cyber by doing it</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);z-index:5}
-#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.25}
-.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.14),transparent 70%)}
-main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:20px 16px 48px}
-.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px;white-space:nowrap}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
 @keyframes b{50%{opacity:.25}}
 .boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
-h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 10px;text-shadow:0 0 18px rgba(46,242,255,.55)}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
 h1 span{color:var(--cy)}
-.lead{color:var(--soft);font-size:18px;margin:0 0 26px;max-width:36em}
-.grid{display:grid;gap:14px}
-.card{--c:#2ef2ff;display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:18px 20px;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 0 24px -8px var(--c)}
-.n{font:700 64px/1 "Chakra Petch",sans-serif;color:var(--c);text-shadow:0 0 18px var(--c);text-align:center}
-.n small{display:block;font:11px var(--mono);letter-spacing:.15em;color:var(--soft);margin-bottom:4px;text-shadow:none}
-.k{font:12px var(--mono);color:var(--c);letter-spacing:.12em;text-transform:uppercase}
-.card h2{font:700 24px/1.15 "Chakra Petch",sans-serif;margin:2px 0 6px}
-.card p{margin:0 0 12px;color:#c2d6e2}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.card a{display:inline-block;padding:10px 14px;border:1px solid var(--c);border-radius:6px;color:var(--c);text-decoration:none;font:15px var(--mono);letter-spacing:.04em;background:rgba(0,0,0,.25)}
-.card a:hover{background:var(--c);color:#04070d}
-.tools{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:16px 20px;background:var(--panel);font-size:16px}
-.tools a{color:var(--gr);font-family:var(--mono)}
-.rule{margin-top:22px;font:18px var(--mono);color:var(--gr)}
-.small{font:12px var(--mono);color:var(--soft);margin-top:20px}
-@media(max-width:520px){.card{grid-template-columns:1fr}.n{text-align:left}}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-@media(max-width:600px){.top span:last-child{display:none}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.step{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.step b{display:block;font:700 30px/1 "Chakra Petch",sans-serif;color:var(--cy);margin-bottom:6px}
+.step p{margin:0;color:#c2d6e2;font-size:16px}
+.start{--c:var(--am);border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.22);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.start p{margin:4px 0 0;color:#c2d6e2}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{font:14px var(--mono);color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{color:#04070d;background:var(--cy);border-color:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.career{--c:#2ef2ff;display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:16px 18px;box-shadow:0 0 22px -10px var(--c)}
+.career .kick{color:var(--c)}
+.career h3{font:700 21px/1.2 "Chakra Petch",sans-serif;margin:0}
+.career p{margin:0;color:#c2d6e2;font-size:15.5px;flex:1}
+.prog{font:13px var(--mono);color:var(--soft)}
+.bar{height:6px;border-radius:3px;background:#0d2233;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:0;background:var(--c)}
+.career .btns{display:flex;flex-wrap:wrap;gap:8px}
+.done{color:var(--gr)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.more .box p{margin:6px 0 10px;color:#c2d6e2;font-size:15.5px}
+.event{--c:#ff4d5e;border-color:#ff4d5e}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
 </style></head><body>
 <canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
-<main>
-<div class="top"><span><span class="dot"></span>CYBER RANGE // STATION HUB</span><span>OPERATION MESQUITE SPRINGS</span></div>
-<div class="boot">&gt; incident reported: Mesquite Springs Water Co. 02:13 AM<br>&gt; response teams: 5 &nbsp;|&nbsp; status: ACTIVE</div>
-<h1>Choose your <span>mission</span></h1>
-<p class="lead">Find your station number from the quiz, then open your station's files below. Every team holds one piece of the case.</p>
-<div class="tools" style="border-color:#ffb020;box-shadow:0 0 18px rgba(255,176,32,.25);margin:0 0 22px"><b style="color:#ffb020;font-family:'Share Tech Mono',monospace">START HERE // CAREER QUIZ</b><br>Not sure which career fits you? 14 quick questions match you with 3 of the 20 cyber careers and send you straight to that station's missions. <a href="careers/">&gt; take the career quiz</a></div>
-<div class="grid">
-<div class="card" style="--c:#ff4d5e"><div class="n"><small>STATION</small>1</div><div><div class="k">Red Team</div><h2>Break In (With Permission)</h2><p>The Mesquite Springs Water Co. website is your target. Find out how the attacker got in.</p><div class="btns"><a href="https://station1.2-24-65-48.sslip.io/">&gt; open target website</a><a href="walkthrough/#s1" style="color:#ffb020;border-color:#ffb020">&gt; walkthrough</a><a href="check/#s1" style="color:#39ff88;border-color:#39ff88">&gt; check a flag</a></div></div></div>
-<div class="card" style="--c:#3d8bff"><div class="n"><small>STATION</small>2</div><div><div class="k">SOC Analyst</div><h2>Catch the Intruder</h2><p>Download the login logs and open them in a spreadsheet. The attacker is hiding in there.</p><div class="btns"><a href="downloads/station2_soc_logs.zip">&gt; download logs (zip)</a><a href="walkthrough/#s2" style="color:#ffb020;border-color:#ffb020">&gt; walkthrough</a><a href="check/#s2" style="color:#39ff88;border-color:#39ff88">&gt; check a flag</a></div></div></div>
-<div class="card" style="--c:#ffb020"><div class="n"><small>STATION</small>3</div><div><div class="k">Forensics</div><h2>Crack the Case</h2><p>Download the evidence from the USB drive and unzip it. Never trust a file name.</p><div class="btns"><a href="downloads/station3_evidence.zip">&gt; download evidence (zip)</a><a href="walkthrough/#s3" style="color:#ffb020;border-color:#ffb020">&gt; walkthrough</a><a href="check/#s3" style="color:#39ff88;border-color:#39ff88">&gt; check a flag</a></div></div></div>
-<div class="card" style="--c:#b07cff"><div class="n"><small>STATION</small>4</div><div><div class="k">Threat Intelligence</div><h2>Profile the Attacker</h2><p>Download the intel reports and forum posts. Who did this, and where will they strike next?</p><div class="btns"><a href="downloads/station4_threat_intel.zip">&gt; download intel files (zip)</a><a href="walkthrough/#s4" style="color:#ffb020;border-color:#ffb020">&gt; walkthrough</a><a href="check/#s4" style="color:#39ff88;border-color:#39ff88">&gt; check a flag</a></div></div></div>
-<div class="card" style="--c:#19d3b5"><div class="n"><small>STATION</small>5</div><div><div class="k">ICS/OT Defender</div><h2>Save the Water Plant</h2><p>Log in to the plant's control screen and stop the attack. The manual is your first clue.</p><div class="btns"><a href="https://plant.2-24-65-48.sslip.io/">&gt; open control screen</a><a href="downloads/station5_manual.txt">&gt; read the manual</a><a href="walkthrough/#s5" style="color:#ffb020;border-color:#ffb020">&gt; walkthrough</a><a href="check/#s5" style="color:#39ff88;border-color:#39ff88">&gt; check a flag</a></div></div></div>
+<main><div class="top"><span><span class="dot"></span>CYBER RANGE // HOME</span><span class="acct" id="acct"></span></div>
+<div class="boot">&gt; 20 cyber careers online<br>&gt; learn it, then try it, at your own pace</div>
+<h1>Learn <span>cyber</span> by doing it</h1>
+<p class="lead">A free, hands-on way to explore 20 careers in cybersecurity. Each one has a short lesson and practice missions you can hack, legally, right in your browser. No experience needed.</p>
+<div class="steps">
+<div class="step"><b>1</b><p><strong>Find your fit.</strong> Take the 14-question career quiz, or just pick a career that sounds fun.</p></div>
+<div class="step"><b>2</b><p><strong>Learn it.</strong> Read the 5-minute lesson and try the quick check at the end.</p></div>
+<div class="step"><b>3</b><p><strong>Try it.</strong> Play the missions, from beginner to advanced, with hints and step-by-step help if you get stuck.</p></div>
 </div>
-<div class="tools" style="border-color:#39ff88;box-shadow:0 0 18px rgba(57,255,136,.25)"><b style="color:#39ff88;font-family:'Share Tech Mono',monospace">NEW // MORE MISSIONS</b><br>Want more? New missions for every station, plus four new stations: Cryptography, Malware Analysis, Cloud Security and AI Security. Beginner and advanced challenges, instant answer checking, and hints. <a href="missions/">&gt; open the missions</a></div>
-<div class="tools" style="border-color:#4dd9ff">Playing as a guest? <a href="account/">&gt; sign in or create an account</a> to keep your score and climb the <a href="account/leaderboard.html">&gt; leaderboard</a>. Already found event flags? <a href="check/">&gt; check your flags</a></div>
-<div class="tools">Every station can use <a href="https://cyberchef.2-24-65-48.sslip.io/">&gt; CyberChef</a>, a free tool for decoding and analyzing data.</div>
-<div class="tools" style="margin-top:14px">Finished your mission? Open your <a href="learn/">&gt; cyber career starter kit</a>: learning paths, certifications and free resources for every career.</div>
+<div class="box start"><div><div class="kick" style="color:var(--am)">Start here // career quiz</div><p>Not sure where to begin? 14 quick questions match you with 3 of the 20 careers.</p></div><a class="btn solid" href="careers/">&gt; take the career quiz</a></div>
+<h2>The 20 careers</h2>
+<div class="filters" role="group" aria-label="Show careers">
+<button type="button" data-f="all" aria-pressed="true">all 20</button><button type="button" data-f="start">good first picks</button><button type="button" data-f="progress">in progress</button><button type="button" data-f="new">not started</button>
+</div>
+<div class="grid" id="careers"><article class="career" id="red" style="--c:#ff4d5e" data-ids="af1-b1 af1-b2 af1-a1 af1-a2 cl1-b1 cl1-b2 cl1-a1 cl1-a2 px1-b1 px1-b2 px1-a1 px1-a2" data-lesson="red" data-n="1">
+<div class="kick">Station 1 · Red Team</div><h3>Penetration Tester</h3><p>Break in with permission, so the real criminals can&#x27;t.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/12</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/red/">&gt; lesson</a><a class="btn" href="missions/#aftermath-1">&gt; missions</a><a class="btn" href="learn/#red">&gt; career guide</a></div></article><article class="career" id="blue" style="--c:#3d8bff" data-ids="af2-b1 af2-b2 af2-a1 af2-a2 cl2-b1 cl2-b2 cl2-a1 cl2-a2 px2-b1 px2-b2 px2-a1 px2-a2" data-lesson="blue" data-n="2">
+<div class="kick">Station 2 · SOC Analyst</div><h3>SOC Analyst</h3><p>Spot the one bad thing hiding in a million normal things.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/12</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/blue/">&gt; lesson</a><a class="btn" href="missions/#aftermath-2">&gt; missions</a><a class="btn" href="learn/#blue">&gt; career guide</a></div></article><article class="career" id="forensics" style="--c:#ffb020" data-ids="af3-b1 af3-b2 af3-a1 af3-a2 cl3-b1 cl3-b2 cl3-a1 cl3-a2 px3-b1 px3-b2 px3-a1 px3-a2" data-lesson="forensics" data-n="3">
+<div class="kick">Station 3 · Forensics</div><h3>Forensics Investigator</h3><p>Find out exactly what happened, and prove it.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/12</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/forensics/">&gt; lesson</a><a class="btn" href="missions/#aftermath-3">&gt; missions</a><a class="btn" href="learn/#forensics">&gt; career guide</a></div></article><article class="career" id="intel" style="--c:#b07cff" data-ids="af4-b1 af4-b2 af4-a1 af4-a2 cl4-b1 cl4-b2 cl4-a1 cl4-a2 px4-b1 px4-b2 px4-a1 px4-a2" data-lesson="intel" data-n="4">
+<div class="kick">Station 4 · Threat Intelligence</div><h3>Threat Intelligence Analyst</h3><p>Know who the attackers are and what they&#x27;ll do next.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/12</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/intel/">&gt; lesson</a><a class="btn" href="missions/#aftermath-4">&gt; missions</a><a class="btn" href="learn/#intel">&gt; career guide</a></div></article><article class="career" id="ot" style="--c:#19d3b5" data-ids="af5-b1 af5-b2 af5-a1 af5-a2 cl5-b1 cl5-b2 cl5-a1 cl5-a2 px5-b1 px5-b2 px5-a1 px5-a2" data-lesson="ot" data-n="5">
+<div class="kick">Station 5 · ICS / OT</div><h3>ICS / OT Security Engineer</h3><p>Protect the machines that keep the lights on and the water clean.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/12</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/ot/">&gt; lesson</a><a class="btn" href="missions/#aftermath-5">&gt; missions</a><a class="btn" href="learn/#ot">&gt; career guide</a></div></article><article class="career" id="crypto" style="--c:#f5d90a" data-ids="af6-b1 af6-b2 af6-a1 af6-a2" data-lesson="crypto" data-n="6">
+<div class="kick">Station 6 · Cryptography</div><h3>Cryptographer</h3><p>Make codes nobody can break, and break the ones that are weak.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/crypto/">&gt; lesson</a><a class="btn" href="missions/#aftermath-6">&gt; missions</a><a class="btn" href="learn/#crypto">&gt; career guide</a></div></article><article class="career" id="malware" style="--c:#ff7ad9" data-ids="af7-b1 af7-b2 af7-a1 af7-a2" data-lesson="malware" data-n="7">
+<div class="kick">Station 7 · Malware Analysis</div><h3>Malware Analyst</h3><p>Take apart bad software to see exactly what it does.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/malware/">&gt; lesson</a><a class="btn" href="missions/#aftermath-7">&gt; missions</a><a class="btn" href="learn/#malware">&gt; career guide</a></div></article><article class="career" id="cloud" style="--c:#5ad1ff" data-ids="af8-b1 af8-b2 af8-a1 af8-a2" data-lesson="cloud" data-n="8">
+<div class="kick">Station 8 · Cloud Security</div><h3>Cloud Security Engineer</h3><p>Lock down the servers and storage that live in the cloud.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/cloud/">&gt; lesson</a><a class="btn" href="missions/#aftermath-8">&gt; missions</a><a class="btn" href="learn/#cloud">&gt; career guide</a></div></article><article class="career" id="ai" style="--c:#9dff5a" data-ids="af9-b1 af9-b2 af9-a1 af9-a2" data-lesson="ai" data-n="9">
+<div class="kick">Station 9 · AI Security</div><h3>AI Security Specialist</h3><p>Keep AI systems safe, and use AI to defend everything else.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/ai/">&gt; lesson</a><a class="btn" href="missions/#aftermath-9">&gt; missions</a><a class="btn" href="learn/#ai">&gt; career guide</a></div></article><article class="career" id="network" style="--c:#6c8cff" data-ids="ns10-b1 ns10-b2 ns10-a1 ns10-a2" data-lesson="network" data-n="10">
+<div class="kick">Station 10 · Network Security</div><h3>Network Security Engineer</h3><p>Build the digital roads, then guard every on-ramp.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/network/">&gt; lesson</a><a class="btn" href="missions/#network-10">&gt; missions</a><a class="btn" href="learn/#network">&gt; career guide</a></div></article><article class="career" id="appsec" style="--c:#ff8a3d" data-ids="as11-b1 as11-b2 as11-a1 as11-a2" data-lesson="appsec" data-n="11">
+<div class="kick">Station 11 · Application Security</div><h3>Application Security Engineer</h3><p>Find the bugs in apps and websites before attackers do.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/appsec/">&gt; lesson</a><a class="btn" href="missions/#appsec-11">&gt; missions</a><a class="btn" href="learn/#appsec">&gt; career guide</a></div></article><article class="career" id="socialeng" style="--c:#e05cff" data-ids="se12-b1 se12-b2 se12-a1 se12-a2" data-lesson="socialeng" data-n="12">
+<div class="kick">Station 12 · Social Engineering</div><h3>Security Awareness Specialist</h3><p>Hackers trick people, not just computers. You teach everyone to spot the trick.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/socialeng/">&gt; lesson</a><a class="btn" href="missions/#socialeng-12">&gt; missions</a><a class="btn" href="learn/#socialeng">&gt; career guide</a></div></article><article class="career" id="ir" style="--c:#ff6b6b" data-ids="ir13-b1 ir13-b2 ir13-a1 ir13-a2" data-lesson="ir" data-n="13">
+<div class="kick">Station 13 · Incident Response</div><h3>Incident Responder</h3><p>When an attack is happening right now, you&#x27;re the one who takes charge.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/ir/">&gt; lesson</a><a class="btn" href="missions/#ir-13">&gt; missions</a><a class="btn" href="learn/#ir">&gt; career guide</a></div></article><article class="career" id="grc" style="--c:#c9b28a" data-ids="gr14-b1 gr14-b2 gr14-a1 gr14-a2" data-lesson="grc" data-n="14">
+<div class="kick">Station 14 · GRC</div><h3>Governance, Risk &amp; Compliance Analyst</h3><p>The rules, risks and checklists that keep a company safe.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/grc/">&gt; lesson</a><a class="btn" href="missions/#grc-14">&gt; missions</a><a class="btn" href="learn/#grc">&gt; career guide</a></div></article><article class="career" id="iam" style="--c:#42f5e0" data-ids="ia15-b1 ia15-b2 ia15-a1 ia15-a2" data-lesson="iam" data-n="15">
+<div class="kick">Station 15 · Identity &amp; Access</div><h3>Identity &amp; Access Management Engineer</h3><p>Make sure the right people get in, and nobody else does.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/iam/">&gt; lesson</a><a class="btn" href="missions/#iam-15">&gt; missions</a><a class="btn" href="learn/#iam">&gt; career guide</a></div></article><article class="career" id="osint" style="--c:#8fd3a8" data-ids="os16-b1 os16-b2 os16-a1 os16-a2" data-lesson="osint" data-n="16">
+<div class="kick">Station 16 · OSINT</div><h3>OSINT Investigator</h3><p>Solve cases using only public information, carefully and ethically.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/osint/">&gt; lesson</a><a class="btn" href="missions/#osint-16">&gt; missions</a><a class="btn" href="learn/#osint">&gt; career guide</a></div></article><article class="career" id="iot" style="--c:#f2a7ff" data-ids="io17-b1 io17-b2 io17-a1 io17-a2" data-lesson="iot" data-n="17">
+<div class="kick">Station 17 · IoT Security</div><h3>IoT &amp; Embedded Security Engineer</h3><p>Make sure smart locks, cameras and drones can&#x27;t be turned against us.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/iot/">&gt; lesson</a><a class="btn" href="missions/#iot-17">&gt; missions</a><a class="btn" href="learn/#iot">&gt; career guide</a></div></article><article class="career" id="wireless" style="--c:#ffe08a" data-ids="rf18-b1 rf18-b2 rf18-a1 rf18-a2" data-lesson="wireless" data-n="18">
+<div class="kick">Station 18 · Wireless &amp; RF</div><h3>Wireless &amp; RF Security Specialist</h3><p>Protect the invisible signals: Wi-Fi, radios and remotes.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/wireless/">&gt; lesson</a><a class="btn" href="missions/#wireless-18">&gt; missions</a><a class="btn" href="learn/#wireless">&gt; career guide</a></div></article><article class="career" id="gamesec" style="--c:#7dffb0" data-ids="gs19-b1 gs19-b2 gs19-a1 gs19-a2" data-lesson="gamesec" data-n="19">
+<div class="kick">Station 19 · Game Security</div><h3>Game Security &amp; Anti-Cheat Engineer</h3><p>Keep online games fair, so skill wins and cheaters don&#x27;t.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/gamesec/">&gt; lesson</a><a class="btn" href="missions/#gamesec-19">&gt; missions</a><a class="btn" href="learn/#gamesec">&gt; career guide</a></div></article><article class="career" id="law" style="--c:#b0b8c8" data-ids="lw20-b1 lw20-b2 lw20-a1 lw20-a2" data-lesson="law" data-n="20">
+<div class="kick">Station 20 · Cyber Law &amp; Crime</div><h3>Cyber Crime Investigator &amp; Cyber Lawyer</h3><p>Catch cyber criminals, and make sure the case holds up in court.</p>
+<div class="prog"><span class="ls">lesson: not started</span> · <span class="ms">missions 0/4</span><div class="bar"><i></i></div></div>
+<div class="btns"><a class="btn solid" href="lessons/law/">&gt; lesson</a><a class="btn" href="missions/#law-20">&gt; missions</a><a class="btn" href="learn/#law">&gt; career guide</a></div></article></div>
+<h2>More on the range</h2>
+<div class="more">
+<div class="box event"><div class="kick" style="color:#ff4d5e">Event // Operation Mesquite Springs</div><p>The full team scenario from the youth cyber night: a water company is hacked and five teams each solve one piece of the case.</p><a class="btn" style="--c:#ff4d5e" href="event/">&gt; open the event</a></div>
+<div class="box"><div class="kick" style="color:var(--gr)">Leaderboard</div><p>Sign in to save your score and see how you rank. Usernames only.</p><a class="btn" style="--c:var(--gr)" href="account/leaderboard.html">&gt; leaderboard</a></div>
+<div class="box"><div class="kick" style="color:#b07cff">Career guide</div><p>What each job is really like, the skills to build, certifications and free places to practice.</p><a class="btn" style="--c:#b07cff" href="learn/">&gt; career guide</a></div>
+<div class="box"><div class="kick" style="color:var(--cy)">Toolbox</div><p>CyberChef, a free tool for decoding and analyzing data, used by many missions.</p><a class="btn" href="https://cyberchef.2-24-65-48.sslip.io/">&gt; CyberChef</a></div>
+</div>
 <p class="rule">&gt; RULE #1: only hack what you have permission to hack_</p>
-<p class="small">Everything here is fictional and built for a cyber range training night.</p>
-</main>
-<script>
-{const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;
-function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs|0)}
-function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+"px monospace";
-cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
-size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,70);}
-</script>
+<p class="small">Everything on the range is fictional. Progress is saved in this browser; sign in to keep it across devices.</p></main>
+<script src="assets/rain.js"></script><script src="account/acct.js"></script><script src="assets/home.js"></script>
 </body></html>

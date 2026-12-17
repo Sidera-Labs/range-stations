@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penetration Tester: lesson - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+main{max-width:820px}
+.crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+.meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+.hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+.big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+.big .kick{color:var(--c);display:block;margin-bottom:4px}
+section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+section p{margin:0 0 12px}
+main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+.ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+.ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+.tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+.law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+.q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+.q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+.q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+.q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+#score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+:root{--c:#ff4d5e}</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main><div class="top"><a href="../../"><span class="dot"></span>CYBER RANGE // LESSON</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="../../">home</a> / station 1 / lesson</div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Penetration Tester</h1>
+<p class="meta">Station 1 · Red Team · about 5 min read</p>
+<p class="hook">Companies pay people to break into their own systems. That sounds backwards, but it's one of the smartest things a company can do: find the holes before a real attacker does.</p>
+<div class="big"><span class="kick">The big idea</span>A penetration tester thinks like an attacker, works like a scientist, and always has written permission.</div>
+<section><h2>What a pen tester actually does</h2><p>A penetration test ("pen test" for short) is a planned, legal attack on a company's websites, networks or apps. The company hires you, tells you exactly what you're allowed to test, and you try to get in the way a criminal would.</p><p>The goal isn't to cause damage. The goal is to prove a weakness exists, show how serious it is, and explain how to fix it. Your final product is a report, not a trophy.</p></section><section><h2>The rules come first</h2><p>Before any testing starts, both sides agree on the <b>scope</b>: which systems you may touch, which you may not, the dates and times, and who to call if something breaks. This is written down and signed.</p><p>Without that written permission, the exact same actions are a crime. The skill is the same; the permission is what makes it a job instead of an arrest.</p></section><section><h2>How a test unfolds</h2><p>Most tests follow the same steps, whether the target is a small website or a giant company:</p><ul><li><b>Recon:</b> quietly learn everything public about the target: pages, staff names, technology used.</li><li><b>Scanning:</b> map what's reachable and look for weak spots, like old software or forgotten pages.</li><li><b>Exploitation:</b> carefully try the weak spots to prove they're real.</li><li><b>Reporting:</b> explain each problem in plain language, rate how bad it is, and give the fix.</li></ul></section><section><h2>Where the easy wins hide</h2><p>Surprisingly often, attackers don't need anything fancy. Developers leave notes in a page's source code. A robots.txt file meant for search engines lists "secret" folders. Default passwords never get changed. Pages trust whatever the browser sends them.</p><p>Pen testers learn to check these simple things first, because real attackers do too.</p></section>
+<section><h2>Words to know</h2><dl><dt>Penetration test</dt><dd>A planned, permitted attack that finds weaknesses so they can be fixed.</dd><dt>Scope</dt><dd>The written list of what a tester is allowed to test, and when.</dd><dt>Recon</dt><dd>Short for reconnaissance: gathering information before testing.</dd><dt>Vulnerability</dt><dd>A weakness that could let someone do something they shouldn't.</dd><dt>Exploit</dt><dd>Using a vulnerability to prove it's real.</dd><dt>Page source</dt><dd>The HTML code behind a web page, which anyone can view in their browser.</dd><dt>robots.txt</dt><dd>A file that tells search engines which pages not to list. It's public, so it can reveal hidden pages.</dd><dt>Default password</dt><dd>The password a device or app ships with. Attackers know them all.</dd></dl></section>
+<section><h2>See it in action</h2><div class="ex"><h3>A test of a small company website</h3><p>A fictional bakery, Saguaro Sweets, hires you to test its website. The scope says: the public website only, weekdays, no attacks on customers.</p><ol><li>You open the home page and press Ctrl+U (view source). A developer left a comment: <code>&lt;!-- TODO: remove /staff-old before launch --&gt;</code>.</li><li>You visit /robots.txt and it lists <code>Disallow: /backup/</code>. The folder is "hidden" from search engines, but not from people.</li><li>The /staff-old page has a login form. You try the vendor's default login from its public manual, and it works.</li><li>You stop there: you've proven the risk. You don't read customer data or change anything.</li><li>Your report lists three findings, from most to least serious, each with a screenshot, why it matters, and the fix: remove old pages, change default passwords, and don't rely on robots.txt to hide anything.</li></ol><p class="take"><b>Takeaway:</b> Three small mistakes chained together became one big risk. Finding the chain, and explaining it clearly, is the job.</p></div></section>
+<section><h2>Try it at home</h2><div class="tip"><ul><li>Open any website you use and press Ctrl+U (Cmd+Option+U on a Mac) to read its source. Look for comments starting with <code>&lt;!--</code>.</li><li>Visit a big site's robots.txt (for example, add /robots.txt to the end of a site's address) and see what it asks search engines to skip.</li><li>Play picoCTF (https://picoctf.org), a free hacking game made by Carnegie Mellon for students, where breaking things is allowed.</li></ul></div><div class="law"><b>Stay legal:</b> Only test systems you own or have written permission to test. Looking at public page source is fine; logging in with a password that isn't yours is not, unless it's a practice site built for it, like the ones on this range.</div></section>
+<section><h2>Quick check</h2><form id="quiz" data-lesson="red"><fieldset class="q" data-a="1"><p>1. What turns hacking into a legal pen test?</p><label><input type="radio" name="q0" value="0">Using professional tools</label><label><input type="radio" name="q0" value="1">Written permission and an agreed scope</label><label><input type="radio" name="q0" value="2">Only testing at night</label><label><input type="radio" name="q0" value="3">Not telling anyone</label><div class="why"><b></b> The actions can be identical. Signed permission and a clear scope are what make it legal.</div></fieldset><fieldset class="q" data-a="1"><p>2. Why is robots.txt sometimes useful to an attacker?</p><label><input type="radio" name="q1" value="0">It contains passwords</label><label><input type="radio" name="q1" value="1">It lists pages the site doesn't want search engines to show</label><label><input type="radio" name="q1" value="2">It crashes the website</label><label><input type="radio" name="q1" value="3">It shows who visited the site</label><div class="why"><b></b> It's a public file, so the "hidden" paths it lists are visible to anyone who reads it.</div></fieldset><fieldset class="q" data-a="0"><p>3. What is the main thing a pen tester delivers?</p><label><input type="radio" name="q2" value="0">A report explaining each problem and how to fix it</label><label><input type="radio" name="q2" value="1">A copy of the company's data</label><label><input type="radio" name="q2" value="2">A new website</label><label><input type="radio" name="q2" value="3">A list of the company's employees</label><div class="why"><b></b> The report is the product. It's how the company actually gets safer.</div></fieldset><fieldset class="q" data-a="2"><p>4. You found a default password that works. What should you do next?</p><label><input type="radio" name="q3" value="0">Download everything you can</label><label><input type="radio" name="q3" value="1">Change the password so nobody else gets in</label><label><input type="radio" name="q3" value="2">Stop, record the proof, and put it in your report</label><label><input type="radio" name="q3" value="3">Post it online so the company learns a lesson</label><div class="why"><b></b> Prove the risk, don't cause harm, and report it so it gets fixed.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Now try it</h2><p>In the Station 1 missions you'll read page source, check robots.txt, test logins and trick a checkout page, the same easy wins from this lesson, on practice sites built for it.</p><div class="next"><a class="btn solid" href="../../missions/#aftermath-1">&gt; play the station 1 missions</a><a class="btn" href="../../learn/#red">&gt; career guide: skills, certs, free practice</a><a class="btn" href="../blue/">&gt; next lesson: SOC Analyst</a></div></section></main>
+<script src="../../assets/rain.js"></script><script src="../../account/acct.js"></script><script src="../../lessons/lesson.js"></script>
+</body></html>

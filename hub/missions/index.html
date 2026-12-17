@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-lixP1ocZmGNvuGe5vKC70T5klMuT0vv1Vu86Yj46yM8='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-murunhfmrv/0nH1GdNKWUzqRK9dzgRBER5Lsc0ngyws='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Range Missions</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -87,6 +87,7 @@ table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
 .progress{font:13px var(--mono);color:var(--soft)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
 .foot{font:13px var(--mono);color:var(--soft);text-align:center;margin-top:26px}
+.lessonlink{margin:4px 0 10px}.lessonlink a{color:var(--gr);font-family:var(--mono)}
 .acctbar{font:13px var(--mono);color:var(--soft);margin:-8px 0 14px;text-align:right}
 .acctbar b{color:var(--gr)}
 .acctbar a{color:var(--cy)}
@@ -110,13 +111,14 @@ function norm(s){ s = String(s).trim().toLowerCase(); const m = s.match(/^range\
 async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
 function unhide(s){ return atob(s.split('').reverse().join('')); }
 function stById(n){ return D.stations.find(s => s.n === n); }
+const LESSON = {1:'red',2:'blue',3:'forensics',4:'intel',5:'ot',6:'crypto',7:'malware',8:'cloud',9:'ai',10:'network',11:'appsec',12:'socialeng',13:'ir',14:'grc',15:'iam',16:'osint',17:'iot',18:'wireless',19:'gamesec',20:'law'};
 function trackDone(t){ return t.challenges.filter(c => P[c.id]).length; }
 
 function home(){
   location.hash = '';
   let total = 0, done = 0; D.tracks.forEach(t => { total += t.challenges.length; done += trackDone(t); });
   $('app').innerHTML = `
-<div class="top"><span><span class="dot"></span>CYBER RANGE // MISSIONS</span><a href="../">&lt; range hub</a></div>${acctBar()}
+<div class="top"><span><span class="dot"></span>CYBER RANGE // MISSIONS</span><a href="../">&lt; range home</a></div>${acctBar()}
 <p class="boot">&gt; new missions unlocked<br>&gt; progress saved on this device: ${done}/${total} challenges</p>
 <h1>Cyber range <span>missions</span></h1>
 <p class="lead">Pick a station and a mission. Every mission has <b>beginner</b> and <b>advanced</b> challenges. Type your answer to check it right away. Stuck? Each challenge has a hint and a step-by-step walkthrough.</p>
@@ -152,9 +154,10 @@ ${c.widget ? `<div class="widget" id="w-${c.id}"></div>` : ''}
 <details><summary>&gt; need a hint?</summary><p>${c.hint}</p></details>
 <details class="walk"><summary>&gt; still stuck? show step by step</summary><ol>${c.steps.map(x => `<li>${x}</li>`).join('')}</ol></details></div>`;
   $('app').innerHTML = `
-<div class="top"><span><span class="dot"></span>STATION ${s.n} // ${esc(s.k.toUpperCase())}</span><a href="../">&lt; range hub</a></div>${acctBar()}
+<div class="top"><span><span class="dot"></span>STATION ${s.n} // ${esc(s.k.toUpperCase())}</span><a href="../">&lt; range home</a></div>${acctBar()}
 <button class="back" id="back">&lt; all missions</button>
 <section class="panel story" style="--c:${s.c}"><div class="kick">Station ${s.n} · ${esc(s.career)}</div><h2>${esc(t.name)}</h2>${t.intro}
+<p class="lessonlink"><a href="../lessons/${LESSON[s.n]}/">&gt; new to this? read the 5-minute ${esc(s.k)} lesson first</a></p>
 <div class="legend"><span class="progress" id="prog"></span></div></section>
 <div class="lvlhead"><span class="badge" style="--b:${LV.beginner}">beginner</span><h2>Start here</h2></div>${lv('beginner').map(chHTML).join('')}
 <div class="lvlhead"><span class="badge" style="--b:${LV.advanced}">advanced</span><h2>Ready for more?</h2></div>${lv('advanced').map(chHTML).join('')}

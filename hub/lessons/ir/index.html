@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incident Responder: lesson - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+main{max-width:820px}
+.crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+.meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+.hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+.big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+.big .kick{color:var(--c);display:block;margin-bottom:4px}
+section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+section p{margin:0 0 12px}
+main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+.ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+.ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+.tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+.law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+.q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+.q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+.q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+.q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+#score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+.next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+:root{--c:#ff6b6b}</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main><div class="top"><a href="../../"><span class="dot"></span>CYBER RANGE // LESSON</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="../../">home</a> / station 13 / lesson</div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Incident Responder</h1>
+<p class="meta">Station 13 · Incident Response · about 5 min read</p>
+<p class="hook">When an attack is happening right now, someone has to take charge. Incident responders are the cyber firefighters: they arrive in the chaos, make calm decisions, and make sure the attacker is completely gone.</p>
+<div class="big"><span class="kick">The big idea</span>Follow the playbook: contain before you clean, keep the evidence, tell the right people, and don't bring systems back until the attacker is truly out.</div>
+<section><h2>What an incident responder does</h2><p>An <b>incident</b> is a security event that causes real harm or risk, like malware on a server or a stranger logged into an account. Incident responders get the call, sometimes in the middle of the night.</p><p>They figure out how far the attacker got, lock them out without destroying evidence, keep leaders updated, and afterward write down what the team should do better. Calm thinking matters as much as tech skill.</p></section><section><h2>The playbook</h2><p>A <b>playbook</b> is a written plan, so nobody skips a step in a crisis. Many teams use six phases, in this order:</p><ul><li><b>Prepare:</b> plans, tools, backups and training, before anything happens.</li><li><b>Identify:</b> notice something is wrong and confirm it's a real attack.</li><li><b>Contain:</b> stop it spreading, for example by cutting an infected computer off the network.</li><li><b>Eradicate:</b> remove the attacker: malware, fake accounts, stolen passwords.</li><li><b>Recover:</b> safely bring systems back and watch them closely.</li><li><b>Lessons learned:</b> meet afterward and improve the plan.</li></ul></section><section><h2>Triage: what do we fix first?</h2><p>Security tools can fire hundreds of <b>alerts</b> a night. <b>Triage</b> means ranking them so the real emergency isn't buried. Two questions matter: how bad is the alert, and how important is the machine?</p><p>Some teams turn that into a score: severity points times the machine's <b>criticality</b> (how much the business depends on it). A medium alert on the most important server can outrank a critical alert on a spare laptop. Alerts a tool already blocked usually drop to the bottom.</p></section><section><h2>Scoping and smart choices</h2><p><b>Scoping</b> means finding every affected machine. Teams sweep for <b>indicators of compromise</b> (IOCs): clues like a bad file name, a strange account or contact with the attacker's server. One indicator is enough to call a machine infected. Miss a single machine and the attacker keeps a way back in.</p><p>Good responders isolate a machine instead of wiping it, because the evidence shows how the attacker got in. They tell leaders and lawyers, report serious attacks to agencies like CISA and the FBI, and restore from clean, offline backups instead of paying a ransom. Paying doesn't guarantee anything comes back, and it funds more attacks.</p></section>
+<section><h2>Words to know</h2><dl><dt>Incident</dt><dd>A security event that causes real harm or risk to an organization.</dd><dt>Playbook</dt><dd>A written, step-by-step plan for handling a type of incident.</dd><dt>Triage</dt><dd>Sorting alerts so the most dangerous ones get handled first.</dd><dt>Criticality</dt><dd>How important a computer or system is to the business.</dd><dt>Containment</dt><dd>Stopping an attack from spreading, often by isolating machines.</dd><dt>IOC</dt><dd>Indicator of compromise: a clue that shows a machine has been attacked.</dd><dt>Scoping</dt><dd>Finding every machine and account the attacker touched.</dd><dt>Tabletop exercise</dt><dd>A practice run of an attack, talked through around a table, with no real systems touched.</dd></dl></section>
+<section><h2>See it in action</h2><div class="ex"><h3>A bad night at the water company</h3><p>At 10 PM, the fictional Verde River Water Co. sees a strange program on a billing server, bill-02, talking to an unknown address, 203.0.113.50.</p><ol><li><b>Identify:</b> the responder confirms it's malware, not a glitch, and opens an incident.</li><li><b>Contain:</b> she cuts bill-02 off the network but leaves it powered on, so the forensics team can study it.</li><li><b>Scope:</b> the team sweeps every machine for the IOCs: the file name, the address and a new account called <code>svc_backup2</code>. Two more machines match on at least one IOC.</li><li><b>Eradicate:</b> they remove the malware from all three, delete the fake account, reset passwords and block the address.</li><li><b>Recover:</b> only then do they restore bill-02 from last night's clean offline backup. A week later, the <b>lessons learned</b> meeting adds MFA for remote logins.</li></ol><p class="take"><b>Takeaway:</b> The order saved them. Wiping first would have lost the evidence, and restoring first would have let the attacker walk back in through the two missed machines.</p></div></section>
+<section><h2>Try it at home</h2><div class="tip"><ul><li>Read one of CISA's free tabletop exercise packages (https://www.cisa.gov/cisa-tabletop-exercises-packages) and talk through the scenario with friends or family.</li><li>Write a mini playbook for your home: what would you do first if your email account were taken over?</li><li>Try the free blue team rooms on TryHackMe (https://tryhackme.com).</li></ul></div><div class="law"><b>Stay legal:</b> Incident responders work on systems they are responsible for or were hired to help. Never "hack back" at an attacker's computers; that's illegal too. Handle evidence and people's private data carefully, and only share details with people who need to know.</div></section>
+<section><h2>Quick check</h2><form id="quiz" data-lesson="ir"><fieldset class="q" data-a="3"><p>1. Which phase comes right after Contain?</p><label><input type="radio" name="q0" value="0">Prepare</label><label><input type="radio" name="q0" value="1">Identify</label><label><input type="radio" name="q0" value="2">Lessons learned</label><label><input type="radio" name="q0" value="3">Eradicate</label><div class="why"><b></b> Once the attack can't spread, you remove the attacker before you recover anything.</div></fieldset><fieldset class="q" data-a="1"><p>2. Why isolate an infected computer instead of wiping it right away?</p><label><input type="radio" name="q1" value="0">Wiping takes too long</label><label><input type="radio" name="q1" value="1">It keeps evidence of how the attacker got in</label><label><input type="radio" name="q1" value="2">Isolated computers fix themselves</label><label><input type="radio" name="q1" value="3">Wiping is illegal</label><div class="why"><b></b> Evidence shows the attacker's path, which you need to close every door they used.</div></fieldset><fieldset class="q" data-a="2"><p>3. A sweep shows one machine matches just one of three IOCs. What does that mean?</p><label><input type="radio" name="q2" value="0">It's probably fine</label><label><input type="radio" name="q2" value="1">Wait until it matches all three</label><label><input type="radio" name="q2" value="2">Treat it as infected and add it to the cleanup</label><label><input type="radio" name="q2" value="3">Delete the IOC list</label><div class="why"><b></b> Any single indicator is enough; missing one machine lets the attacker back in.</div></fieldset><fieldset class="q" data-a="0"><p>4. How should a triage score usually work?</p><label><input type="radio" name="q3" value="0">Combine how bad the alert is with how important the machine is</label><label><input type="radio" name="q3" value="1">Newest alert always wins</label><label><input type="radio" name="q3" value="2">Only alert severity counts</label><label><input type="radio" name="q3" value="3">Blocked alerts go first</label><div class="why"><b></b> A medium alert on a vital machine can matter more than a critical one on a spare laptop.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Now try it</h2><p>In the Station 13 missions you'll put the playbook in order, triage a queue of alerts, lead a Christmas Eve tabletop exercise, and find the infected machine the cleanup crew missed.</p><div class="next"><a class="btn solid" href="../../missions/#ir-13">&gt; play the station 13 missions</a><a class="btn" href="../../learn/#ir">&gt; career guide: skills, certs, free practice</a><a class="btn" href="../grc/">&gt; next lesson: Governance, Risk &amp; Compliance Analyst</a></div></section></main>
+<script src="../../assets/rain.js"></script><script src="../../account/acct.js"></script><script src="../../lessons/lesson.js"></script>
+</body></html>
