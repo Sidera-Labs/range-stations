@@ -1,0 +1,232 @@
+order_id,time,account,ip,user_agent,qty,section
+SW10400,2026-12-10 10:00:32,dwilson34,198.51.100.123,Mozilla/5.0 (X11; CrOS),2,201
+SW10401,2026-12-10 10:00:24,sidewinderfan55,198.51.100.87,Mozilla/5.0 (Windows NT 10.0),1,Bleachers
+SW10402,2026-12-10 10:00:15,sramirez89,198.51.100.231,Mozilla/5.0 (Windows NT 10.0),5,112
+SW10403,2026-12-10 10:00:49,tbrown49,198.51.100.181,Mozilla/5.0 (Windows NT 10.0),2,112
+SW10404,2026-12-10 10:01:45,hotdoghero55,198.51.100.50,Mozilla/5.0 (Android 14),3,Bleachers
+SW10405,2026-12-10 10:01:03,lnguyen77,198.51.100.126,Mozilla/5.0 (iPhone),3,201
+SW10406,2026-12-10 10:02:22,bp_buyer01,203.0.113.41,python-requests/2.31,8,112
+SW10407,2026-12-10 10:02:56,bp_buyer03,203.0.113.41,python-requests/2.31,8,112
+SW10408,2026-12-10 10:02:20,bp_buyer04,203.0.113.41,python-requests/2.31,8,112
+SW10409,2026-12-10 10:02:02,bp_buyer05,203.0.113.41,python-requests/2.31,8,201
+SW10410,2026-12-10 10:02:12,bp_buyer05,203.0.113.41,python-requests/2.31,8,112
+SW10411,2026-12-10 10:02:58,bp_buyer08,203.0.113.41,python-requests/2.31,8,112
+SW10412,2026-12-10 10:02:27,bp_buyer09,203.0.113.41,python-requests/2.31,8,114
+SW10413,2026-12-10 10:02:54,bp_buyer11,203.0.113.41,python-requests/2.31,8,114
+SW10414,2026-12-10 10:02:38,lnguyen77,198.51.100.248,Mozilla/5.0 (Android 14),3,Bleachers
+SW10415,2026-12-10 10:02:18,sidewinderfan55,198.51.100.80,Mozilla/5.0 (X11; CrOS),2,Bleachers
+SW10416,2026-12-10 10:02:11,ticketking99,203.0.113.41,python-requests/2.31,8,114
+SW10417,2026-12-10 10:02:15,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10418,2026-12-10 10:02:46,ticketking99,203.0.113.41,python-requests/2.31,8,114
+SW10419,2026-12-10 10:02:24,ticketking99,203.0.113.41,python-requests/2.31,8,114
+SW10420,2026-12-10 10:02:54,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10421,2026-12-10 10:02:00,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10422,2026-12-10 10:02:42,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10423,2026-12-10 10:03:56,bp_buyer01,203.0.113.41,python-requests/2.31,8,112
+SW10424,2026-12-10 10:03:44,bp_buyer02,203.0.113.41,python-requests/2.31,8,112
+SW10425,2026-12-10 10:03:27,bp_buyer02,203.0.113.41,python-requests/2.31,8,112
+SW10426,2026-12-10 10:03:04,bp_buyer02,203.0.113.41,python-requests/2.31,8,112
+SW10427,2026-12-10 10:03:18,bp_buyer04,203.0.113.41,python-requests/2.31,8,112
+SW10428,2026-12-10 10:03:40,bp_buyer06,203.0.113.41,python-requests/2.31,8,201
+SW10429,2026-12-10 10:03:31,bp_buyer06,203.0.113.41,python-requests/2.31,8,112
+SW10430,2026-12-10 10:03:16,bp_buyer07,203.0.113.41,python-requests/2.31,8,112
+SW10431,2026-12-10 10:03:07,bp_buyer08,203.0.113.41,python-requests/2.31,8,112
+SW10432,2026-12-10 10:03:59,bp_buyer09,203.0.113.41,python-requests/2.31,8,112
+SW10433,2026-12-10 10:03:58,bp_buyer09,203.0.113.41,python-requests/2.31,8,112
+SW10434,2026-12-10 10:03:31,bp_buyer10,203.0.113.41,python-requests/2.31,8,201
+SW10435,2026-12-10 10:03:38,kchen43,198.51.100.71,Mozilla/5.0 (Android 14),1,305
+SW10436,2026-12-10 10:03:53,teamdad57,198.51.100.132,Mozilla/5.0 (iPhone),2,305
+SW10437,2026-12-10 10:03:50,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10438,2026-12-10 10:03:59,ticketking99,203.0.113.41,python-requests/2.31,8,114
+SW10439,2026-12-10 10:03:19,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10440,2026-12-10 10:03:30,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10441,2026-12-10 10:03:59,ticketking99,203.0.113.41,python-requests/2.31,8,201
+SW10442,2026-12-10 10:03:04,ticketking99,203.0.113.41,python-requests/2.31,8,114
+SW10443,2026-12-10 10:04:49,bp_buyer01,203.0.113.41,python-requests/2.31,8,114
+SW10444,2026-12-10 10:04:18,bp_buyer02,203.0.113.41,python-requests/2.31,8,201
+SW10445,2026-12-10 10:04:33,bp_buyer03,203.0.113.41,python-requests/2.31,8,112
+SW10446,2026-12-10 10:04:02,bp_buyer04,203.0.113.41,python-requests/2.31,8,114
+SW10447,2026-12-10 10:04:22,bp_buyer04,203.0.113.41,python-requests/2.31,8,114
+SW10448,2026-12-10 10:04:23,bp_buyer05,203.0.113.41,python-requests/2.31,8,112
+SW10449,2026-12-10 10:04:47,bp_buyer08,203.0.113.41,python-requests/2.31,8,112
+SW10450,2026-12-10 10:04:55,bp_buyer10,203.0.113.41,python-requests/2.31,8,114
+SW10451,2026-12-10 10:04:42,bp_buyer10,203.0.113.41,python-requests/2.31,8,114
+SW10452,2026-12-10 10:04:56,bp_buyer10,203.0.113.41,python-requests/2.31,8,201
+SW10453,2026-12-10 10:04:16,bp_buyer10,203.0.113.41,python-requests/2.31,8,112
+SW10454,2026-12-10 10:04:35,bp_buyer11,203.0.113.41,python-requests/2.31,8,201
+SW10455,2026-12-10 10:04:52,bp_buyer11,203.0.113.41,python-requests/2.31,8,112
+SW10456,2026-12-10 10:04:41,ticketking99,203.0.113.41,python-requests/2.31,8,201
+SW10457,2026-12-10 10:04:13,ticketking99,203.0.113.41,python-requests/2.31,8,114
+SW10458,2026-12-10 10:04:12,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10459,2026-12-10 10:04:07,ticketking99,203.0.113.41,python-requests/2.31,8,201
+SW10460,2026-12-10 10:04:33,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10461,2026-12-10 10:04:41,ticketking99,203.0.113.41,python-requests/2.31,8,114
+SW10462,2026-12-10 10:04:49,ticketking99,203.0.113.41,python-requests/2.31,8,201
+SW10463,2026-12-10 10:04:14,ticketking99,203.0.113.41,python-requests/2.31,8,201
+SW10464,2026-12-10 10:05:53,bp_buyer02,203.0.113.41,python-requests/2.31,8,112
+SW10465,2026-12-10 10:05:25,bp_buyer02,203.0.113.41,python-requests/2.31,8,201
+SW10466,2026-12-10 10:05:24,bp_buyer03,203.0.113.41,python-requests/2.31,8,201
+SW10467,2026-12-10 10:05:32,bp_buyer04,203.0.113.41,python-requests/2.31,8,112
+SW10468,2026-12-10 10:05:31,bp_buyer04,203.0.113.41,python-requests/2.31,8,112
+SW10469,2026-12-10 10:05:17,bp_buyer04,203.0.113.41,python-requests/2.31,8,112
+SW10470,2026-12-10 10:05:37,bp_buyer05,203.0.113.41,python-requests/2.31,8,114
+SW10471,2026-12-10 10:05:39,bp_buyer05,203.0.113.41,python-requests/2.31,8,112
+SW10472,2026-12-10 10:05:20,bp_buyer08,203.0.113.41,python-requests/2.31,8,201
+SW10473,2026-12-10 10:05:51,bp_buyer08,203.0.113.41,python-requests/2.31,8,112
+SW10474,2026-12-10 10:05:30,bp_buyer09,203.0.113.41,python-requests/2.31,8,201
+SW10475,2026-12-10 10:05:51,bp_buyer10,203.0.113.41,python-requests/2.31,8,112
+SW10476,2026-12-10 10:05:53,teamdad57,198.51.100.20,Mozilla/5.0 (iPhone),6,114
+SW10477,2026-12-10 10:05:30,ticketking99,203.0.113.41,python-requests/2.31,8,201
+SW10478,2026-12-10 10:05:33,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10479,2026-12-10 10:06:55,bleacherbum56,198.51.100.176,Mozilla/5.0 (X11; CrOS),2,112
+SW10480,2026-12-10 10:06:56,bp_buyer02,203.0.113.41,python-requests/2.31,8,114
+SW10481,2026-12-10 10:06:30,bp_buyer02,203.0.113.41,python-requests/2.31,8,114
+SW10482,2026-12-10 10:06:53,bp_buyer02,203.0.113.41,python-requests/2.31,8,201
+SW10483,2026-12-10 10:06:34,bp_buyer02,203.0.113.41,python-requests/2.31,8,112
+SW10484,2026-12-10 10:06:45,bp_buyer04,203.0.113.41,python-requests/2.31,8,114
+SW10485,2026-12-10 10:06:29,bp_buyer04,203.0.113.41,python-requests/2.31,8,201
+SW10486,2026-12-10 10:06:42,bp_buyer06,203.0.113.41,python-requests/2.31,8,201
+SW10487,2026-12-10 10:06:42,bp_buyer08,203.0.113.41,python-requests/2.31,8,114
+SW10488,2026-12-10 10:06:10,bp_buyer09,203.0.113.41,python-requests/2.31,8,114
+SW10489,2026-12-10 10:06:51,bp_buyer11,203.0.113.41,python-requests/2.31,8,112
+SW10490,2026-12-10 10:06:10,diamondgirl11,198.51.100.136,Mozilla/5.0 (Android 14),5,114
+SW10491,2026-12-10 10:06:04,diamondgirl11,198.51.100.116,Mozilla/5.0 (Windows NT 10.0),6,112
+SW10492,2026-12-10 10:06:14,diamondgirl11,198.51.100.88,Mozilla/5.0 (X11; CrOS),5,201
+SW10493,2026-12-10 10:06:59,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10494,2026-12-10 10:06:29,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10495,2026-12-10 10:06:05,ticketking99,203.0.113.41,python-requests/2.31,8,112
+SW10496,2026-12-10 10:06:42,zane88,198.51.100.74,Mozilla/5.0 (iPhone),4,Bleachers
+SW10497,2026-12-10 10:07:53,hotdoghero55,198.51.100.238,Mozilla/5.0 (iPhone),3,Bleachers
+SW10498,2026-12-10 10:07:02,jlopez32,198.51.100.98,Mozilla/5.0 (X11; CrOS),5,112
+SW10499,2026-12-10 10:07:39,mgarcia13,198.51.100.150,Mozilla/5.0 (Windows NT 10.0),3,112
+SW10500,2026-12-10 10:08:55,cactusjack10,198.51.100.65,Mozilla/5.0 (iPhone),1,Bleachers
+SW10501,2026-12-10 10:08:52,lnguyen77,198.51.100.238,Mozilla/5.0 (Macintosh),6,114
+SW10502,2026-12-10 10:09:19,bleacherbum56,198.51.100.83,Mozilla/5.0 (Android 14),2,305
+SW10503,2026-12-10 10:09:41,diamondgirl11,198.51.100.27,Mozilla/5.0 (Macintosh),5,201
+SW10504,2026-12-10 10:09:36,kchen43,198.51.100.245,Mozilla/5.0 (Android 14),5,Bleachers
+SW10505,2026-12-10 10:09:36,tbrown49,198.51.100.222,Mozilla/5.0 (Android 14),5,201
+SW10506,2026-12-10 10:10:05,lnguyen77,198.51.100.145,Mozilla/5.0 (Macintosh),6,305
+SW10507,2026-12-10 10:11:22,apatel30,198.51.100.106,Mozilla/5.0 (Windows NT 10.0),2,Bleachers
+SW10508,2026-12-10 10:11:21,kchen43,198.51.100.233,Mozilla/5.0 (iPhone),1,112
+SW10509,2026-12-10 10:11:33,lnguyen77,198.51.100.134,Mozilla/5.0 (X11; CrOS),6,114
+SW10510,2026-12-10 10:11:13,mgarcia13,198.51.100.63,Mozilla/5.0 (Macintosh),4,305
+SW10511,2026-12-10 10:11:22,sramirez89,198.51.100.62,Mozilla/5.0 (Macintosh),1,305
+SW10512,2026-12-10 10:12:36,bleacherbum56,198.51.100.137,Mozilla/5.0 (Macintosh),2,114
+SW10513,2026-12-10 10:12:36,mgarcia13,198.51.100.198,Mozilla/5.0 (iPhone),6,201
+SW10514,2026-12-10 10:13:00,cactusjack10,198.51.100.185,Mozilla/5.0 (Windows NT 10.0),3,114
+SW10515,2026-12-10 10:13:22,diamondgirl11,198.51.100.169,Mozilla/5.0 (Android 14),4,201
+SW10516,2026-12-10 10:13:57,zane88,198.51.100.27,Mozilla/5.0 (Macintosh),5,114
+SW10517,2026-12-10 10:14:13,bleacherbum56,198.51.100.228,Mozilla/5.0 (iPhone),5,305
+SW10518,2026-12-10 10:14:59,dwilson34,198.51.100.181,Mozilla/5.0 (Macintosh),3,114
+SW10519,2026-12-10 10:14:13,hotdoghero55,198.51.100.78,Mozilla/5.0 (Android 14),4,305
+SW10520,2026-12-10 10:15:59,lnguyen77,198.51.100.118,Mozilla/5.0 (iPhone),3,201
+SW10521,2026-12-10 10:15:02,mgarcia13,198.51.100.201,Mozilla/5.0 (Android 14),3,305
+SW10522,2026-12-10 10:15:00,sramirez89,198.51.100.140,Mozilla/5.0 (Macintosh),5,112
+SW10523,2026-12-10 10:16:20,bleacherbum56,198.51.100.211,Mozilla/5.0 (Macintosh),6,305
+SW10524,2026-12-10 10:17:49,bleacherbum56,198.51.100.99,Mozilla/5.0 (X11; CrOS),5,201
+SW10525,2026-12-10 10:17:01,kchen43,198.51.100.233,Mozilla/5.0 (X11; CrOS),5,305
+SW10526,2026-12-10 10:17:03,teamdad57,198.51.100.218,Mozilla/5.0 (Windows NT 10.0),1,112
+SW10527,2026-12-10 10:17:19,zane88,198.51.100.128,Mozilla/5.0 (Macintosh),6,Bleachers
+SW10528,2026-12-10 10:18:25,hotdoghero55,198.51.100.55,Mozilla/5.0 (Windows NT 10.0),6,Bleachers
+SW10529,2026-12-10 10:18:33,teamdad57,198.51.100.152,Mozilla/5.0 (X11; CrOS),4,305
+SW10530,2026-12-10 10:19:50,sidewinderfan55,198.51.100.111,Mozilla/5.0 (X11; CrOS),4,Bleachers
+SW10531,2026-12-10 10:21:56,apatel30,198.51.100.231,Mozilla/5.0 (Macintosh),6,Bleachers
+SW10532,2026-12-10 10:21:05,rtorres94,198.51.100.91,Mozilla/5.0 (X11; CrOS),2,Bleachers
+SW10533,2026-12-10 10:22:11,jlopez32,198.51.100.238,Mozilla/5.0 (Windows NT 10.0),5,201
+SW10534,2026-12-10 10:22:37,kchen43,198.51.100.101,Mozilla/5.0 (iPhone),4,Bleachers
+SW10535,2026-12-10 10:22:09,zane88,198.51.100.192,Mozilla/5.0 (iPhone),2,305
+SW10536,2026-12-10 10:23:27,apatel30,198.51.100.131,Mozilla/5.0 (Macintosh),5,114
+SW10537,2026-12-10 10:23:11,diamondgirl11,198.51.100.121,Mozilla/5.0 (iPhone),4,201
+SW10538,2026-12-10 10:23:27,rtorres94,198.51.100.122,Mozilla/5.0 (Android 14),1,112
+SW10539,2026-12-10 10:23:08,sramirez89,198.51.100.118,Mozilla/5.0 (Windows NT 10.0),1,Bleachers
+SW10540,2026-12-10 10:23:20,zane88,198.51.100.57,Mozilla/5.0 (Macintosh),4,112
+SW10541,2026-12-10 10:25:46,diamondgirl11,198.51.100.107,Mozilla/5.0 (Macintosh),1,305
+SW10542,2026-12-10 10:25:52,sramirez89,198.51.100.50,Mozilla/5.0 (X11; CrOS),2,112
+SW10543,2026-12-10 10:26:13,kchen43,198.51.100.6,Mozilla/5.0 (Android 14),2,305
+SW10544,2026-12-10 10:26:20,lnguyen77,198.51.100.178,Mozilla/5.0 (Macintosh),1,112
+SW10545,2026-12-10 10:27:38,cactusjack10,198.51.100.124,Mozilla/5.0 (iPhone),2,114
+SW10546,2026-12-10 10:27:45,jlopez32,198.51.100.203,Mozilla/5.0 (Android 14),1,114
+SW10547,2026-12-10 10:28:44,hotdoghero55,198.51.100.9,Mozilla/5.0 (Windows NT 10.0),1,201
+SW10548,2026-12-10 10:28:51,jlopez32,198.51.100.107,Mozilla/5.0 (X11; CrOS),3,201
+SW10549,2026-12-10 10:28:24,lnguyen77,198.51.100.27,Mozilla/5.0 (iPhone),6,305
+SW10550,2026-12-10 10:28:52,sidewinderfan55,198.51.100.8,Mozilla/5.0 (iPhone),5,114
+SW10551,2026-12-10 10:29:51,cactusjack10,198.51.100.28,Mozilla/5.0 (Macintosh),5,201
+SW10552,2026-12-10 10:29:54,lnguyen77,198.51.100.223,Mozilla/5.0 (Android 14),6,112
+SW10553,2026-12-10 10:29:07,mgarcia13,198.51.100.122,Mozilla/5.0 (Windows NT 10.0),4,305
+SW10554,2026-12-10 10:29:19,rtorres94,198.51.100.193,Mozilla/5.0 (X11; CrOS),5,114
+SW10555,2026-12-10 10:29:36,sramirez89,198.51.100.51,Mozilla/5.0 (X11; CrOS),3,112
+SW10556,2026-12-10 10:31:18,mgarcia13,198.51.100.214,Mozilla/5.0 (X11; CrOS),6,305
+SW10557,2026-12-10 10:31:47,sidewinderfan55,198.51.100.116,Mozilla/5.0 (Macintosh),5,201
+SW10558,2026-12-10 10:31:21,sramirez89,198.51.100.223,Mozilla/5.0 (Android 14),4,112
+SW10559,2026-12-10 10:31:20,teamdad57,198.51.100.15,Mozilla/5.0 (Macintosh),5,305
+SW10560,2026-12-10 10:31:59,zane88,198.51.100.213,Mozilla/5.0 (Windows NT 10.0),6,305
+SW10561,2026-12-10 10:32:08,jlopez32,198.51.100.49,Mozilla/5.0 (Windows NT 10.0),3,Bleachers
+SW10562,2026-12-10 10:32:18,mgarcia13,198.51.100.115,Mozilla/5.0 (Windows NT 10.0),1,305
+SW10563,2026-12-10 10:32:04,zane88,198.51.100.135,Mozilla/5.0 (Android 14),2,305
+SW10564,2026-12-10 10:33:53,apatel30,198.51.100.9,Mozilla/5.0 (Macintosh),4,114
+SW10565,2026-12-10 10:33:41,rtorres94,198.51.100.56,Mozilla/5.0 (Windows NT 10.0),1,114
+SW10566,2026-12-10 10:34:21,sramirez89,198.51.100.154,Mozilla/5.0 (X11; CrOS),1,Bleachers
+SW10567,2026-12-10 10:35:34,sramirez89,198.51.100.160,Mozilla/5.0 (iPhone),6,305
+SW10568,2026-12-10 10:36:34,dwilson34,198.51.100.115,Mozilla/5.0 (iPhone),2,305
+SW10569,2026-12-10 10:36:30,jlopez32,198.51.100.211,Mozilla/5.0 (X11; CrOS),2,112
+SW10570,2026-12-10 10:36:21,rtorres94,198.51.100.75,Mozilla/5.0 (iPhone),1,Bleachers
+SW10571,2026-12-10 10:36:28,tbrown49,198.51.100.154,Mozilla/5.0 (Macintosh),2,305
+SW10572,2026-12-10 10:37:12,zane88,198.51.100.166,Mozilla/5.0 (iPhone),5,112
+SW10573,2026-12-10 10:37:34,zane88,198.51.100.187,Mozilla/5.0 (X11; CrOS),5,201
+SW10574,2026-12-10 10:38:00,rtorres94,198.51.100.80,Mozilla/5.0 (Windows NT 10.0),4,Bleachers
+SW10575,2026-12-10 10:38:12,tbrown49,198.51.100.205,Mozilla/5.0 (X11; CrOS),4,Bleachers
+SW10576,2026-12-10 10:38:37,teamdad57,198.51.100.67,Mozilla/5.0 (iPhone),4,201
+SW10577,2026-12-10 10:39:58,dwilson34,198.51.100.44,Mozilla/5.0 (Android 14),5,Bleachers
+SW10578,2026-12-10 10:39:13,teamdad57,198.51.100.78,Mozilla/5.0 (Windows NT 10.0),2,112
+SW10579,2026-12-10 10:40:49,diamondgirl11,198.51.100.119,Mozilla/5.0 (Android 14),5,305
+SW10580,2026-12-10 10:40:53,kchen43,198.51.100.3,Mozilla/5.0 (Windows NT 10.0),1,112
+SW10581,2026-12-10 10:40:26,sramirez89,198.51.100.43,Mozilla/5.0 (Windows NT 10.0),1,112
+SW10582,2026-12-10 10:41:48,hotdoghero55,198.51.100.57,Mozilla/5.0 (X11; CrOS),6,112
+SW10583,2026-12-10 10:41:30,kchen43,198.51.100.66,Mozilla/5.0 (iPhone),1,112
+SW10584,2026-12-10 10:41:28,rtorres94,198.51.100.206,Mozilla/5.0 (Android 14),5,305
+SW10585,2026-12-10 10:41:22,teamdad57,198.51.100.161,Mozilla/5.0 (X11; CrOS),6,114
+SW10586,2026-12-10 10:42:30,dwilson34,198.51.100.38,Mozilla/5.0 (iPhone),4,Bleachers
+SW10587,2026-12-10 10:42:51,rtorres94,198.51.100.222,Mozilla/5.0 (Android 14),5,Bleachers
+SW10588,2026-12-10 10:42:19,zane88,198.51.100.206,Mozilla/5.0 (Macintosh),5,Bleachers
+SW10589,2026-12-10 10:42:36,zane88,198.51.100.176,Mozilla/5.0 (iPhone),5,112
+SW10590,2026-12-10 10:43:40,bleacherbum56,198.51.100.184,Mozilla/5.0 (Macintosh),3,114
+SW10591,2026-12-10 10:43:20,bleacherbum56,198.51.100.62,Mozilla/5.0 (Android 14),6,305
+SW10592,2026-12-10 10:43:38,cactusjack10,198.51.100.76,Mozilla/5.0 (Windows NT 10.0),3,305
+SW10593,2026-12-10 10:43:26,lnguyen77,198.51.100.94,Mozilla/5.0 (Macintosh),6,201
+SW10594,2026-12-10 10:44:14,dwilson34,198.51.100.46,Mozilla/5.0 (X11; CrOS),2,112
+SW10595,2026-12-10 10:44:21,rtorres94,198.51.100.44,Mozilla/5.0 (X11; CrOS),1,305
+SW10596,2026-12-10 10:44:13,zane88,198.51.100.171,Mozilla/5.0 (iPhone),6,201
+SW10597,2026-12-10 10:45:46,cactusjack10,198.51.100.199,Mozilla/5.0 (X11; CrOS),2,114
+SW10598,2026-12-10 10:45:41,lnguyen77,198.51.100.219,Mozilla/5.0 (X11; CrOS),5,201
+SW10599,2026-12-10 10:45:27,teamdad57,198.51.100.191,Mozilla/5.0 (iPhone),6,112
+SW10600,2026-12-10 10:46:06,teamdad57,198.51.100.17,Mozilla/5.0 (Android 14),6,Bleachers
+SW10601,2026-12-10 10:46:48,zane88,198.51.100.11,Mozilla/5.0 (Android 14),2,305
+SW10602,2026-12-10 10:47:47,cactusjack10,198.51.100.110,Mozilla/5.0 (Windows NT 10.0),1,112
+SW10603,2026-12-10 10:47:24,rtorres94,198.51.100.248,Mozilla/5.0 (X11; CrOS),3,114
+SW10604,2026-12-10 10:48:40,apatel30,198.51.100.167,Mozilla/5.0 (iPhone),1,112
+SW10605,2026-12-10 10:48:35,bleacherbum56,198.51.100.138,Mozilla/5.0 (Macintosh),5,114
+SW10606,2026-12-10 10:48:48,cactusjack10,198.51.100.202,Mozilla/5.0 (iPhone),1,114
+SW10607,2026-12-10 10:48:54,diamondgirl11,198.51.100.165,Mozilla/5.0 (Android 14),1,Bleachers
+SW10608,2026-12-10 10:50:02,apatel30,198.51.100.13,Mozilla/5.0 (Macintosh),4,201
+SW10609,2026-12-10 10:50:19,sramirez89,198.51.100.109,Mozilla/5.0 (iPhone),4,201
+SW10610,2026-12-10 10:51:33,dwilson34,198.51.100.6,Mozilla/5.0 (Windows NT 10.0),3,Bleachers
+SW10611,2026-12-10 10:51:28,sramirez89,198.51.100.119,Mozilla/5.0 (X11; CrOS),6,112
+SW10612,2026-12-10 10:51:03,zane88,198.51.100.239,Mozilla/5.0 (X11; CrOS),1,305
+SW10613,2026-12-10 10:52:32,apatel30,198.51.100.46,Mozilla/5.0 (Android 14),4,305
+SW10614,2026-12-10 10:52:12,bleacherbum56,198.51.100.140,Mozilla/5.0 (X11; CrOS),2,305
+SW10615,2026-12-10 10:52:32,kchen43,198.51.100.162,Mozilla/5.0 (Windows NT 10.0),3,305
+SW10616,2026-12-10 10:52:26,rtorres94,198.51.100.94,Mozilla/5.0 (X11; CrOS),5,201
+SW10617,2026-12-10 10:52:21,sidewinderfan55,198.51.100.121,Mozilla/5.0 (Macintosh),3,Bleachers
+SW10618,2026-12-10 10:52:50,teamdad57,198.51.100.41,Mozilla/5.0 (Android 14),6,201
+SW10619,2026-12-10 10:53:24,teamdad57,198.51.100.46,Mozilla/5.0 (Macintosh),6,114
+SW10620,2026-12-10 10:54:08,lnguyen77,198.51.100.28,Mozilla/5.0 (Windows NT 10.0),6,114
+SW10621,2026-12-10 10:54:21,zane88,198.51.100.90,Mozilla/5.0 (Android 14),6,305
+SW10622,2026-12-10 10:55:55,apatel30,198.51.100.64,Mozilla/5.0 (Android 14),1,112
+SW10623,2026-12-10 10:55:59,teamdad57,198.51.100.218,Mozilla/5.0 (iPhone),4,Bleachers
+SW10624,2026-12-10 10:56:26,cactusjack10,198.51.100.75,Mozilla/5.0 (Macintosh),5,Bleachers
+SW10625,2026-12-10 10:56:52,diamondgirl11,198.51.100.31,Mozilla/5.0 (Macintosh),6,112
+SW10626,2026-12-10 10:56:25,hotdoghero55,198.51.100.223,Mozilla/5.0 (Android 14),1,Bleachers
+SW10627,2026-12-10 10:56:12,tbrown49,198.51.100.67,Mozilla/5.0 (Android 14),2,Bleachers
+SW10628,2026-12-10 10:58:11,apatel30,198.51.100.37,Mozilla/5.0 (Windows NT 10.0),1,114
+SW10629,2026-12-10 10:58:08,hotdoghero55,198.51.100.20,Mozilla/5.0 (Android 14),6,305
+SW10630,2026-12-10 10:59:50,teamdad57,198.51.100.158,Mozilla/5.0 (Macintosh),3,201

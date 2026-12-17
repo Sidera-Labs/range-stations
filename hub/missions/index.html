@@ -226,7 +226,7 @@ W.login = (c, box) => {
     let ok = false;
     if (w.mode === 'sqli') ok = /'\s*or\s*'?1'?\s*=\s*'?1/i.test(u + ' ' + p) || /'\s*or\s+1\s*=\s*1/i.test(u + ' ' + p) || /'\s*--/.test(u);
     else if (w.mode === 'b64json') { try { const j = JSON.parse(atob(p.trim())); ok = j[w.field] === w.value; } catch (e) { ok = false; } }
-    else ok = (await sha(u.toLowerCase() + '|' + p)) === w.hash;
+    else ok = (await sha(u.toLowerCase() + '|' + (w.ci ? p.trim().toLowerCase() : p))) === w.hash;
     if (ok) { m.className = 'msg ok'; m.textContent = w.okText || 'Access granted.'; reveal(box, w.code, w.doneText); }
     else { m.className = 'msg no'; m.textContent = w.failText || 'Access denied.'; }
   };

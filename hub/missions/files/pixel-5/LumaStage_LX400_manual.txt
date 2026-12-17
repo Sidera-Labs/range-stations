@@ -1,0 +1,13 @@
+LUMASTAGE LX-400 STAGE LIGHTING CONTROLLER - QUICK START
+
+1. FIRST LOGIN (web panel)
+   Default username: admin
+   Default password: lumastage
+   IMPORTANT: change the password before your first show!
+
+2. SCENES
+   Scene 1 = house lights    Scene 2 = stage wash    Scene 3 = finals light show
+
+3. REMOTE ACCESS
+   The LX-400 can be controlled from the internet for touring crews.
+   Turn remote access OFF for permanent installations.

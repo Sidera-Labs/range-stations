@@ -1,0 +1,32 @@
+{
+  "tournament": "Valley Clash 2026",
+  "players": [
+    {
+      "player": "pixelqueen",
+      "points": 2840
+    },
+    {
+      "player": "frostbyte_77",
+      "points": 2710
+    },
+    {
+      "player": "n0va_rider",
+      "points": 2655
+    },
+    {
+      "player": "sunburst",
+      "points": 2410
+    },
+    {
+      "player": "cactus_jack",
+      "points": 2290
+    },
+    {
+      "player": "nf_admin_test",
+      "points": 0,
+      "hidden": true,
+      "note": "staff test account - do not show",
+      "admin_flag": "RANGE{apis_overshare}"
+    }
+  ]
+}

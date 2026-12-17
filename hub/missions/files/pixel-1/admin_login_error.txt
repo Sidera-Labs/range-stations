@@ -1,0 +1,10 @@
+NovaForge tournament admin panel - error page captured by the pentest team
+
+  Database error!
+  Query: SELECT * FROM admins WHERE username = 'test'' AND password = 'x'
+  Near: ' (unexpected quote)
+
+Pentest notes:
+- Typing a single quote (') into the username box broke the database query.
+- That means the site pastes whatever you type straight into its database command.
+- The login check is: "find an admin WHERE username = ... AND password = ...".

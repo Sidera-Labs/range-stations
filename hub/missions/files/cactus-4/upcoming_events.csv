@@ -1,0 +1,7 @@
+date,event,ticket_sales,expected_demand
+2027-01-09,Valley Rodeo (day 3),box office + online,medium
+2027-01-15,Phoenix Comets soccer - home opener,online only,sell-out expected
+2027-01-22,Library Book Fair,free entry,low
+2027-02-05,Copper City Symphony,box office only,medium
+2027-02-14,Tempe Food Truck Night,box office + online,high
+2027-02-20,Desert Dogs hockey - regular game,online only,low

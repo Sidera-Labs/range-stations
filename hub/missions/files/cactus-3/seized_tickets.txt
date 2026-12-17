@@ -1,0 +1,18 @@
+TICKETS SEIZED FROM A SELLER OUTSIDE GATE C
+
+ticket  1: 77226880
+ticket  2: 24586768
+ticket  3: 78340819
+ticket  4: 23093096
+ticket  5: 16448946
+ticket  6: 91113349
+ticket  7: 75657314
+ticket  8: 70717192
+ticket  9: 25578704
+ticket 10: 03043251
+ticket 11: 46472193
+ticket 12: 13893597
+ticket 13: 67912487
+ticket 14: 71848941
+ticket 15: 72128818
+ticket 16: 55141332

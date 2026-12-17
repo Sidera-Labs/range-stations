@@ -1,0 +1,9 @@
+MITRE ATT&CK CHEAT SHEET (a few common techniques)
+
+T1566.002  Phishing: Spearphishing Link      - a message with a link to a fake site
+T1204.002  User Execution: Malicious File    - tricking someone into running a file themselves
+T1539      Steal Web Session Cookie          - stealing login cookies to skip the password
+T1078      Valid Accounts                    - logging in with a real (stolen) username and password
+T1657      Financial Theft                   - stealing money
+T1110      Brute Force                       - guessing passwords over and over
+T1189      Drive-by Compromise               - infecting someone just by visiting a website

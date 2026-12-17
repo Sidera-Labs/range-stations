@@ -1,0 +1,9 @@
+request_id,timestamp,requested_by,request_ip,amount_usd,destination_wallet,status
+TR-1041,2026-12-11 10:02:11,nf_maya,198.51.100.18,500,NF-VENDOR-STAGE,approved
+TR-1042,2026-12-11 15:40:09,ref_jordan,198.51.100.16,250,NF-REF-TRAVEL,approved
+TR-1043,2026-12-12 09:30:55,nf_maya,198.51.100.18,1200,NF-ARENA-RENTAL,approved
+TR-1044,2026-12-12 13:12:47,ref_sam,198.51.100.17,150,NF-REF-TRAVEL,approved
+TR-1045,2026-12-12 16:05:31,ref_jordan,198.51.100.16,300,NF-CATERING,approved
+TR-1046,2026-12-12 19:11:02,ref_jordan,198.51.100.16,100,NF-REF-TRAVEL,pending
+TR-1047,2026-12-12 19:15:26,ref_sam,203.0.113.88,25000,GCW-7731-QUARTZ,pending
+TR-1048,2026-12-12 19:40:18,nf_maya,198.51.100.18,400,NF-TROPHIES,pending

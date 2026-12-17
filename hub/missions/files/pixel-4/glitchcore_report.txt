@@ -1,0 +1,9 @@
+INTEL REPORT: GLITCHCORE (prepared from your team's findings)
+
+What happened, step by step:
+ 1. A fake "free Nitro" giveaway link was posted on Discord.
+ 2. Players who clicked typed their NovaForge password into the fake page.
+ 3. The bot also pushed a free "Valley Clash Aimbot". Players downloaded it and ran it themselves.
+ 4. The aimbot stole browser login cookies so GLITCHCORE could skip passwords entirely.
+ 5. GLITCHCORE logged in as a hacked referee using the stolen password.
+ 6. They requested a $25,000 prize-pool transfer to their own wallet.

@@ -1,0 +1,42 @@
+time,zone,setpoint_f,changed_by
+2026-12-12 14:03,Zone 4 (press box),70,facilities
+2026-12-12 14:08,Zone 6 (first aid),74,facilities
+2026-12-12 14:09,Zone 6 (first aid),72,facilities
+2026-12-12 14:10,Zone 3 (suites),72,facilities
+2026-12-12 14:15,Zone 6 (first aid),70,facilities
+2026-12-12 14:17,Zone 2 (team store),74,facilities
+2026-12-12 14:19,Zone 3 (suites),74,facilities
+2026-12-12 14:23,Zone 1 (main concourse),73,facilities
+2026-12-12 14:47,Zone 3 (suites),74,facilities
+2026-12-12 15:01,Zone 6 (first aid),71,facilities
+2026-12-12 15:12,Zone 6 (first aid),73,facilities
+2026-12-12 15:23,Zone 1 (main concourse),74,facilities
+2026-12-12 15:26,Zone 2 (team store),70,facilities
+2026-12-12 15:27,Zone 3 (suites),70,facilities
+2026-12-12 15:37,Zone 1 (main concourse),74,facilities
+2026-12-12 15:37,Zone 5 (club level),74,facilities
+2026-12-12 16:02,Zone 4 (press box),73,facilities
+2026-12-12 16:03,Zone 4 (press box),72,facilities
+2026-12-12 16:13,Zone 3 (suites),71,facilities
+2026-12-12 16:15,Zone 2 (team store),73,facilities
+2026-12-12 16:25,Zone 1 (main concourse),74,facilities
+2026-12-12 16:44,Zone 4 (press box),72,facilities
+2026-12-12 16:50,Zone 4 (press box),73,facilities
+2026-12-12 16:55,Zone 2 (team store),71,facilities
+2026-12-12 16:58,Zone 6 (first aid),72,facilities
+2026-12-12 16:59,Zone 5 (club level),74,facilities
+2026-12-12 17:14,Zone 1 (main concourse),70,facilities
+2026-12-12 17:30,Zone 1 (main concourse),72,facilities
+2026-12-12 17:41,Zone 6 (first aid),72,facilities
+2026-12-12 17:53,Zone 4 (press box),72,facilities
+2026-12-12 18:06,Zone 4 (press box),73,facilities
+2026-12-12 18:12,Zone 2 (team store),73,facilities
+2026-12-12 18:24,Zone 1 (main concourse),74,facilities
+2026-12-12 18:35,Zone 2 (team store),74,facilities
+2026-12-12 18:40,Zone 6 (first aid),70,facilities
+2026-12-12 18:50,Zone 2 (team store),74,facilities
+2026-12-12 18:55,Zone 3 (suites),71,facilities
+2026-12-12 19:11,Zone 3 (suites),72,facilities
+2026-12-12 19:14,Zone 5 (club level),71,facilities
+2026-12-12 19:15,Zone 1 (main concourse),70,facilities
+2026-12-12 19:38,Zone 5 (club level),95,megaview

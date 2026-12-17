@@ -1,0 +1,20 @@
+MEGAVIEW 4K SCOREBOARD CONTROLLER - INSTALLER QUICK START
+
+1. FIRST LOGIN (web console)
+   Default username: megaview
+   Default password: install
+   Change these during setup! (Many stadiums forget.)
+
+2. NETWORK
+   The controller should be on its own private network.
+   NEVER connect it to public or guest Wi-Fi.
+
+3. SAFE LIMITS FOR CONNECTED BUILDING SYSTEMS
+   Air conditioning (HVAC) setpoints: 65-78 F for occupied areas.
+   Above 85 F in a packed area is dangerous for fans (heat illness).
+
+4. LIGHTING EMERGENCY PROCEDURE (if lights are hijacked or fail)
+   a. Turn on emergency exit lights so fans can see the exits.
+   b. Switch the lighting controller to LOCAL control (ignore remote commands).
+   c. Delete any schedule you did not create.
+   d. Bring field lights back up in stages (never all at once: it can trip the power).

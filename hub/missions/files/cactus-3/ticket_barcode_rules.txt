@@ -1,0 +1,6 @@
+SIDEWINDERS TICKET BARCODES - HOW TO SPOT A FAKE
+Every real ticket number has 8 digits.
+The LAST digit is a check digit: add up the first 7 digits, and the last digit
+must equal the ones digit of that sum.
+
+Example: 1234567 -> 1+2+3+4+5+6+7 = 28 -> check digit 8 -> real number 12345678

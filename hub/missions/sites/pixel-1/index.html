@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>NovaForge Games - Valley Clash</title><style>body{font-family:Verdana,sans-serif;margin:0;background:#0d0b1e;color:#e9e6ff}header{background:linear-gradient(90deg,#4b1fa8,#c2187a);padding:18px 28px}header b{font-size:24px;letter-spacing:1px}nav a{color:#fff;margin-right:16px}main{max-width:760px;margin:24px auto;padding:0 20px}.card{background:#1a1638;border:1px solid #3b2f7a;border-radius:10px;padding:16px;margin:14px 0}footer{font-size:13px;color:#8a83b8;text-align:center;padding:30px}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #3b2f7a;text-align:left}</style></head><body><header><b>NOVAFORGE GAMES</b><br><nav><a href="index.html">Home</a><a href="patch-notes.html">Patch notes</a><a href="devblog.html">Dev blog</a></nav></header><main>
+<h1>VALLEY CLASH 2026</h1>
+<div class="card"><p>64 teams. One champion. $25,000 prize pool. Finals stream live this Saturday!</p></div>
+<div class="card"><h2>Leaderboard</h2><table id="lb"><tr><th>#</th><th>Player</th><th>Points</th></tr></table></div>
+<script>
+// Leaderboard data comes from our tournament API
+fetch('api/leaderboard.json').then(function (r) { return r.json(); }).then(function (d) {
+  var t = document.getElementById('lb');
+  d.players.filter(function (p) { return !p.hidden; }).forEach(function (p, i) {
+    t.innerHTML += '<tr><td>' + (i + 1) + '</td><td>' + p.player + '</td><td>' + p.points + '</td></tr>';
+  });
+});
+</script></main><footer>NovaForge Games and Valley Clash are fictional, made for a cyber range training exercise.</footer></body></html>
