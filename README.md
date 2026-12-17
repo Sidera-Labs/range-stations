@@ -17,8 +17,10 @@ Answer keys are not in this repo.
   "play as guest" button on `/account/`). Traefik asks `/api/gate` (forwardAuth) before serving anything.
 - **Web servers:** nginx runs as an unprivileged user on a read-only file system, GET/HEAD only,
   no dot-files, no version banner (`deploy/nginx/*.conf`).
-- **Script allow-lists:** only the pages' own inline scripts may run. After changing any page,
-  run `python3 deploy/gen_csp.py` (CI-style check: `python3 deploy/gen_csp.py --check`).
+- **Script allow-lists:** each page carries a `<meta>` Content-Security-Policy that lets only its own
+  inline scripts run (by hash). After changing any page, run `python3 deploy/gen_csp.py`
+  (check: `python3 deploy/gen_csp.py --check`). It's in the page because the server's shared Traefik
+  header rule replaces CSP headers sent by the range.
 - **Practice websites** for the missions are served from their own address (`sites.`), so a
   deliberately weak page can never reach a player's sign-in.
 - **API:** scrypt password hashes, proof-of-work sign-up, attempt limits per network and per account,
