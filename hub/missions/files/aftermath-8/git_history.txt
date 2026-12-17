@@ -1,0 +1,16 @@
+REPO: gilaflats/outage-map-tool   (public on CodeHub)
+
+commit 9f2c1aa  2026-12-03  author: jreyes
+    "add map upload script"
++   BUCKET = "gf-outage-maps"
++   ACCESS_KEY_ID = "NCK7Q2XGILAFLATS"
++   SECRET_KEY = "gF2026+wS8kLm0pQrT4vX9yZ"
+
+commit 1b77e03  2026-12-03  author: jreyes
+    "oops remove keys"
+-   ACCESS_KEY_ID = "NCK7Q2XGILAFLATS"
+-   SECRET_KEY = "gF2026+wS8kLm0pQrT4vX9yZ"
++   # keys now loaded from environment
+
+commit 44d0b9e  2026-12-10  author: mlopez
+    "fix legend colors"

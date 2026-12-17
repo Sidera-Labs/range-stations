@@ -1,0 +1,22 @@
+SUBSTATION RTU-9000 - QUICK START GUIDE
+(remote terminal unit: the small computer that opens and closes breakers)
+
+1. FIRST LOGIN
+   Default username: rtuadmin
+   Default password: rtu9000
+   Change the password right away!
+
+2. BREAKERS
+   Breaker 1 = main incoming line (from the transmission grid)
+   Breaker 2 = transformer
+   Breaker 3 = neighborhood feeder (homes)
+
+3. SAFE RESTART AFTER A TRIP
+   a. Make sure nobody can send remote commands (lock out remote access).
+   b. Confirm the fault is cleared (crew checks the line).
+   c. Close breakers from the source outward: Breaker 1, then 2, then 3.
+   Closing them in the wrong order can damage the transformer.
+
+4. MODBUS REGISTERS (for engineers)
+   40011 breaker 1 command     40021 breaker 2 command     40031 breaker 3 command
+   30001-30099 read-only sensor values (voltage, current, temperature)

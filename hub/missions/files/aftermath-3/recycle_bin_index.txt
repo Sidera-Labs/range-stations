@@ -1,0 +1,10 @@
+RECYCLE BIN RECORDS - workstation hmi-ws-03 (user: tnguyen)
+Each deleted file leaves a small record ($I file) behind, even after it's "gone".
+
+record   deleted (local time)    original location
+$IA81F   2026-12-21 16:02:11     C:\Users\tnguyen\Desktop\lunch_order.docx
+$IB220   2026-12-22 09:20:45     C:\Users\tnguyen\Downloads\Holiday_Schedule.xlsm
+$IC913   2026-12-23 02:03:39     C:\Users\tnguyen\AppData\Local\Temp\gd_targets.txt
+$ID004   2026-12-23 08:15:02     C:\Users\tnguyen\Desktop\old_photo.jpg
+
+Recovered contents are in recovered_files.txt (stored as Base64).

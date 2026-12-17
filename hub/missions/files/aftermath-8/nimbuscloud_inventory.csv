@@ -1,0 +1,7 @@
+bucket,owner,access,files,last_changed
+gf-website-images,web team,public,212,2026-11-02
+gf-billing-exports,finance,private,1904,2026-12-20
+gf-scada-backups,ops engineering,public,37,2026-12-01
+gf-hr-records,HR,private,812,2026-12-15
+gf-outage-maps,web team,public,64,2026-12-18
+gf-vendor-dropbox,ops engineering,private,9,2026-12-22

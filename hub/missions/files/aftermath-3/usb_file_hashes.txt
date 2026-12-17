@@ -1,0 +1,10 @@
+USB DRIVE FOUND IN SUBSTATION PARKING LOT - SHA-256 of every file
+
+readme.txt          3957eb54ed7595de383ecd01278346a19cf964dc7cb49cb0b9fe52280f9c023b
+drivers_setup.exe   68d8fa7d941d24c561a2cb09cb2dddfe7978d88b2e7bfd1aa08c1948d601b648
+photo1.jpg          02b516892b4f06fadb34e07561e1c6c29f160997ea47521e8a51eda8c107fd97
+budget.xlsx         390edc92f3607e683d9ca01efd393d7169d2eb11aaf87fd60f8daeeaa82e8a1d
+notes.txt           41d2a7bfb68a57c46480a8213419eb5077711e5c635439cb5c15c691b817c356
+printer.cfg         61612d0f737b455ee3f6592ebd6aad280f8e0a04e60eab106865176fc0c86a66
+map.png             fdd9f46412b6c9b77656d560e8c93c198fd9c0038cebc322c572b669ecd69e51
+vpn_setup.pdf       af9ca2ec11ebb1703e159a0d02d549ca74599b6c211ea618cff8cb0753353411

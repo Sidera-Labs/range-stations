@@ -1,0 +1,80 @@
+{
+  "policies": [
+    {
+      "name": "web-team-upload",
+      "attached_to": [
+        "web-team"
+      ],
+      "statements": [
+        {
+          "effect": "Allow",
+          "action": [
+            "storage:PutObject"
+          ],
+          "resource": "gf-website-images/*"
+        }
+      ]
+    },
+    {
+      "name": "finance-read",
+      "attached_to": [
+        "finance"
+      ],
+      "statements": [
+        {
+          "effect": "Allow",
+          "action": [
+            "storage:GetObject"
+          ],
+          "resource": "gf-billing-exports/*"
+        }
+      ]
+    },
+    {
+      "name": "intern-temp-access",
+      "attached_to": [
+        "intern-readonly"
+      ],
+      "statements": [
+        {
+          "effect": "Allow",
+          "action": [
+            "*"
+          ],
+          "resource": "*"
+        }
+      ]
+    },
+    {
+      "name": "ops-backup-write",
+      "attached_to": [
+        "ops-engineering"
+      ],
+      "statements": [
+        {
+          "effect": "Allow",
+          "action": [
+            "storage:PutObject",
+            "storage:GetObject"
+          ],
+          "resource": "gf-scada-backups/*"
+        }
+      ]
+    },
+    {
+      "name": "auditor-read",
+      "attached_to": [
+        "auditors"
+      ],
+      "statements": [
+        {
+          "effect": "Allow",
+          "action": [
+            "logs:Read"
+          ],
+          "resource": "audit-logs/*"
+        }
+      ]
+    }
+  ]
+}

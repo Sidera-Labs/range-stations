@@ -1,0 +1,6 @@
+ip,hostname,what_it_is
+10.20.1.5,gf-web-01,public website
+10.20.5.14,gf-vpn-01,VPN gateway (staff remote access)
+10.20.8.31,hmi-ws-03,substation control workstation
+10.20.8.40,rtu-sub-01,substation controller (RTU)
+10.20.3.8,gf-db-01,database server

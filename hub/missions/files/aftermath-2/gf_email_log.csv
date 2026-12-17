@@ -1,0 +1,35 @@
+timestamp,from,to,subject,attachment,opened
+2026-12-20 08:05,news@gilaflatspower.example,tnguyen@gilaflatspower.example,Badge renewal reminder,,no
+2026-12-20 09:33,news@gilaflatspower.example,mlopez@gilaflatspower.example,Holiday potluck!,,no
+2026-12-20 12:07,news@gilaflatspower.example,mlopez@gilaflatspower.example,Holiday potluck!,,yes
+2026-12-20 12:18,news@gilaflatspower.example,kpatel@gilaflatspower.example,Badge renewal reminder,,no
+2026-12-20 12:57,news@gilaflatspower.example,mlopez@gilaflatspower.example,Safety meeting moved,,yes
+2026-12-20 13:04,news@gilaflatspower.example,acruz@gilaflatspower.example,Badge renewal reminder,,no
+2026-12-20 14:51,news@gilaflatspower.example,dsmith@gilaflatspower.example,Holiday potluck!,,no
+2026-12-20 16:00,news@gilaflatspower.example,tnguyen@gilaflatspower.example,Safety meeting moved,,no
+2026-12-20 16:02,news@gilaflatspower.example,bwhite@gilaflatspower.example,Holiday potluck!,,yes
+2026-12-21 11:10,news@gilaflatspower.example,bwhite@gilaflatspower.example,Badge renewal reminder,,yes
+2026-12-21 12:35,news@gilaflatspower.example,rkim@gilaflatspower.example,Safety meeting moved,,no
+2026-12-21 13:20,news@gilaflatspower.example,acruz@gilaflatspower.example,Holiday potluck!,,yes
+2026-12-21 14:31,news@gilaflatspower.example,kpatel@gilaflatspower.example,Holiday potluck!,,yes
+2026-12-21 15:35,news@gilaflatspower.example,bwhite@gilaflatspower.example,Holiday potluck!,,yes
+2026-12-21 15:37,news@gilaflatspower.example,bwhite@gilaflatspower.example,Safety meeting moved,,yes
+2026-12-21 16:11,news@gilaflatspower.example,tnguyen@gilaflatspower.example,Safety meeting moved,,no
+2026-12-21 17:25,news@gilaflatspower.example,rkim@gilaflatspower.example,Safety meeting moved,,yes
+2026-12-22 08:31,news@gilaflatspower.example,mlopez@gilaflatspower.example,Safety meeting moved,,yes
+2026-12-22 09:14,helpdesk@gilaflats-power.example,kpatel@gilaflatspower.example,URGENT: new holiday shift schedule,Holiday_Schedule.xlsm,no
+2026-12-22 09:14,helpdesk@gilaflats-power.example,tnguyen@gilaflatspower.example,URGENT: new holiday shift schedule,Holiday_Schedule.xlsm,yes
+2026-12-22 09:15,helpdesk@gilaflats-power.example,jreyes@gilaflatspower.example,URGENT: new holiday shift schedule,Holiday_Schedule.xlsm,no
+2026-12-22 09:15,helpdesk@gilaflats-power.example,mlopez@gilaflatspower.example,URGENT: new holiday shift schedule,Holiday_Schedule.xlsm,yes
+2026-12-22 09:32,news@gilaflatspower.example,jreyes@gilaflatspower.example,Safety meeting moved,,yes
+2026-12-22 10:49,news@gilaflatspower.example,bwhite@gilaflatspower.example,Badge renewal reminder,,no
+2026-12-22 11:02,news@gilaflatspower.example,tnguyen@gilaflatspower.example,Safety meeting moved,,yes
+2026-12-22 11:08,news@gilaflatspower.example,dsmith@gilaflatspower.example,Safety meeting moved,,no
+2026-12-22 11:54,news@gilaflatspower.example,rkim@gilaflatspower.example,Badge renewal reminder,,yes
+2026-12-22 14:33,news@gilaflatspower.example,mlopez@gilaflatspower.example,Holiday potluck!,,no
+2026-12-22 15:13,news@gilaflatspower.example,kpatel@gilaflatspower.example,Holiday potluck!,,no
+2026-12-22 15:16,news@gilaflatspower.example,mlopez@gilaflatspower.example,Safety meeting moved,,no
+2026-12-22 15:45,news@gilaflatspower.example,dsmith@gilaflatspower.example,Holiday potluck!,,no
+2026-12-22 15:53,news@gilaflatspower.example,kpatel@gilaflatspower.example,Holiday potluck!,,no
+2026-12-22 16:15,news@gilaflatspower.example,dsmith@gilaflatspower.example,Safety meeting moved,,yes
+2026-12-22 17:36,news@gilaflatspower.example,rkim@gilaflatspower.example,Holiday potluck!,,no

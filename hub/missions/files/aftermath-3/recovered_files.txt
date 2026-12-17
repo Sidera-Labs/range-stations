@@ -1,0 +1,10 @@
+RECOVERED FILE CONTENTS (Base64)
+
+$IA81F lunch_order.docx:
+VHVya2V5IHNhbmR3aWNoLCBubyBvbmlvbnMu
+
+$IC913 gd_targets.txt:
+VGFyZ2V0cyBmb3IgRGVjIDI0OgogMS4gR2lsYSBGbGF0cyBzdWJzdGF0aW9uIC0gMjowMCBBTSAoYnJlYWtlciAzIGZpcnN0KQogMi4gU2FndWFybyBSYWlsIHNpZ25hbCB5YXJkIC0gYmFja3VwIHBsYW4KRGVsZXRlIHRoaXMgZmlsZSBhZnRlciByZWFkaW5nIQpSQU5HRXtkZWxldGVkX2lzX25vdF9nb25lfQo=
+
+$ID004 old_photo.jpg:
+(file too damaged to recover)

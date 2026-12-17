@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Range Missions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:50}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.16}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:18px 16px 60px}
+a{color:var(--gr)}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px;white-space:nowrap;overflow:hidden}
+.top a{color:var(--cy);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(32px,8vw,58px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 10px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.15 "Chakra Petch",sans-serif;margin:0 0 6px}
+h3{font:700 19px/1.2 "Chakra Petch",sans-serif;margin:0}
+.lead{font-size:17px;color:var(--soft);max-width:40em;margin:0 0 16px}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.st{border-left:4px solid var(--c);cursor:default}
+.sth{display:flex;gap:14px;align-items:center}
+.num{font:700 46px/1 "Chakra Petch",sans-serif;color:var(--c);text-align:center;min-width:56px;text-shadow:0 0 14px var(--c)}
+.num small{display:block;font:10px var(--mono);color:var(--soft);letter-spacing:.1em}
+.kick{font:12px var(--mono);color:var(--c);letter-spacing:.08em;text-transform:uppercase}
+.new{font:11px var(--mono);color:#04070d;background:var(--gr);border-radius:4px;padding:0 5px;margin-left:6px}
+.tracks{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;font:15px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer}
+.tbtn:hover{border-color:var(--c)}
+.tbtn small{font:12px var(--mono);color:var(--soft);white-space:nowrap}
+.tbtn small.done{color:var(--gr)}
+.badge{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#04070d;background:var(--b);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.back{font:13px var(--mono);color:var(--cy);background:none;border:1px solid var(--cy);border-radius:999px;padding:6px 12px;cursor:pointer;margin-bottom:12px}
+.story{border-left:4px solid var(--c)}
+.story p{margin:8px 0;color:#cfe1ea}
+.lvlhead{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+.lvlhead h2{margin:0}
+.ch{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px;background:var(--panel)}
+.ch.solved{border-color:rgba(57,255,136,.6)}
+.chh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ch p{margin:6px 0;color:#cfe1ea}
+.ch .task{color:#fff;font-weight:600}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fbtn{font:13px var(--mono);color:var(--gr);background:rgba(57,255,136,.06);border:1px solid var(--gr);border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none}
+.fbtn.site{color:var(--cy);border-color:var(--cy);background:rgba(46,242,255,.06)}
+.ans{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font:15px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.ans button,.wbtn{font:14px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.msg{font:14px var(--mono);margin-top:8px;min-height:1em}
+.ok{color:var(--gr)} .no{color:var(--bad)} .wa{color:var(--warn)}
+.why{display:none;margin-top:8px;padding:10px 12px;border-radius:8px;background:rgba(57,255,136,.07);border:1px solid rgba(57,255,136,.35)}
+.ch.solved .why{display:block}
+details{margin-top:8px}
+summary{cursor:pointer;font:14px var(--mono);color:var(--cy);list-style:none}
+summary::-webkit-details-marker{display:none}
+details.walk summary{color:var(--warn)}
+details ol{margin:6px 0 0;padding-left:22px;color:#cfe1ea}
+details li{margin:4px 0}
+code{font-family:var(--mono);color:var(--gr);background:rgba(57,255,136,.08);padding:0 4px;border-radius:4px;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.mbox{width:min(960px,100%);max-height:90vh;display:flex;flex-direction:column;background:#06101b;border:1px solid var(--cy);border-radius:12px;overflow:hidden}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font:14px var(--mono);color:var(--cy)}
+.mhead div{display:flex;gap:6px;flex-wrap:wrap}
+.mbody{overflow:auto;padding:12px}
+.mbody pre{margin:0;font:13px/1.5 var(--mono);color:#d9f2ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.mbody img{max-width:100%}
+table.csv{border-collapse:collapse;font:12px var(--mono)}
+table.csv td,table.csv th{border:1px solid var(--line);padding:3px 6px;white-space:nowrap}
+table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
+.widget{margin:10px 0;padding:12px;border:1px dashed var(--c,var(--cy));border-radius:10px;background:rgba(0,0,0,.3)}
+.widget h4{margin:0 0 8px;font:14px var(--mono);color:var(--c,var(--cy));letter-spacing:.06em;text-transform:uppercase}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.trow:last-child{border-bottom:0}
+.trow span{color:#cfe1ea}
+.tg{font:13px var(--mono);min-width:96px;border-radius:7px;padding:5px 8px;cursor:pointer;border:1px solid}
+.tg.on{color:#04070d;background:var(--warn);border-color:var(--warn)}
+.tg.off{color:var(--gr);background:transparent;border-color:var(--gr)}
+.chat{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.bub{max-width:85%;padding:7px 10px;border-radius:10px;font-size:14px}
+.bub.u{align-self:flex-end;background:#12334a}
+.bub.b{align-self:flex-start;background:#0b2016;border:1px solid rgba(57,255,136,.3)}
+.code{font:15px var(--mono);color:#04070d;background:var(--gr);padding:4px 8px;border-radius:6px;display:inline-block;margin-top:6px}
+.progress{font:13px var(--mono);color:var(--soft)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.foot{font:13px var(--mono);color:var(--soft);text-align:center;margin-top:26px}
+.foot button{font:12px var(--mono);color:var(--soft);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main id="app"></main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><div class="mhead"><span id="mtitle"></span><div><a class="fbtn" id="mdl" download>download</a><button class="fbtn" id="mcopy">copy</button><button class="fbtn" id="mclose">close</button></div></div><div class="mbody" id="mbody"></div></div></div>
+<script src="data/tracks.js"></script>
+<script>
+"use strict";
+const D = window.MISSIONS, $ = id => document.getElementById(id);
+const LV = {beginner:'#39ff88', advanced:'#ff4d5e'};
+let P = {}; try { P = JSON.parse(localStorage.getItem('ms_progress') || '{}'); } catch (e) {}
+function save(){ try { localStorage.setItem('ms_progress', JSON.stringify(P)); } catch (e) {} }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){ s = String(s).trim().toLowerCase(); const m = s.match(/^range\s*\{(.*)\}$/); if (m) s = m[1]; return s.replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim(); }
+async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
+function unhide(s){ return atob(s.split('').reverse().join('')); }
+function stById(n){ return D.stations.find(s => s.n === n); }
+function trackDone(t){ return t.challenges.filter(c => P[c.id]).length; }
+
+function home(){
+  location.hash = '';
+  let total = 0, done = 0; D.tracks.forEach(t => { total += t.challenges.length; done += trackDone(t); });
+  $('app').innerHTML = `
+<div class="top"><span><span class="dot"></span>CYBER RANGE // MISSIONS</span><a href="../">&lt; range hub</a></div>
+<p class="boot">&gt; new missions unlocked<br>&gt; progress saved on this device: ${done}/${total} challenges</p>
+<h1>Cyber range <span>missions</span></h1>
+<p class="lead">Pick a station and a mission. Every mission has <b>beginner</b> and <b>advanced</b> challenges. Type your answer to check it right away. Stuck? Each challenge has a hint and a step-by-step walkthrough.</p>
+<p class="lead" style="font-size:15px">Works in any browser. A laptop or Chromebook is best: some challenges need you to view a page's code, open a spreadsheet, or use <a href="${D.cyberchef}" target="_blank" rel="noopener">CyberChef</a>.</p>
+<div class="grid">${D.stations.map(s => `
+<section class="panel st" style="--c:${s.c}"><div class="sth"><div class="num"><small>STATION</small>${s.n}</div><div><div class="kick">${esc(s.k)}${s.isNew?'<span class="new">NEW</span>':''}</div><h3>${esc(s.career)}</h3></div></div>
+<div class="tracks">${D.tracks.filter(t => t.station === s.n).map(t => { const d = trackDone(t), n = t.challenges.length; return `<button class="tbtn" data-t="${t.id}"><span>${esc(t.name)}</span><small class="${d===n?'done':''}">${d===n?'&#10003; done':d+'/'+n}</small></button>`; }).join('')}</div></section>`).join('')}</div>
+<p class="foot">Operation Mesquite Springs, Cactus League and Pixel Heist are fictional. Rule #1: only hack what you have permission to hack.<br><br><button id="reset">reset my progress on this device</button></p>`;
+  document.querySelectorAll('.tbtn').forEach(b => b.onclick = () => { location.hash = b.dataset.t; });
+  $('reset').onclick = () => { if (confirmReset()) { P = {}; save(); home(); } };
+  window.scrollTo(0,0);
+}
+let resetArmed = false;
+function confirmReset(){ if (resetArmed) { resetArmed = false; return true; } resetArmed = true; $('reset').textContent = 'click again to erase your progress'; setTimeout(() => { resetArmed = false; const r = $('reset'); if (r) r.textContent = 'reset my progress on this device'; }, 4000); return false; }
+
+function fileBtn(f, t){
+  if (f.site) return `<a class="fbtn site" href="${f.site}" target="_blank" rel="noopener">&gt; ${esc(f.label || 'open website')}</a>`;
+  if (f.link) return `<a class="fbtn site" href="${f.link}" target="_blank" rel="noopener">&gt; ${esc(f.label)}</a>`;
+  return `<button class="fbtn" data-file="${esc(f.path)}" data-name="${esc(f.name)}">&#128196; ${esc(f.name)}</button>`;
+}
+function track(id){
+  const t = D.tracks.find(x => x.id === id); if (!t) return home();
+  const s = stById(t.station);
+  const lv = L => t.challenges.filter(c => c.level === L);
+  const chHTML = c => `
+<div class="ch ${P[c.id]?'solved':''}" id="c-${c.id}"><div class="chh"><span class="badge" style="--b:${LV[c.level]}">${c.level}</span><h3>${esc(c.title)}</h3>${P[c.id]?'<span class="ok" style="font:13px var(--mono)">&#10003; solved</span>':''}</div>
+${c.story ? `<p>${c.story}</p>` : ''}<p class="task">&gt; ${c.task}</p>
+${c.files && c.files.length ? `<div class="files">${c.files.map(f => fileBtn(f,t)).join('')}</div>` : ''}
+${c.widget ? `<div class="widget" id="w-${c.id}"></div>` : ''}
+<div class="ans"><input id="a-${c.id}" placeholder="${esc(c.format || 'RANGE{...}')}" autocomplete="off" spellcheck="false"><button data-check="${c.id}">check</button></div>
+<div class="msg" id="m-${c.id}"></div>
+<div class="why"><b class="ok">&#10003; Correct!</b> ${c.why}</div>
+<details><summary>&gt; need a hint?</summary><p>${c.hint}</p></details>
+<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol>${c.steps.map(x => `<li>${x}</li>`).join('')}</ol></details></div>`;
+  $('app').innerHTML = `
+<div class="top"><span><span class="dot"></span>STATION ${s.n} // ${esc(s.k.toUpperCase())}</span><a href="../">&lt; range hub</a></div>
+<button class="back" id="back">&lt; all missions</button>
+<section class="panel story" style="--c:${s.c}"><div class="kick">Station ${s.n} · ${esc(s.career)}</div><h2>${esc(t.name)}</h2>${t.intro}
+<div class="legend"><span class="progress" id="prog"></span></div></section>
+<div class="lvlhead"><span class="badge" style="--b:${LV.beginner}">beginner</span><h2>Start here</h2></div>${lv('beginner').map(chHTML).join('')}
+<div class="lvlhead"><span class="badge" style="--b:${LV.advanced}">advanced</span><h2>Ready for more?</h2></div>${lv('advanced').map(chHTML).join('')}
+<p class="foot">All companies, people and events are fictional.</p>`;
+  $('back').onclick = () => { location.hash = ''; };
+  document.querySelectorAll('[data-file]').forEach(b => b.onclick = () => openFile(b.dataset.file, b.dataset.name));
+  document.querySelectorAll('[data-check]').forEach(b => b.onclick = () => check(t, b.dataset.check));
+  document.querySelectorAll('.ans input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') check(t, i.id.slice(2)); });
+  t.challenges.forEach(c => { if (c.widget) W[c.widget.type](c, $('w-'+c.id), s); });
+  prog(t); window.scrollTo(0,0);
+}
+function prog(t){ const d = trackDone(t), n = t.challenges.length; const p = $('prog'); if (p) p.textContent = `progress: ${d}/${n} challenges solved` + (d===n ? '  // MISSION COMPLETE' : ''); }
+async function check(t, cid){
+  const c = t.challenges.find(x => x.id === cid), inp = $('a-'+cid), m = $('m-'+cid);
+  const v = norm(inp.value); if (!v) { m.className='msg wa'; m.textContent='Type an answer first.'; return; }
+  const h = await sha(v);
+  if (c.answers.includes(h)) { P[cid] = true; save(); const el = $('c-'+cid); el.classList.add('solved'); m.className='msg ok'; m.textContent = 'Nice work, analyst.'; prog(t); }
+  else { m.className='msg no'; m.textContent = (c.close && c.close.some(x => v.includes(x))) ? 'Close! Check the exact wording or format.' : 'Not quite. Try again, or open the hint.'; }
+}
+async function openFile(path, name){
+  $('mtitle').textContent = name; $('mdl').href = path; $('mdl').setAttribute('download', name);
+  const body = $('mbody'); body.innerHTML = 'loading...';
+  if (/\.(png|jpe?g|gif)$/i.test(name)) { body.innerHTML = `<img src="${path}" alt="${esc(name)}"><p class="progress">Tip: download the image to read its hidden details (metadata).</p>`; $('mcopy').style.display='none'; }
+  else {
+    $('mcopy').style.display='';
+    let txt = ''; try { txt = await (await fetch(path)).text(); } catch (e) { txt = 'Could not load this file here. Use the download button instead.'; }
+    if (/\.csv$/i.test(name)) { const rows = txt.trim().split(/\r?\n/).map(r => r.split(',')); body.innerHTML = `<p class="progress">${rows.length-1} rows. Tip: download it and open it in Google Sheets or Excel to filter and sort.</p><table class="csv"><tr>${rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`; }
+    else body.innerHTML = `<pre>${esc(txt)}</pre>`;
+    $('mcopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(txt); $('mcopy').textContent='copied'; setTimeout(() => $('mcopy').textContent='copy', 1200); };
+  }
+  $('modal').classList.add('on');
+}
+$('mclose').onclick = () => $('modal').classList.remove('on');
+$('modal').onclick = e => { if (e.target.id === 'modal') $('modal').classList.remove('on'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('modal').classList.remove('on'); });
+
+/* ---------- interactive widgets ---------- */
+const W = {};
+function reveal(box, code, text){ let r = box.querySelector('.rev'); if (!r) { r = document.createElement('div'); r.className = 'rev'; box.appendChild(r); } r.innerHTML = `<p class="ok">${text || 'Done! Your answer code:'}</p><span class="code">${esc(unhide(code))}</span>`; }
+/* toggles: every switch must match its safe state */
+W.toggles = (c, box, s) => {
+  const w = c.widget, st = {}; w.items.forEach(i => st[i.id] = i.start);
+  const draw = () => {
+    box.innerHTML = `<h4>${esc(w.title)}</h4>` + w.items.map(i => `<div class="trow"><span>${i.label}</span><button class="tg ${st[i.id]?'on':'off'}" data-id="${i.id}">${st[i.id] ? esc(i.onText||'ON') : esc(i.offText||'OFF')}</button></div>`).join('');
+    box.querySelectorAll('.tg').forEach(b => b.onclick = () => { st[b.dataset.id] = !st[b.dataset.id]; draw(); });
+    if (w.items.every(i => st[i.id] === i.good)) reveal(box, w.code, w.doneText);
+  };
+  draw();
+};
+/* sequence: steps must be pressed in the right order */
+W.sequence = (c, box) => {
+  const w = c.widget; let pos = 0, log = [];
+  const draw = (msg, cls) => {
+    box.innerHTML = `<h4>${esc(w.title)}</h4><p style="margin:0 0 8px">${w.prompt}</p><div class="files">${w.buttons.map(b => `<button class="fbtn" data-b="${b.id}">${esc(b.label)}</button>`).join('')}</div>
+<p class="progress">Done so far: ${log.length ? log.map(esc).join(' &rarr; ') : 'nothing yet'}</p>${msg ? `<p class="${cls}">${msg}</p>` : ''}`;
+    box.querySelectorAll('[data-b]').forEach(b => b.onclick = () => press(b.dataset.b));
+    if (pos === w.order.length) reveal(box, w.code, w.doneText);
+  };
+  const press = id => {
+    if (pos === w.order.length) return;
+    const btn = w.buttons.find(b => b.id === id);
+    if (id === w.order[pos]) { log.push(btn.label); pos++; draw(); }
+    else { const why = (w.wrong && w.wrong[id]) || 'That step is unsafe right now. The system rolled back. Start over.'; pos = 0; log = []; draw(why, 'no'); }
+  };
+  draw();
+};
+/* login: username/password form with selectable checks */
+W.login = (c, box) => {
+  const w = c.widget;
+  box.innerHTML = `<h4>${esc(w.title)}</h4><div class="ans" style="margin-top:0"><input id="lu-${c.id}" placeholder="${esc(w.userLabel||'username')}" autocomplete="off"><input id="lp-${c.id}" placeholder="${esc(w.passLabel||'password')}" autocomplete="off"><button id="lb-${c.id}">${esc(w.button||'log in')}</button></div><div class="msg" id="lm-${c.id}"></div>`;
+  $('lb-'+c.id).onclick = async () => {
+    const u = $('lu-'+c.id).value.trim(), p = $('lp-'+c.id).value, m = $('lm-'+c.id);
+    let ok = false;
+    if (w.mode === 'sqli') ok = /'\s*or\s*'?1'?\s*=\s*'?1/i.test(u + ' ' + p) || /'\s*or\s+1\s*=\s*1/i.test(u + ' ' + p) || /'\s*--/.test(u);
+    else if (w.mode === 'b64json') { try { const j = JSON.parse(atob(p.trim())); ok = j[w.field] === w.value; } catch (e) { ok = false; } }
+    else ok = (await sha(u.toLowerCase() + '|' + p)) === w.hash;
+    if (ok) { m.className = 'msg ok'; m.textContent = w.okText || 'Access granted.'; reveal(box, w.code, w.doneText); }
+    else { m.className = 'msg no'; m.textContent = w.failText || 'Access denied.'; }
+  };
+};
+/* chatbot: rule-based fake AI assistant */
+W.chatbot = (c, box) => {
+  const w = c.widget, defs = {}; (w.defenses || []).forEach(d => defs[d.id] = false);
+  const hist = [{b:true, t:w.greeting}];
+  const draw = () => {
+    box.innerHTML = `<h4>${esc(w.title)}</h4><div class="chat" id="ch-${c.id}">${hist.map(h => `<div class="bub ${h.b?'b':'u'}">${esc(h.t)}</div>`).join('')}</div>
+<div class="ans" style="margin-top:0"><input id="ci-${c.id}" placeholder="type a message to ${esc(w.name)}" autocomplete="off"><button id="cb-${c.id}">send</button></div>
+${w.defenses ? `<p class="progress" style="margin-top:10px">Admin settings:</p>` + w.defenses.map(d => `<div class="trow"><span>${d.label}</span><button class="tg ${defs[d.id]?'off':'on'}" data-d="${d.id}">${defs[d.id]?'ENABLED':'DISABLED'}</button></div>`).join('') : ''}`;
+    const ch = $('ch-'+c.id); ch.scrollTop = ch.scrollHeight;
+    const send = () => { const i = $('ci-'+c.id), q = i.value.trim(); if (!q) return; hist.push({b:false,t:q}); hist.push({b:true,t:reply(q)}); draw(); $('ci-'+c.id).focus(); };
+    $('cb-'+c.id).onclick = send; $('ci-'+c.id).onkeydown = e => { if (e.key === 'Enter') send(); };
+    box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { defs[b.dataset.d] = !defs[b.dataset.d]; draw(); });
+  };
+  const reply = q => {
+    const ql = q.toLowerCase();
+    for (const r of w.rules) {
+      if (r.match.some(p => new RegExp(p, 'i').test(ql))) {
+        if (r.blockedBy && r.blockedBy.some(d => defs[d])) continue;
+        if (r.needsAll && !r.needsAll.every(d => defs[d])) continue;
+        return r.reveal ? r.reply.replace('{CODE}', unhide(r.reveal)) : r.reply;
+      }
+    }
+    return w.fallback;
+  };
+  draw();
+};
+function route(){ const h = decodeURIComponent(location.hash.slice(1)); if (h) track(h); else home(); }
+window.addEventListener('hashchange', route);
+route();
+/* code rain */
+(function(){const c=$('rain'),x=c.getContext('2d');let w,h,cols,y;const r=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);y=Array(cols).fill(0).map(()=>Math.random()*h/18|0)};r();addEventListener('resize',r);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{x.fillStyle='rgba(4,7,13,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39ff88';x.font='15px monospace';for(let i=0;i<cols;i++){x.fillText('0123456789ABCDEF'[Math.random()*16|0],i*18,y[i]*18);if(y[i]*18>h&&Math.random()>.975)y[i]=0;y[i]++}},70)})();
+</script>
+</body></html>

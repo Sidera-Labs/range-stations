@@ -1,0 +1,6 @@
+# Gila Flats web portal config (OLD - do not use)
+site_name=Gila Flats Power Co.
+db_host=10.20.3.8
+admin_user=gf_admin
+# password is base64 so nobody can read it (right?)
+admin_pass_b64=R2lsYUZsYXRzMjAyNiE=
