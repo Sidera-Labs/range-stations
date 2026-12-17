@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Range Missions</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -105,6 +103,8 @@ const D = window.MISSIONS, $ = id => document.getElementById(id);
 const LV = {beginner:'#39ff88', advanced:'#ff4d5e'};
 let P = {}; try { P = JSON.parse(localStorage.getItem('ms_progress') || '{}'); } catch (e) {}
 function save(){ try { localStorage.setItem('ms_progress', JSON.stringify(P)); } catch (e) {} }
+// Practice websites live on their own address (sites.<domain>) so a deliberately weak page can't touch your sign-in.
+function siteURL(p){ return /^range\./.test(location.hostname) && p.startsWith('sites/') ? 'https://' + location.hostname.replace(/^range\./, 'sites.') + '/' + p.slice(6) : p; }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function norm(s){ s = String(s).trim().toLowerCase(); const m = s.match(/^range\s*\{(.*)\}$/); if (m) s = m[1]; return s.replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim(); }
 async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
@@ -133,7 +133,7 @@ let resetArmed = false;
 function confirmReset(){ if (resetArmed) { resetArmed = false; return true; } resetArmed = true; $('reset').textContent = 'click again to erase your progress'; setTimeout(() => { resetArmed = false; const r = $('reset'); if (r) r.textContent = 'reset my progress on this device'; }, 4000); return false; }
 
 function fileBtn(f, t){
-  if (f.site) return `<a class="fbtn site" href="${f.site}" target="_blank" rel="noopener">&gt; ${esc(f.label || 'open website')}</a>`;
+  if (f.site) return `<a class="fbtn site" href="${siteURL(f.site)}" target="_blank" rel="noopener">&gt; ${esc(f.label || 'open website')}</a>`;
   if (f.link) return `<a class="fbtn site" href="${f.link}" target="_blank" rel="noopener">&gt; ${esc(f.label)}</a>`;
   return `<button class="fbtn" data-file="${esc(f.path)}" data-name="${esc(f.name)}">&#128196; ${esc(f.name)}</button>`;
 }

@@ -16,6 +16,10 @@ POW_BITS = int(os.environ.get('POW_BITS', '16'))
 SIGNUPS_PER_HOUR = int(os.environ.get('SIGNUPS_PER_HOUR', '5'))   # per IP; raise for event days (a classroom shares one IP)          # ~65k hashes on average: 1-3 s in a browser
 COOKIE_SECURE = os.environ.get('COOKIE_SECURE', '1') == '1'
 TOKEN_DAYS = 30
+GUEST_DAYS = 7
+PASS_COOKIE = 'range_pass'                       # the "you may enter the range" pass: an account session or a guest pass
+COOKIE_DOMAIN = os.environ.get('COOKIE_DOMAIN') or None   # e.g. 2-24-65-48.sslip.io, so the station sites see the pass too
+GATE_HOSTS = re.compile(os.environ.get('GATE_HOSTS', r'(range|station1|plant|cyberchef|sites)\.2-24-65-48\.sslip\.io'))
 POINTS = {'beginner': 100, 'advanced': 200}
 FLAG_POINTS = 50
 
@@ -37,6 +41,7 @@ CREATE TABLE IF NOT EXISTS admin (id INTEGER PRIMARY KEY CHECK (id = 1), salt BL
 CREATE TABLE IF NOT EXISTS admin_sessions (h TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL);
 '''
 _lock = threading.Lock()
+_board = {'t': 0, 'v': None}     # leaderboard cache (cleared whenever scores or visibility change)
 
 def db():
     if 'db' not in g:
@@ -74,6 +79,8 @@ def sha(s): return hashlib.sha256(s.encode() if isinstance(s, str) else s).hexdi
 def pw_hash(pw, salt=None):
     salt = salt or secrets.token_bytes(16)
     return salt, hashlib.scrypt(pw.encode(), salt=salt, n=2 ** 14, r=8, p=1, dklen=32)
+
+DUMMY = (b'\0' * 16, b'\0' * 32)
 
 def pw_ok(pw, salt, stored): return hmac.compare_digest(hashlib.scrypt(pw.encode(), salt=salt, n=2 ** 14, r=8, p=1, dklen=32), stored)
 
@@ -125,7 +132,20 @@ def limited(key, limit, window):
 def hit(key):
     t = now(); c = db()
     c.execute('INSERT INTO hits (k, ts) VALUES (?, ?)', (key, t))
-    if secrets.randbelow(50) == 0: c.execute('DELETE FROM hits WHERE ts<?', (t - 86400,)); c.execute('DELETE FROM used_pow WHERE expires<?', (t,))
+    if secrets.randbelow(50) == 0:
+        c.execute('DELETE FROM hits WHERE ts<?', (t - 86400,)); c.execute('DELETE FROM used_pow WHERE expires<?', (t,))
+        c.execute('DELETE FROM tokens WHERE expires<?', (t,)); c.execute('DELETE FROM admin_sessions WHERE expires<?', (t,))
+
+def unhit(key):
+    """Refund the newest hit for `key` (used after a successful login)."""
+    db().execute('DELETE FROM hits WHERE rowid = (SELECT rowid FROM hits WHERE k=? ORDER BY ts DESC LIMIT 1)', (key,))
+
+def take(limits):
+    """Atomically check every (key, limit, window) and, if none is full, record a hit on each. Returns True if allowed."""
+    with _lock:
+        if any(limited(k, n, w) for k, n, w in limits): return False
+        for k, _, _ in limits: hit(k)
+        return True
 
 def err(msg, code=400): return jsonify(ok=False, error=msg), code
 
@@ -144,10 +164,61 @@ def _headers(resp):
     resp.headers['Cache-Control'] = 'no-store'
     resp.headers['X-Content-Type-Options'] = 'nosniff'
     resp.headers['Referrer-Policy'] = 'no-referrer'
+    resp.headers['Cross-Origin-Resource-Policy'] = 'same-origin'
+    resp.headers['Cross-Origin-Opener-Policy'] = 'same-origin'
     if resp.mimetype == 'text/html':
-        resp.headers['Content-Security-Policy'] = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'"
+        resp.headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
         resp.headers['X-Frame-Options'] = 'DENY'
     return resp
+
+# ---------------------------------------------------------------- range pass (everything except the sign-in page needs one)
+def guest_pass():
+    body = f'g.{now() + GUEST_DAYS * 86400}'
+    return body + '.' + hmac.new(secret(), (body + '|' + meta('guest_epoch', '0')).encode(), hashlib.sha256).hexdigest()
+
+def pass_ok(v):
+    if not v or len(v) > 200: return False
+    if v.startswith('g.'):
+        parts = v.split('.')
+        if len(parts) != 3 or not parts[1].isdigit() or int(parts[1]) < now(): return False
+        good = hmac.new(secret(), (f'g.{parts[1]}|' + meta('guest_epoch', '0')).encode(), hashlib.sha256).hexdigest()
+        return hmac.compare_digest(parts[2], good)
+    return db().execute('SELECT 1 FROM tokens WHERE h=? AND expires>?', (sha(v), now())).fetchone() is not None
+
+def set_pass(resp, value, days):
+    resp.set_cookie(PASS_COOKIE, value, max_age=days * 86400, httponly=True, secure=COOKIE_SECURE, samesite='Lax', domain=COOKIE_DOMAIN, path='/')
+    return resp
+
+def clear_pass(resp):
+    resp.delete_cookie(PASS_COOKIE, domain=COOKIE_DOMAIN, path='/', secure=COOKIE_SECURE, httponly=True, samesite='Lax')
+    return resp
+
+@app.get('/api/gate')
+def gate():
+    """Traefik forwardAuth check for every page of the range. 200 lets the request through; otherwise send the
+    visitor to the sign-in page, remembering where they were going."""
+    if pass_ok(request.cookies.get(PASS_COOKIE)): return ('', 204)
+    if request.headers.get('X-Forwarded-Method', 'GET') not in ('GET', 'HEAD'): return err('Sign in first.', 401)
+    host = request.headers.get('X-Forwarded-Host', '').split(':')[0].lower()
+    uri = request.headers.get('X-Forwarded-Uri', '/')
+    target = '/account/'
+    if GATE_HOSTS.fullmatch(host) and uri.startswith('/') and not uri.startswith('//') and len(uri) < 1000:
+        from urllib.parse import quote
+        target += '?next=' + quote(f'https://{host}{uri}', safe='')
+    return redirect(PUBLIC_URL + target, 302)
+
+@app.post('/api/guest')
+def guest():
+    ip = client_ip()
+    if not take([(f'guest:{ip}', 120, 600)]): return err('Too many requests. Wait a few minutes.', 429)
+    return set_pass(jsonify(ok=True), guest_pass(), GUEST_DAYS)
+
+@app.post('/api/session')
+def session_from_token():
+    """Turn a saved sign-in (from before the gate existed, or another tab) into a range pass."""
+    a = request.headers.get('Authorization', '')
+    if not current_user(): return err('Not signed in.', 401)
+    return set_pass(jsonify(ok=True), a[7:].strip(), TOKEN_DAYS)
 
 # ---------------------------------------------------------------- usernames
 BAD = ['fuck', 'shit', 'bitch', 'cunt', 'dick', 'cock', 'pussy', 'nigg', 'fag', 'slut', 'whore', 'rape', 'nazi', 'hitler', 'porn', 'sex', 'penis', 'vagina', 'bastard', 'asshole', 'retard', 'kkk', 'kys']
@@ -161,6 +232,18 @@ def username_problem(u):
     if any(b in squashed or b in trans for b in BAD): return 'Please pick a different username.'
     if re.search(r'\d{7,}', u): return "Usernames can't look like phone numbers."
     if re.search(r'(gmail|yahoo|hotmail|outlook|icloud)', low): return "Usernames can't look like email addresses."
+    return None
+
+COMMON_PW = set('''password password1 password12 password123 passw0rd 12345678 123456789 1234567890 0123456789 87654321 11111111 00000000
+12341234 11223344 qwertyui qwerty12 qwerty123 qwertyuiop asdfghjk asdfasdf zxcvbnm1 abcdefgh abcd1234 abc12345 iloveyou iloveyou1
+letmein1 welcome1 welcome123 sunshine princess superman batman12 monkey12 dragon12 football baseball basketball soccer12 minecraft
+minecraft1 fortnite fortnite1 roblox12 roblox123 pokemon1 pokemon123 youtube1 gaming123 admin123 cyberrange hacker12 changeme
+trustno1 starwars computer internet whatever'''.split())
+
+def password_problem(pw, u):
+    if not 8 <= len(pw) <= 128: return 'Passwords need at least 8 characters.'
+    if pw.lower() == u.lower() or u.lower() in pw.lower(): return "Your password can't contain your username."
+    if pw.lower() in COMMON_PW or len(set(pw)) < 4: return 'That password is too easy to guess. Try a short phrase, like three random words.'
     return None
 
 # ---------------------------------------------------------------- proof of work
@@ -206,38 +289,41 @@ def signup():
     b = body(); ip = client_ip()
     if b.get('website'): return err('Sign-up failed.', 400)               # honeypot: humans never see this field
     if limited(f'signup:{ip}', SIGNUPS_PER_HOUR, 3600): return err('Too many new accounts from here. Try again in an hour.', 429)
-    if not pow_ok(b.get('pow') or {}): return err('Human check failed. Please try again.', 400)
     u, pw = str(b.get('username', '')).strip(), str(b.get('password', ''))
-    prob = username_problem(u)
+    prob = username_problem(u) or password_problem(pw, u)
     if prob: return err(prob)
-    if not 8 <= len(pw) <= 128: return err('Passwords need at least 8 characters.')
-    if pw.lower() == u.lower(): return err("Your password can't be your username.")
+    if not pow_ok(b.get('pow') or {}): return err('Human check failed. Please try again.', 400)
     salt, h = pw_hash(pw)
     with _lock:
+        if limited(f'signup:{ip}', SIGNUPS_PER_HOUR, 3600): return err('Too many new accounts from here. Try again in an hour.', 429)
         try:
             cur = db().execute('INSERT INTO users (username, uname, salt, pw, created) VALUES (?, ?, ?, ?, ?)', (u, u.lower(), salt, h, now()))
         except sqlite3.IntegrityError:
             return err('That username is taken. Try another.', 409)
-    hit(f'signup:{ip}')
-    return jsonify(ok=True, token=issue_token(cur.lastrowid), username=u)
+        hit(f'signup:{ip}')
+    tok = issue_token(cur.lastrowid)
+    return set_pass(jsonify(ok=True, token=tok, username=u), tok, TOKEN_DAYS)
 
 @app.post('/api/login')
 def login():
     b = body(); ip = client_ip()
     u, pw = str(b.get('username', '')).strip().lower(), str(b.get('password', ''))
-    if limited(f'login:{u}:{ip}', 10, 900) or limited(f'loginip:{ip}', 40, 900):
-        return err('Too many tries. Wait 15 minutes and try again.', 429)
+    keys = [(f'login:{u}:{ip}', 10, 900), (f'loginip:{ip}', 40, 900), (f'loginacct:{u}', 100, 3600)]
+    if not take(keys): return err('Too many tries. Wait 15 minutes and try again.', 429)
     r = db().execute('SELECT * FROM users WHERE uname=?', (u,)).fetchone()
-    if not r or not pw_ok(pw[:128], r['salt'], r['pw']):
-        hit(f'login:{u}:{ip}'); hit(f'loginip:{ip}')
-        return err('Wrong username or password.', 401)
-    return jsonify(ok=True, token=issue_token(r['id']), username=r['username'])
+    ok = pw_ok(pw[:128], r['salt'], r['pw']) if r else (pw_ok(pw[:128], DUMMY[0], DUMMY[1]) and False)   # same work either way
+    if not ok: return err('Wrong username or password.', 401)
+    for k, _, _ in keys: unhit(k)          # successful sign-ins don't count against the limits
+    tok = issue_token(r['id'])
+    return set_pass(jsonify(ok=True, token=tok, username=r['username']), tok, TOKEN_DAYS)
 
 @app.post('/api/logout')
 def logout():
     a = request.headers.get('Authorization', '')
     if a.startswith('Bearer '): db().execute('DELETE FROM tokens WHERE h=?', (sha(a[7:].strip()),))
-    return jsonify(ok=True)
+    c = request.cookies.get(PASS_COOKIE)
+    if c and not c.startswith('g.'): db().execute('DELETE FROM tokens WHERE h=?', (sha(c),))
+    return clear_pass(jsonify(ok=True))
 
 def score(uid):
     ch = challenges(); pts = 0; n = 0
@@ -261,7 +347,7 @@ def me():
 def hide():
     u = current_user()
     if not u: return err('Not signed in.', 401)
-    db().execute('UPDATE users SET hidden=? WHERE id=?', (1 if body().get('hidden') else 0, u['id']))
+    db().execute('UPDATE users SET hidden=? WHERE id=?', (1 if body().get('hidden') else 0, u['id'])); _board['v'] = None
     return jsonify(ok=True, hidden=bool(body().get('hidden')))
 
 @app.post('/api/solve')
@@ -274,7 +360,7 @@ def solve():
     c = challenges().get(cid)
     if not c: return err('Unknown challenge.', 404)
     if sha(norm(b.get('answer', ''))[:500]) not in c['answers']: return jsonify(ok=True, correct=False)
-    db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts) VALUES (?, ?, ?, ?)', (u['id'], 'm', cid, now()))
+    db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts) VALUES (?, ?, ?, ?)', (u['id'], 'm', cid, now())); _board['v'] = None
     pts, n = score(u['id'])
     return jsonify(ok=True, correct=True, points=pts, solved=n)
 
@@ -293,18 +379,21 @@ def flag():
     idx = next((i for i, s in enumerate(levels) if h in s), None)
     if idx is None: return jsonify(ok=True, correct=False)
     item = f'{st}-{idx}'
-    db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts) VALUES (?, ?, ?, ?)', (u['id'], 'f', item, now()))
+    db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts) VALUES (?, ?, ?, ?)', (u['id'], 'f', item, now())); _board['v'] = None
     pts, n = score(u['id'])
     return jsonify(ok=True, correct=True, item=item, points=pts, solved=n)
 
 @app.get('/api/leaderboard')
 def leaderboard():
+    if not (pass_ok(request.cookies.get(PASS_COOKIE)) or current_user()): return err('Sign in first.', 401)
+    if _board['v'] is not None and time.time() - _board['t'] < 10: return jsonify(ok=True, top=_board['v'])
     rows = db().execute('SELECT id, username FROM users WHERE hidden=0 AND admin_hidden=0').fetchall()
     board = []
     for r in rows:
         pts, n = score(r['id'])
         if n: board.append(dict(username=r['username'], points=pts, solved=n))
     board.sort(key=lambda x: (-x['points'], -x['solved'], x['username'].lower()))
+    _board.update(t=time.time(), v=board[:50])
     return jsonify(ok=True, top=board[:50])
 
 @app.get('/api/health')
@@ -366,11 +455,12 @@ def admin_login():
     msg = ''
     if request.method == 'POST':
         ip = client_ip()
-        if limited(f'admin:{ip}', 8, 900): msg = '<p class="no">Too many tries. Wait 15 minutes.</p>'
+        keys = [(f'admin:{ip}', 8, 900), ('admin:all', 30, 3600)]
+        if not take(keys): msg = '<p class="no">Too many tries. Wait 15 minutes.</p>'
         elif pw_ok(request.form.get('pw', '')[:256], a['salt'], a['pw']):
+            for k, _, _ in keys: unhit(k)
             return set_admin_cookie(redirect('/api/admin'), new_admin_session())
-        else:
-            hit(f'admin:{ip}'); msg = '<p class="no">Wrong password.</p>'
+        else: msg = '<p class="no">Wrong password.</p>'
     return page('Admin sign in', f'<div class="panel">{msg}<form method="post"><p><input type="password" name="pw" placeholder="admin password" autocomplete="current-password" required></p><button>sign in</button></form></div>')
 
 @app.post('/api/admin/logout')
@@ -388,20 +478,30 @@ def admin_home():
     cs = html.escape(s['csrf'])
     def ts(t): return time.strftime('%Y-%m-%d %H:%M', time.gmtime(t)) + ' UTC' if t else '-'
     def btn(uid, action, label, cls='g', extra='', confirm=''):
-        oc = f' onsubmit="return confirm(\'{confirm}\')"' if confirm else ''
-        return f'<form class="i" method="post" action="/api/admin/action"{oc}><input type="hidden" name="csrf" value="{cs}"><input type="hidden" name="uid" value="{uid}"><input type="hidden" name="action" value="{action}">{extra}<button class="{cls}">{label}</button></form> '
+        if confirm: extra += f'<label class="note"><input type="checkbox" name="sure" value="1" required> {html.escape(confirm)}</label> '
+        return f'<form class="i" method="post" action="/api/admin/action"><input type="hidden" name="csrf" value="{cs}"><input type="hidden" name="uid" value="{uid}"><input type="hidden" name="action" value="{action}">{extra}<button class="{cls}">{label}</button></form> '
     trs = []
     for r in rows:
         pts, n = score(r['id'])
         vis = 'hidden by admin' if r['admin_hidden'] else ('hidden by player' if r['hidden'] else 'on leaderboard')
         trs.append(f'''<tr><td><b>{html.escape(r["username"])}</b></td><td>{pts} pts<br><span class="note">{n} solved</span></td><td class="note">{ts(r["created"])}<br>last: {ts(r["last_login"])}</td><td class="note">{vis}</td>
 <td>{btn(r["id"], "reset", "reset password")}{btn(r["id"], "togglehide", "unhide" if r["admin_hidden"] else "hide")}
-{btn(r["id"], "rename", "rename", extra='<input name="newname" placeholder="new name" size="10">')}{btn(r["id"], "delete", "delete", "d", confirm="Delete this account and its scores?")}</td></tr>''')
+{btn(r["id"], "rename", "rename", extra='<input name="newname" placeholder="new name" size="10">')}{btn(r["id"], "delete", "delete", "d", confirm="yes, delete")}</td></tr>''')
     body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note">{len(rows)} accounts. Players only give a username and password. Passwords are stored as scrypt hashes, so nobody can read them, including you.
 Reset gives a one-time temporary password to pass to the player.</p>
 <table><tr><th>player</th><th>score</th><th>dates</th><th>leaderboard</th><th>actions</th></tr>{"".join(trs) or '<tr><td colspan=5 class="note">No accounts yet.</td></tr>'}</table></div>'''
+    body_html += f'''<div class="panel"><p class="note">Guest passes last {GUEST_DAYS} days. To lock everyone out who is playing as a guest right now (for example after an event), end all guest passes. Players with accounts are not affected.</p>
+<form method="post" action="/api/admin/guests"><input type="hidden" name="csrf" value="{cs}"><label class="note"><input type="checkbox" name="sure" value="1" required> yes, end them</label> <button class="d">end all guest passes</button></form></div>'''
     right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
     return page('Player accounts', body_html, right)
+
+@app.post('/api/admin/guests')
+def admin_end_guests():
+    s = admin_session()
+    if not s: return redirect('/api/admin/login')
+    if not hmac.compare_digest(request.form.get('csrf', ''), s['csrf']) or request.form.get('sure') != '1': return redirect('/api/admin')
+    set_meta('guest_epoch', secrets.token_hex(8))
+    return redirect('/api/admin?note=All%20guest%20passes%20ended.')
 
 @app.post('/api/admin/action')
 def admin_action():
@@ -412,7 +512,7 @@ def admin_action():
     except ValueError: return redirect('/api/admin')
     u = db().execute('SELECT * FROM users WHERE id=?', (uid,)).fetchone()
     if not u: return redirect('/api/admin')
-    a = request.form.get('action'); name = u['username']
+    a = request.form.get('action'); name = u['username']; _board['v'] = None
     if a == 'reset':
         temp = '-'.join(secrets.token_hex(2) for _ in range(3))
         salt, h = pw_hash(temp)
@@ -427,6 +527,7 @@ def admin_action():
             try: db().execute('UPDATE users SET username=?, uname=? WHERE id=?', (nn, nn.lower(), uid)); note = f'Renamed {name} to {nn}.'
             except sqlite3.IntegrityError: note = 'Rename failed: that username is taken.'
     elif a == 'delete':
+        if request.form.get('sure') != '1': return redirect('/api/admin?note=' + 'Tick the box to confirm a delete.')
         db().execute('DELETE FROM solves WHERE user_id=?', (uid,)); db().execute('DELETE FROM tokens WHERE user_id=?', (uid,)); db().execute('DELETE FROM users WHERE id=?', (uid,)); note = f'Deleted {name}.'
     else: note = 'Unknown action.'
     from urllib.parse import quote

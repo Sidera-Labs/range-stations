@@ -1,5 +1,6 @@
 /* Cyber Range accounts: shared client for the missions site and the flag checker.
-   Guests never touch the server; signed-in players also save solves to /api. */
+   Every page needs a range pass (cookie set by /api/login, /api/signup or /api/guest).
+   Guests save progress only in this browser; signed-in players also save solves to /api. */
 (function () {
   "use strict";
   const LS = {
@@ -17,7 +18,7 @@
     async api(path, method, body) {
       const h = { 'Content-Type': 'application/json' };
       if (this.token) h.Authorization = 'Bearer ' + this.token;
-      const r = await fetch('/api' + path, { method: method || 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, credentials: 'omit', cache: 'no-store' });
+      const r = await fetch('/api' + path, { method: method || 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin', cache: 'no-store' });
       let j = {}; try { j = await r.json(); } catch (e) {}
       if (r.status === 401 && path !== '/login') this.clear();
       return { status: r.status, ...j };
@@ -51,7 +52,7 @@
       return `<span class="acct">guest · <a href="/account/?next=${encodeURIComponent(location.pathname)}">sign in to save your score</a></span>`;
     },
     wire(root) {
-      (root || document).querySelectorAll('[data-logout]').forEach(a => a.onclick = async e => { e.preventDefault(); await RA.logout(); location.reload(); });
+      (root || document).querySelectorAll('[data-logout]').forEach(a => a.onclick = async e => { e.preventDefault(); await RA.logout(); location.href = '/account/'; });
     }
   };
   window.RA = RA;

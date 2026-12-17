@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in - Cyber Range</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -37,7 +35,7 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 <canvas id="rain" aria-hidden="true"></canvas>
 <main>
 <div class="top"><span><span class="dot"></span>CYBER RANGE // ACCOUNT</span><a href="/">&lt; range hub</a></div>
-<p class="boot">&gt; identity check<br>&gt; accounts are optional. guests can play everything.</p>
+<p class="boot">&gt; identity check<br>&gt; sign in, make an account, or play as a guest to enter the range.</p>
 <h1>Player <span>sign in</span></h1>
 
 <section class="panel" id="signedin" hidden>
@@ -80,7 +78,8 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 
   <div id="f-guest" hidden>
     <p>Guests can play every mission. Your progress is saved <b>only in this browser</b>, and you won't appear on the leaderboard.</p>
-    <p><a href="/missions/">&gt; play the missions as a guest</a><br><a href="/check/">&gt; check event flags as a guest</a></p>
+    <button class="go" type="button" id="guestbtn">enter as a guest</button>
+    <div class="msg" id="m-guest"></div>
   </div>
 </section>
 </main>
@@ -88,10 +87,15 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-const next = (() => { const n = new URLSearchParams(location.search).get('next') || '/missions/'; return /^\/(?!\/)[A-Za-z0-9_\-\/.]*$/.test(n) ? n : '/missions/'; })();
+// Where to go after signing in: a path on this site, or a page on one of the range's own station sites.
+const BASE = location.hostname.replace(/^range\./, '').replace(/\./g, '\\.');
+const SAFE_NEXT = new RegExp('^(\\/(?!\\/)[A-Za-z0-9_\\-\\/.]*([?#][A-Za-z0-9_\\-=&%.#]*)?|https:\\/\\/(range|station1|plant|cyberchef|sites)\\.' + BASE + '(\\/[A-Za-z0-9_\\-\\/.?=&%#+()!*~:,\']*)?)$');
+const NEXT_RAW = new URLSearchParams(location.search).get('next');
+const next = NEXT_RAW && SAFE_NEXT.test(NEXT_RAW) ? NEXT_RAW : '/';
 function tab(t){ document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); $('f-in').hidden = t !== 'in'; $('f-up').hidden = t !== 'up'; $('f-guest').hidden = t !== 'guest'; }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => tab(b.dataset.tab));
-if (location.hash === '#signup') tab('up'); else if (location.hash === '#guest') tab('guest');
+const hashTab = () => { if (location.hash === '#signup') tab('up'); else if (location.hash === '#guest') tab('guest'); };
+hashTab(); addEventListener('hashchange', hashTab);
 const escH = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function msg(id, cls, html){ const m = $(id); m.className = 'msg ' + cls; m.innerHTML = html; }
 
@@ -99,10 +103,19 @@ async function showMe(){
   if (!RA.signedIn()) return;
   const me = await RA.me();
   if (!me) return;
+  try { await RA.api('/session', 'POST'); } catch (e) {}          // refresh this browser's range pass
+  if (NEXT_RAW) { location.replace(next); return; }                 // sent here by the sign-in gate: go back
   $('who').textContent = me.username; $('pts').textContent = `${me.points} points · ${me.solved} solved`;
   $('signedin').hidden = false; $('forms').hidden = true;
 }
 $('out').onclick = async () => { await RA.logout(); location.reload(); };
+$('guestbtn').onclick = async () => {
+  msg('m-guest', 'wa', 'opening the range...');
+  try {
+    const r = await RA.api('/guest', 'POST');
+    if (r.ok) location.href = next; else msg('m-guest', 'no', escH(r.error || 'Try again in a minute.'));
+  } catch (err) { msg('m-guest', 'no', "Can't reach the server right now."); }
+};
 
 $('f-in').onsubmit = async e => {
   e.preventDefault();
@@ -111,7 +124,7 @@ $('f-in').onsubmit = async e => {
     const r = await RA.api('/login', 'POST', { username: $('iu').value.trim(), password: $('ip').value });
     if (r.ok) { RA.save(r.token, r.username); msg('m-in', 'ok', 'Welcome back, ' + escH(r.username) + '!'); setTimeout(() => location.href = next, 500); }
     else msg('m-in', 'no', escH(r.error || 'Sign-in failed.'));
-  } catch (err) { msg('m-in', 'no', "Can't reach the server right now. You can still play as a guest."); }
+  } catch (err) { msg('m-in', 'no', "Can't reach the server right now. Try again in a minute."); }
 };
 
 /* proof of work: find a nonce so sha256(salt + nonce) starts with `bits` zero bits */
@@ -143,7 +156,7 @@ $('f-up').onsubmit = async e => {
     const r = await RA.api('/signup', 'POST', { username: u, password: p, website: $('website').value, pow: { salt: ch.salt, bits: ch.bits, expires: ch.expires, sig: ch.sig, nonce } });
     if (r.ok) { RA.save(r.token, r.username); msg('m-up', 'ok', 'Account created! Taking you to the missions...'); setTimeout(() => location.href = next, 700); }
     else { msg('m-up', 'no', escH(r.error || 'Sign-up failed.')); $('upbtn').disabled = false; }
-  } catch (err) { msg('m-up', 'no', "Can't reach the server right now. You can still play as a guest."); $('upbtn').disabled = false; }
+  } catch (err) { msg('m-up', 'no', "Can't reach the server right now. Try again in a minute."); $('upbtn').disabled = false; }
 };
 showMe();
 (function(){const c=$('rain'),x=c.getContext('2d');let w,h,cols,y;const r=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);y=Array(cols).fill(0).map(()=>Math.random()*h/18|0)};r();addEventListener('resize',r);
