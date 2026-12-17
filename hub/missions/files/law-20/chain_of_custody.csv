@@ -1,0 +1,9 @@
+item,description,released_by,received_by,date,time,signed
+E-01,Laptop (seized at arrest),Officer T. Ramos,Evidence Room,2026-12-24,06:10,yes
+E-02,USB drive (from suspect's car),Officer T. Ramos,Evidence Room,2026-12-24,06:15,yes
+E-03,Phone (seized at arrest),Officer K. Diaz,Evidence Room,2026-12-24,06:20,yes
+E-01,Laptop (seized at arrest),Evidence Room,Forensics Lab,2026-12-26,09:00,yes
+E-03,Phone (seized at arrest),Evidence Room,Forensics Lab,2026-12-26,09:05,yes
+E-02,USB drive (from suspect's car),Forensics Lab,Evidence Room,2026-12-27,16:40,yes
+E-01,Laptop (seized at arrest),Forensics Lab,Evidence Room,2026-12-27,16:45,yes
+E-03,Phone (seized at arrest),Forensics Lab,Evidence Room,2026-12-27,16:50,yes

@@ -1,0 +1,10 @@
+SKYEYE WI-FI CAMERA - QUICK SETUP GUIDE (all models)
+
+1. Plug in the camera and connect it to Wi-Fi with the SkyEye app.
+2. Open the camera's web page by typing its IP address into a browser.
+3. Log in with the factory account:
+      Username: viewer
+      Password: skyeye1234
+4. IMPORTANT: change this password right away. Every SkyEye camera
+   in the world ships with the same one!
+5. Turn off Telnet (Settings > Advanced) unless a technician needs it.

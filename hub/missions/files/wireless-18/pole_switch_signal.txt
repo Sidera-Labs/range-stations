@@ -1,0 +1,9 @@
+CAPTURED SIGNAL - pole switch #17 telemetry (433 MHz), as text
+Same signal as pole_switch_signal.png. 1 = HIGH, 0 = LOW. 8 bits per line (one letter each).
+
+bits  1-8   01010100
+bits  9-16  01010010
+bits 17-24  01001001
+bits 25-32  01010000
+bits 33-40  00110001
+bits 41-48  00110111

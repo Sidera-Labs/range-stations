@@ -1,0 +1,7 @@
+CYBER RANGE TEAM - TEST PLAN
+
+T1  Dec 21, 10:00 AM  View the website's page code and robots.txt for leaks
+T2  Dec 21,  2:00 PM  Review the VPN gateway's password policy settings
+T3  Dec 22, 11:00 AM  Check the website for a forgotten backup folder
+T4  Dec 22,  3:00 PM  Try the factory default password on rtu-sub-01
+T5  Dec 23,  9:00 AM  Write the final report (no testing)

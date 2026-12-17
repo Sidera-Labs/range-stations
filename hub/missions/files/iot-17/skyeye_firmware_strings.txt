@@ -1,0 +1,74 @@
+OUTPUT OF "strings" ON skyeye_fw_2.1.0.bin
+(strings pulls readable text out of a program file)
+
+GET /snapshot.jpg HTTP/1.1
+malloc
+Watchdog started
+Loading video encoder...
+Content-Type: image/jpeg
+h264_encode_frame
+GET /snapshot.jpg HTTP/1.1
+/etc/config/network.conf
+Content-Type: image/jpeg
+strcpy
+update_server=http://fw-updates.skyeye-devices.example/cam/
+pthread_create
+motion_detect_threshold=40
+rtsp://%s:554/live
+factory_reset()
+checksum ok
+strcpy
+Loading video encoder...
+wifi_connect
+factory_reset()
+Copyright SkyEye Devices
+debug_user=svc_skyeye
+rtsp://%s:554/live
+motion_detect_threshold=40
+GET /snapshot.jpg HTTP/1.1
+nightvision_auto=1
+/etc/config/network.conf
+/var/log/cam.log
+checksum ok
+Watchdog started
+/var/log/cam.log
+Copyright SkyEye Devices
+debug_pass=Sk7Eye!Support
+ntp.pool.example
+Copyright SkyEye Devices
+strcpy
+pthread_create
+ntp.pool.example
+nightvision_auto=1
+pthread_create
+malloc
+ERROR: sensor not found
+ntp.pool.example
+# TODO remove debug login before release
+/var/log/cam.log
+factory_reset()
+SkyEye Firmware 2.1.0
+ERROR: sensor not found
+h264_encode_frame
+malloc
+libc.so.6
+libc.so.6
+rtsp://%s:554/live
+h264_encode_frame
+telnetd -p 23 -l /bin/login
+Loading video encoder...
+GLIBC_2.17
+GLIBC_2.17
+SkyEye Firmware 2.1.0
+SkyEye Firmware 2.1.0
+/etc/config/network.conf
+libc.so.6
+checksum ok
+wifi_connect
+GLIBC_2.17
+Watchdog started
+Content-Type: image/jpeg
+wifi_connect
+ERROR: sensor not found
+motion_detect_threshold=40
+nightvision_auto=1

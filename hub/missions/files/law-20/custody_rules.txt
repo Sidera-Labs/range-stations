@@ -1,0 +1,5 @@
+CHAIN OF CUSTODY RULES
+Every time evidence changes hands, write down who gave it, who got it, when,
+and both people sign. The person who RELEASES an item must be the same person
+or place that last RECEIVED it. If there's a gap, nobody can prove what
+happened to the evidence during that time, and a judge may not allow it.

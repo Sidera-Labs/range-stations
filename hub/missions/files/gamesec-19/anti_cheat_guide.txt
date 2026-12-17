@@ -1,0 +1,14 @@
+NOVAFORGE ANTI-CHEAT TEAM - QUICK GUIDE (training copy)
+
+What normal humans can do in Valley Clash:
+  - Reaction time: even pros are rarely faster than 150 ms.
+  - Headshot rate: pros are usually under 50%.
+  - Skill takes practice: top players have thousands of hours.
+
+Red flags: a NEW player (few hours) with superhuman numbers.
+One weird number can be luck. SEVERAL impossible numbers together = investigate.
+
+Movement rules:
+  - The fastest legal sprint is 7 meters per second.
+  - The server records every player's position every 100 ms (10 times a second).
+  - Respawning moves you instantly, but the log marks it with RESPAWN. That's allowed.

@@ -1,0 +1,8 @@
+COMMON PORTS CHEAT SHEET
+22   SSH     - encrypted remote login (OK if the password is strong)
+23   Telnet  - old remote login. NOT encrypted: passwords travel as plain text!
+80   HTTP    - web page, not encrypted
+443  HTTPS   - web page, encrypted
+554  RTSP    - live video stream from cameras
+8009 Cast    - media streaming to speakers and TVs
+8883 MQTT    - encrypted messages between smart devices and the cloud

@@ -1,0 +1,10 @@
+device,what_it_is,ip,open_ports,firmware,default_password_works
+thermo-suites,smart thermostat (suite level),192.0.2.40,443,ClimaSmart 4.0,no
+cam-pressbox,Wi-Fi camera (press box),192.0.2.41,23 80 554,SkyEye 2.1.0,yes
+speaker-plaza,smart speaker (fan plaza),192.0.2.42,443 8009,SoundCast 2.2,no
+drone-aerial-1,camera drone (aerial shots),192.0.2.43,443,HoverPro 7.4,no
+fridge-concess-3,smart fridge (concession stand 3),192.0.2.44,443 8883,ChillNet 1.9,no
+suite-lock-101,smart door lock (Suite 101),192.0.2.45,22 443,LockWise 3.2.1,no
+suite-lock-102,smart door lock (Suite 102),192.0.2.46,22 443,LockWise 3.2.1,no
+cam-gate-c,Wi-Fi camera (Gate C),192.0.2.47,80 443 554,SkyEye 5.0.4,no
+cam-gate-a,Wi-Fi camera (Gate A),192.0.2.48,80 443 554,SkyEye 5.0.4,no

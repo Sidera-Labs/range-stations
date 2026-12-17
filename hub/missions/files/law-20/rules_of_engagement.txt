@@ -1,0 +1,20 @@
+GILA FLATS POWER CO. - PENETRATION TEST AUTHORIZATION (Rules of Engagement)
+
+Gila Flats Power Co. gives the Cyber Range Team written permission to test
+the systems listed below, ONLY as described in this letter.
+
+IN SCOPE (allowed):
+  - Public website: gilaflatspower.example (all pages)
+  - VPN gateway gf-vpn-01: check the password policy settings (no password
+    guessing that could lock out staff)
+
+OUT OF SCOPE (NOT allowed):
+  - Substation controllers, including rtu-sub-01, and anything on the
+    10.20.8.x control network
+  - Phishing or tricking employees
+  - Anything that could crash systems (denial of service)
+
+TESTING WINDOW: Dec 20-22, 2026, 9 AM to 5 PM only.
+Contact if anything goes wrong: IT on-call, 555-0142 (fictional)
+
+Signed: M. Lopez, IT Director, Gila Flats Power Co.

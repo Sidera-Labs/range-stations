@@ -1,0 +1,21 @@
+LEGAL OR NOT? (U.S. law, simplified for training)
+In the U.S., the Computer Fraud and Abuse Act makes it a crime to access a
+computer without authorization (permission), or to go beyond the access you
+were given. Most states have similar laws. Permission is everything.
+
+A. With a signed letter from the principal and the IT department, a student
+   tests the school website for security holes during the agreed hours.
+B. A student guesses a classmate's password to read their private messages.
+C. Someone scans the devices on their OWN home Wi-Fi to see what's connected.
+D. After quitting her job, a worker logs into her old company's system with her
+   old password to download files.
+E. A teen practices hacking skills on picoCTF and TryHackMe challenges.
+F. Someone secretly installs a keylogger on a family member's laptop to steal
+   their passwords.
+G. A gamer finds a bug and reports it through the game company's official bug
+   bounty program, following its rules.
+H. Angry about a scam, someone attacks the scammer's website to knock it
+   offline ("hacking back").
+
+This is a learning exercise, not legal advice. Laws are different in different
+places.

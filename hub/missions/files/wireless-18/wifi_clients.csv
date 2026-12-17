@@ -1,0 +1,9 @@
+client_mac,hostname,connected_to_bssid,first_seen
+02:aa:00:37:9f:4f,crew-tablet-01,02:5c:10:0a:11:23,2026-12-23 20:27
+02:aa:01:bd:ca:ea,crew-tablet-02,02:5c:10:0a:11:21,2026-12-23 18:36
+02:aa:02:cc:31:20,crew-tablet-03,02:5c:10:0a:11:21,2026-12-23 18:31
+02:aa:03:ac:4e:93,crew-laptop-04,02:5c:10:0a:11:22,2026-12-23 22:04
+02:aa:04:bb:dc:ba,crew-tablet-05,02:5c:10:0a:11:23,2026-12-23 18:44
+02:aa:05:a2:ea:31,crew-phone-06,02:5c:10:0a:11:21,2026-12-23 18:17
+02:aa:06:4c:d5:3e,crew-tablet-07,02:1a:7e:44:d0:13,2026-12-23 23:29
+02:aa:07:ee:7d:d0,crew-laptop-08,02:5c:10:0a:11:22,2026-12-23 20:45

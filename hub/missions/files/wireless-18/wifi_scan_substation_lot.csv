@@ -1,0 +1,11 @@
+ssid,bssid,channel,security,signal_dbm,vendor
+CactusCoffee_FreeWiFi,02:aa:10:1c:60:49,1,Open,-72,HomeLink
+GF-Crew,02:1a:7e:44:d0:13,6,Open,-31,Unknown
+GilaFlats-Guest,02:54:af:67:4e:71,6,WPA2-Personal,-64,Sentinel Wireless
+ValleyHomes_5G,02:47:d5:4b:2e:34,1,WPA3-Personal,-83,RouterMax
+DIRECT-PRINTER-4F,02:2a:0f:5b:a0:b6,11,WPA2-Personal,-85,PrintCo
+GF-Crew,02:5c:10:0a:11:21,1,WPA3-Enterprise,-68,Sentinel Wireless
+GF-Crew,02:5c:10:0a:11:23,11,WPA3-Enterprise,-74,Sentinel Wireless
+GF-Crew,02:5c:10:0a:11:22,6,WPA3-Enterprise,-71,Sentinel Wireless
+Old-Barn-Cam,02:13:51:48:8a:35,11,WEP,-66,CamCorp
+Mesa Taqueria,02:32:b6:c5:f7:a8,36,WPA2-Personal,-74,HomeLink
