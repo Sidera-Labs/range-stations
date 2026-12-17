@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your cyber career</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:9}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.16}
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:22px;white-space:nowrap;overflow:hidden}
+.top a{color:var(--cy);text-decoration:none}.top a:hover{color:var(--gr)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(32px,8vw,56px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+.lead{font-size:18px;color:var(--soft);margin:0 0 22px}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px "Chakra Petch",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#001318;background:var(--cy);border:0;border-radius:6px;padding:13px 22px;cursor:pointer;box-shadow:0 0 18px rgba(46,242,255,.35)}
+.btn:hover{background:var(--gr);box-shadow:0 0 18px rgba(57,255,136,.45)}
+.btn.ghost{background:transparent;color:var(--cy);border:1px solid var(--cy);box-shadow:none}
+.btn.ghost:hover{color:#001318;background:var(--cy)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;backdrop-filter:blur(2px)}
+.meta{display:flex;justify-content:space-between;font:13px var(--mono);color:var(--soft);margin-bottom:8px}
+.bar{height:6px;background:#0b1a28;border-radius:4px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));box-shadow:0 0 10px var(--cy);transition:width .3s}
+.q{font:700 clamp(22px,5.5vw,30px)/1.2 "Chakra Petch",sans-serif;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:rgba(4,12,22,.85);border:1px solid var(--line);border-radius:8px;padding:14px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:focus-visible{border-color:var(--cy);background:rgba(46,242,255,.08);outline:none}@media(hover:hover){.opt:hover{border-color:var(--cy);background:rgba(46,242,255,.08)}}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--gr);background:rgba(57,255,136,.12)}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;border:1px solid var(--line);font:15px var(--mono);color:var(--cy)}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+.link{background:none;border:0;color:var(--soft);font:14px var(--mono);cursor:pointer;padding:6px 0}
+.link:hover{color:var(--cy)}.link[disabled]{visibility:hidden}
+.hide{display:none!important}
+.match{border:1px solid var(--c);border-radius:12px;padding:22px 20px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(8,16,28,.92) 60%);box-shadow:0 0 30px color-mix(in srgb,var(--c) 30%,transparent)}
+.kick{font:13px var(--mono);letter-spacing:.08em;color:var(--c)}
+.match h2{font:700 clamp(28px,7vw,44px)/1.05 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 8px;color:var(--c);text-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+.match p{margin:0 0 16px;font-size:18px}
+.meter{font:13px var(--mono);color:var(--soft);margin:-6px 0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.mbtn{--c2:var(--c);display:inline-block;font:700 14px "Chakra Petch",sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-radius:6px;padding:11px 16px;border:1px solid var(--c2);color:#05080d;background:var(--c2)}
+.mbtn.o{background:transparent;color:var(--c2)}
+.mbtn:hover{filter:brightness(1.15);box-shadow:0 0 14px color-mix(in srgb,var(--c2) 50%,transparent)}
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}
+@media(max-width:640px){.runs{grid-template-columns:1fr}}
+.run{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:16px;background:var(--panel)}
+.run h3{font:700 20px/1.15 "Chakra Petch",sans-serif;margin:4px 0 6px;color:var(--c)}
+.run p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.run .mbtn{font-size:13px;padding:9px 12px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.small{font:13px var(--mono);color:var(--soft)}
+.small a{color:var(--cy)}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // CAREER SCAN</span><a href="../">&lt; RANGE HUB</a></div>
+
+<section id="intro">
+<div class="boot">&gt; scanning interests ...<br>&gt; 20 cyber careers loaded</div>
+<h1>Find your <span>cyber career</span></h1>
+<p class="lead">14 quick questions. No wrong answers, nothing saved, no sign-in. Pick what sounds most like you and we'll match you with 3 of the 20 careers on the range.</p>
+<button class="btn" id="start">Start the scan &gt;</button>
+</section>
+
+<section id="quiz" class="hide">
+<div class="meta"><span id="qn">QUESTION 1 / 14</span><span id="pct">0%</span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="panel">
+<h2 class="q" id="qt"></h2>
+<div class="opts" id="opts" role="group"></div>
+</div>
+<div class="nav"><button class="link" id="back">&lt; back</button><button class="link" id="quit">restart</button></div>
+</section>
+
+<section id="result" class="hide" aria-live="polite">
+<div class="boot">&gt; scan complete. match found.</div>
+<div id="top"></div>
+<div class="small" style="margin:20px 0 0">&gt; ALSO A STRONG FIT</div>
+<div class="runs" id="runs"></div>
+<div class="foot"><button class="btn ghost" id="retake">Retake the quiz</button><span class="small">See all 20 careers in the <a href="../learn/">starter kit</a></span></div>
+</section>
+</main>
+<script>
+{const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs|0)}
+function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+"px monospace";
+cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,80);}
+</script>
+<script>
+const CAREERS=[{"n":1,"id":"red","title":"Penetration Tester","tag":"Break in with permission, so the real criminals can't.","c":"#ff4d5e","track":"aftermath-1"},{"n":2,"id":"blue","title":"SOC Analyst","tag":"Spot the one bad thing hiding in a million normal things.","c":"#3d8bff","track":"aftermath-2"},{"n":3,"id":"forensics","title":"Forensics Investigator","tag":"Find out exactly what happened, and prove it.","c":"#ffb020","track":"aftermath-3"},{"n":4,"id":"intel","title":"Threat Intelligence Analyst","tag":"Know who the attackers are and what they'll do next.","c":"#b07cff","track":"aftermath-4"},{"n":5,"id":"ot","title":"ICS / OT Security Engineer","tag":"Protect the machines that keep the lights on and the water clean.","c":"#19d3b5","track":"aftermath-5"},{"n":6,"id":"crypto","title":"Cryptographer","tag":"Make codes nobody can break, and break the ones that are weak.","c":"#f5d90a","track":"aftermath-6"},{"n":7,"id":"malware","title":"Malware Analyst","tag":"Take apart bad software to see exactly what it does.","c":"#ff7ad9","track":"aftermath-7"},{"n":8,"id":"cloud","title":"Cloud Security Engineer","tag":"Lock down the servers and storage that live in the cloud.","c":"#5ad1ff","track":"aftermath-8"},{"n":9,"id":"ai","title":"AI Security Specialist","tag":"Keep AI systems safe, and use AI to defend everything else.","c":"#9dff5a","track":"aftermath-9"},{"n":10,"id":"network","title":"Network Security Engineer","tag":"Build the digital roads, then guard every on-ramp.","c":"#6c8cff","track":"network-10"},{"n":11,"id":"appsec","title":"Application Security Engineer","tag":"Find the bugs in apps and websites before attackers do.","c":"#ff8a3d","track":"appsec-11"},{"n":12,"id":"socialeng","title":"Security Awareness Specialist","tag":"Hackers trick people, not just computers. You teach everyone to spot the trick.","c":"#e05cff","track":"socialeng-12"},{"n":13,"id":"ir","title":"Incident Responder","tag":"When an attack is happening right now, you're the one who takes charge.","c":"#ff6b6b","track":"ir-13"},{"n":14,"id":"grc","title":"Governance, Risk & Compliance Analyst","tag":"The rules, risks and checklists that keep a company safe.","c":"#c9b28a","track":"grc-14"},{"n":15,"id":"iam","title":"Identity & Access Management Engineer","tag":"Make sure the right people get in, and nobody else does.","c":"#42f5e0","track":"iam-15"},{"n":16,"id":"osint","title":"OSINT Investigator","tag":"Solve cases using only public information, carefully and ethically.","c":"#8fd3a8","track":"osint-16"},{"n":17,"id":"iot","title":"IoT & Embedded Security Engineer","tag":"Make sure smart locks, cameras and drones can't be turned against us.","c":"#f2a7ff","track":"iot-17"},{"n":18,"id":"wireless","title":"Wireless & RF Security Specialist","tag":"Protect the invisible signals: Wi-Fi, radios and remotes.","c":"#ffe08a","track":"wireless-18"},{"n":19,"id":"gamesec","title":"Game Security & Anti-Cheat Engineer","tag":"Keep online games fair, so skill wins and cheaters don't.","c":"#7dffb0","track":"gamesec-19"},{"n":20,"id":"law","title":"Cyber Crime Investigator & Cyber Lawyer","tag":"Catch cyber criminals, and make sure the case holds up in court.","c":"#b0b8c8","track":"law-20"}];
+const QS=[{"q":"Pick a weekend project.","o":[{"t":"Build a robot or a smart gadget","w":{"iot":2,"ot":1,"wireless":1}},{"t":"Make a video game or a game mod","w":{"gamesec":2,"appsec":1}},{"t":"Beat the hardest escape room in town","w":{"crypto":2,"red":1}},{"t":"Set up a home network and a gaming PC","w":{"network":2,"cloud":1}},{"t":"Organize a club or a big event","w":{"grc":2,"socialeng":1}}]},{"q":"In a group project, you're the one who...","o":[{"t":"Takes charge when everything goes wrong","w":{"ir":2,"grc":1}},{"t":"Spots the mistake nobody else saw","w":{"appsec":1,"blue":1,"forensics":1}},{"t":"Researches everything before starting","w":{"intel":2,"osint":1}},{"t":"Explains the plan so everyone gets it","w":{"socialeng":2,"grc":1}},{"t":"Actually builds the thing","w":{"iot":2,"network":1}}]},{"q":"Which mystery would you most want to solve?","o":[{"t":"Who sent an anonymous message","w":{"osint":2,"forensics":1}},{"t":"How a magic trick really works","w":{"malware":2,"red":1}},{"t":"Why the lights went out across a whole city","w":{"ot":2,"ir":1}},{"t":"Which player is secretly cheating","w":{"gamesec":2,"osint":1}},{"t":"A secret code hidden in an old letter","w":{"crypto":2,"intel":1}}]},{"q":"Favorite subject?","o":[{"t":"Math","w":{"crypto":2,"ai":1}},{"t":"Computer science","w":{"appsec":1,"malware":1,"cloud":1,"ai":1}},{"t":"Science or engineering","w":{"ot":1,"iot":1,"wireless":2}},{"t":"History or government","w":{"law":2,"intel":1,"grc":1}},{"t":"English or communication","w":{"socialeng":2,"grc":1}}]},{"q":"Pick a superpower.","o":[{"t":"See invisible signals flying through the air","w":{"wireless":2,"network":1}},{"t":"Know what the villain will do next","w":{"intel":2,"ai":1}},{"t":"Never, ever get fooled","w":{"socialeng":1,"blue":1,"iam":1}},{"t":"Rewind time to see what really happened","w":{"forensics":2,"ir":1}},{"t":"Walk through walls","w":{"red":2,"iot":1}}]},{"q":"Your computer starts acting weird. Your first move?","o":[{"t":"Unplug from Wi-Fi and tell someone right away","w":{"ir":2,"blue":1}},{"t":"Search online for what's going on","w":{"osint":2,"intel":1}},{"t":"Open Task Manager and see what's running","w":{"malware":2,"forensics":1}},{"t":"Check who has logged in to my accounts","w":{"iam":2,"ir":1}},{"t":"Check if my cloud files got shared","w":{"cloud":2,"iam":1}}]},{"q":"Which side would you rather be on?","o":[{"t":"Attack, with permission, to find the weak spots","w":{"red":2,"appsec":1,"wireless":1}},{"t":"Defend, and catch attackers in the act","w":{"blue":2,"network":1,"cloud":1}},{"t":"Investigate, and figure out who did it","w":{"forensics":2,"osint":1,"intel":1}},{"t":"Make the rules everyone has to follow","w":{"grc":2,"iam":1}}]},{"q":"Which tech gets you most excited?","o":[{"t":"AI and chatbots","w":{"ai":2}},{"t":"Apps and websites millions of people use","w":{"cloud":2,"appsec":1}},{"t":"Drones and smart homes","w":{"iot":2,"wireless":1}},{"t":"Power plants, water plants and trains","w":{"ot":2}},{"t":"Online games","w":{"gamesec":2}}]},{"q":"How do you like to work?","o":[{"t":"Alone, focused for hours on one hard problem","w":{"malware":1,"crypto":1,"appsec":1}},{"t":"On a fast team where things change every minute","w":{"ir":2,"blue":1}},{"t":"Out in the field, visiting real places","w":{"ot":1,"wireless":1,"iot":1}},{"t":"Talking and working with lots of people","w":{"socialeng":2,"grc":1}}]},{"q":"Pick a tool.","o":[{"t":"Magnifying glass","w":{"forensics":2,"osint":1}},{"t":"Lock and key","w":{"iam":2,"crypto":1}},{"t":"Map","w":{"network":2,"intel":1}},{"t":"Judge's gavel","w":{"law":2,"grc":1}},{"t":"Game controller","w":{"gamesec":2}}]},{"q":"Which reward sounds best?","o":[{"t":"A company pays you for finding a bug","w":{"red":1,"appsec":2}},{"t":"You stopped an attack before anyone noticed","w":{"blue":2,"ir":1}},{"t":"You see the bad guy get caught","w":{"law":2,"forensics":1}},{"t":"You invented something nobody's made before","w":{"ai":2,"crypto":1}}]},{"q":"A friend's social media account got hacked. You...","o":[{"t":"Help them lock it down: new password and 2-step login","w":{"iam":2,"socialeng":1}},{"t":"Figure out exactly how the hacker got in","w":{"forensics":1,"ir":1,"red":1}},{"t":"Trace who did it from their public posts","w":{"osint":2}},{"t":"Warn everyone else about the scam","w":{"socialeng":2}},{"t":"Help them report it the right way","w":{"law":2}}]},{"q":"Which sounds most fun?","o":[{"t":"Decode a mystery radio signal","w":{"wireless":2,"crypto":1}},{"t":"Take apart a computer virus in a safe lab","w":{"malware":2}},{"t":"Trick a chatbot into breaking its own rules","w":{"ai":2,"red":1}},{"t":"Design the network for a whole stadium","w":{"network":2,"wireless":1}},{"t":"Write the security game plan for a city","w":{"grc":2,"ot":1}}]},{"q":"Where would you want to work someday?","o":[{"t":"A tech company or startup","w":{"cloud":2,"appsec":1}},{"t":"The government, like the FBI","w":{"law":1,"intel":2}},{"t":"A power or water company","w":{"ot":2}},{"t":"A video game studio","w":{"gamesec":2}},{"t":"A security company","w":{"red":1,"blue":1,"malware":1}}]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+let i=0,ans=[];
+function show(id){["intro","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
+function render(){
+  const q=QS[i];$("qn").textContent="QUESTION "+(i+1)+" / "+QS.length;
+  const p=Math.round(i/QS.length*100);$("pct").textContent=p+"%";$("bar").style.width=p+"%";
+  $("qt").textContent=q.q;$("back").disabled=i===0;
+  $("opts").innerHTML=q.o.map((o,k)=>'<button class="opt'+(ans[i]===k?' sel':'')+'" data-k="'+k+'"><b>'+"ABCDE"[k]+'</b><span>'+esc(o.t)+'</span></button>').join("");
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;
+  ans[i]=+b.dataset.k;b.classList.add("sel");
+  setTimeout(()=>{if(i<QS.length-1){i++;render()}else finish()},160)});
+function score(){
+  const s={},last={};CAREERS.forEach(c=>{s[c.id]=0;last[c.id]=0});
+  ans.forEach((a,qi)=>{const w=QS[qi].o[a].w;for(const k in w){s[k]+=w[k];if(qi>=QS.length-4)last[k]+=w[k]}});
+  return CAREERS.map((c,n)=>({c,s:s[c.id],l:last[c.id],n})).sort((a,b)=>b.s-a.s||b.l-a.l||a.n-b.n);
+}
+function btns(c){return '<div class="acts"><a class="mbtn" href="../missions/#'+c.track+'">Play this station\'s missions</a><a class="mbtn o" href="../learn/#'+c.id+'">Learn more</a></div>'}
+function finish(){
+  const r=score(),t=r[0].c,max=r[0].s||1;
+  $("top").innerHTML='<div class="match" style="--c:'+t.c+'"><div class="kick">YOUR TOP MATCH // STATION '+t.n+'</div><h2>'+esc(t.title)+'</h2><p>'+esc(t.tag)+'</p>'+btns(t)+'</div>';
+  $("runs").innerHTML=r.slice(1,3).map(x=>'<div class="run" style="--c:'+x.c.c+'"><div class="kick" style="--c:'+x.c.c+'">STATION '+x.c.n+'</div><h3>'+esc(x.c.title)+'</h3><p>'+esc(x.c.tag)+'</p>'+btns(x.c)+'</div>').join("");
+  show("result");
+}
+function restart(){i=0;ans=[];render();show("quiz")}
+$("start").onclick=restart;$("retake").onclick=restart;$("quit").onclick=()=>{i=0;ans=[];show("intro")};
+$("back").onclick=()=>{if(i>0){i--;render()}};
+</script>
+</body></html>
