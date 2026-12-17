@@ -1,0 +1,16 @@
+// ===== ticket_app_config.js (Sidewinders ticket app) =====
+// TRAINING CODE for a cyber range exercise. It is not a real app and cannot run.
+// Line numbers are on the left.
+
+  1 | // Settings for the ticket app
+  2 | const APP_NAME = "Sidewinders Tickets";
+  3 | const STADIUM = "Sidewinder Field";
+  4 | const MAX_TICKETS_PER_ORDER = 8;
+  5 | 
+  6 | // TODO: move this to a secure vault before launch!!
+  7 | const PAYMENT_API_KEY = "SWPAY-KEY-7781-OPENINGDAY";
+  8 | 
+  9 | const SUPPORT_EMAIL = "tickets@sidewinders.example";
+ 10 | const THEME_COLOR = "#1f5c2e";
+ 11 | 
+ 12 | export { APP_NAME, STADIUM, MAX_TICKETS_PER_ORDER, PAYMENT_API_KEY };

@@ -1,0 +1,13 @@
+host,what_it_is,criticality_1_to_5
+hmi-ws-03,substation control workstation,5
+rtu-sub-01,substation controller,5
+gf-vpn-01,VPN gateway,4
+gf-db-01,database server,4
+mail-gw-01,email gateway,3
+gf-web-01,public website,2
+office-pc-03,office computer,2
+office-pc-07,office computer,2
+office-pc-12,office computer,2
+kiosk-lobby,lobby visitor kiosk,1
+printer-02,office printer,1
+test-lab-01,lab test machine (no real data),1

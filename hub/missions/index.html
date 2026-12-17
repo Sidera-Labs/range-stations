@@ -257,6 +257,20 @@ ${w.defenses ? `<p class="progress" style="margin-top:10px">Admin settings:</p>`
   };
   draw();
 };
+/* branch: choose-your-path scenario; reaching a good ending reveals the code */
+W.branch = (c, box) => {
+  const w = c.widget; let cur = w.start, path = [];
+  const draw = () => {
+    const n = w.nodes[cur];
+    box.innerHTML = `<h4>${esc(w.title)}</h4>${path.length ? `<p class="progress">Your choices: ${path.map(esc).join(' &rarr; ')}</p>` : ''}<p style="margin:6px 0 10px">${n.text}</p>` +
+      (n.choices ? `<div class="files">${n.choices.map((ch, i) => `<button class="fbtn" data-i="${i}">${esc(ch.label)}</button>`).join('')}</div>` : '') +
+      (n.end === 'bad' ? `<p class="no">This path went badly.</p><button class="fbtn" data-restart="1">&#8634; try again</button>` : '');
+    box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const ch = n.choices[+b.dataset.i]; path.push(ch.label); cur = ch.to; draw(); });
+    const r = box.querySelector('[data-restart]'); if (r) r.onclick = () => { cur = w.start; path = []; draw(); };
+    if (n.end === 'good') reveal(box, w.code, w.doneText);
+  };
+  draw();
+};
 function route(){ const h = decodeURIComponent(location.hash.slice(1)); if (h) track(h); else home(); }
 window.addEventListener('hashchange', route);
 route();

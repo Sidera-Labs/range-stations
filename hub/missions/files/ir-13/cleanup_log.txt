@@ -1,0 +1,8 @@
+CLEANUP LOG - night shift, Dec 24
+(each line = a machine the team finished cleaning)
+
+01:12  hmi-ws-03      reimaged from clean backup, svc_maint removed
+01:20  office-pc-07   winupdate.exe deleted, full scan clean
+01:31  gf-db-01       svc_maint account disabled and deleted
+01:35  office-pc-11   scanned (precaution), nothing found
+01:40  -- cleanup declared COMPLETE by night shift --

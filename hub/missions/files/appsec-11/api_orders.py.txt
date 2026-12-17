@@ -1,0 +1,14 @@
+// ===== api_orders.py (runs on the ticket server) =====
+// TRAINING CODE for a cyber range exercise. It is not a real app and cannot run.
+// Line numbers are on the left.
+
+  1 | from app import route, current_fan, database
+  2 | 
+  3 | @route("/api/orders/<order_id>")
+  4 | def get_order(order_id):
+  5 |     # the fan must be logged in to use the app
+  6 |     if not current_fan():
+  7 |         return "Please log in", 401
+  8 | 
+  9 |     order = database.find_order(order_id)   # order IDs go 10001, 10002, 10003...
+ 10 |     return order   # seat, name, email, phone, barcode

@@ -1,0 +1,7 @@
+NOVAFORGE PLAYER RECORDS (help desk view)
+
+player          team             birthday month   email on file
+frostbyte_77    Desert Owls      March            frostbyte77@mail.example
+pixelqueen      Neon Vipers      May              pixelqueen@mail.example
+sunburst        Neon Vipers      October          sunburst.gg@mail.example
+n0va_rider      Saguaro Smash    January          n0va.rider@mail.example

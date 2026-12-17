@@ -1,0 +1,5 @@
+DUST DEVIL INDICATORS OF COMPROMISE (from the malware and SOC teams)
+A machine is INFECTED if ANY of these are true:
+  - it contacts the C2 domain cdn-sonoran-sync.example
+  - it has the attacker's account svc_maint
+  - the file winupdate.exe is on it

@@ -1,0 +1,14 @@
+alert_id,time,severity,host,status,description
+ALR-2280,2026-12-23 22:41,Low,office-pc-12,active,User typed wrong password 3 times
+ALR-2281,2026-12-23 22:43,High,gf-vpn-01,blocked,Password spray from 203.0.113.77 (blocked by firewall)
+ALR-2282,2026-12-23 22:47,Critical,test-lab-01,active,Outdated antivirus on lab test machine
+ALR-2283,2026-12-23 22:50,Medium,office-pc-07,active,Visited a careers website flagged as new
+ALR-2284,2026-12-23 22:52,High,printer-02,active,Printer firmware out of date
+ALR-2285,2026-12-23 22:55,Critical,gf-web-01,active,Website scanned by unknown bot
+ALR-2286,2026-12-23 22:58,High,mail-gw-01,blocked,Phishing email blocked: Holiday_Schedule.xlsm
+ALR-2287,2026-12-23 23:00,Low,gf-db-01,active,Backup job took longer than usual
+ALR-2288,2026-12-23 23:01,Medium,office-pc-03,active,USB drive plugged in
+ALR-2289,2026-12-23 23:02,High,kiosk-lobby,active,Lobby kiosk rebooted unexpectedly
+ALR-2290,2026-12-23 23:03,Low,hmi-ws-03,active,Screen saver disabled
+ALR-2291,2026-12-23 23:04,Medium,hmi-ws-03,active,Beacon every 5 min to update-gilaflats-power.example; new admin account svc_maint created
+ALR-2292,2026-12-23 23:06,Medium,office-pc-12,active,Large download from a video site

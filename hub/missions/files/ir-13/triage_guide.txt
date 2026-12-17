@@ -1,0 +1,7 @@
+GILA FLATS TRIAGE GUIDE (how the SOC decides what to fix first)
+
+1. Ignore alerts with status "blocked": the defense already stopped them.
+2. Turn severity into points: Low = 1, Medium = 2, High = 3, Critical = 4.
+3. Look up the host's criticality (1 to 5) in gf_asset_criticality.csv.
+4. Priority = severity points x criticality.
+5. The highest priority is the real emergency. Wake up the incident responder!

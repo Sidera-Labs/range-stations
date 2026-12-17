@@ -1,0 +1,20 @@
+// ===== login.py (runs on the ticket server) =====
+// TRAINING CODE for a cyber range exercise. It is not a real app and cannot run.
+// Line numbers are on the left.
+
+  1 | import database
+  2 | 
+  3 | def login(username, password):
+  4 |     # find the fan in the database
+  5 |     db = database.connect("tickets")
+  6 | 
+  7 |     if len(username) > 40:
+  8 |         return "Username too long"
+  9 | 
+ 10 |     # check username and password
+ 11 |     query = "SELECT * FROM fans WHERE username = '" + username + "' AND password = '" + password + "'"
+ 12 |     fan = db.run(query)
+ 13 | 
+ 14 |     if fan:
+ 15 |         return "Welcome back, " + fan.name
+ 16 |     return "Wrong username or password"

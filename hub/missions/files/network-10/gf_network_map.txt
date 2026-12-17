@@ -1,0 +1,22 @@
+GILA FLATS POWER CO. - NETWORK MAP (from the IT asset inventory)
+
+Networks
+  OFFICE network    10.20.2.0/24   (email, web, laptops)
+  VPN network       10.20.5.0/24   (staff working from home)
+  CONTROL network   10.20.8.0/24   (substation: controls the breakers!)
+  Rule: NOTHING should connect the office network directly to the control network.
+
+Devices and their network connections (some devices have more than one)
+  device            network card 1        network card 2
+  ---------------   -------------------   -------------------
+  mail-01           10.20.2.10            -
+  gf-web-01         10.20.1.5             -
+  gf-vpn-01         10.20.5.14            -
+  office-pc-07      10.20.2.47            -
+  office-pc-12      10.20.2.52            -
+  printer-2f        10.20.2.90            -
+  hmi-ws-03         10.20.8.31            -
+  rtu-sub-01        10.20.8.40            -
+  historian-01      10.20.8.60            -
+  eng-laptop-02     10.20.2.45            10.20.8.77
+  badge-reader-1    10.20.2.95            -

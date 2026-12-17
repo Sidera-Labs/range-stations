@@ -1,0 +1,45 @@
+INBOX: frostbyte_77 (Valley Clash player)   - 6 new emails -
+Real NovaForge email always comes from an address ending in @novaforge.example
+
+==============================================================
+EMAIL 1
+From:    Discord Nitro <gifts@discord-nitro-gifts.example>
+Subject: You WON 1 year of Nitro FREE!!! Claim in 15 minutes
+Body:    Congrats gamer! Log in with your NovaForge account here to claim:
+         http://novaforge-login.example/claim   Hurry, offer expires soon!
+
+==============================================================
+EMAIL 2
+From:    NovaForge Support <support@novaforge-support.example>
+Subject: URGENT: account suspended for cheating
+Body:    Your account will be deleted in 1 hour. Reply with your password
+         and your 2FA code so we can verify you are the real owner.
+
+==============================================================
+EMAIL 3
+From:    Valley Clash Schedule <schedule@novaforge.example>
+Subject: Your quarterfinal is Saturday at 2:00 PM
+Body:    Good luck, frostbyte_77! Check your bracket any time by logging in
+         at novaforge.example. We will never ask for your password.
+
+==============================================================
+EMAIL 4
+From:    Valley Clash Prizes <prizes@vaIleyclash.example>
+Subject: Claim your $500 semifinal bonus
+Body:    You qualified for a bonus! Enter your bank or gift card details at
+         http://vaIleyclash.example/bonus to receive payment today.
+         (Look closely at that address...)
+
+==============================================================
+EMAIL 5
+From:    GameStore Receipts <receipts@gamestore-billing.example>
+Subject: Receipt: you paid $89.99 for "Aimbot Pro"
+Body:    Didn't buy this? Download the attached refund_form.exe and run it
+         to cancel the charge.
+
+==============================================================
+EMAIL 6
+From:    NovaForge Security <security@n0vaforge.example>
+Subject: New login from another country
+Body:    Was this you? If not, click here and type your password to lock
+         your account: http://n0vaforge.example/lock

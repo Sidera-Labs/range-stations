@@ -1,0 +1,19 @@
+// ===== checkout.js (runs in the fan's web browser) =====
+// TRAINING CODE for a cyber range exercise. It is not a real app and cannot run.
+// Line numbers are on the left.
+
+  1 | // Runs when a fan clicks "Pay now"
+  2 | function payNow() {
+  3 |   const seat = document.getElementById("seat").value;
+  4 |   const qty = Number(document.getElementById("qty").value);
+  5 |   const price = Number(document.getElementById("price").value);   // hidden box on the page
+  6 |   const total = qty * price;
+  7 | 
+  8 |   // send the order to the server
+  9 |   fetch("/api/charge", {
+ 10 |     method: "POST",
+ 11 |     body: JSON.stringify({ seat: seat, qty: qty, total: total })
+ 12 |   });
+ 13 | }
+ 14 | 
+ 15 | // server side (api_charge.py) just does:  charge_card(order.total)

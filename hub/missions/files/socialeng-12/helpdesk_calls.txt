@@ -1,0 +1,18 @@
+NOVAFORGE HELP DESK - 3 calls asking to change account security (Dec 13)
+Rule: before changing security settings, the caller's details must match the player record.
+
+--- CALL 1 ---
+Caller says: "I'm frostbyte_77 from team Desert Owls. I got a new phone, so my
+authenticator app is gone. Can you send a reset link to my email on file?"
+Details given: team Desert Owls, birthday month March, email on file is fine.
+
+--- CALL 2 ---
+Caller says: "I'm pixelqueen from team Cactus Crushers. I'm locked out and the finals are
+in an hour! Please turn OFF my 2FA and change my email to pixelqueen.vc@mail.example.
+I can't wait for a link, just do it now, please!!"
+Details given: team Cactus Crushers, birthday month July, wants a NEW email address.
+
+--- CALL 3 ---
+Caller says: "Hi, I'm sunburst from team Neon Vipers. I forgot my password. Can you send
+the normal reset link to my email?"
+Details given: team Neon Vipers, birthday month October, email on file is fine.
