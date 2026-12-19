@@ -13,6 +13,8 @@ jobs:
     env:
       RANGE_URL: ${{ vars.RANGE_URL || 'https://cyberstartline.com' }}
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: deploy/cloudflare-ips-v4.txt, sparse-checkout-cone-mode: false }
       - name: API is healthy and has its missions
         run: |
           for i in 1 2 3; do
@@ -32,3 +34,13 @@ jobs:
           end=$(echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
           echo "certificate ends $end"
           test $(( $(date -d "$end" +%s) - $(date +%s) )) -gt 604800
+      - name: Cloudflare address list still matches the server firewall
+        # deploy/cloudflare-ips-v4.txt is the list the range server's Hostinger firewall (group "srv1638560-web-ssh")
+        # allows on ports 80 and 443. If Cloudflare publishes a change, this fails: update the firewall and the file.
+        run: |
+          for i in 1 2 3; do
+            curl -fsS --max-time 20 https://www.cloudflare.com/ips-v4 -o live.txt && break || sleep 20
+          done
+          sort -u live.txt | grep -E '^[0-9./]+$' > live.sorted
+          sort -u deploy/cloudflare-ips-v4.txt > ours.sorted
+          diff ours.sorted live.sorted && echo "Cloudflare list unchanged ($(wc -l < live.sorted) ranges)"
