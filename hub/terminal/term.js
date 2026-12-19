@@ -40,6 +40,8 @@
       await load('vm/xterm.js'); await load('vm/libv86.js');
     } catch (e) { status('Could not load the emulator files. Check your connection and reload the page.', true); $('start').disabled = false; return; }
     if (typeof WebAssembly !== 'object') { status('This browser can\'t run WebAssembly, so the practice computer can\'t start here.', true); return; }
+    try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); }      // an empty module: fails if the site's security policy blocks WebAssembly
+    catch (e) { status('The practice computer is switched off on this server right now. Try the packet and log tools in the toolbox, and check back soon.', true); $('start').disabled = false; return; }
 
     const { cols, rows } = size();
     makeTerm(cols, rows);
