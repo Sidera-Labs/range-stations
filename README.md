@@ -46,7 +46,14 @@ Answer keys are not in this repo.
   keeps 14 copies. **Uptime:** `.github/workflows/uptime.yml` checks the site every 15 minutes; a failed run
   emails the repository owner.
 
-## Moving to a new domain (e.g. cyberstartline.com)
+## Domain: cyberstartline.com (behind Cloudflare)
+
+Live at https://cyberstartline.com since Dec 2026. Cloudflare proxies every name; the API reads the visitor's address from
+`CF-Connecting-IP` only when the request comes from a Cloudflare edge address. Old `*.2-24-65-48.sslip.io` links forward to
+the same page on the new domain. `deploy/docker-compose.yml` is kept under the 8 KB Docker Manager limit, so its notes live in
+`deploy/docker-compose.annotated.yml` (keep both in step).
+
+## Moving to another domain
 
 1. DNS: `@`, `www`, `station1`, `plant`, `cyberchef`, `sites` → the VPS.
 2. `deploy/docker-compose.yml`: change every Traefik `Host(...)` rule; set the API's `PUBLIC_URL`,

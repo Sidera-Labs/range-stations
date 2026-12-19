@@ -1,0 +1,177 @@
+# Same as docker-compose.yml (the deployed file), with notes. Keep both in step.
+# Cyber Start Line (cyberstartline.com): youth cyber range, behind Cloudflare.
+# "fetch" downloads the range files from GitHub (and CyberChef) into a shared read-only volume on each deploy.
+# Every web container runs as an unprivileged user on a read-only file system with no Linux capabilities.
+# Every page needs a range pass: Traefik asks the API (/api/gate) first and sends visitors without one to
+# the sign-in page (account, new account or "play as guest"). All content is fictional.
+x-web: &web
+  image: nginx:alpine
+  restart: unless-stopped
+  depends_on:
+    fetch:
+      condition: service_completed_successfully
+  user: "101:101"
+  read_only: true
+  tmpfs: ["/tmp:size=16m"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 128m
+  pids_limit: 64
+  volumes:
+    - site:/site:ro
+  entrypoint: ["nginx"]
+
+services:
+  fetch:
+    image: alpine/git:latest
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["rm -rf /tmp/repo /tmp/cc && git clone --depth 1 https://github.com/Sidera-Labs/range-stations.git /tmp/repo && git clone --depth 1 --branch gh-pages https://github.com/gchq/CyberChef.git /tmp/cc && rm -rf /site/* && cp -r /tmp/repo/. /site/ && mkdir -p /site/cyberchef && cp -r /tmp/cc/. /site/cyberchef/ && rm -rf /site/.git /site/cyberchef/.git /site/cyberchef/*.zip /tmp/repo /tmp/cc && chmod -R a+rX,go-w /site && ls /site"]
+    volumes:
+      - site:/site
+  hub:
+    <<: *web
+    command: ["-e", "stderr", "-c", "/site/deploy/nginx/hub.conf", "-g", "daemon off;"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.range-hub.rule=(Host(`cyberstartline.com`) || Host(`www.cyberstartline.com`) || Host(`range.2-24-65-48.sslip.io`))
+      - traefik.http.routers.range-hub.entrypoints=websecure
+      - traefik.http.routers.range-hub.tls.certresolver=letsencrypt
+      - traefik.http.routers.range-hub.service=range-hub
+      - traefik.http.routers.range-hub.middlewares=range-moved@docker,range-gate@docker
+      # the sign-in page and the event join page are the only parts of the range open without a pass
+      - traefik.http.routers.range-login.rule=(Host(`cyberstartline.com`) || Host(`www.cyberstartline.com`) || Host(`range.2-24-65-48.sslip.io`)) && (Path(`/account/`) || Path(`/account/index.html`) || Path(`/account/acct.js`) || PathPrefix(`/event/join/`))
+      - traefik.http.routers.range-login.priority=90
+      - traefik.http.routers.range-login.middlewares=range-moved@docker
+      - traefik.http.routers.range-login.entrypoints=websecure
+      - traefik.http.routers.range-login.tls.certresolver=letsencrypt
+      - traefik.http.routers.range-login.service=range-hub
+      - traefik.http.services.range-hub.loadbalancer.server.port=8080
+      # old sslip addresses and www forward to the same page on cyberstartline.com
+      - traefik.http.middlewares.range-moved.redirectregex.regex=^https?://(?:www\.cyberstartline\.com|(?:range\.)?(station1\.|plant\.|cyberchef\.|sites\.)?2-24-65-48\.sslip\.io)(.*)
+      - traefik.http.middlewares.range-moved.redirectregex.replacement=https://$${1}cyberstartline.com$${2}
+      - traefik.http.middlewares.range-moved.redirectregex.permanent=true
+  station1:
+    <<: *web
+    command: ["-e", "stderr", "-c", "/site/deploy/nginx/station1.conf", "-g", "daemon off;"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.range-station1.rule=(Host(`station1.cyberstartline.com`) || Host(`station1.2-24-65-48.sslip.io`))
+      - traefik.http.routers.range-station1.entrypoints=websecure
+      - traefik.http.routers.range-station1.tls.certresolver=letsencrypt
+      - traefik.http.routers.range-station1.service=range-station1
+      - traefik.http.routers.range-station1.middlewares=range-moved@docker,range-gate@docker
+      - traefik.http.services.range-station1.loadbalancer.server.port=8080
+  plant:
+    <<: *web
+    command: ["-e", "stderr", "-c", "/site/deploy/nginx/plant.conf", "-g", "daemon off;"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.range-plant.rule=(Host(`plant.cyberstartline.com`) || Host(`plant.2-24-65-48.sslip.io`))
+      - traefik.http.routers.range-plant.entrypoints=websecure
+      - traefik.http.routers.range-plant.tls.certresolver=letsencrypt
+      - traefik.http.routers.range-plant.service=range-plant
+      - traefik.http.routers.range-plant.middlewares=range-moved@docker,range-gate@docker
+      - traefik.http.services.range-plant.loadbalancer.server.port=8080
+  cyberchef:
+    <<: *web
+    command: ["-e", "stderr", "-c", "/site/deploy/nginx/cyberchef.conf", "-g", "daemon off;"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.range-cyberchef.rule=(Host(`cyberchef.cyberstartline.com`) || Host(`cyberchef.2-24-65-48.sslip.io`))
+      - traefik.http.routers.range-cyberchef.entrypoints=websecure
+      - traefik.http.routers.range-cyberchef.tls.certresolver=letsencrypt
+      - traefik.http.routers.range-cyberchef.service=range-cyberchef
+      - traefik.http.routers.range-cyberchef.middlewares=range-moved@docker,range-gate@docker
+      - traefik.http.services.range-cyberchef.loadbalancer.server.port=8080
+  sites:
+    <<: *web
+    command: ["-e", "stderr", "-c", "/site/deploy/nginx/sites.conf", "-g", "daemon off;"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.range-sites.rule=(Host(`sites.cyberstartline.com`) || Host(`sites.2-24-65-48.sslip.io`))
+      - traefik.http.routers.range-sites.entrypoints=websecure
+      - traefik.http.routers.range-sites.tls.certresolver=letsencrypt
+      - traefik.http.routers.range-sites.service=range-sites
+      - traefik.http.routers.range-sites.middlewares=range-moved@docker,range-gate@docker
+      - traefik.http.services.range-sites.loadbalancer.server.port=8080
+
+  api-init:
+    image: alpine:latest
+    restart: "no"
+    security_opt: ["no-new-privileges:true"]
+    command: ["sh", "-c", "chown -R 65534:65534 /data /backups && chmod 700 /data /backups"]
+    volumes:
+      - apidata:/data
+      - apibackup:/backups
+
+  api:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+      api-init:
+        condition: service_completed_successfully
+    user: "65534:65534"
+    read_only: true
+    tmpfs: ["/tmp:exec,size=96m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64
+    # loopback only, so Traefik (host network) can reach the sign-in check; not reachable from outside
+    ports:
+      - "127.0.0.1:18700:8000"
+    volumes:
+      - site:/site:ro
+      - apidata:/data
+    environment:
+      - DB_PATH=/data/range.db
+      - PUBLIC_URL=https://cyberstartline.com
+      - COOKIE_DOMAIN=cyberstartline.com
+      - SIGNUPS_PER_HOUR=30
+      - HOME=/tmp
+      - PYTHONPATH=/tmp/deps
+      - PYTHONDONTWRITEBYTECODE=1
+      - PIP_NO_CACHE_DIR=1
+      - PIP_DISABLE_PIP_VERSION_CHECK=1
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["until [ -f /site/server/app.py ]; do sleep 2; done; pip install -q --require-hashes --no-deps --only-binary=:all: --target /tmp/deps -r /site/server/requirements.txt && cd /site/server && exec python -m gunicorn -w 1 --threads 8 --worker-tmp-dir /tmp -b 0.0.0.0:8000 app:app"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.range-api.rule=(Host(`cyberstartline.com`) || Host(`range.2-24-65-48.sslip.io`)) && PathPrefix(`/api`)
+      - traefik.http.routers.range-api.priority=100
+      - traefik.http.routers.range-api.middlewares=range-moved@docker
+      - traefik.http.routers.range-api.entrypoints=websecure
+      - traefik.http.routers.range-api.tls.certresolver=letsencrypt
+      - traefik.http.services.range-api.loadbalancer.server.port=8000
+      - traefik.http.middlewares.range-gate.forwardauth.address=http://127.0.0.1:18700/api/gate
+
+  # nightly copy of the accounts database (keeps 14); Hostinger's weekly VPS backup also copies these volumes
+  backup:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+      api-init:
+        condition: service_completed_successfully
+    user: "65534:65534"
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    pids_limit: 16
+    volumes:
+      - site:/site:ro
+      - apidata:/data
+      - apibackup:/backups
+    command: ["python", "-u", "/site/server/backup.py"]
+
+volumes:
+  site:
+  apidata:
+  apibackup:

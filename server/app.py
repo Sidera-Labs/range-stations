@@ -10,22 +10,28 @@ one-time recovery codes instead of email, the weekly challenge, and event mode: 
 event with a join code, optional teams and a timer; players join with their account or a quick-play
 nickname (a temporary account deleted a day after the event); every event has its own scoreboard.
 """
-import hashlib, hmac, html, json, os, re, secrets, sqlite3, threading, time
+import hashlib, hmac, html, ipaddress, json, os, re, secrets, sqlite3, threading, time
 from flask import Flask, request, jsonify, make_response, redirect, g
 
 DB_PATH = os.environ.get('DB_PATH', '/data/range.db')
 TRACKS_JS = os.environ.get('TRACKS_JS', '/site/hub/missions/data/tracks.js')
 FLAGS_JSON = os.environ.get('FLAGS_JSON', '/site/hub/check/flags.json')
 WEEKLY_JS = os.environ.get('WEEKLY_JS', '/site/hub/weekly/weekly.js')
-PUBLIC_URL = os.environ.get('PUBLIC_URL', 'https://range.2-24-65-48.sslip.io').rstrip('/')
+PUBLIC_URL = os.environ.get('PUBLIC_URL', 'https://cyberstartline.com').rstrip('/')
 POW_BITS = int(os.environ.get('POW_BITS', '16'))
 SIGNUPS_PER_HOUR = int(os.environ.get('SIGNUPS_PER_HOUR', '5'))   # per IP; raise for event days (a classroom shares one IP)          # ~65k hashes on average: 1-3 s in a browser
 COOKIE_SECURE = os.environ.get('COOKIE_SECURE', '1') == '1'
 TOKEN_DAYS = 30
 GUEST_DAYS = 7
 PASS_COOKIE = 'range_pass'                       # the "you may enter the range" pass: an account session or a guest pass
-COOKIE_DOMAIN = os.environ.get('COOKIE_DOMAIN') or None   # e.g. 2-24-65-48.sslip.io, so the station sites see the pass too
-GATE_HOSTS = re.compile(os.environ.get('GATE_HOSTS', r'(range|station1|plant|cyberchef|sites)\.2-24-65-48\.sslip\.io'))
+COOKIE_DOMAIN = os.environ.get('COOKIE_DOMAIN') or None   # e.g. cyberstartline.com, so the station sites see the pass too
+GATE_HOSTS = re.compile(os.environ.get('GATE_HOSTS', r'((www|station1|plant|cyberchef|sites)\.)?cyberstartline\.com'))
+# Cloudflare's edge addresses (GET https://api.cloudflare.com/client/v4/ips). A request that reaches us from one of these
+# carries the visitor's real address in CF-Connecting-IP; from anywhere else that header is ignored (it could be forged).
+CF_NETS = [ipaddress.ip_network(n) for n in os.environ.get('CF_IPS', '173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 '
+    '141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 '
+    '104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 '
+    '2a06:98c0::/29 2c0f:f248::/32').split()]
 POINTS = {'beginner': 100, 'advanced': 200, 'weekly': 150}
 HINT_MULT = {0: 1.0, 1: 0.9, 2: 0.75, 3: 0.5}     # 1 = hint, 2 = stronger hint, 3 = walkthrough
 TEAM_NAMES = ['Falcons', 'Wolves', 'Sharks', 'Foxes', 'Owls', 'Tigers', 'Ravens', 'Dragons']
@@ -159,10 +165,20 @@ def flags():
     return _data['flags']
 
 # ---------------------------------------------------------------- helpers
+def from_cloudflare(addr):
+    try: a = ipaddress.ip_address(addr)
+    except ValueError: return False
+    return any(a in n for n in CF_NETS)
+
 def client_ip():
     xff = request.headers.get('X-Forwarded-For', '')
     parts = [p.strip() for p in xff.split(',') if p.strip()]
-    return parts[-1] if parts else (request.remote_addr or '?')   # last hop = the address Traefik saw
+    peer = parts[-1] if parts else (request.remote_addr or '?')   # last hop = the address Traefik saw
+    if from_cloudflare(peer):                                      # behind Cloudflare: use the visitor's address it passes on
+        cf = request.headers.get('CF-Connecting-IP', '').strip()
+        try: return str(ipaddress.ip_address(cf))
+        except ValueError: pass
+    return peer
 
 def limited(key, limit, window):
     """True if `key` already has `limit` hits within `window` seconds."""
