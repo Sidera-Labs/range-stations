@@ -687,7 +687,7 @@ def event_board_api():
 def health(): return jsonify(ok=True, challenges=len(challenges()), stations=len(flags()))
 
 # ---------------------------------------------------------------- admin
-PAGE = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
+PAGE = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
 <style>body{{margin:0;background:#04070d;color:#e6f6ff;font:15px/1.5 Inter,system-ui,sans-serif}}main{{max-width:1000px;margin:0 auto;padding:20px 16px}}
 h1{{font:700 30px "Chakra Petch",sans-serif;text-transform:uppercase;color:#2ef2ff;margin:6px 0 14px}}.top{{font:13px ui-monospace,Consolas,monospace;color:#2ef2ff;border-bottom:1px solid #12334a;padding-bottom:8px;display:flex;justify-content:space-between}}
 .panel{{background:rgba(8,16,28,.92);border:1px solid #12334a;border-radius:12px;padding:16px;margin:14px 0}}input{{font:15px ui-monospace,monospace;color:#e6f6ff;background:#020409;border:1px solid #12334a;border-radius:8px;padding:8px}}

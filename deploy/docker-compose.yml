@@ -21,7 +21,7 @@ services:
     restart: "no"
     security_opt: ["no-new-privileges:true"]
     entrypoint: ["/bin/sh", "-c"]
-    command: ["rm -rf /tmp/repo /tmp/cc && git clone --depth 1 https://github.com/Sidera-Labs/range-stations.git /tmp/repo && git clone --depth 1 --branch gh-pages https://github.com/gchq/CyberChef.git /tmp/cc && rm -rf /site/* && cp -r /tmp/repo/. /site/ && mkdir -p /site/cyberchef && cp -r /tmp/cc/. /site/cyberchef/ && rm -rf /site/.git /site/cyberchef/.git /site/cyberchef/*.zip /tmp/repo /tmp/cc && chmod -R a+rX,go-w /site && ls /site"]
+    command: ["rm -rf /tmp/repo /tmp/cc && git clone --depth 1 https://github.com/Sidera-Labs/range-stations.git /tmp/repo && git clone --depth 1 --branch gh-pages https://github.com/gchq/CyberChef.git /tmp/cc && rm -rf /site/* && cp -r /tmp/repo/. /site/ && mkdir -p /site/cyberchef && cp -r /tmp/cc/. /site/cyberchef/ && rm -rf /site/.git /site/cyberchef/.git /site/cyberchef/*.zip /site/cyberchef/BundleAnalyzerReport.html /tmp/repo /tmp/cc && sed -i '/Begin Google Analytics/,/End Google Analytics/d' /site/cyberchef/index.html && chmod -R a+rX,go-w /site && ls /site"]
     volumes:
       - site:/site
   hub:
