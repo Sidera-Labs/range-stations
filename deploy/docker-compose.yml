@@ -35,7 +35,7 @@ services:
       - traefik.http.routers.range-hub.service=range-hub
       - traefik.http.routers.range-hub.middlewares=range-moved@docker,range-gate@docker
       - traefik.http.routers.range-login.rule=(Host(`cyberstartline.com`) || Host(`www.cyberstartline.com`) || Host(`range.2-24-65-48.sslip.io`)) && (Path(`/account/`) || Path(`/account/index.html`) || Path(`/account/acct.js`) || PathPrefix(`/event/join/`))
-      - traefik.http.routers.range-login.priority=90
+      - traefik.http.routers.range-login.priority=1000
       - traefik.http.routers.range-login.middlewares=range-moved@docker
       - traefik.http.routers.range-login.entrypoints=websecure
       - traefik.http.routers.range-login.tls.certresolver=letsencrypt
@@ -133,7 +133,7 @@ services:
     labels:
       - traefik.enable=true
       - traefik.http.routers.range-api.rule=(Host(`cyberstartline.com`) || Host(`range.2-24-65-48.sslip.io`)) && PathPrefix(`/api`)
-      - traefik.http.routers.range-api.priority=100
+      - traefik.http.routers.range-api.priority=1100
       - traefik.http.routers.range-api.middlewares=range-moved@docker
       - traefik.http.routers.range-api.entrypoints=websecure
       - traefik.http.routers.range-api.tls.certresolver=letsencrypt
