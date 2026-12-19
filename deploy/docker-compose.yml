@@ -39,8 +39,8 @@ services:
       - traefik.http.routers.range-hub.tls.certresolver=letsencrypt
       - traefik.http.routers.range-hub.service=range-hub
       - traefik.http.routers.range-hub.middlewares=range-gate@docker
-      # the sign-in page itself (and its script) is the only part of the range open without a pass
-      - traefik.http.routers.range-login.rule=Host(`range.2-24-65-48.sslip.io`) && (Path(`/account/`) || Path(`/account/index.html`) || Path(`/account/acct.js`))
+      # the sign-in page and the event join page are the only parts of the range open without a pass
+      - traefik.http.routers.range-login.rule=Host(`range.2-24-65-48.sslip.io`) && (Path(`/account/`) || Path(`/account/index.html`) || Path(`/account/acct.js`) || PathPrefix(`/event/join/`))
       - traefik.http.routers.range-login.priority=90
       - traefik.http.routers.range-login.entrypoints=websecure
       - traefik.http.routers.range-login.tls.certresolver=letsencrypt
@@ -95,9 +95,10 @@ services:
     image: alpine:latest
     restart: "no"
     security_opt: ["no-new-privileges:true"]
-    command: ["sh", "-c", "chown -R 65534:65534 /data && chmod 700 /data"]
+    command: ["sh", "-c", "chown -R 65534:65534 /data /backups && chmod 700 /data /backups"]
     volumes:
       - apidata:/data
+      - apibackup:/backups
 
   api:
     image: python:3.12-alpine
@@ -141,6 +142,29 @@ services:
       - traefik.http.services.range-api.loadbalancer.server.port=8000
       - traefik.http.middlewares.range-gate.forwardauth.address=http://127.0.0.1:18700/api/gate
 
+  # nightly copy of the accounts database (keeps 14); Hostinger's weekly VPS backup also copies these volumes
+  backup:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    depends_on:
+      fetch:
+        condition: service_completed_successfully
+      api-init:
+        condition: service_completed_successfully
+    user: "65534:65534"
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    pids_limit: 16
+    volumes:
+      - site:/site:ro
+      - apidata:/data
+      - apibackup:/backups
+    command: ["python", "-u", "/site/server/backup.py"]
+
 volumes:
   site:
   apidata:
+  apibackup:

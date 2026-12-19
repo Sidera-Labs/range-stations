@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log viewer - Cyber Range</title>
+<link rel="stylesheet" href="../practice.css">
+<style>
+main{max-width:1240px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 10px}
+.filters #q{width:240px}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:4px 10px 6px;margin:0}
+legend{font:13px var(--mono);color:var(--soft);padding:0 4px}
+fieldset label{margin-right:10px;cursor:pointer;white-space:nowrap}
+.lv-INFO{color:var(--soft)}.lv-WARN{color:var(--am)}.lv-ERROR{color:#ff8f6b}.lv-CRITICAL{color:#ff5c6c;font-weight:700}
+#count{font:14px var(--mono);color:var(--gr);margin:4px 0 8px}
+.timeline{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 12px 6px;margin:0 0 12px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px}
+.bars button{flex:1 1 0;min-width:0;padding:0;border:0;border-radius:3px 3px 0 0;background:#1e5f86;color:transparent;align-self:flex-end;position:relative}
+.bars button.hot{background:#c94457}
+.bars button.on{outline:2px solid var(--am);outline-offset:1px}
+.bars button:hover,.bars button:focus-visible{filter:brightness(1.4);background:#2a7fb0}
+.bars button.hot:hover,.bars button.hot:focus-visible{background:#e0566a}
+.axis{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--soft);margin-top:4px}
+.tablewrap{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font:13.5px/1.4 var(--mono)}
+th,td{padding:5px 8px;text-align:left;border-bottom:1px solid rgba(29,74,102,.55);vertical-align:top}
+th{position:sticky;top:0;background:#071322;color:var(--cy);font-weight:400;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+td.t,td.s,td.l,td.h{white-space:nowrap}
+td.m{overflow-wrap:anywhere;min-width:280px}
+mark{background:#ffb020;color:#04070d;border-radius:2px}
+</style></head><body>
+<a class="skip" href="#logtable">Skip to the log table</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; range home</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">home</a> / <a href="../">toolbox</a> / log viewer</div>
+<h1>Log viewer</h1>
+<p class="lead">Computers keep diaries called <b>logs</b>. These are Gila Flats Power Co.'s logs from the night of December 7 (times in UTC): the web portal, sign-ins, the firewall, the HMI control panel and the badge doors. Search and filter them to work out what happened, and when.</p>
+<p class="note">Made-up practice data: the computers, names and addresses are not real.</p>
+
+<form class="filters" id="filters" role="search" aria-label="Filter log events">
+  <div class="field"><label for="q">Search</label><input id="q" placeholder="203.0.113.77" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="src">Source</label><select id="src"><option value="">all sources</option></select></div>
+  <fieldset><legend>Level</legend>
+    <label class="lv-INFO"><input type="checkbox" name="lv" value="INFO" checked> INFO</label>
+    <label class="lv-WARN"><input type="checkbox" name="lv" value="WARN" checked> WARN</label>
+    <label class="lv-ERROR"><input type="checkbox" name="lv" value="ERROR" checked> ERROR</label>
+    <label class="lv-CRITICAL"><input type="checkbox" name="lv" value="CRITICAL" checked> CRITICAL</label>
+  </fieldset>
+  <div class="field"><label for="from">From (UTC)</label><input id="from" type="time" step="60"></div>
+  <div class="field"><label for="to">To (UTC)</label><input id="to" type="time" step="60"></div>
+  <button type="button" id="clear">clear filters</button>
+</form>
+
+<section class="timeline" aria-labelledby="tlh">
+  <h2 id="tlh" class="sr">Timeline</h2>
+  <p class="small" style="margin:0 0 6px">Timeline: matching events per 10 minutes. <span style="color:#ff8f9b">Red</span> bars contain ERROR or CRITICAL events. Pick a bar to zoom into those 10 minutes.</p>
+  <div class="bars" id="bars"></div>
+  <div class="axis" aria-hidden="true"><span>00:00</span><span>00:30</span><span>01:00</span><span>01:30</span><span>02:00</span><span>02:30</span><span>03:00</span></div>
+</section>
+
+<p id="count" role="status" aria-live="polite"></p>
+<div class="tablewrap" id="logtable" tabindex="0">
+<table aria-describedby="count"><caption class="sr">Log events, oldest first</caption>
+<thead><tr><th scope="col">Time (UTC)</th><th scope="col">Source</th><th scope="col">Level</th><th scope="col">Host</th><th scope="col">Message</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+
+<h2 id="ex">Exercises</h2>
+<p>Practice only: these don't add points to your score.</p>
+<div id="practice"></div>
+</main>
+<script src="../../account/acct.js"></script>
+<script src="../practice.js"></script>
+<script src="exercises.js"></script>
+<script src="logs.js"></script>
+<script src="viewer.js"></script>
+</body></html>

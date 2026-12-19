@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event scoreboard - Cyber Start Line</title>
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.94);--line:#1d4a66;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#a9cbdc;--bad:#ff6b78;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Inter,system-ui,sans-serif}
+main{max-width:1500px;margin:0 auto;padding:14px 22px 30px;min-height:100%;display:flex;flex-direction:column;gap:14px}
+a{color:var(--gr)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:15px var(--mono);color:var(--cy);letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:8px;flex-wrap:wrap}
+.top a,.top button{color:var(--cy);font:15px var(--mono);background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.head{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+h1{font:700 clamp(30px,4.4vw,62px)/1.05 "Chakra Petch",system-ui,sans-serif;text-transform:uppercase;margin:0}
+.join{font:clamp(16px,1.6vw,24px) var(--mono);color:var(--soft)}
+.join b{color:var(--gr);font-size:1.6em;letter-spacing:.18em}
+.timer{font:700 clamp(46px,8vw,120px)/1 var(--mono);color:var(--gr);text-align:right;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--warn)}.timer.over{color:var(--bad)}
+.state{font:clamp(14px,1.4vw,20px) var(--mono);color:var(--soft);text-align:right}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;flex:1}
+.cols.solo{grid-template-columns:1fr}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+h2{font:700 clamp(20px,2vw,28px) "Chakra Petch",system-ui,sans-serif;margin:0 0 8px;color:var(--cy);text-transform:uppercase}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:clamp(17px,1.7vw,26px)}
+th{font:clamp(12px,1vw,15px) var(--mono);color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+td.r{font:700 1.1em var(--mono);color:var(--cy);width:3ch}
+td.p{font:700 1em var(--mono);color:var(--gr);text-align:right}
+tr.top1 td{color:#fff}tr.top1 td.r{color:var(--warn)}
+.team{margin:0 0 12px}
+.team .nm{display:flex;justify-content:space-between;font-size:clamp(17px,1.7vw,26px)}
+.team .nm b{color:var(--gr);font-family:var(--mono)}
+.bar{height:16px;border-radius:8px;background:#0b2233;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr));border-radius:8px;transition:width .6s}
+.note{color:var(--soft);font-size:16px}
+.msg{font:20px var(--mono);color:var(--warn)}
+@media (max-width:800px){.cols{grid-template-columns:1fr}.head{grid-template-columns:1fr}.timer,.state{text-align:left}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+<div class="top"><span>CYBER START LINE // EVENT SCOREBOARD</span><span><button id="fs" type="button">full screen</button> <a href="/">&lt; range home</a></span></div>
+<form id="pick" class="panel" hidden><label for="code" class="note">event code</label> <input id="code" maxlength="8" style="font:24px var(--mono);text-transform:uppercase;letter-spacing:.2em;background:#020409;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px"> <button class="go" style="font:18px var(--mono);padding:8px 14px;border-radius:8px;border:0;background:var(--cy);color:#04070d;cursor:pointer">show</button></form>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<section id="board" hidden>
+  <div class="head">
+    <div><h1 id="name"></h1><p class="join">join at <span id="url"></span> &nbsp;·&nbsp; code <b id="evcode"></b></p></div>
+    <div><div class="timer" id="timer" aria-live="off">--:--</div><div class="state" id="state"></div></div>
+  </div>
+  <div class="cols" id="cols">
+    <div class="panel"><h2>Top players</h2><table><thead><tr><th>#</th><th>player</th><th>team</th><th style="text-align:right">points</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="note" id="count"></p></div>
+    <div class="panel" id="teams"><h2>Teams</h2><div id="teamrows"></div></div>
+  </div>
+</section>
+</main>
+<script src="board.js"></script>
+</body></html>

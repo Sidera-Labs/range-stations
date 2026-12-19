@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-uYgYWpsa6XCvi+GHasIz+lBb8+H1cdXpbkgp3zhB2Q4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu kit para una carrera en ciberseguridad</title>
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:9}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.18}
+main{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:22px;white-space:nowrap;overflow:hidden}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(34px,8.5vw,62px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+.lead{font-size:18px;color:var(--soft);max-width:36em;margin:0 0 20px}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.jump{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin:0 0 18px;background:linear-gradient(var(--bg) 80%,transparent)}@media(max-width:700px){.jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.jump::-webkit-scrollbar{display:none}}
+.jump a{flex:none;font:13px var(--mono);color:var(--c,var(--cy));border:1px solid var(--c,var(--cy));border-radius:999px;padding:7px 12px;text-decoration:none;background:rgba(4,7,13,.9)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+h2{font:700 26px/1.15 "Chakra Petch",sans-serif;margin:0 0 4px}
+h3{font:14px var(--mono);color:var(--c,var(--cy));letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.step{border-top:3px solid var(--cy);padding-top:10px}
+.step b{display:block;font:700 18px "Chakra Petch",sans-serif;color:#fff}
+.step small{display:block;font:12px var(--mono);color:var(--gr);letter-spacing:.08em;margin-bottom:2px}
+.step ul,.career ul{margin:6px 0 0;padding-left:18px;color:#cfe1ea}
+.step li,.career li{margin:3px 0}
+@media(max-width:760px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.path{grid-template-columns:1fr}}
+.career{--c:var(--cy);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:20px;margin:0 0 18px;box-shadow:0 0 28px -12px var(--c)}
+.ch{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.num{font:700 60px/1 "Chakra Petch",sans-serif;color:var(--c);text-shadow:0 0 16px var(--c);text-align:center}
+.num small{display:block;font:10px var(--mono);letter-spacing:.15em;color:var(--soft);text-shadow:none;margin-bottom:4px}
+.k{font:12px var(--mono);color:var(--c);letter-spacing:.12em;text-transform:uppercase}
+.tag{margin:0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.certs{display:grid;gap:6px}
+.cert{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.25)}
+.cert span{flex:none;width:76px;font:12px var(--mono);color:var(--c);letter-spacing:.08em;text-transform:uppercase}
+.now{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a,.res a{font:14px var(--mono);color:var(--c,var(--gr));border:1px solid var(--c,var(--gr));border-radius:8px;padding:8px 12px;text-decoration:none;background:rgba(0,0,0,.3)}
+.links a:hover,.res a:hover{background:var(--c,var(--gr));color:#04070d}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.res{grid-template-columns:1fr}}
+.r{border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(0,0,0,.25)}
+.r b{display:block;font:700 18px "Chakra Petch",sans-serif}
+.r p{margin:4px 0 10px;color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft)}
+.rule{font:17px var(--mono);color:var(--gr);margin:24px 0 6px}
+.foot{font:12px var(--mono);color:var(--soft)}
+.pay{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.pay p{margin:0 0 6px;color:#cfe1ea}.pay .src{font:12px var(--mono);color:var(--soft);margin:0}
+.lang{color:var(--cy);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px}.lang:hover,.lang:focus{border-color:var(--cy)}
+@media(max-width:420px){.top>span:first-child{overflow:hidden;text-overflow:ellipsis}}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // KIT DE INICIO</span><span><a class="lang" href="../../es/">&lt; inicio</a> <a class="lang" href="../" lang="en" hreflang="en">English</a></span></div>
+<div class="boot">&gt; misión cumplida. buen trabajo, defensor.<br>&gt; cargando tu próxima misión ...</div>
+<h1>Tu kit para una <span>carrera en ciber</span></h1>
+<p class="lead">Todo en un solo lugar: cómo es de verdad cada trabajo de ciberseguridad, dónde trabaja la gente, las habilidades y certificaciones que conviene buscar, y formas gratis de empezar a practicar esta misma semana.</p>
+<p style="margin:-8px 0 20px"><a href="../../careers/es/" style="display:inline-block;font:700 15px 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#001318;background:var(--gr);border-radius:6px;padding:10px 16px;box-shadow:0 0 16px rgba(57,255,136,.4)">&gt; ¿No sabes cuál va contigo? Haz el test de 20 carreras</a></p>
+<nav class="jump" aria-label="Ir a una carrera"><a href="#path">Ruta de aprendizaje</a><a href="#red" style="--c:#ff4d5e">1 · Pentester (probador de penetración)</a><a href="#blue" style="--c:#3d8bff">2 · Analista de SOC</a><a href="#forensics" style="--c:#ffb020">3 · Investigador forense digital</a><a href="#intel" style="--c:#b07cff">4 · Analista de inteligencia de amenazas</a><a href="#ot" style="--c:#19d3b5">5 · Ingeniero de seguridad ICS / OT</a><a href="#crypto" style="--c:#f5d90a">6 · Criptógrafo</a><a href="#malware" style="--c:#ff7ad9">7 · Analista de malware</a><a href="#cloud" style="--c:#5ad1ff">8 · Ingeniero de seguridad en la nube</a><a href="#ai" style="--c:#9dff5a">9 · Especialista en seguridad de IA</a><a href="#network" style="--c:#6c8cff">10 · Ingeniero de seguridad de redes</a><a href="#appsec" style="--c:#ff8a3d">11 · Ingeniero de seguridad de aplicaciones</a><a href="#socialeng" style="--c:#e05cff">12 · Especialista en concientización de seguridad</a><a href="#ir" style="--c:#ff6b6b">13 · Especialista en respuesta a incidentes</a><a href="#grc" style="--c:#c9b28a">14 · Analista de gobernanza, riesgo y cumplimiento (GRC)</a><a href="#iam" style="--c:#42f5e0">15 · Ingeniero de gestión de identidades y accesos (IAM)</a><a href="#osint" style="--c:#8fd3a8">16 · Investigador OSINT</a><a href="#iot" style="--c:#f2a7ff">17 · Ingeniero de seguridad IoT y sistemas embebidos</a><a href="#wireless" style="--c:#ffe08a">18 · Especialista en seguridad inalámbrica y de radio (RF)</a><a href="#gamesec" style="--c:#7dffb0">19 · Ingeniero de seguridad de videojuegos y anti-trampas</a><a href="#law" style="--c:#b0b8c8">20 · Investigador de delitos cibernéticos y abogado cibernético</a><a href="#free">Recursos gratis</a><a href="#paid">Becas y aprendizajes pagados</a></nav>
+<section class="panel" id="path">
+<h2>Tu ruta de aprendizaje</h2>
+<p class="tag" style="color:var(--soft)">No necesitas ser un genio de la programación. Necesitas curiosidad y práctica. Esta ruta sirve para todos los trabajos de abajo.</p>
+<div class="path">
+<div class="step"><small>PASO 1 · AHORA</small><b>Despierta la curiosidad</b><ul><li>Resuelve los retos de picoCTF</li><li>Aprende lo básico de Python</li><li>Prueba la línea de comandos de Linux</li></ul></div>
+<div class="step"><small>PASO 2 · PREPARATORIA</small><b>Compite y construye</b><ul><li>Únete a CyberPatriot o a la National Cyber League</li><li>Toma clases de computación o de ciberseguridad</li><li>Arma un laboratorio en casa con una laptop vieja</li></ul></div>
+<div class="step"><small>PASO 3 · DESPUÉS DE LA PREPA</small><b>Entrena y certifícate</b><ul><li>Colegio comunitario, universidad o el ejército</li><li>Saca la certificación CompTIA Security+</li><li>Busca <a href="#paid" style="color:var(--gr)">becas y aprendizajes pagados</a></li></ul></div>
+<div class="step"><small>PASO 4 · PRIMER TRABAJO</small><b>Mete el pie en la puerta</b><ul><li>Soporte técnico (help desk) es un comienzo común</li><li>Pasa a un SOC o a tu especialidad</li><li>Sigue aprendiendo: la ciberseguridad cambia cada año</li></ul></div>
+</div>
+</section>
+<section class="career" id="red" style="--c:#ff4d5e">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>1</div><div><div class="k">Hacker del Red Team</div><h2>Pentester (probador de penetración)</h2><p class="tag">Entra a la fuerza, con permiso, para que los criminales de verdad no puedan.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Planear una prueba con una empresa: qué puedes hackear y cuándo</li><li>Buscar puntos débiles en sitios web, redes y apps</li><li>Intentar entrar, con cuidado y con permiso por escrito</li><li>Escribir un reporte que explique cada problema y cómo arreglarlo</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas de consultoría en ciberseguridad</li><li>Bancos, empresas de tecnología y contratistas de defensa</li><li>Red teams del gobierno y del ejército</li><li>Programas de bug bounty, donde las empresas te pagan por cada fallo que encuentras</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>La línea de comandos de Linux</li><li>Cómo funcionan las redes y los sitios web</li><li>Programar en Python</li><li>Escribir con claridad (el reporte es el producto)</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA PenTest+, INE eJPT o TCM Security PJPT</div><div class="cert"><span>Avanzado</span>TCM Security PNPT u OffSec OSCP+</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF</a><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">&gt; OverTheWire Bandit</a><a href="https://tcm-sec.com/academy/" target="_blank" rel="noopener">&gt; Cursos gratis de TCM Security</a></div></div>
+</section>
+<section class="career" id="blue" style="--c:#3d8bff">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>2</div><div><div class="k">Defensor cibernético</div><h2>Analista de SOC</h2><p class="tag">Encuentra la única cosa mala escondida entre un millón de cosas normales.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Vigilar las alertas de seguridad de miles de computadoras</li><li>Investigar inicios de sesión, correos y descargas raros</li><li>Decidir qué es una falsa alarma y qué es un ataque real</li><li>Actuar para contener ataques y pasar los incidentes grandes al equipo indicado</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Centros de Operaciones de Seguridad (SOC) en empresas grandes</li><li>Empresas de seguridad que protegen a muchos clientes</li><li>Hospitales, bancos, escuelas y gobiernos de ciudades</li><li>Unidades cibernéticas del ejército y del gobierno</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Lo básico de redes (direcciones IP, puertos)</li><li>Leer los registros (logs) de Windows y Linux</li><li>Hojas de cálculo y búsquedas en muchos datos</li><li>Mantener la calma y comunicarte con claridad</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA CySA+ o TCM Security PSAA</div><div class="cert"><span>Avanzado</span>GIAC GCIH o GCIA</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.uscyberpatriot.org" target="_blank" rel="noopener">&gt; CyberPatriot</a><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; National Cyber League</a><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; TryHackMe</a></div></div>
+</section>
+<section class="career" id="forensics" style="--c:#ffb020">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>3</div><div><div class="k">Detective digital</div><h2>Investigador forense digital</h2><p class="tag">Descubre exactamente qué pasó, y demuéstralo.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Copiar la evidencia de computadoras y teléfonos sin cambiarla</li><li>Recuperar archivos, fotos y mensajes borrados</li><li>Armar una línea de tiempo de todo lo que hizo un atacante</li><li>Escribir reportes y, a veces, explicarlos en un juicio</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Departamentos de policía y laboratorios criminales estatales</li><li>Agencias federales como el FBI y el Servicio Secreto</li><li>Empresas de respuesta a incidentes</li><li>Despachos de abogados y equipos de seguridad de empresas grandes</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Cómo funcionan los archivos, los sistemas de archivos y los metadatos</li><li>Lo básico de Windows y de los teléfonos</li><li>Tomar notas con cuidado y fijarte en los detalles</li><li>Paciencia: un caso puede tardar semanas</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>GIAC GCFE</div><div class="cert"><span>Avanzado</span>GIAC GCFA</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. Los laboratorios de la policía suelen pagar menos que las empresas privadas.</p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF (retos de forense)</a><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">&gt; CyberChef</a><a href="https://www.autopsy.com" target="_blank" rel="noopener">&gt; Autopsy (herramienta forense gratis)</a></div></div>
+</section>
+<section class="career" id="intel" style="--c:#b07cff">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>4</div><div><div class="k">Rastreador de hackers</div><h2>Analista de inteligencia de amenazas</h2><p class="tag">Sabe quiénes son los atacantes y qué van a hacer después.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Leer reportes de amenazas, noticias y foros de hackers</li><li>Seguir a grupos de hackers y aprender sus costumbres</li><li>Conectar pistas de ataques en todo el mundo</li><li>Escribir alertas que ayudan a los líderes a decidir qué proteger</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas de seguridad que rastrean hackers en todo el mundo</li><li>Empresas grandes y bancos</li><li>FBI, NSA, CISA y el ejército, incluidas las unidades cibernéticas de la Guardia Nacional</li><li>Centros que comparten información entre industrias como el agua y la energía</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Investigar y leer mucho</li><li>Escribir resúmenes cortos y claros</li><li>Pensamiento crítico: ¿qué es un hecho y qué es una suposición?</li><li>Ayudan la historia, las noticias del mundo y otros idiomas (¡el español cuenta!)</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA CySA+ o TCM Security PORP (OSINT)</div><div class="cert"><span>Avanzado</span>GIAC GCTI</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://attack.mitre.org" target="_blank" rel="noopener">&gt; MITRE ATT&amp;CK</a><a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">&gt; Noticias y alertas de CISA</a><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; National Cyber League</a></div></div>
+</section>
+<section class="career" id="ot" style="--c:#19d3b5">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>5</div><div><div class="k">Guardián de la infraestructura</div><h2>Ingeniero de seguridad ICS / OT</h2><p class="tag">Protege las máquinas que mantienen la luz encendida y el agua limpia.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Visitar plantas de energía, plantas de agua y fábricas</li><li>Hacer un mapa de cada máquina y cada controlador</li><li>Mantener las redes de la planta separadas de internet</li><li>Trabajar con ingenieros para arreglar cosas con seguridad, sin detener la planta</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Compañías de electricidad, agua y gas</li><li>Fábricas, petróleo y gas, y transporte</li><li>Empresas que crean herramientas de seguridad industrial</li><li>Laboratorios nacionales, CISA y el Departamento de Energía</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Lo básico de redes</li><li>Cómo se controlan las máquinas (PLC, SCADA)</li><li>Lo básico de electricidad e ingeniería</li><li>Pensar primero en la seguridad de las personas</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>GIAC GICSP</div><div class="cert"><span>Avanzado</span>GIAC GRID o los certificados ISA/IEC 62443</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.arduino.cc" target="_blank" rel="noopener">&gt; Proyectos con Arduino</a><a href="https://projects.raspberrypi.org" target="_blank" rel="noopener">&gt; Proyectos con Raspberry Pi</a><a href="https://attack.mitre.org/matrices/ics/" target="_blank" rel="noopener">&gt; MITRE ATT&amp;CK para ICS</a></div></div>
+</section>
+<section class="career" id="crypto" style="--c:#f5d90a">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>6</div><div><div class="k">Descifrador de códigos</div><h2>Criptógrafo</h2><p class="tag">Crea códigos que nadie pueda romper, y rompe los que son débiles.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Diseñar y probar el cifrado que protege mensajes y pagos</li><li>Revisar apps para encontrar cifrado débil o mal usado</li><li>Resolver acertijos de matemáticas y lógica, muchas veces con código</li><li>Estar al día con la investigación nueva, como el cifrado resistente a computadoras cuánticas</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>La NSA y otras agencias del gobierno</li><li>Bancos, empresas de pagos y empresas de tecnología</li><li>Universidades y laboratorios de investigación</li><li>Empresas que crean productos de seguridad</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Matemáticas: álgebra ahora, después teoría de números y estadística</li><li>Programación (Python es un gran comienzo)</li><li>Paciencia y gusto por los acertijos</li><li>Cómo funcionan el cifrado y los hashes</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>Aquí lo que más cuenta es un título universitario en matemáticas o computación</div><div class="cert"><span>Avanzado</span>Un posgrado, más investigación y trabajos publicados</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$69,000 y US$195,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$127,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. La mayoría de los trabajos de criptografía piden una maestría o un doctorado en matemáticas.</p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), matemáticos, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://cryptohack.org" target="_blank" rel="noopener">&gt; CryptoHack (retos de criptografía gratis)</a><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF (retos de criptografía)</a><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">&gt; CyberChef</a></div></div>
+</section>
+<section class="career" id="malware" style="--c:#ff7ad9">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>7</div><div><div class="k">Cazador de malware</div><h2>Analista de malware</h2><p class="tag">Desarma el software malicioso para ver exactamente qué hace.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Abrir archivos sospechosos con seguridad, en un laboratorio aislado</li><li>Descubrir qué hace el malware y cómo se esconde</li><li>Sacar pistas (dominios, nombres de archivos) que otros defensores puedan bloquear</li><li>Escribir reportes que ayudan a los equipos a limpiar y seguir protegidos</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas de antivirus y de seguridad</li><li>Empresas de respuesta a incidentes</li><li>Equipos de seguridad de empresas grandes</li><li>FBI, NSA, CISA y unidades cibernéticas del ejército</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Programar y leer el código de otras personas</li><li>Cómo funciona Windows por dentro</li><li>Lenguaje ensamblador (más adelante)</li><li>Curiosidad y hábitos cuidadosos de laboratorio: nunca abras archivos desconocidos en tu propia computadora</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA CySA+ o GIAC GCIH</div><div class="cert"><span>Avanzado</span>GIAC GREM (ingeniería inversa de malware)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF (retos de ingeniería inversa)</a><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; TryHackMe</a><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">&gt; CyberChef</a></div></div>
+</section>
+<section class="career" id="cloud" style="--c:#5ad1ff">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>8</div><div><div class="k">Guardián de la nube</div><h2>Ingeniero de seguridad en la nube</h2><p class="tag">Asegura los servidores y el almacenamiento que viven en la nube.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Revisar la configuración de la nube para encontrar cosas abiertas a internet</li><li>Definir quién puede entrar a qué (permisos)</li><li>Vigilar los registros de la nube para detectar actividad rara</li><li>Automatizar revisiones de seguridad con código</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Casi cualquier empresa que usa la nube</li><li>Proveedores de nube como AWS, Microsoft y Google</li><li>Empresas de consultoría en seguridad</li><li>Agencias del gobierno que se están mudando a la nube</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Lo básico de redes</li><li>Linux y programación (Python)</li><li>Cómo funcionan los servicios en la nube (almacenamiento, servidores, permisos)</li><li>Automatización: dejar que el código revise la configuración por ti</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+ o una certificación básica de nube (AWS Cloud Practitioner, Microsoft Azure Fundamentals)</div><div class="cert"><span>Después</span>CSA CCSK (Certificate of Cloud Security Knowledge)</div><div class="cert"><span>Avanzado</span>ISC2 CCSP o la especialidad de seguridad de un proveedor de nube</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="http://flaws.cloud" target="_blank" rel="noopener">&gt; flAWS.cloud (reto gratis de seguridad en la nube)</a><a href="https://skillbuilder.aws" target="_blank" rel="noopener">&gt; AWS Skill Builder (cursos gratis)</a><a href="https://learn.microsoft.com/training/" target="_blank" rel="noopener">&gt; Microsoft Learn (gratis, con cursos en español)</a></div></div>
+</section>
+<section class="career" id="ai" style="--c:#9dff5a">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>9</div><div><div class="k">Defensor de la IA</div><h2>Especialista en seguridad de IA</h2><p class="tag">Mantén seguros los sistemas de inteligencia artificial, y usa la IA para defender todo lo demás.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Intentar engañar a chatbots y herramientas de IA para que rompan sus reglas (con permiso)</li><li>Proteger los datos con los que aprenden los modelos de IA</li><li>Poner controles de seguridad sobre lo que las herramientas de IA pueden hacer</li><li>Usar la IA para encontrar amenazas más rápido</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas de IA y grandes empresas de tecnología</li><li>Empresas de seguridad</li><li>Bancos, hospitales y gobiernos que están adoptando la IA</li><li>Laboratorios de investigación</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Programación (Python)</li><li>Cómo funcionan la IA y el aprendizaje automático</li><li>Lo básico de la seguridad clásica: todavía aplica</li><li>Pensamiento creativo: ¿cómo se podría usar mal esto?</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA CySA+ o PenTest+</div><div class="cert"><span>Avanzado</span>CompTIA SecAI+ (lanzada en 2026, para personas con algunos años de experiencia)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://gandalf.lakera.ai" target="_blank" rel="noopener">&gt; Gandalf (juego de inyección de prompts)</a><a href="https://genai.owasp.org" target="_blank" rel="noopener">&gt; OWASP Top 10 para apps con LLM</a><a href="https://atlas.mitre.org" target="_blank" rel="noopener">&gt; MITRE ATLAS (manual de ataques a la IA)</a></div></div>
+</section>
+<section class="career" id="network" style="--c:#6c8cff">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>10</div><div><div class="k">Guardián de la red</div><h2>Ingeniero de seguridad de redes</h2><p class="tag">Construye los caminos digitales, y vigila cada entrada.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Diseñar redes que separen de internet a las máquinas importantes</li><li>Configurar y actualizar las reglas del firewall: quién puede hablar con quién</li><li>Leer el tráfico de la red para detectar escaneos, fugas y conexiones raras</li><li>Arreglar puntos débiles, como protocolos viejos que envían contraseñas sin cifrar</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Proveedores de internet y compañías telefónicas</li><li>Compañías de electricidad, agua y gas</li><li>Bancos, hospitales, escuelas y empresas grandes</li><li>Equipos de defensa de redes del ejército y del gobierno</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Cómo funcionan las redes: direcciones IP, puertos y protocolos</li><li>Leer capturas de paquetes con herramientas como Wireshark</li><li>Linux y la línea de comandos</li><li>Resolver problemas con cuidado, paso a paso</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Network+</div><div class="cert"><span>Después</span>CompTIA Security+ o Cisco CCNA</div><div class="cert"><span>Avanzado</span>Cisco CCNP Security o GIAC GCIA</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$80,000 y US$203,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$134,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), arquitectos de redes informáticas, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.netacad.com" target="_blank" rel="noopener">&gt; Cisco Networking Academy (cursos gratis, varios en español)</a><a href="https://www.wireshark.org" target="_blank" rel="noopener">&gt; Wireshark (analizador de paquetes gratis)</a><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF (los retos de forense usan capturas de paquetes)</a></div></div>
+</section>
+<section class="career" id="appsec" style="--c:#ff8a3d">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>11</div><div><div class="k">Guardián del código</div><h2>Ingeniero de seguridad de aplicaciones</h2><p class="tag">Encuentra los fallos en apps y sitios web antes que los atacantes.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Leer código para encontrar fallos de seguridad, como contraseñas olvidadas en el código</li><li>Probar sitios web y apps como lo haría un atacante (con permiso)</li><li>Enseñar a los programadores a escribir código más seguro</li><li>Agregar revisiones automáticas de seguridad que corren cada vez que cambia el código</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas de software y de apps</li><li>Bancos, tiendas en línea y estudios de videojuegos</li><li>Empresas de consultoría en seguridad</li><li>Programas de bug bounty que pagan por cada fallo que encuentras</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Programación (JavaScript y Python son buenos para empezar)</li><li>Cómo funcionan los sitios web: HTTP, formularios, cookies y bases de datos</li><li>La lista OWASP Top 10 de los fallos web más comunes</li><li>Explicar los problemas con amabilidad a quienes escribieron el código</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA PenTest+ o TCM Security PWPA (pruebas de penetración de apps web)</div><div class="cert"><span>Avanzado</span>GIAC GWEB (Certified Web Application Defender)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">&gt; PortSwigger Web Security Academy (gratis)</a><a href="https://owasp.org/www-project-juice-shop/" target="_blank" rel="noopener">&gt; OWASP Juice Shop (practica hackeando una tienda falsa)</a><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">&gt; OWASP Top 10</a></div></div>
+</section>
+<section class="career" id="socialeng" style="--c:#e05cff">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>12</div><div><div class="k">Firewall humano</div><h2>Especialista en concientización de seguridad</h2><p class="tag">Los hackers engañan a las personas, no solo a las computadoras. Tú enseñas a todos a detectar el engaño.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Enviar correos de phishing de práctica para que la gente aprenda a detectar los falsos</li><li>Dar clases cortas y divertidas sobre estafas, contraseñas y cómo compartir con seguridad</li><li>Ayudar rápido y sin culpar a quien cree que lo engañaron</li><li>Estudiar las estafas nuevas y avisar a todos antes de que se extiendan</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Equipos de seguridad en empresas grandes, escuelas y hospitales</li><li>Empresas que crean cursos de seguridad</li><li>Bancos y agencias del gobierno</li><li>Red teams que ponen a prueba edificios y mesas de ayuda telefónica (con permiso)</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Entender cómo piensan y deciden las personas</li><li>Hablar y escribir con claridad y amabilidad</li><li>Detectar correos, enlaces y sitios web falsos</li><li>Hacer videos, carteles o juegos que enseñen</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>SANS Security Awareness Professional (SSAP)</div><div class="cert"><span>Avanzado</span>Un título en comportamiento o comunicación, o una certificación de pentesting para pruebas de ingeniería social</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://phishingquiz.withgoogle.com" target="_blank" rel="noopener">&gt; El quiz de phishing de Google</a><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">&gt; CISA Secure Our World</a><a href="https://beinternetawesome.withgoogle.com/interland" target="_blank" rel="noopener">&gt; Interland (Sé genial en Internet)</a></div></div>
+</section>
+<section class="career" id="ir" style="--c:#ff6b6b">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>13</div><div><div class="k">Bombero cibernético</div><h2>Especialista en respuesta a incidentes</h2><p class="tag">Cuando un ataque está pasando ahora mismo, tú eres quien toma el control.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Recibir la llamada cuando se descubre un ataque, a veces a media noche</li><li>Averiguar hasta dónde llegó el atacante y qué computadoras están afectadas</li><li>Sacar al atacante y limpiar sin destruir la evidencia</li><li>Dirigir al equipo, informar a los líderes y anotar las lecciones aprendidas</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas de respuesta a incidentes que ayudan a las víctimas de ataques</li><li>Equipos de seguridad de empresas grandes</li><li>Hospitales, compañías de servicios y gobiernos de ciudades</li><li>CISA, el FBI y los equipos cibernéticos de la Guardia Nacional</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Mantener la calma y tomar decisiones bajo presión</li><li>Cómo funcionan las redes, Windows y los registros (logs)</li><li>Comunicarte con claridad con gente técnica y no técnica</li><li>Trabajo en equipo y seguir un plan (playbook)</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA CySA+ o EC-Council ECIH</div><div class="cert"><span>Avanzado</span>GIAC GCIH (Certified Incident Handler)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.cisa.gov/cisa-tabletop-exercises-packages" target="_blank" rel="noopener">&gt; Paquetes de ejercicios de simulación de CISA</a><a href="https://csrc.nist.gov/projects/incident-response" target="_blank" rel="noopener">&gt; Guía de respuesta a incidentes del NIST</a><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; TryHackMe (salas gratis de blue team)</a></div></div>
+</section>
+<section class="career" id="grc" style="--c:#c9b28a">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>14</div><div><div class="k">Guardián de las reglas</div><h2>Analista de gobernanza, riesgo y cumplimiento (GRC)</h2><p class="tag">Las reglas, los riesgos y las listas de revisión que mantienen segura a una empresa.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Revisar si una empresa de verdad sigue sus propias reglas de seguridad</li><li>Ordenar los riesgos: ¿qué es más probable que pase, y qué haría más daño?</li><li>Escribir políticas claras que la gente sí pueda seguir</li><li>Ayudar a los líderes a decidir qué arreglos pagar primero</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Bancos, hospitales y aseguradoras</li><li>Agencias del gobierno y el ejército</li><li>Empresas de auditoría y consultoría</li><li>Cualquier empresa que tenga que cumplir leyes sobre datos</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Leer con cuidado y notar lo que falta</li><li>Hojas de cálculo y matemáticas sencillas (probabilidad x impacto)</li><li>Escribir con claridad</li><li>Hablar con gente de todos los departamentos</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>ISC2 CGRC (Certified in Governance, Risk and Compliance)</div><div class="cert"><span>Avanzado</span>ISACA CISA (Certified Information Systems Auditor)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.nist.gov/cyberframework/quick-start-guides" target="_blank" rel="noopener">&gt; Guías rápidas del Marco de Ciberseguridad del NIST</a><a href="https://www.cisa.gov/cyber-essentials" target="_blank" rel="noopener">&gt; CISA Cyber Essentials</a><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; National Cyber League</a></div></div>
+</section>
+<section class="career" id="iam" style="--c:#42f5e0">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>15</div><div><div class="k">Guardián de la puerta</div><h2>Ingeniero de gestión de identidades y accesos (IAM)</h2><p class="tag">Asegúrate de que entren las personas correctas, y nadie más.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Crear y quitar cuentas cuando la gente llega o se va</li><li>Configurar la autenticación de varios factores (MFA) y las reglas de contraseñas</li><li>Revisar quién tiene acceso a qué, y quitar lo que la gente no necesita</li><li>Investigar inicios de sesión raros y cuentas bloqueadas</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Casi cualquier empresa y distrito escolar</li><li>Bancos, hospitales y agencias del gobierno</li><li>Empresas que crean herramientas de inicio de sesión e identidad</li><li>Empresas de consultoría en seguridad</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Cómo funcionan los inicios de sesión, las contraseñas y la MFA</li><li>Hojas de cálculo y llevar registros con cuidado</li><li>Cuentas y grupos de Windows (Active Directory)</li><li>Decir que no con amabilidad: el mínimo privilegio</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>Microsoft SC-300 (Identity and Access Administrator)</div><div class="cert"><span>Avanzado</span>ISC2 CISSP</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.cisa.gov/MFA" target="_blank" rel="noopener">&gt; CISA: More than a Password (MFA)</a><a href="https://learn.microsoft.com/en-us/certifications/resources/study-guides/sc-300" target="_blank" rel="noopener">&gt; Microsoft Learn: guía de estudio del SC-300</a><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; TryHackMe (salas gratis)</a></div></div>
+</section>
+<section class="career" id="osint" style="--c:#8fd3a8">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>16</div><div><div class="k">Cazador de pistas</div><h2>Investigador OSINT</h2><p class="tag">Resuelve casos solo con información pública, con cuidado y con ética.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Buscar pistas en sitios web, mapas, fotos y registros públicos</li><li>Descubrir dónde y cuándo se tomó una foto</li><li>Conectar nombres de usuario y cuentas que pertenecen al mismo grupo</li><li>Escribir reportes que muestran exactamente cómo encontraste cada pista</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas de inteligencia de amenazas y de seguridad</li><li>Policía, agencias del gobierno y el ejército</li><li>Redacciones de noticias y equipos de verificación de datos</li><li>Organizaciones que ayudan a encontrar a personas desaparecidas</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Buscar con cuidado y con paciencia</li><li>Leer mapas, fotos y horarios</li><li>Tomar notas: anota cada fuente que usaste</li><li>Ética firme: solo investiga con permiso, y nunca expongas a personas privadas</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>TCM Security PORP (Practical OSINT Research Professional)</div><div class="cert"><span>Avanzado</span>GIAC GOSI (Open Source Intelligence)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://osintframework.com" target="_blank" rel="noopener">&gt; OSINT Framework (mapa de herramientas gratis)</a><a href="https://bellingcat.gitbook.io/toolkit" target="_blank" rel="noopener">&gt; Online Investigation Toolkit de Bellingcat</a><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; National Cyber League (retos de OSINT)</a></div></div>
+</section>
+<section class="career" id="iot" style="--c:#f2a7ff">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>17</div><div><div class="k">Guardián de los aparatos</div><h2>Ingeniero de seguridad IoT y sistemas embebidos</h2><p class="tag">Asegúrate de que las cerraduras inteligentes, las cámaras y los drones no se puedan volver en nuestra contra.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Probar los aparatos inteligentes (cámaras, cerraduras, drones) antes de que salgan a la venta</li><li>Leer el firmware, el pequeño programa dentro de un aparato, en busca de contraseñas escondidas</li><li>Mantener los aparatos inteligentes en su propia red separada</li><li>Planear actualizaciones seguras para miles de aparatos a la vez</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Empresas que hacen aparatos para casas y ciudades inteligentes</li><li>Fabricantes de autos, drones y equipo médico</li><li>Laboratorios de pruebas de seguridad</li><li>Agencias del gobierno y el ejército</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Lo básico de electrónica (Arduino y Raspberry Pi son perfectos)</li><li>Redes: direcciones IP, puertos, Wi-Fi</li><li>Linux y Python</li><li>Paciencia: desarmar cosas (¡con permiso!)</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>CompTIA PenTest+ o TCM Security PJPT</div><div class="cert"><span>Avanzado</span>GIAC GICSP (Global Industrial Cyber Security Professional)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://owasp.org/www-project-internet-of-things/" target="_blank" rel="noopener">&gt; Proyecto OWASP Internet of Things</a><a href="https://projects.raspberrypi.org" target="_blank" rel="noopener">&gt; Proyectos con Raspberry Pi</a><a href="https://www.arduino.cc" target="_blank" rel="noopener">&gt; Proyectos con Arduino</a></div></div>
+</section>
+<section class="career" id="wireless" style="--c:#ffe08a">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>18</div><div><div class="k">Cazador de señales</div><h2>Especialista en seguridad inalámbrica y de radio (RF)</h2><p class="tag">Protege las señales invisibles: Wi-Fi, radios y controles remotos.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Buscar puntos de acceso Wi-Fi falsos o no autorizados</li><li>Comprobar que las redes inalámbricas usen un cifrado fuerte</li><li>Estudiar las señales de radio de controles remotos, sensores y máquinas</li><li>Ayudar a las empresas a cambiar equipos de radio viejos que cualquiera puede copiar</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Lugares con redes Wi-Fi grandes: escuelas, hospitales, aeropuertos</li><li>Compañías de servicios y fábricas que usan equipo controlado por radio</li><li>Empresas de consultoría en seguridad</li><li>El ejército, el gobierno y la policía</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Lo básico de redes y cómo funciona el Wi-Fi</li><li>Lo básico de radio: frecuencia, señales, antenas</li><li>Binario y decodificación de datos</li><li>Seguir las reglas: transmitir o bloquear señales de radio está regulado por la FCC</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Network+ y una licencia de radioaficionado nivel Technician: sin límite de edad</div><div class="cert"><span>Después</span>CWNP CWNA, y después CWSP (seguridad Wi-Fi)</div><div class="cert"><span>Avanzado</span>GIAC GAWN (Assessing and Auditing Wireless Networks)</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$75,000 y US$200,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$129,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), analistas de seguridad de la información, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.arrl.org/getting-your-technician-license" target="_blank" rel="noopener">&gt; ARRL: cómo sacar tu licencia Technician</a><a href="https://www.arrl.org/youth" target="_blank" rel="noopener">&gt; ARRL: jóvenes en la radioafición</a><a href="https://cwnp.com/certifications" target="_blank" rel="noopener">&gt; Certificaciones Wi-Fi de CWNP</a></div></div>
+</section>
+<section class="career" id="gamesec" style="--c:#7dffb0">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>19</div><div><div class="k">Guardián del juego limpio</div><h2>Ingeniero de seguridad de videojuegos y anti-trampas</h2><p class="tag">Mantén justos los juegos en línea, para que gane la habilidad y no los tramposos.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Estudiar las herramientas de trampas para saber cómo funcionan y cómo detectarlas</li><li>Buscar estadísticas y movimientos imposibles en los datos del juego</li><li>Ayudar a los desarrolladores a mover las revisiones importantes al servidor, donde los jugadores no pueden cambiarlas</li><li>Proteger las cuentas de los jugadores y los objetos del juego contra robos</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Estudios de videojuegos y empresas de esports</li><li>Empresas que hacen software anti-trampas</li><li>Plataformas de juegos y tiendas de apps</li><li>Empresas de consultoría que prueban la seguridad de los juegos</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Programación (C++, C# o Python)</li><li>Cómo funcionan por dentro los juegos y las redes</li><li>Ingeniería inversa (leer programas sin su código fuente)</li><li>Manejo de datos: detectar números demasiado buenos para ser verdad</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+ (hay muy pocas certificaciones solo de seguridad de videojuegos)</div><div class="cert"><span>Después</span>Habilidades de seguridad de aplicaciones, como PortSwigger Web Security Academy o GIAC GWEB</div><div class="cert"><span>Avanzado</span>Habilidades de ingeniería inversa, como GIAC GREM, más un portafolio de proyectos</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>La mayoría gana entre unos US$82,000 y US$215,000 al año en EE. UU.; el sueldo típico (la mediana) es de unos US$136,000. Al empezar se suele ganar cerca del mínimo, y el sueldo cambia mucho según el lugar. </p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), desarrolladores de software, datos de mayo de 2025.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoCTF (retos de ingeniería inversa)</a><a href="https://learn.unity.com" target="_blank" rel="noopener">&gt; Unity Learn (cursos gratis de desarrollo de juegos)</a><a href="https://docs.godotengine.org" target="_blank" rel="noopener">&gt; Documentación de Godot (motor de juegos gratis y de código abierto, en español)</a></div></div>
+</section>
+<section class="career" id="law" style="--c:#b0b8c8">
+<div class="ch"><div class="num"><small>ESTACIÓN</small>20</div><div><div class="k">Justicia digital</div><h2>Investigador de delitos cibernéticos y abogado cibernético</h2><p class="tag">Atrapa a los ciberdelincuentes, y asegúrate de que el caso se sostenga en el juicio.</p></div></div>
+<div class="cols">
+<div><h3>// un día en el trabajo</h3><ul><li>Investigar hackeos, estafas y amenazas en línea con la policía o agentes federales</li><li>Conseguir órdenes judiciales y manejar la evidencia digital para que se pueda usar en un juicio</li><li>Trabajar con fiscales para explicar la evidencia técnica a jueces y jurados</li><li>Ayudar a escribir las leyes y políticas que protegen a la gente en línea</li></ul></div>
+<div><h3>// dónde podrías trabajar</h3><ul><li>Departamentos de policía y unidades estatales de delitos cibernéticos</li><li>Agencias federales como el FBI y el Servicio Secreto</li><li>Fiscalías, incluido el Departamento de Justicia de EE. UU.</li><li>Despachos de abogados, empresas y oficinas de políticas del gobierno</li></ul></div>
+<div><h3>// habilidades para desarrollar</h3><ul><li>Leer y escribir muy bien, y fijarte en los detalles</li><li>Cómo funcionan las computadoras, los teléfonos e internet</li><li>Conocer las reglas: privacidad, órdenes judiciales y evidencia</li><li>Ética: hacer las cosas bien, aunque tome más tiempo</li></ul></div>
+<div><h3>// certificaciones</h3><div class="certs"><div class="cert"><span>Empieza</span>CompTIA Security+</div><div class="cert"><span>Después</span>GIAC GCFE, o IACIS CFCE para examinadores de la policía</div><div class="cert"><span>Avanzado</span>Un título de derecho (para ser fiscal o abogado cibernético), o GIAC GCFA para investigadores</div></div></div>
+</div>
+<div class="pay"><h3>// sueldo en EE. UU.</h3><p>Detectives e investigadores criminales: el sueldo típico (la mediana) es de unos US$94,000 al año. Abogados: la mayoría gana entre unos US$78,000 y US$352,000, con una mediana de unos US$160,000. Para ser abogado necesitas un título de derecho y aprobar el examen de la barra (bar exam).</p><p class="src">Fuente: Oficina de Estadísticas Laborales de EE. UU. (BLS), datos de mayo de 2025. El sueldo cambia mucho según el lugar.</p></div>
+<div class="now"><h3>// empieza ya</h3><div class="links"><a href="https://www.fbi.gov/contact-us/field-offices" target="_blank" rel="noopener">&gt; FBI Teen Academy (la ofrecen muchas oficinas locales del FBI)</a><a href="https://www.iacis.com" target="_blank" rel="noopener">&gt; IACIS (investigadores informáticos)</a><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; National Cyber League</a></div></div>
+</section>
+
+<section class="panel" id="free">
+<h2>Formas gratis de empezar esta semana</h2>
+<p class="note" style="margin-top:0">Muchos sitios piden el permiso de tu mamá, papá o tutor si tienes menos de 18 años. Hack The Box, por ejemplo, pide un formulario de consentimiento de padre o tutor para menores de 18, y las certificaciones de TCM Security también lo piden para cualquier menor de 18. Revisa las reglas de edad de cada sitio con un adulto primero. La mayoría de estos sitios están en inglés.</p>
+<div class="res">
+<div class="r"><b>picoCTF</b><p>Retos de hacking gratis de la universidad Carnegie Mellon, hechos para estudiantes de secundaria y preparatoria.</p><a href="https://picoctf.org" target="_blank" rel="noopener">&gt; picoctf.org</a></div>
+<div class="r"><b>CyberPatriot</b><p>La competencia nacional juvenil de defensa cibernética. Pregunta en tu escuela, JROTC o Civil Air Patrol cómo formar un equipo.</p><a href="https://www.uscyberpatriot.org" target="_blank" rel="noopener">&gt; uscyberpatriot.org</a></div>
+<div class="r"><b>National Cyber League</b><p>Temporadas de competencia práctica para estudiantes de preparatoria y universidad, gratis.</p><a href="https://nationalcyberleague.org" target="_blank" rel="noopener">&gt; nationalcyberleague.org</a></div>
+<div class="r"><b>TryHackMe</b><p>Laboratorios guiados de hacking que funcionan en tu navegador, con muchas salas gratis para principiantes.</p><a href="https://tryhackme.com" target="_blank" rel="noopener">&gt; tryhackme.com</a></div>
+<div class="r"><b>TCM Security</b><p>Un plan gratis con 7 cursos para principiantes, más certificaciones prácticas: PJPT y PNPT para pruebas de penetración, PSAA para analistas de SOC, PWPA para aplicaciones web y PORP para investigación OSINT.</p><a href="https://tcm-sec.com/academy/" target="_blank" rel="noopener">&gt; tcm-sec.com/academy</a></div><div class="r"><b>Hack The Box</b><p>Máquinas para hackear y retos tipo captura la bandera (CTF), además de cursos de HTB Academy con módulos gratis.</p><a href="https://www.hackthebox.com" target="_blank" rel="noopener">&gt; hackthebox.com</a></div>
+<div class="r"><b>OverTheWire: Bandit</b><p>Un juego gratis que enseña la línea de comandos de Linux, un nivel a la vez.</p><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">&gt; overthewire.org</a></div>
+<div class="r"><b>CyberChef</b><p>La herramienta para decodificar que usaste en las misiones. Gratis y en tu navegador.</p><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">&gt; CyberChef</a></div>
+<div class="r"><b>CyberSeek</b><p>Un mapa interactivo de los trabajos en ciberseguridad, cuánto pagan y cómo la gente pasa de uno a otro.</p><a href="https://www.cyberseek.org" target="_blank" rel="noopener">&gt; cyberseek.org</a></div>
+</div>
+</section>
+<section class="panel" id="paid">
+<h2>Te pagan por aprender: becas y aprendizajes</h2>
+<p class="note" style="margin-top:0">Después de la preparatoria, el gobierno paga tu entrenamiento en ciberseguridad si después trabajas para él. La mayoría de estos programas piden ciudadanía estadounidense y poder obtener una autorización de seguridad (security clearance), lo que significa no meterte en problemas y ser honesto sobre tu pasado. Las vacantes cambian de un año a otro, así que revisa cada sitio para ver qué está abierto.</p>
+<div class="res">
+<div class="r"><b>CyberAI Scholarship for Service</b><p>El programa que antes se llamaba CyberCorps, con nuevo nombre desde 2026. Para universitarios en un programa de ciberseguridad o inteligencia artificial en una escuela participante: hasta 3 años de colegiatura más un pago anual para gastos, y prácticas de verano. Al graduarte, trabajas para el gobierno el mismo tiempo que duró la beca. Pueden aplicar ciudadanos y residentes permanentes de EE. UU.</p><a href="https://sfs.opm.gov/" target="_blank" rel="noopener">&gt; sfs.opm.gov</a></div>
+<div class="r"><b>Programa de aprendizaje cibernético del Departamento de Guerra</b><p>Un aprendizaje pagado de 12 meses: cursos en línea, laboratorios, mentores, certificaciones y trabajo real en operaciones de seguridad, defensa de redes y hacking ético. Para ciudadanos estadounidenses mayores de 18. Las vacantes se publican en USAJobs.</p><a href="https://dowcio.war.gov/Cyber-Workforce/Cyber-Workforce-Development/Cyber-Apprenticeship-Program/" target="_blank" rel="noopener">&gt; dowcio.war.gov</a></div>
+<div class="r"><b>Programa de aprendizaje en ciberseguridad del DHS</b><p>Para universitarios con al menos 30 créditos en una carrera de ciberseguridad o informática. Trabajas medio tiempo durante un año junto a expertos de CISA, ICE o el Servicio Secreto, con la posibilidad de un empleo de tiempo completo al graduarte. Su última convocatoria fue en 2024, así que busca en USAJobs los puestos GS-2299 "Student Trainee" por si vuelve a abrir.</p><a href="https://www.dhs.gov/homeland-security-careers/cybersecurity-apprenticeship-program" target="_blank" rel="noopener">&gt; dhs.gov</a></div>
+<div class="r"><b>USAJobs</b><p>Donde se publican los trabajos, prácticas y aprendizajes de ciberseguridad del gobierno. Crea un perfil y activa alertas para "cybersecurity" y "student trainee".</p><a href="https://www.usajobs.gov" target="_blank" rel="noopener">&gt; usajobs.gov</a></div>
+</div>
+</section>
+<section class="panel">
+<h2>Sobre las certificaciones</h2>
+<p style="margin:0 0 8px;color:#cfe1ea">Las certificaciones son exámenes que demuestran que dominas una habilidad. Las empresas las buscan. <b>CompTIA Security+</b> es la primera más común. Después, cada carrera tiene sus propios siguientes pasos (aparecen en cada carrera de arriba). Los exámenes casi siempre son en inglés.</p>
+<p class="note" style="margin:0">La mayoría de las certificaciones cuestan dinero y algunas tienen límite de edad (la edad mínima en OffSec es 18 años, aunque los de 16 y 17 pueden aplicar con la aprobación firmada de sus padres, y TCM Security pide un formulario de consentimiento de padres para cualquier menor de 18). Todavía no necesitas ninguna. Practicar gratis ahora las hace mucho más fáciles después.</p>
+</section>
+<p class="rule">&gt; REGLA #1: solo hackea lo que tienes permiso de hackear_</p>
+<p class="foot">Hecho para el cyber range juvenil. La Operación Mesquite Springs y todo lo que contiene son ficticios.</p>
+</main>
+<script>
+{const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs|0)}
+function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+"px monospace";
+cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,80);}
+</script>
+<script src="/assets/lang.js"></script>
+</body></html>

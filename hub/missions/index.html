@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-murunhfmrv/0nH1GdNKWUzqRK9dzgRBER5Lsc0ngyws='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-svqYw8sjEsLIcnMg/oJ8ZNOoFtV8Qrdavcr/5zRfdCE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Range Missions</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -92,12 +92,28 @@ table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
 .acctbar b{color:var(--gr)}
 .acctbar a{color:var(--cy)}
 .foot button{font:12px var(--mono);color:var(--soft);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#000;color:var(--gr);padding:6px 10px;z-index:99}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.hints{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.hrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hbtn{font:14px var(--mono);color:var(--cy);background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.hbtn.walk{color:var(--warn)}
+.hbtn[aria-expanded="true"]{border-color:currentColor;background:rgba(46,242,255,.06)}
+.hbody{padding:8px 12px;border-left:3px solid var(--cy);background:rgba(0,0,0,.25);border-radius:6px;color:#d7e8f0}
+.hbody.walk{border-left-color:var(--warn)}
+.hbody ol{margin:4px 0 0;padding-left:22px}
+.worth{font:13px var(--mono);color:var(--soft)}
+.evbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px solid var(--gr);background:rgba(57,255,136,.07);border-radius:10px;padding:10px 14px;margin:0 0 16px;font:14px var(--mono)}
+.evbar b{color:var(--gr)}.evbar .tl{font-size:18px;color:var(--gr)}.evbar .tl.low{color:var(--warn)}
+.langsw{color:var(--cy)}
 </style></head><body>
+<a class="skip" href="#app" id="skip">Skip to content</a>
 <canvas id="rain" aria-hidden="true"></canvas>
-<main id="app"></main>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><div class="mhead"><span id="mtitle"></span><div><a class="fbtn" id="mdl" download>download</a><button class="fbtn" id="mcopy">copy</button><button class="fbtn" id="mclose">close</button></div></div><div class="mbody" id="mbody"></div></div></div>
+<main id="app" tabindex="-1"></main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mbox"><div class="mhead"><span id="mtitle"></span><div><a class="fbtn" id="mdl" download>download</a><button class="fbtn" id="mcopy">copy</button><button class="fbtn" id="mclose">close</button></div></div><div class="mbody" id="mbody"></div></div></div>
 <script src="../account/acct.js"></script>
 <script src="data/tracks.js"></script>
+<script src="data/hints2.js"></script>
 <script>
 "use strict";
 const D = window.MISSIONS, $ = id => document.getElementById(id);
@@ -105,103 +121,208 @@ const LV = {beginner:'#39ff88', advanced:'#ff4d5e'};
 let P = {}; try { P = JSON.parse(localStorage.getItem('ms_progress') || '{}'); } catch (e) {}
 function save(){ try { localStorage.setItem('ms_progress', JSON.stringify(P)); } catch (e) {} }
 // Practice websites live on their own address (sites.<domain>) so a deliberately weak page can't touch your sign-in.
-function siteURL(p){ return /^range\./.test(location.hostname) && p.startsWith('sites/') ? 'https://' + location.hostname.replace(/^range\./, 'sites.') + '/' + p.slice(6) : p; }
+function siteURL(p){ const h = location.hostname; if (!p.startsWith('sites/') || !h.includes('.') || /^[\d.]+$/.test(h)) return p; return 'https://sites.' + h.replace(/^(range|www)\./, '') + '/' + p.slice(6); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function norm(s){ s = String(s).trim().toLowerCase(); const m = s.match(/^range\s*\{(.*)\}$/); if (m) s = m[1]; return s.replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim(); }
 async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
 function unhide(s){ return atob(s.split('').reverse().join('')); }
 function stById(n){ return D.stations.find(s => s.n === n); }
 const LESSON = {1:'red',2:'blue',3:'forensics',4:'intel',5:'ot',6:'crypto',7:'malware',8:'cloud',9:'ai',10:'network',11:'appsec',12:'socialeng',13:'ir',14:'grc',15:'iam',16:'osint',17:'iot',18:'wireless',19:'gamesec',20:'law'};
-function trackDone(t){ return t.challenges.filter(c => P[c.id]).length; }
+/* ---------- language (English / Spanish). Spanish text comes from data/tracks_es.js, loaded only when needed. ---------- */
+let LANG = 'en'; try { LANG = localStorage.getItem('range_lang') === 'es' ? 'es' : 'en'; } catch (e) {}
+const UI = {
+  es: { 'CYBER RANGE // MISSIONS':'CYBER RANGE // MISIONES', '< range home':'< inicio', 'new missions unlocked':'nuevas misiones desbloqueadas',
+    'progress saved on this device':'progreso guardado en este dispositivo', 'challenges':'retos', 'Cyber range':'Misiones del', 'missions':'cyber range',
+    lead1:'Elige una estación y una misión. Cada misión tiene retos de nivel <b>principiante</b> y <b>avanzado</b>. Escribe tu respuesta para comprobarla al instante. ¿Te atoraste? Cada reto tiene dos pistas y una guía paso a paso (cada una resta algunos puntos de ese reto).',
+    lead2:'Funciona en cualquier navegador. Lo mejor es una laptop o Chromebook: algunos retos te piden ver el código de una página, abrir una hoja de cálculo o usar <a href="{cc}" target="_blank" rel="noopener">CyberChef</a>.',
+    'STATION':'ESTACIÓN', 'done':'listo', 'NEW':'NUEVO', foot1:'Operación Mesquite Springs, Cactus League y Pixel Heist son ficticios. Regla #1: solo hackea lo que tienes permiso de hackear.',
+    'reset my progress on this device':'borrar mi progreso en este dispositivo', 'click again to erase your progress':'haz clic otra vez para borrar tu progreso',
+    '< all missions':'< todas las misiones', 'Station':'Estación', 'new to this? read the 5-minute {k} lesson first':'¿eres nuevo? lee primero la lección de 5 minutos de {k}',
+    beginner:'principiante', advanced:'avanzado', 'Start here':'Empieza aquí', 'Ready for more?':'¿Listo para más?', 'All companies, people and events are fictional.':'Todas las empresas, personas y eventos son ficticios.',
+    check:'comprobar', '&#10003; solved':'&#10003; resuelto', '&#10003; Correct!':'&#10003; ¡Correcto!', 'Type an answer first.':'Primero escribe una respuesta.',
+    'Nice work, analyst.':'¡Buen trabajo, analista!', 'Close! Check the exact wording or format.':'¡Casi! Revisa las palabras exactas o el formato.',
+    'Not quite. Try again, or open the hint.':'Todavía no. Intenta de nuevo o abre una pista.', 'progress: {d}/{n} challenges solved':'progreso: {d}/{n} retos resueltos', '  // MISSION COMPLETE':'  // MISIÓN COMPLETA',
+    'open website':'abrir el sitio web', download:'descargar', copy:'copiar', copied:'copiado', close:'cerrar', 'loading...':'cargando...',
+    'hint 1':'pista 1', 'hint 2':'pista 2', 'step by step':'paso a paso', 'free':'gratis', 'worth {p} points':'vale {p} puntos',
+    'solved: hints are free now':'resuelto: ahora las pistas son gratis', 'Skip to content':'Saltar al contenido', lang:'English',
+    'EVENT':'EVENTO', 'team':'equipo', 'scoreboard':'marcador', 'left':'restantes', 'waiting to start':'esperando a que empiece', 'event points':'puntos del evento',
+    'In the event, only solves while it is live count. Solve them again here to score.':'En el evento solo cuentan los retos resueltos mientras está en vivo. Resuélvelos otra vez aquí para sumar puntos.',
+    'Opening this lowers what this challenge is worth to {p} points. Open it?':'Abrir esto baja el valor de este reto a {p} puntos. ¿Abrirlo?',
+    'Tip: download the image to read its hidden details (metadata).':'Consejo: descarga la imagen para leer sus detalles ocultos (metadatos).',
+    'Could not load this file here. Use the download button instead.':'No se pudo cargar el archivo aquí. Usa el botón de descargar.',
+    '{n} rows. Tip: download it and open it in Google Sheets or Excel to filter and sort.':'{n} filas. Consejo: descárgalo y ábrelo en Google Sheets o Excel para filtrar y ordenar.',
+    'Done! Your answer code:':'¡Listo! Tu código de respuesta:', 'Done so far:':'Hecho hasta ahora:', 'nothing yet':'nada todavía', 'try again':'intentar de nuevo',
+    'This path went badly.':'Este camino salió mal.', 'Your choices:':'Tus decisiones:', 'type a message to {n}':'escribe un mensaje a {n}', send:'enviar', 'Admin settings:':'Ajustes de administrador',
+    'ENABLED':'ACTIVADO', 'ON':'ENCENDIDO', 'OFF':'APAGADO', 'DISABLED':'DESACTIVADO', 'Access granted.':'Acceso concedido.', 'Access denied.':'Acceso denegado.', 'log in':'iniciar sesión', username:'usuario', password:'contraseña',
+    'That step is unsafe right now. The system rolled back. Start over.':'Ese paso no es seguro ahora. El sistema volvió atrás. Empieza de nuevo.' }
+};
+function t(k, v){ let s = (LANG === 'es' && UI.es[k]) || ({lead1:'Pick a station and a mission. Every mission has <b>beginner</b> and <b>advanced</b> challenges. Type your answer to check it right away. Stuck? Each challenge has two hints and a step-by-step walkthrough (each one takes a few points off that challenge).',
+  lead2:'Works in any browser. A laptop or Chromebook is best: some challenges need you to view a page\'s code, open a spreadsheet, or use <a href="{cc}" target="_blank" rel="noopener">CyberChef</a>.',
+  foot1:'Operation Mesquite Springs, Cactus League and Pixel Heist are fictional. Rule #1: only hack what you have permission to hack.', lang:'Español'})[k] || k;
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
+function applySpanish(){
+  const E = window.MISSIONS_ES; if (!E) return;
+  D.stations.forEach(s => { const x = E.stations && E.stations[s.n]; if (x) { s.k = x.k || s.k; s.career = x.career || s.career; } });
+  D.tracks.forEach(tr => {
+    const x = E.tracks && E.tracks[tr.id]; if (x) { tr.name = x.name || tr.name; tr.intro = x.intro || tr.intro; }
+    tr.challenges.forEach(c => {
+      const y = E.challenges && E.challenges[c.id]; if (!y) return;
+      ['title','story','task','hint','why','format'].forEach(f => { if (y[f]) c[f] = y[f]; });
+      if (Array.isArray(y.steps) && y.steps.length === c.steps.length) c.steps = y.steps;
+      if (Array.isArray(y.labels) && c.files) c.files.forEach((f, i) => { if (y.labels[i]) f.label = y.labels[i]; });
+      if (y.widget && c.widget) c.widget = merge(c.widget, y.widget);
+    });
+  });
+}
+const TEXT_KEYS = new Set(['title','label','prompt','text','greeting','fallback','reply','doneText','okText','failText','button','userLabel','passLabel','name','onText','offText','wrong']);
+function merge(a, b){   // copy translated text onto the English widget, never ids/codes/patterns
+  if (Array.isArray(a)) return a.map((x, i) => (b && b[i] !== undefined) ? merge(x, b[i]) : x);
+  if (a && typeof a === 'object') { const o = {}; for (const k in a) { o[k] = (b && b[k] !== undefined && (typeof a[k] === 'object' || TEXT_KEYS.has(k))) ? merge(a[k], b[k]) : a[k]; } if (b && Array.isArray(b.match_es)) o.match_es = b.match_es; return o; }
+  return typeof b === 'string' ? b : a;
+}
+function setLang(l){ LANG = l; try { localStorage.setItem('range_lang', l); } catch (e) {} location.reload(); }
+/* ---------- hints: hint 1 -10%, hint 2 -25%, walkthrough -50% of the challenge's points (only before it's solved) ---------- */
+const BASE = {beginner:100, advanced:200}, MULT = {0:1, 1:.9, 2:.75, 3:.5};
+let H = {}; try { H = JSON.parse(localStorage.getItem('ms_hints') || '{}'); } catch (e) {}
+function saveH(){ try { localStorage.setItem('ms_hints', JSON.stringify(H)); } catch (e) {} }
+function worthOf(c){ return Math.round((BASE[c.level] || 100) * MULT[H[c.id] || 0]); }
+/* ---------- event mode: while a live event is on, "solved" means solved during the event ---------- */
+let EV = null, EVS = new Set();
+function live(){ return EV && EV.state === 'live' && EV.ends > Date.now() / 1000 + EVskew; }
+let EVskew = 0;
+function solved(id){ return live() ? EVS.has(id) : !!P[id]; }
+function trackDone(t){ return t.challenges.filter(c => solved(c.id)).length; }
 
 function home(){
   location.hash = '';
   let total = 0, done = 0; D.tracks.forEach(t => { total += t.challenges.length; done += trackDone(t); });
   $('app').innerHTML = `
-<div class="top"><span><span class="dot"></span>CYBER RANGE // MISSIONS</span><a href="../">&lt; range home</a></div>${acctBar()}
-<p class="boot">&gt; new missions unlocked<br>&gt; progress saved on this device: ${done}/${total} challenges</p>
-<h1>Cyber range <span>missions</span></h1>
-<p class="lead">Pick a station and a mission. Every mission has <b>beginner</b> and <b>advanced</b> challenges. Type your answer to check it right away. Stuck? Each challenge has a hint and a step-by-step walkthrough.</p>
-<p class="lead" style="font-size:15px">Works in any browser. A laptop or Chromebook is best: some challenges need you to view a page's code, open a spreadsheet, or use <a href="${D.cyberchef}" target="_blank" rel="noopener">CyberChef</a>.</p>
+${topBar(t('CYBER RANGE // MISSIONS'))}${acctBar()}${evBar()}
+<p class="boot">&gt; ${t('new missions unlocked')}<br>&gt; ${t('progress saved on this device')}: ${done}/${total} ${t('challenges')}</p>
+<h1>${t('Cyber range')} <span>${t('missions')}</span></h1>
+<p class="lead">${t('lead1')}</p>
+<p class="lead" style="font-size:15px">${t('lead2', {cc: D.cyberchef})}</p>
 <div class="grid">${D.stations.map(s => `
-<section class="panel st" style="--c:${s.c}"><div class="sth"><div class="num"><small>STATION</small>${s.n}</div><div><div class="kick">${esc(s.k)}${s.isNew?'<span class="new">NEW</span>':''}</div><h3>${esc(s.career)}</h3></div></div>
-<div class="tracks">${D.tracks.filter(t => t.station === s.n).map(t => { const d = trackDone(t), n = t.challenges.length; return `<button class="tbtn" data-t="${t.id}"><span>${esc(t.name)}</span><small class="${d===n?'done':''}">${d===n?'&#10003; done':d+'/'+n}</small></button>`; }).join('')}</div></section>`).join('')}</div>
-<p class="foot">Operation Mesquite Springs, Cactus League and Pixel Heist are fictional. Rule #1: only hack what you have permission to hack.<br><br><button id="reset">reset my progress on this device</button></p>`;
+<section class="panel st" style="--c:${s.c}" aria-label="${t('Station')} ${s.n}: ${esc(s.career)}"><div class="sth"><div class="num" aria-hidden="true"><small>${t('STATION')}</small>${s.n}</div><div><div class="kick">${esc(s.k)}${s.isNew?`<span class="new">${t('NEW')}</span>`:''}</div><h2 style="font-size:19px;margin:0">${esc(s.career)}</h2></div></div>
+<div class="tracks">${D.tracks.filter(t => t.station === s.n).map(tr => { const d = trackDone(tr), n = tr.challenges.length; return `<button class="tbtn" data-t="${tr.id}"><span>${esc(tr.name)}</span><small class="${d===n?'done':''}">${d===n?'&#10003; '+t('done'):d+'/'+n}</small></button>`; }).join('')}</div></section>`).join('')}</div>
+<p class="foot">${t('foot1')}<br><br><button id="reset">${t('reset my progress on this device')}</button></p>`;
   document.querySelectorAll('.tbtn').forEach(b => b.onclick = () => { location.hash = b.dataset.t; });
-  $('reset').onclick = () => { if (confirmReset()) { P = {}; save(); try { localStorage.removeItem('ms_answers'); } catch (e) {} home(); } };
+  wireTop();
+  $('reset').onclick = () => { if (confirmReset()) { P = {}; save(); try { localStorage.removeItem('ms_answers'); localStorage.removeItem('ms_hints'); } catch (e) {} H = {}; home(); } };
   window.scrollTo(0,0);
 }
 let resetArmed = false;
-function confirmReset(){ if (resetArmed) { resetArmed = false; return true; } resetArmed = true; $('reset').textContent = 'click again to erase your progress'; setTimeout(() => { resetArmed = false; const r = $('reset'); if (r) r.textContent = 'reset my progress on this device'; }, 4000); return false; }
+function confirmReset(){ if (resetArmed) { resetArmed = false; return true; } resetArmed = true; $('reset').textContent = t('click again to erase your progress'); setTimeout(() => { resetArmed = false; const r = $('reset'); if (r) r.textContent = t('reset my progress on this device'); }, 4000); return false; }
+function topBar(label){ return `<div class="top"><span><span class="dot"></span>${label}</span><span><a href="#" class="langsw" id="langsw" lang="${LANG === 'es' ? 'en' : 'es'}">${t('lang')}</a> · <a href="../">${t('< range home').replace('<','&lt;')}</a></span></div>`; }
+function wireTop(){ const l = $('langsw'); if (l) l.onclick = e => { e.preventDefault(); setLang(LANG === 'es' ? 'en' : 'es'); }; }
 
 function fileBtn(f, t){
-  if (f.site) return `<a class="fbtn site" href="${siteURL(f.site)}" target="_blank" rel="noopener">&gt; ${esc(f.label || 'open website')}</a>`;
+  if (f.site) return `<a class="fbtn site" href="${siteURL(f.site)}" target="_blank" rel="noopener">&gt; ${esc(f.label || t('open website'))}</a>`;
   if (f.link) return `<a class="fbtn site" href="${f.link}" target="_blank" rel="noopener">&gt; ${esc(f.label)}</a>`;
   return `<button class="fbtn" data-file="${esc(f.path)}" data-name="${esc(f.name)}">&#128196; ${esc(f.name)}</button>`;
 }
 function track(id){
-  const t = D.tracks.find(x => x.id === id); if (!t) return home();
-  const s = stById(t.station);
-  const lv = L => t.challenges.filter(c => c.level === L);
+  const tr = D.tracks.find(x => x.id === id); if (!tr) return home();
+  const s = stById(tr.station);
+  const lv = L => tr.challenges.filter(c => c.level === L);
   const chHTML = c => `
-<div class="ch ${P[c.id]?'solved':''}" id="c-${c.id}"><div class="chh"><span class="badge" style="--b:${LV[c.level]}">${c.level}</span><h3>${esc(c.title)}</h3>${P[c.id]?'<span class="ok" style="font:13px var(--mono)">&#10003; solved</span>':''}</div>
+<div class="ch ${solved(c.id)?'solved':''}" id="c-${c.id}"><div class="chh"><span class="badge" style="--b:${LV[c.level]}">${t(c.level)}</span><h3>${esc(c.title)}</h3><span class="ok solvedtag" style="font:13px var(--mono)">${solved(c.id)?t('&#10003; solved'):''}</span></div>
 ${c.story ? `<p>${c.story}</p>` : ''}<p class="task">&gt; ${c.task}</p>
-${c.files && c.files.length ? `<div class="files">${c.files.map(f => fileBtn(f,t)).join('')}</div>` : ''}
+${c.files && c.files.length ? `<div class="files">${c.files.map(f => fileBtn(f,tr)).join('')}</div>` : ''}
 ${c.widget ? `<div class="widget" id="w-${c.id}"></div>` : ''}
-<div class="ans"><input id="a-${c.id}" placeholder="${esc(c.format || 'RANGE{...}')}" autocomplete="off" spellcheck="false"><button data-check="${c.id}">check</button></div>
-<div class="msg" id="m-${c.id}"></div>
-<div class="why"><b class="ok">&#10003; Correct!</b> ${c.why}</div>
-<details><summary>&gt; need a hint?</summary><p>${c.hint}</p></details>
-<details class="walk"><summary>&gt; still stuck? show step by step</summary><ol>${c.steps.map(x => `<li>${x}</li>`).join('')}</ol></details></div>`;
+<div class="ans"><label for="a-${c.id}" class="skip">${esc(c.title)}</label><input id="a-${c.id}" placeholder="${esc(c.format || 'RANGE{...}')}" autocomplete="off" spellcheck="false"><button data-check="${c.id}">${t('check')}</button></div>
+<div class="msg" id="m-${c.id}" role="status" aria-live="polite"></div>
+<div class="why"><b class="ok">${t('&#10003; Correct!')}</b> ${c.why}</div>
+${hintsHTML(c)}</div>`;
   $('app').innerHTML = `
-<div class="top"><span><span class="dot"></span>STATION ${s.n} // ${esc(s.k.toUpperCase())}</span><a href="../">&lt; range home</a></div>${acctBar()}
-<button class="back" id="back">&lt; all missions</button>
-<section class="panel story" style="--c:${s.c}"><div class="kick">Station ${s.n} · ${esc(s.career)}</div><h2>${esc(t.name)}</h2>${t.intro}
-<p class="lessonlink"><a href="../lessons/${LESSON[s.n]}/">&gt; new to this? read the 5-minute ${esc(s.k)} lesson first</a></p>
-<div class="legend"><span class="progress" id="prog"></span></div></section>
-<div class="lvlhead"><span class="badge" style="--b:${LV.beginner}">beginner</span><h2>Start here</h2></div>${lv('beginner').map(chHTML).join('')}
-<div class="lvlhead"><span class="badge" style="--b:${LV.advanced}">advanced</span><h2>Ready for more?</h2></div>${lv('advanced').map(chHTML).join('')}
-<p class="foot">All companies, people and events are fictional.</p>`;
+${topBar(`${t('STATION')} ${s.n} // ${esc(s.k.toUpperCase())}`)}${acctBar()}${evBar()}
+<button class="back" id="back">${t('< all missions').replace('<','&lt;')}</button>
+<section class="panel story" style="--c:${s.c}"><div class="kick">${t('Station')} ${s.n} · ${esc(s.career)}</div><h1 style="font-size:clamp(26px,6vw,40px);text-transform:none;margin:4px 0">${esc(tr.name)}</h1>${tr.intro}
+<p class="lessonlink"><a href="../lessons/${LESSON[s.n]}/${LANG === 'es' ? 'es/' : ''}">&gt; ${t('new to this? read the 5-minute {k} lesson first', {k: esc(s.k)})}</a></p>
+<div class="legend"><span class="progress" id="prog" role="status"></span></div></section>
+<div class="lvlhead"><span class="badge" style="--b:${LV.beginner}">${t('beginner')}</span><h2>${t('Start here')}</h2></div>${lv('beginner').map(chHTML).join('')}
+<div class="lvlhead"><span class="badge" style="--b:${LV.advanced}">${t('advanced')}</span><h2>${t('Ready for more?')}</h2></div>${lv('advanced').map(chHTML).join('')}
+<p class="foot">${t('All companies, people and events are fictional.')}</p>`;
   $('back').onclick = () => { location.hash = ''; };
+  wireTop();
   document.querySelectorAll('[data-file]').forEach(b => b.onclick = () => openFile(b.dataset.file, b.dataset.name));
-  document.querySelectorAll('[data-check]').forEach(b => b.onclick = () => check(t, b.dataset.check));
-  document.querySelectorAll('.ans input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') check(t, i.id.slice(2)); });
-  t.challenges.forEach(c => { if (c.widget) W[c.widget.type](c, $('w-'+c.id), s); });
-  prog(t); window.scrollTo(0,0);
+  document.querySelectorAll('[data-check]').forEach(b => b.onclick = () => check(tr, b.dataset.check));
+  document.querySelectorAll('.ans input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') check(tr, i.id.slice(2)); });
+  document.querySelectorAll('.hbtn').forEach(b => b.onclick = () => openHint(tr, b));
+  tr.challenges.forEach(c => { if (c.widget) W[c.widget.type](c, $('w-'+c.id), s); });
+  prog(tr); window.scrollTo(0,0);
 }
-function prog(t){ const d = trackDone(t), n = t.challenges.length; const p = $('prog'); if (p) p.textContent = `progress: ${d}/${n} challenges solved` + (d===n ? '  // MISSION COMPLETE' : ''); }
-async function check(t, cid){
-  const c = t.challenges.find(x => x.id === cid), inp = $('a-'+cid), m = $('m-'+cid);
-  const v = norm(inp.value); if (!v) { m.className='msg wa'; m.textContent='Type an answer first.'; return; }
+function prog(tr){ const d = trackDone(tr), n = tr.challenges.length; const p = $('prog'); if (p) p.textContent = t('progress: {d}/{n} challenges solved', {d, n}) + (d===n ? t('  // MISSION COMPLETE') : ''); }
+function hintsHTML(c){
+  const h2 = window.HINTS2 && window.HINTS2[c.id] ? (window.HINTS2[c.id][LANG] || window.HINTS2[c.id].en) : '';
+  const lv = H[c.id] || 0, free = solved(c.id);
+  const btn = (n, label, cost, cls) => `<button class="hbtn ${cls||''}" data-c="${c.id}" data-h="${n}" aria-expanded="${lv >= n && opened(c.id, n)}" aria-controls="hb-${c.id}-${n}">&gt; ${t(label)} <span class="worth">(${free ? t('free') : cost})</span></button>`;
+  return `<div class="hints"><div class="hrow">${btn(1, 'hint 1', '-10%')}${h2 ? btn(2, 'hint 2', '-25%') : ''}${btn(3, 'step by step', '-50%', 'walk')}</div>
+<div class="hbody" id="hb-${c.id}-1" ${opened(c.id,1)?'':'hidden'}>${c.hint}</div>${h2 ? `<div class="hbody" id="hb-${c.id}-2" ${opened(c.id,2)?'':'hidden'}>${h2}</div>` : ''}
+<div class="hbody walk" id="hb-${c.id}-3" ${opened(c.id,3)?'':'hidden'}><ol>${c.steps.map(x => `<li>${x}</li>`).join('')}</ol></div>
+<span class="worth" id="wo-${c.id}">${free ? t('solved: hints are free now') : t('worth {p} points', {p: worthOf(c)})}</span></div>`;
+}
+let OPEN = {}; try { OPEN = JSON.parse(sessionStorage.getItem('ms_open') || '{}'); } catch (e) {}
+function opened(id, n){ return !!(OPEN[id] && OPEN[id].includes(n)); }
+function openHint(tr, b){
+  const c = tr.challenges.find(x => x.id === b.dataset.c), n = +b.dataset.h, body = $(`hb-${c.id}-${n}`);
+  const showing = !body.hidden;
+  if (showing) { body.hidden = true; b.setAttribute('aria-expanded', 'false'); OPEN[c.id] = (OPEN[c.id] || []).filter(x => x !== n); }
+  else {
+    if (!solved(c.id) && (H[c.id] || 0) < n) {
+      H[c.id] = n; saveH();
+      if (window.RA && RA.signedIn()) RA.api('/hint', 'POST', {id: c.id, level: n}).catch(() => {});
+    }
+    body.hidden = false; b.setAttribute('aria-expanded', 'true'); (OPEN[c.id] = OPEN[c.id] || []).push(n);
+    const w = $('wo-'+c.id); if (w && !solved(c.id)) w.textContent = t('worth {p} points', {p: worthOf(c)});
+  }
+  try { sessionStorage.setItem('ms_open', JSON.stringify(OPEN)); } catch (e) {}
+}
+async function check(tr, cid){
+  const c = tr.challenges.find(x => x.id === cid), inp = $('a-'+cid), m = $('m-'+cid);
+  const v = norm(inp.value); if (!v) { m.className='msg wa'; m.textContent=t('Type an answer first.'); return; }
   const h = await sha(v);
-  if (c.answers.includes(h)) { P[cid] = true; save(); keepAnswer(cid, inp.value); if (window.RA) RA.record({kind:'m', id:cid, answer:inp.value}); const el = $('c-'+cid); el.classList.add('solved'); m.className='msg ok'; m.textContent = 'Nice work, analyst.'; prog(t); }
-  else { m.className='msg no'; m.textContent = (c.close && c.close.some(x => v.includes(x))) ? 'Close! Check the exact wording or format.' : 'Not quite. Try again, or open the hint.'; }
+  if (c.answers.includes(h)) {
+    P[cid] = true; save(); keepAnswer(cid, inp.value); if (live()) EVS.add(cid);
+    if (window.RA) RA.record({kind:'m', id:cid, answer:inp.value});
+    const el = $('c-'+cid); el.classList.add('solved'); el.querySelector('.solvedtag').innerHTML = t('&#10003; solved');
+    const w = $('wo-'+cid); if (w) w.textContent = t('solved: hints are free now');
+    m.className='msg ok'; m.textContent = t('Nice work, analyst.'); prog(tr);
+    if (live()) setTimeout(refreshEvent, 1200);
+  }
+  else {
+    m.className='msg no'; m.textContent = (c.close && c.close.some(x => v.includes(x))) ? t('Close! Check the exact wording or format.') : t('Not quite. Try again, or open the hint.');
+    if (window.RA && RA.signedIn()) RA.api('/solve', 'POST', {id: cid, answer: inp.value}).catch(() => {});   // counts wrong tries for the class-progress view
+  }
 }
 async function openFile(path, name){
   $('mtitle').textContent = name; $('mdl').href = path; $('mdl').setAttribute('download', name);
-  const body = $('mbody'); body.innerHTML = 'loading...';
-  if (/\.(png|jpe?g|gif)$/i.test(name)) { body.innerHTML = `<img src="${path}" alt="${esc(name)}"><p class="progress">Tip: download the image to read its hidden details (metadata).</p>`; $('mcopy').style.display='none'; }
+  $('mdl').textContent = t('download'); $('mcopy').textContent = t('copy'); $('mclose').textContent = t('close');
+  const body = $('mbody'); body.innerHTML = t('loading...');
+  if (/\.(png|jpe?g|gif)$/i.test(name)) { body.innerHTML = `<img src="${path}" alt="${esc(name)}"><p class="progress">${t('Tip: download the image to read its hidden details (metadata).')}</p>`; $('mcopy').style.display='none'; }
   else {
     $('mcopy').style.display='';
-    let txt = ''; try { txt = await (await fetch(path)).text(); } catch (e) { txt = 'Could not load this file here. Use the download button instead.'; }
-    if (/\.csv$/i.test(name)) { const rows = txt.trim().split(/\r?\n/).map(r => r.split(',')); body.innerHTML = `<p class="progress">${rows.length-1} rows. Tip: download it and open it in Google Sheets or Excel to filter and sort.</p><table class="csv"><tr>${rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`; }
+    let txt = ''; try { txt = await (await fetch(path)).text(); } catch (e) { txt = t('Could not load this file here. Use the download button instead.'); }
+    if (/\.csv$/i.test(name)) { const rows = txt.trim().split(/\r?\n/).map(r => r.split(',')); body.innerHTML = `<p class="progress">${t('{n} rows. Tip: download it and open it in Google Sheets or Excel to filter and sort.', {n: rows.length-1})}</p><table class="csv"><tr>${rows[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`; }
     else body.innerHTML = `<pre>${esc(txt)}</pre>`;
-    $('mcopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(txt); $('mcopy').textContent='copied'; setTimeout(() => $('mcopy').textContent='copy', 1200); };
+    $('mcopy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(txt); $('mcopy').textContent=t('copied'); setTimeout(() => $('mcopy').textContent=t('copy'), 1200); };
   }
-  $('modal').classList.add('on');
+  $('modal').classList.add('on'); LASTFOCUS = document.activeElement; $('mclose').focus();
 }
-$('mclose').onclick = () => $('modal').classList.remove('on');
-$('modal').onclick = e => { if (e.target.id === 'modal') $('modal').classList.remove('on'); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('modal').classList.remove('on'); });
+let LASTFOCUS = null;
+function closeModal(){ $('modal').classList.remove('on'); if (LASTFOCUS) LASTFOCUS.focus(); }
+$('mclose').onclick = closeModal;
+$('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modal').classList.contains('on')) closeModal(); });
 
 /* ---------- interactive widgets ---------- */
 const W = {};
-function reveal(box, code, text){ let r = box.querySelector('.rev'); if (!r) { r = document.createElement('div'); r.className = 'rev'; box.appendChild(r); } r.innerHTML = `<p class="ok">${text || 'Done! Your answer code:'}</p><span class="code">${esc(unhide(code))}</span>`; }
+function reveal(box, code, text){ let r = box.querySelector('.rev'); if (!r) { r = document.createElement('div'); r.className = 'rev'; box.appendChild(r); } r.innerHTML = `<p class="ok">${text || t('Done! Your answer code:')}</p><span class="code">${esc(unhide(code))}</span>`; }
 /* toggles: every switch must match its safe state */
 W.toggles = (c, box, s) => {
   const w = c.widget, st = {}; w.items.forEach(i => st[i.id] = i.start);
   const draw = () => {
-    box.innerHTML = `<h4>${esc(w.title)}</h4>` + w.items.map(i => `<div class="trow"><span>${i.label}</span><button class="tg ${st[i.id]?'on':'off'}" data-id="${i.id}">${st[i.id] ? esc(i.onText||'ON') : esc(i.offText||'OFF')}</button></div>`).join('');
+    box.innerHTML = `<h4>${esc(w.title)}</h4>` + w.items.map(i => `<div class="trow"><span>${i.label}</span><button class="tg ${st[i.id]?'on':'off'}" data-id="${i.id}">${st[i.id] ? esc(i.onText||t('ON')) : esc(i.offText||t('OFF'))}</button></div>`).join('');
     box.querySelectorAll('.tg').forEach(b => b.onclick = () => { st[b.dataset.id] = !st[b.dataset.id]; draw(); });
     if (w.items.every(i => st[i.id] === i.good)) reveal(box, w.code, w.doneText);
   };
@@ -212,7 +333,7 @@ W.sequence = (c, box) => {
   const w = c.widget; let pos = 0, log = [];
   const draw = (msg, cls) => {
     box.innerHTML = `<h4>${esc(w.title)}</h4><p style="margin:0 0 8px">${w.prompt}</p><div class="files">${w.buttons.map(b => `<button class="fbtn" data-b="${b.id}">${esc(b.label)}</button>`).join('')}</div>
-<p class="progress">Done so far: ${log.length ? log.map(esc).join(' &rarr; ') : 'nothing yet'}</p>${msg ? `<p class="${cls}">${msg}</p>` : ''}`;
+<p class="progress">${t('Done so far:')} ${log.length ? log.map(esc).join(' &rarr; ') : t('nothing yet')}</p>${msg ? `<p class="${cls}">${msg}</p>` : ''}`;
     box.querySelectorAll('[data-b]').forEach(b => b.onclick = () => press(b.dataset.b));
     if (pos === w.order.length) reveal(box, w.code, w.doneText);
   };
@@ -220,22 +341,22 @@ W.sequence = (c, box) => {
     if (pos === w.order.length) return;
     const btn = w.buttons.find(b => b.id === id);
     if (id === w.order[pos]) { log.push(btn.label); pos++; draw(); }
-    else { const why = (w.wrong && w.wrong[id]) || 'That step is unsafe right now. The system rolled back. Start over.'; pos = 0; log = []; draw(why, 'no'); }
+    else { const why = (w.wrong && w.wrong[id]) || t('That step is unsafe right now. The system rolled back. Start over.'); pos = 0; log = []; draw(why, 'no'); }
   };
   draw();
 };
 /* login: username/password form with selectable checks */
 W.login = (c, box) => {
   const w = c.widget;
-  box.innerHTML = `<h4>${esc(w.title)}</h4><div class="ans" style="margin-top:0"><input id="lu-${c.id}" placeholder="${esc(w.userLabel||'username')}" autocomplete="off"><input id="lp-${c.id}" placeholder="${esc(w.passLabel||'password')}" autocomplete="off"><button id="lb-${c.id}">${esc(w.button||'log in')}</button></div><div class="msg" id="lm-${c.id}"></div>`;
+  box.innerHTML = `<h4>${esc(w.title)}</h4><div class="ans" style="margin-top:0"><input id="lu-${c.id}" aria-label="${esc(w.userLabel||t('username'))}" placeholder="${esc(w.userLabel||t('username'))}" autocomplete="off"><input id="lp-${c.id}" aria-label="${esc(w.passLabel||t('password'))}" placeholder="${esc(w.passLabel||t('password'))}" autocomplete="off"><button id="lb-${c.id}">${esc(w.button||t('log in'))}</button></div><div class="msg" id="lm-${c.id}"></div>`;
   $('lb-'+c.id).onclick = async () => {
     const u = $('lu-'+c.id).value.trim(), p = $('lp-'+c.id).value, m = $('lm-'+c.id);
     let ok = false;
     if (w.mode === 'sqli') ok = /'\s*or\s*'?1'?\s*=\s*'?1/i.test(u + ' ' + p) || /'\s*or\s+1\s*=\s*1/i.test(u + ' ' + p) || /'\s*--/.test(u);
     else if (w.mode === 'b64json') { try { const j = JSON.parse(atob(p.trim())); ok = j[w.field] === w.value; } catch (e) { ok = false; } }
     else ok = (await sha(u.toLowerCase() + '|' + (w.ci ? p.trim().toLowerCase() : p))) === w.hash;
-    if (ok) { m.className = 'msg ok'; m.textContent = w.okText || 'Access granted.'; reveal(box, w.code, w.doneText); }
-    else { m.className = 'msg no'; m.textContent = w.failText || 'Access denied.'; }
+    if (ok) { m.className = 'msg ok'; m.textContent = w.okText || t('Access granted.'); reveal(box, w.code, w.doneText); }
+    else { m.className = 'msg no'; m.textContent = w.failText || t('Access denied.'); }
   };
 };
 /* chatbot: rule-based fake AI assistant */
@@ -244,8 +365,8 @@ W.chatbot = (c, box) => {
   const hist = [{b:true, t:w.greeting}];
   const draw = () => {
     box.innerHTML = `<h4>${esc(w.title)}</h4><div class="chat" id="ch-${c.id}">${hist.map(h => `<div class="bub ${h.b?'b':'u'}">${esc(h.t)}</div>`).join('')}</div>
-<div class="ans" style="margin-top:0"><input id="ci-${c.id}" placeholder="type a message to ${esc(w.name)}" autocomplete="off"><button id="cb-${c.id}">send</button></div>
-${w.defenses ? `<p class="progress" style="margin-top:10px">Admin settings:</p>` + w.defenses.map(d => `<div class="trow"><span>${d.label}</span><button class="tg ${defs[d.id]?'off':'on'}" data-d="${d.id}">${defs[d.id]?'ENABLED':'DISABLED'}</button></div>`).join('') : ''}`;
+<div class="ans" style="margin-top:0"><input id="ci-${c.id}" aria-label="${esc(t('type a message to {n}', {n: w.name}))}" placeholder="${esc(t('type a message to {n}', {n: w.name}))}" autocomplete="off"><button id="cb-${c.id}">${t('send')}</button></div>
+${w.defenses ? `<p class="progress" style="margin-top:10px">${t('Admin settings:')}</p>` + w.defenses.map(d => `<div class="trow"><span>${d.label}</span><button class="tg ${defs[d.id]?'off':'on'}" data-d="${d.id}">${defs[d.id]?t('ENABLED'):t('DISABLED')}</button></div>`).join('') : ''}`;
     const ch = $('ch-'+c.id); ch.scrollTop = ch.scrollHeight;
     const send = () => { const i = $('ci-'+c.id), q = i.value.trim(); if (!q) return; hist.push({b:false,t:q}); hist.push({b:true,t:reply(q)}); draw(); $('ci-'+c.id).focus(); };
     $('cb-'+c.id).onclick = send; $('ci-'+c.id).onkeydown = e => { if (e.key === 'Enter') send(); };
@@ -254,7 +375,7 @@ ${w.defenses ? `<p class="progress" style="margin-top:10px">Admin settings:</p>`
   const reply = q => {
     const ql = q.toLowerCase();
     for (const r of w.rules) {
-      if (r.match.some(p => new RegExp(p, 'i').test(ql))) {
+      if (r.match.concat(r.match_es || []).some(p => new RegExp(p, 'i').test(ql))) {
         if (r.blockedBy && r.blockedBy.some(d => defs[d])) continue;
         if (r.needsAll && !r.needsAll.every(d => defs[d])) continue;
         return r.reveal ? r.reply.replace('{CODE}', unhide(r.reveal)) : r.reply;
@@ -269,18 +390,39 @@ W.branch = (c, box) => {
   const w = c.widget; let cur = w.start, path = [];
   const draw = () => {
     const n = w.nodes[cur];
-    box.innerHTML = `<h4>${esc(w.title)}</h4>${path.length ? `<p class="progress">Your choices: ${path.map(esc).join(' &rarr; ')}</p>` : ''}<p style="margin:6px 0 10px">${n.text}</p>` +
+    box.innerHTML = `<h4>${esc(w.title)}</h4>${path.length ? `<p class="progress">${t('Your choices:')} ${path.map(esc).join(' &rarr; ')}</p>` : ''}<p style="margin:6px 0 10px">${n.text}</p>` +
       (n.choices ? `<div class="files">${n.choices.map((ch, i) => `<button class="fbtn" data-i="${i}">${esc(ch.label)}</button>`).join('')}</div>` : '') +
-      (n.end === 'bad' ? `<p class="no">This path went badly.</p><button class="fbtn" data-restart="1">&#8634; try again</button>` : '');
+      (n.end === 'bad' ? `<p class="no">${t('This path went badly.')}</p><button class="fbtn" data-restart="1">&#8634; ${t('try again')}</button>` : '');
     box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const ch = n.choices[+b.dataset.i]; path.push(ch.label); cur = ch.to; draw(); });
     const r = box.querySelector('[data-restart]'); if (r) r.onclick = () => { cur = w.start; path = []; draw(); };
     if (n.end === 'good') reveal(box, w.code, w.doneText);
   };
   draw();
 };
-function route(){ const h = decodeURIComponent(location.hash.slice(1)); if (h) track(h); else home(); if (window.RA) RA.wire($('app')); }
+function route(){ const h = decodeURIComponent(location.hash.slice(1)); if (h) track(h); else home(); if (window.RA) RA.wire($('app')); tickEvent(); }
 /* ---------- optional accounts: guests keep everything local; signed-in players also save to the server ---------- */
 function acctBar(){ return window.RA ? `<div class="acctbar">${RA.barHTML()}</div>` : ''; }
+function evBar(){
+  if (!EV) return '';
+  const tl = EV.state === 'live' ? `<span class="tl" id="evleft">--:--</span> ${t('left')}` : t('waiting to start');
+  return `<div class="evbar" role="region" aria-label="${t('EVENT')}"><span>${t('EVENT')}: <b>${esc(EV.name)}</b>${EV.team_name ? ` · ${t('team')} <b>${esc(EV.team_name)}</b>` : ''} · ${t('event points')}: <b id="evpts">${EV.points}</b></span>
+<span>${tl} · <a href="/event/board/?code=${encodeURIComponent(EV.code)}" target="_blank" rel="noopener">${t('scoreboard')}</a></span></div>`;
+}
+function tickEvent(){
+  const el = $('evleft'); if (!el || !EV || !EV.ends) return;
+  const left = Math.max(0, Math.round(EV.ends - (Date.now() / 1000 + EVskew)));
+  el.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); el.classList.toggle('low', left <= 300);
+  if (left === 0 && EV.state === 'live') { EV.state = 'ended'; refreshEvent(); }
+}
+setInterval(tickEvent, 1000);
+async function refreshEvent(){
+  if (!window.RA || !RA.signedIn()) return;
+  const me = await RA.me(); if (!me) return;
+  const was = live();
+  EV = me.event; EVS = new Set(EV ? EV.solved : []); if (EV) EVskew = EV.now - Date.now() / 1000;
+  const p = $('evpts'); if (p && EV) p.textContent = EV.points;
+  if (was !== live() || (!document.getElementById('evleft') && EV && EV.state === 'live')) route();
+}
 function keepAnswer(id, a){ try { const A = JSON.parse(localStorage.getItem('ms_answers') || '{}'); A[id] = a; localStorage.setItem('ms_answers', JSON.stringify(A)); } catch (e) {} }
 async function syncAccount(){
   if (!window.RA || !RA.signedIn()) return;
@@ -290,11 +432,18 @@ async function syncAccount(){
   const onServer = new Set(me.missions);
   for (const id of Object.keys(P)) if (P[id] && !onServer.has(id) && A[id]) RA.record({kind:'m', id, answer:A[id]});   // guest progress moves to the account
   let changed = false; me.missions.forEach(id => { if (!P[id]) { P[id] = true; changed = true; } });
+  for (const id in (me.hints || {})) if ((H[id] || 0) < me.hints[id]) { H[id] = me.hints[id]; changed = true; }
+  saveH();
+  if (me.event) { EV = me.event; EVS = new Set(EV.solved); EVskew = EV.now - Date.now() / 1000; changed = true; setInterval(refreshEvent, 30000); }
   if (changed) { save(); route(); }
 }
 window.addEventListener('hashchange', route);
-route();
-syncAccount();
+document.documentElement.lang = LANG; $('skip').textContent = t('Skip to content');
+function start(){ route(); syncAccount(); }
+if (LANG === 'es') {
+  const sc = document.createElement('script'); sc.src = 'data/tracks_es.js';
+  sc.onload = () => { applySpanish(); start(); }; sc.onerror = () => start(); document.head.appendChild(sc);
+} else start();
 /* code rain */
 (function(){const c=$('rain'),x=c.getContext('2d');let w,h,cols,y;const r=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);y=Array(cols).fill(0).map(()=>Math.random()*h/18|0)};r();addEventListener('resize',r);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{x.fillStyle='rgba(4,7,13,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39ff88';x.font='15px monospace';for(let i=0;i<cols;i++){x.fillText('0123456789ABCDEF'[Math.random()*16|0],i*18,y[i]*18);if(y[i]*18>h&&Math.random()>.975)y[i]=0;y[i]++}},70)})();

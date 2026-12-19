@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-t8WG1pZaEk9OEupWZuaPn1SKDjntuiwhZJ607V+xJr0=' 'sha256-uYgYWpsa6XCvi+GHasIz+lBb8+H1cdXpbkgp3zhB2Q4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-n40YGBs9b+PEmNyOyMwfUq4x0W8ZnetrvlHS+A4n2jI=' 'sha256-uYgYWpsa6XCvi+GHasIz+lBb8+H1cdXpbkgp3zhB2Q4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find your cyber career</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -55,12 +55,12 @@ h1 span{color:var(--cy)}
 </style></head><body>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main>
-<div class="top"><span><span class="dot"></span>CYBER RANGE // CAREER SCAN</span><a href="../">&lt; RANGE HOME</a></div>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // CAREER SCAN</span><span><a href="es/" lang="es" hreflang="es">ESPAÑOL</a> · <a href="../">&lt; RANGE HOME</a></span></div>
 
 <section id="intro">
 <div class="boot">&gt; scanning interests ...<br>&gt; 20 cyber careers loaded</div>
 <h1>Find your <span>cyber career</span></h1>
-<p class="lead">14 quick questions. No wrong answers, nothing saved, no sign-in. Pick what sounds most like you and we'll match you with 3 of the 20 careers on the range.</p>
+<p class="lead">14 quick questions. No wrong answers and no sign-in, and your answers never leave this device. Pick what sounds most like you and we'll match you with 3 of the 20 careers on the range.</p>
 <button class="btn" id="start">Start the scan &gt;</button>
 </section>
 
@@ -115,10 +115,12 @@ function finish(){
   const r=score(),t=r[0].c,max=r[0].s||1;
   $("top").innerHTML='<div class="match" style="--c:'+t.c+'"><div class="kick">YOUR TOP MATCH // STATION '+t.n+'</div><h2>'+esc(t.title)+'</h2><p>'+esc(t.tag)+'</p>'+btns(t)+'</div>';
   $("runs").innerHTML=r.slice(1,3).map(x=>'<div class="run" style="--c:'+x.c.c+'"><div class="kick" style="--c:'+x.c.c+'">STATION '+x.c.n+'</div><h3>'+esc(x.c.title)+'</h3><p>'+esc(x.c.tag)+'</p>'+btns(x.c)+'</div>').join("");
+  try{localStorage.setItem("career_quiz",JSON.stringify(r.slice(0,3).map(x=>x.c.id)))}catch(e){}
   show("result");
 }
 function restart(){i=0;ans=[];render();show("quiz")}
 $("start").onclick=restart;$("retake").onclick=restart;$("quit").onclick=()=>{i=0;ans=[];show("intro")};
 $("back").onclick=()=>{if(i>0){i--;render()}};
 </script>
+<script src="/assets/lang.js"></script>
 </body></html>

@@ -1,0 +1,50 @@
+/* Shared look for the practice tools (terminal, packet viewer, log viewer). */
+:root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#1d4a66;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--rd:#ff6b78;--ink:#e6f6ff;--soft:#a9c8da;--mono:"Share Tech Mono",ui-monospace,Consolas,"DejaVu Sans Mono",monospace;--c:#2ef2ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.12),transparent 70%)}
+main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--cy);color:#04070d;padding:8px 12px;z-index:10;font:15px var(--mono)}
+.skip:focus{left:8px;top:8px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top a{color:var(--cy);text-decoration:none}.top a:hover,.top a:focus{text-decoration:underline}
+.acct{font:13px var(--mono);color:var(--soft)}.acct b{color:var(--gr)}.acct a{color:var(--cy)}
+.crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+h1{font:700 clamp(30px,7vw,50px)/1.05 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 10px;text-shadow:0 0 18px rgba(46,242,255,.45)}
+h2{font:700 24px/1.2 "Chakra Petch",sans-serif;margin:30px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font:700 19px/1.3 "Chakra Petch",sans-serif;margin:0 0 6px}
+.lead{color:var(--soft);font-size:18px;margin:0 0 18px;max-width:46em}
+p{margin:0 0 12px;overflow-wrap:anywhere}
+a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.note{border:1px dashed var(--am);border-radius:10px;padding:10px 14px;color:#ffe2a8;font-size:15.5px;margin:0 0 14px}
+.small{font:13px/1.5 var(--mono);color:var(--soft)}
+button,.btn{font:15px var(--mono);color:var(--c);background:rgba(0,0,0,.3);border:1px solid var(--c);border-radius:6px;padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.3}
+button:hover,.btn:hover,button:focus-visible,.btn:focus-visible{background:var(--c);color:#04070d}
+button.solid,.btn.solid{background:var(--c);color:#04070d;font-weight:700}
+button.solid:hover,button.solid:focus-visible{filter:brightness(1.15)}
+button:disabled{opacity:.45;cursor:not-allowed;background:transparent;color:var(--c)}
+input,select{font:15px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:6px;padding:7px 9px;max-width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+label{font:14px var(--mono);color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:3px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* exercises */
+#practice .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
+#practice .count{font:16px var(--mono);color:var(--gr)}
+.pex{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;background:var(--panel)}
+.pex.done{border-color:var(--gr)}
+.pex h3 .num{color:var(--cy);font-family:var(--mono);font-weight:400;margin-right:6px}
+.pex .lvl{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.pex .lvl.beginner{color:var(--gr)}.pex .lvl.intermediate{color:var(--am)}
+.pex .tick{color:var(--gr);font:14px var(--mono);margin-left:8px}
+.pex details{margin:0 0 10px}.pex summary{cursor:pointer;color:var(--am);font:14px var(--mono)}
+.pex details p{margin:6px 0 0;color:#d6e8f2}
+.pex form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pex form input{flex:1 1 220px}
+.pex .res{margin:8px 0 0;font:15px var(--mono);min-height:1.3em}
+.pex .res.ok{color:var(--gr)}.pex .res.no{color:var(--rd)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificados - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+[hidden]{display:none!important}
+main{max-width:1040px}
+.note{color:var(--soft);font-size:15.5px;margin:0 0 12px}
+.sum{font:15px var(--mono);color:var(--gr);margin:0 0 18px}
+.bar{height:6px;border-radius:3px;background:#0d2233;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:0;background:var(--c)}
+.done{color:var(--gr)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+details summary{cursor:pointer;color:var(--cy);font:14px var(--mono)}
+
+.nextcard{--c:var(--cy);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);box-shadow:0 0 18px -6px var(--c);margin:0 0 14px}
+.nextcard h3{font:700 22px/1.2 "Chakra Petch",sans-serif;margin:4px 0 4px}.nextcard p{margin:0;color:#c2d6e2}
+.nextcard .btns{display:flex;flex-wrap:wrap;gap:8px}
+#next:empty{display:none}
+
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cc{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px}
+.cc.earned{border-color:var(--c);box-shadow:0 0 22px -8px var(--c)}.cc.focus{outline:2px solid var(--c);outline-offset:3px}
+.cc .kick{color:var(--c)}.cc h3{font:700 19px/1.2 "Chakra Petch",sans-serif;margin:4px 0 6px}.cc p{margin:0 0 8px}
+.cc details{margin-top:10px}.cc ul{margin:4px 0 8px;padding-left:20px;font-size:15px;color:#c2d6e2}.cc .tr{margin:8px 0 0;font:14px var(--mono)}.cc .tr a{color:var(--cy)}
+.lv{font:11px var(--mono);text-transform:uppercase;border:1px solid;border-radius:4px;padding:0 4px}.lv.beginner{color:var(--gr)}.lv.advanced{color:#ff7a85}
+.cc button.btn{cursor:pointer;border:1px solid var(--c);font:15px var(--mono);border-radius:6px;padding:9px 14px;background:var(--c);color:#04070d;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:0 0 16px}
+.controls label{display:block;font:14px var(--mono);color:var(--cy);margin-bottom:4px}
+.controls input{font:18px Inter,system-ui,sans-serif;color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:min(420px,90vw)}
+.controls button{font:700 15px var(--mono);border-radius:6px;padding:11px 16px;cursor:pointer;border:1px solid var(--cy);background:var(--cy);color:#04070d}
+.controls button.ghost{background:transparent;color:var(--cy)}
+.private{border:1px dashed var(--gr);border-radius:10px;padding:10px 14px;color:#c9f5dc;font-size:15px;margin:0 0 16px}
+.cert{--c:#2ef2ff;background:#fff;color:#14202b;border:10px double var(--c);border-radius:6px;padding:28px 36px;text-align:center;aspect-ratio:11/7.6;max-width:980px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;
+  font-family:Georgia,"Times New Roman",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cert .brand{font:700 15px/1 var(--mono);letter-spacing:.35em;color:var(--c);filter:brightness(.7)}
+.cert .brand small{display:block;margin-top:6px;letter-spacing:.1em;font-size:11px;color:#55636f;filter:none}
+.cert h2{font:400 clamp(24px,4vw,40px)/1.1 Georgia,serif;margin:10px 0 0;text-transform:uppercase;letter-spacing:.08em}
+.cert .line{font-size:clamp(14px,1.8vw,19px);margin:6px 0;color:#38454f}
+.cert .name{font:italic 700 clamp(26px,4.6vw,48px)/1.15 Georgia,serif;border-bottom:2px solid #9aa7b1;display:inline-block;min-width:60%;padding:0 12px 4px;margin:4px auto;color:#0d1820;overflow-wrap:anywhere}
+.cert .name.empty{color:#a8b3bb;font-weight:400}
+.cert .career{font:700 clamp(20px,3.4vw,34px)/1.15 Georgia,serif;color:var(--c);filter:brightness(.6);margin:4px 0}
+.cert .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:13px;color:#55636f}
+.cert .foot div{flex:1}.cert .foot b{display:block;font:400 16px Georgia,serif;color:#14202b;border-top:1px solid #9aa7b1;padding-top:4px}
+.cert .seal{flex:none!important;width:74px;height:74px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font-size:34px;color:var(--c)}
+@page{size:landscape;margin:12mm}
+@media print{
+ body{background:#fff!important;color:#000;min-height:0}
+ body::after,#rain,.glow,.top,.skip,.noprint,h1,.lead,.sum{display:none!important}
+ main{padding:0!important;max-width:none!important;margin:0!important}
+ .cert{max-width:none;width:100%;height:180mm;aspect-ratio:auto;margin:0;border-width:8px;break-inside:avoid;page-break-inside:avoid}
+}
+</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><span><a href="../../es/"><span class="dot"></span>CYBER RANGE // CERTIFICADOS</a><a class="lang" href="../" lang="en" hreflang="en">English</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs noprint" style="font:13px var(--mono);color:var(--soft);margin-bottom:6px"><a style="color:var(--cy)" href="../../es/">inicio</a> / certificados</div>
+<h1>Tus <span>certificados</span></h1><p class="lead">Termina todas las misiones de una estación para desbloquear un certificado que puedes imprimir.</p><p class="sum" id="sum"></p><ul id="list"></ul>
+<section id="view" hidden aria-label="Certificado"><div class="noprint"><p class="private"><b>Tu nombre es privado.</b> Solo aparece en esta página para que puedas imprimirlo. Nunca se guarda, nunca se pone en la dirección web y nunca se envía a ningún lado. Cuando sales de la página, desaparece.</p>
+<div class="controls"><div><label for="name">Nombre para imprimir en el certificado</label><input id="name" maxlength="60" autocomplete="off" spellcheck="false"></div>
+<button type="button" id="printbtn">imprimir</button><button type="button" class="ghost" id="backbtn">&lt; todos los certificados</button></div></div>
+<div class="cert" id="cert"><div class="brand">CYBER START LINE<small>cyberstartline.com</small></div><div><h2 id="c-title"></h2><p class="line" id="c-certifies"></p><div class="name empty" id="c-name"></div>
+<p class="line" id="c-completed"></p><div class="career" id="c-career"></div><p class="line" id="c-station"></p><p class="line" id="c-missions"></p></div>
+<div class="foot"><div><b id="c-date"></b>Fecha</div><div class="seal" aria-hidden="true">&#9733;</div><div><b>Cyber Start Line</b>Cyber range práctico · todos los escenarios son ficticios</div></div></div></section><p class="small noprint">Los certificados salen del progreso guardado en este navegador (o en tu cuenta, si iniciaste sesión).</p></main>
+<script src="../../assets/rain.js"></script><script src="../../account/acct.js"></script><script src="../../missions/data/tracks.js"></script><script src="../../assets/next.js"></script><script src="../../certificate/cert.js"></script>
+</body></html>

@@ -1,4 +1,6 @@
 // Background "code rain" used on every range page. Stops for people who prefer reduced motion.
+// Also remembers the page language (English/Spanish) so the missions and sign-in pages match (this browser only).
+try { localStorage.setItem('range_lang', document.documentElement.lang === 'es' ? 'es' : 'en'); } catch (e) {}
 (() => {
   const cv = document.getElementById('rain'); if (!cv) return;
   const cx = cv.getContext('2d'); let cols = [], fs = 16;

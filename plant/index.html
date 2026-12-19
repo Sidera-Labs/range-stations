@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-BJs3ltS6lsELsBCyc9VNkFmWhcy2l3v0JCRUVz4Aoao='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-IFeXei4YK7/Cf2d03pGzoC28e5e6EIMVbbxJLOgh+cQ='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AquaControl HMI - Mesquite Springs Water Co.</title>
 <style>
 :root{--bg:#070b11;--panel:#0d141e;--line:#1d2b3b;--ink:#dbe7f3;--soft:#7d93a8;--cy:#35d7ff;--gr:#3dff9a;--am:#ffb547;--rd:#ff4b55;--mono:"Share Tech Mono",Consolas,monospace}
@@ -93,7 +93,7 @@ var last="";
 function draw(){
  last=sig();var a=$("app");$("who").innerHTML=S.logged?("OPERATOR: <b>"+S.user.toUpperCase()+"</b>"):"OPERATOR: —";
  if(S.failed){a.innerHTML='<div class="panel" style="text-align:center;padding:30px"><div class="alarm" style="font-size:24px">CONTAMINATED WATER HAS REACHED THE TOWN</div><p style="font-size:18px">The dangerous lye level was not fixed in time. Ask your station lead to reset and try again.</p></div>';return;}
- if(!S.logged){a.innerHTML='<div class="panel login"><div class="stripe"></div><h3>Operator login</h3><p class="warn" style="margin:0 0 12px;font:13px var(--mono)">AUTHORIZED PERSONNEL ONLY. ALL ACTIVITY IS LOGGED.</p><p>Username<br><input id="u" autocomplete="off" style="width:100%"></p><p>Password<br><input id="p" type="password" style="width:100%"></p><button id="lg" style="width:100%;padding:11px">Log in</button><p id="lm" class="bad"></p><p class="small">Forgot your password? See the AquaControl quick start manual.</p></div>';
+ if(!S.logged){a.innerHTML='<div class="panel login"><div class="stripe"></div><h3>Operator login</h3><p class="warn" style="margin:0 0 12px;font:13px var(--mono)">AUTHORIZED PERSONNEL ONLY. ALL ACTIVITY IS LOGGED.</p><p><label for="u">Username</label><br><input id="u" autocomplete="off" style="width:100%"></p><p><label for="p">Password</label><br><input id="p" type="password" style="width:100%"></p><button id="lg" style="width:100%;padding:11px">Log in</button><p id="lm" class="bad"></p><p class="small">Forgot your password? See the AquaControl quick start manual.</p></div>';
   $("lg").onclick=function(){var u=$("u").value.trim(),p=$("p").value;
    if(u==="admin"&&p===S.adminPw){S.logged=true;S.user="admin";if(p==="admin")S.bronze=true;add("admin (local)","Login successful","good");draw();}
    else{$("lm").textContent="ACCESS DENIED";}};return;}

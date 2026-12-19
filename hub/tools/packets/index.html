@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packet viewer - Cyber Range</title>
+<link rel="stylesheet" href="../practice.css">
+<style>
+main{max-width:1240px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 10px}
+.filters input{width:150px}.filters #f-text{width:200px}
+#count{font:14px var(--mono);color:var(--gr);margin:4px 0 8px}
+.tablewrap{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font:13.5px/1.35 var(--mono)}
+th,td{padding:5px 8px;text-align:left;white-space:nowrap;border-bottom:1px solid rgba(29,74,102,.55)}
+th{position:sticky;top:0;background:#071322;color:var(--cy);font-weight:400;text-transform:uppercase;font-size:12px;letter-spacing:.06em;z-index:1}
+td.info{white-space:normal;min-width:260px}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:rgba(46,242,255,.07)}
+tbody tr.sel{background:rgba(46,242,255,.18);outline:1px solid var(--cy)}
+tr.p-ICMP td.pr{color:#c6a6ff}tr.p-DNS td.pr{color:#7cc8ff}tr.p-HTTP td.pr{color:var(--gr)}tr.p-TLS td.pr{color:#9fe3c8}tr.p-Modbus td.pr{color:var(--am)}tr.p-TCP td.pr{color:var(--soft)}
+td.no button{padding:1px 7px;font-size:13px;border-color:var(--line);color:var(--ink)}
+td.no button:hover,td.no button:focus-visible{background:var(--cy);color:#04070d}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.pane{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px}
+.pane h2{font-size:18px;margin:0 0 8px;border:0;padding:0}
+.layer{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:rgba(0,0,0,.2)}
+.layer summary{cursor:pointer;padding:6px 10px;font:14px var(--mono);color:var(--cy)}
+.layer dl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:3px 12px;margin:0;padding:4px 12px 10px;font:13.5px var(--mono)}
+.layer dt{color:var(--soft)}.layer dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+pre.hex{font:12.5px/1.45 var(--mono);margin:0;overflow:auto;max-height:340px;color:#cfe6f3;white-space:pre}
+pre.hex .pl{color:var(--gr)}
+.hosts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 16px;font:13.5px var(--mono);color:var(--soft);margin:0 0 14px}
+.hosts b{color:var(--ink);font-weight:400}
+#conv{margin-top:12px}
+#conv pre{font:13.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;margin:8px 0 0;background:#01040a;border:1px solid var(--line);border-radius:8px;padding:10px}
+#conv .a{color:#ff9aa4}#conv .b{color:#7cc8ff}
+.legend span{font:13px var(--mono);margin-right:14px}
+</style></head><body>
+<a class="skip" href="#packets">Skip to the packet list</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; range home</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">home</a> / <a href="../">toolbox</a> / packet viewer</div>
+<h1>Packet viewer</h1>
+<p class="lead">Network traffic is made of small messages called <b>packets</b>. This is a practice capture from Gila Flats Power Co.'s substation 3 network on the night of the attack. Filter it, open packets, and follow conversations, like analysts do with Wireshark.</p>
+<p class="note">Made-up practice data: the computers, names and addresses are not real.</p>
+
+<details class="box" style="margin:0 0 14px"><summary>Who's who on this network</summary><div class="hosts" id="hosts" style="margin-top:8px"></div></details>
+
+<form class="filters" id="filters" role="search" aria-label="Filter packets">
+  <div class="field"><label for="f-ip">IP address</label><input id="f-ip" placeholder="203.0.113.77" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="f-port">Port</label><input id="f-port" inputmode="numeric" placeholder="502" autocomplete="off"></div>
+  <div class="field"><label for="f-proto">Protocol</label><select id="f-proto"><option value="">all</option><option>TCP</option><option>UDP</option><option>ICMP</option><option>DNS</option><option>HTTP</option><option>TLS</option><option>Modbus</option></select></div>
+  <div class="field"><label for="f-text">Text in Info</label><input id="f-text" placeholder="SYN, ACK" autocomplete="off" spellcheck="false"></div>
+  <button type="button" id="f-clear">clear filters</button>
+</form>
+<p id="count" role="status" aria-live="polite"></p>
+
+<div class="tablewrap" id="packets" tabindex="-1">
+<table aria-describedby="count"><caption class="sr">Packets. Use the number buttons to open a packet; the Up and Down arrow keys move between packets.</caption>
+<thead><tr><th scope="col">No.</th><th scope="col">Time (s)</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Protocol</th><th scope="col">Length</th><th scope="col">Info</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+
+<div class="split">
+  <section class="pane" aria-labelledby="dh"><h2 id="dh">Packet details</h2><div id="detail"><p class="small">Pick a packet to see its layers.</p></div></section>
+  <section class="pane" aria-labelledby="hh"><h2 id="hh">Raw bytes (hex)</h2><pre class="hex" id="hex" tabindex="0" aria-label="Raw bytes of the selected packet">Pick a packet.</pre>
+  <p class="small" style="margin-top:8px">Left: position. Middle: bytes in hex. Right: the same bytes as text (dots are not printable). <span style="color:var(--gr)">Green</span> = the data the program sent (payload).</p></section>
+</div>
+
+<section id="conv" class="pane" hidden aria-labelledby="ch">
+  <h2 id="ch">Conversation</h2>
+  <p class="legend" id="convlegend"></p>
+  <div class="row"><button type="button" id="conv-only">show only this conversation</button><button type="button" id="conv-close">close</button></div>
+  <pre id="convtext" tabindex="0"></pre>
+</section>
+
+<h2 id="ex">Exercises</h2>
+<p>Practice only: these don't add points to your score.</p>
+<div id="practice"></div>
+</main>
+<script src="../../account/acct.js"></script>
+<script src="../practice.js"></script>
+<script src="exercises.js"></script>
+<script src="capture.js"></script>
+<script src="packets.js"></script>
+</body></html>

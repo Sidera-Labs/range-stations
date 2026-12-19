@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-KKc6OflinqEnan/kgje2b21mXTn/bzwzirhEt3c64lg=' 'sha256-uYgYWpsa6XCvi+GHasIz+lBb8+H1cdXpbkgp3zhB2Q4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encuentra tu carrera en ciberseguridad</title>
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:9}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.16}
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:22px;white-space:nowrap;overflow:hidden}
+.top a{color:var(--cy);text-decoration:none}.top a:hover{color:var(--gr)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px}
+h1{font:700 clamp(32px,8vw,56px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+.lead{font-size:18px;color:var(--soft);margin:0 0 22px}
+.boot{font:14px/1.7 var(--mono);color:var(--gr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px "Chakra Petch",sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#001318;background:var(--cy);border:0;border-radius:6px;padding:13px 22px;cursor:pointer;box-shadow:0 0 18px rgba(46,242,255,.35)}
+.btn:hover{background:var(--gr);box-shadow:0 0 18px rgba(57,255,136,.45)}
+.btn.ghost{background:transparent;color:var(--cy);border:1px solid var(--cy);box-shadow:none}
+.btn.ghost:hover{color:#001318;background:var(--cy)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;backdrop-filter:blur(2px)}
+.meta{display:flex;justify-content:space-between;font:13px var(--mono);color:var(--soft);margin-bottom:8px}
+.bar{height:6px;background:#0b1a28;border-radius:4px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));box-shadow:0 0 10px var(--cy);transition:width .3s}
+.q{font:700 clamp(22px,5.5vw,30px)/1.2 "Chakra Petch",sans-serif;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:rgba(4,12,22,.85);border:1px solid var(--line);border-radius:8px;padding:14px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:focus-visible{border-color:var(--cy);background:rgba(46,242,255,.08);outline:none}@media(hover:hover){.opt:hover{border-color:var(--cy);background:rgba(46,242,255,.08)}}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--gr);background:rgba(57,255,136,.12)}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:6px;border:1px solid var(--line);font:15px var(--mono);color:var(--cy)}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+.link{background:none;border:0;color:var(--soft);font:14px var(--mono);cursor:pointer;padding:6px 0}
+.link:hover{color:var(--cy)}.link[disabled]{visibility:hidden}
+.hide{display:none!important}
+.match{border:1px solid var(--c);border-radius:12px;padding:22px 20px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(8,16,28,.92) 60%);box-shadow:0 0 30px color-mix(in srgb,var(--c) 30%,transparent)}
+.kick{font:13px var(--mono);letter-spacing:.08em;color:var(--c)}
+.match h2{font:700 clamp(28px,7vw,44px)/1.05 "Chakra Petch",sans-serif;text-transform:uppercase;margin:6px 0 8px;color:var(--c);text-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}
+.match p{margin:0 0 16px;font-size:18px}
+.meter{font:13px var(--mono);color:var(--soft);margin:-6px 0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.mbtn{--c2:var(--c);display:inline-block;font:700 14px "Chakra Petch",sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border-radius:6px;padding:11px 16px;border:1px solid var(--c2);color:#05080d;background:var(--c2)}
+.mbtn.o{background:transparent;color:var(--c2)}
+.mbtn:hover{filter:brightness(1.15);box-shadow:0 0 14px color-mix(in srgb,var(--c2) 50%,transparent)}
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}
+@media(max-width:640px){.runs{grid-template-columns:1fr}}
+.run{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:16px;background:var(--panel)}
+.run h3{font:700 20px/1.15 "Chakra Petch",sans-serif;margin:4px 0 6px;color:var(--c)}
+.run p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.run .mbtn{font-size:13px;padding:9px 12px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.small{font:13px var(--mono);color:var(--soft)}
+.small a{color:var(--cy)}
+</style></head><body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+<div class="top"><span><span class="dot"></span>CYBER RANGE // ESCÁNER DE CARRERAS</span><span><a href="../" lang="en" hreflang="en">ENGLISH</a> · <a href="../../es/">&lt; INICIO</a></span></div>
+
+<section id="intro">
+<div class="boot">&gt; escaneando intereses ...<br>&gt; 20 carreras cargadas</div>
+<h1>Encuentra tu <span>carrera en ciber</span></h1>
+<p class="lead">14 preguntas rápidas. No hay respuestas incorrectas ni tienes que iniciar sesión, y tus respuestas nunca salen de este dispositivo. Elige lo que más se parezca a ti y te mostraremos 3 de las 20 carreras del range.</p>
+<button class="btn" id="start">Empezar el escaneo &gt;</button>
+</section>
+
+<section id="quiz" class="hide">
+<div class="meta"><span id="qn">PREGUNTA 1 / 14</span><span id="pct">0%</span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="panel">
+<h2 class="q" id="qt"></h2>
+<div class="opts" id="opts" role="group"></div>
+</div>
+<div class="nav"><button class="link" id="back">&lt; atrás</button><button class="link" id="quit">reiniciar</button></div>
+</section>
+
+<section id="result" class="hide" aria-live="polite">
+<div class="boot">&gt; escaneo completo. coincidencia encontrada.</div>
+<div id="top"></div>
+<div class="small" style="margin:20px 0 0">&gt; TAMBIÉN TE QUEDAN MUY BIEN</div>
+<div class="runs" id="runs"></div>
+<div class="foot"><button class="btn ghost" id="retake">Repetir el test</button><span class="small">Mira las 20 carreras en el <a href="../../learn/es/">kit de inicio</a></span></div>
+</section>
+</main>
+<script>
+{const cv=document.getElementById("rain"),cx=cv.getContext("2d");let cols=[],fs=16;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/fs)).fill(0).map(()=>Math.random()*cv.height/fs|0)}
+function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.height);cx.font=fs+"px monospace";
+cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
+size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,80);}
+</script>
+<script>
+const CAREERS=[{"n":1,"id":"red","title":"Pentester (probador de penetración)","tag":"Entra a la fuerza, con permiso, para que los criminales de verdad no puedan.","c":"#ff4d5e","track":"aftermath-1"},{"n":2,"id":"blue","title":"Analista de SOC","tag":"Encuentra la única cosa mala escondida entre un millón de cosas normales.","c":"#3d8bff","track":"aftermath-2"},{"n":3,"id":"forensics","title":"Investigador forense digital","tag":"Descubre exactamente qué pasó, y demuéstralo.","c":"#ffb020","track":"aftermath-3"},{"n":4,"id":"intel","title":"Analista de inteligencia de amenazas","tag":"Sabe quiénes son los atacantes y qué van a hacer después.","c":"#b07cff","track":"aftermath-4"},{"n":5,"id":"ot","title":"Ingeniero de seguridad ICS / OT","tag":"Protege las máquinas que mantienen la luz encendida y el agua limpia.","c":"#19d3b5","track":"aftermath-5"},{"n":6,"id":"crypto","title":"Criptógrafo","tag":"Crea códigos que nadie pueda romper, y rompe los que son débiles.","c":"#f5d90a","track":"aftermath-6"},{"n":7,"id":"malware","title":"Analista de malware","tag":"Desarma el software malicioso para ver exactamente qué hace.","c":"#ff7ad9","track":"aftermath-7"},{"n":8,"id":"cloud","title":"Ingeniero de seguridad en la nube","tag":"Asegura los servidores y el almacenamiento que viven en la nube.","c":"#5ad1ff","track":"aftermath-8"},{"n":9,"id":"ai","title":"Especialista en seguridad de IA","tag":"Mantén seguros los sistemas de inteligencia artificial, y usa la IA para defender todo lo demás.","c":"#9dff5a","track":"aftermath-9"},{"n":10,"id":"network","title":"Ingeniero de seguridad de redes","tag":"Construye los caminos digitales, y vigila cada entrada.","c":"#6c8cff","track":"network-10"},{"n":11,"id":"appsec","title":"Ingeniero de seguridad de aplicaciones","tag":"Encuentra los fallos en apps y sitios web antes que los atacantes.","c":"#ff8a3d","track":"appsec-11"},{"n":12,"id":"socialeng","title":"Especialista en concientización de seguridad","tag":"Los hackers engañan a las personas, no solo a las computadoras. Tú enseñas a todos a detectar el engaño.","c":"#e05cff","track":"socialeng-12"},{"n":13,"id":"ir","title":"Especialista en respuesta a incidentes","tag":"Cuando un ataque está pasando ahora mismo, tú eres quien toma el control.","c":"#ff6b6b","track":"ir-13"},{"n":14,"id":"grc","title":"Analista de gobernanza, riesgo y cumplimiento (GRC)","tag":"Las reglas, los riesgos y las listas de revisión que mantienen segura a una empresa.","c":"#c9b28a","track":"grc-14"},{"n":15,"id":"iam","title":"Ingeniero de gestión de identidades y accesos (IAM)","tag":"Asegúrate de que entren las personas correctas, y nadie más.","c":"#42f5e0","track":"iam-15"},{"n":16,"id":"osint","title":"Investigador OSINT","tag":"Resuelve casos solo con información pública, con cuidado y con ética.","c":"#8fd3a8","track":"osint-16"},{"n":17,"id":"iot","title":"Ingeniero de seguridad IoT y sistemas embebidos","tag":"Asegúrate de que las cerraduras inteligentes, las cámaras y los drones no se puedan volver en nuestra contra.","c":"#f2a7ff","track":"iot-17"},{"n":18,"id":"wireless","title":"Especialista en seguridad inalámbrica y de radio (RF)","tag":"Protege las señales invisibles: Wi-Fi, radios y controles remotos.","c":"#ffe08a","track":"wireless-18"},{"n":19,"id":"gamesec","title":"Ingeniero de seguridad de videojuegos y anti-trampas","tag":"Mantén justos los juegos en línea, para que gane la habilidad y no los tramposos.","c":"#7dffb0","track":"gamesec-19"},{"n":20,"id":"law","title":"Investigador de delitos cibernéticos y abogado cibernético","tag":"Atrapa a los ciberdelincuentes, y asegúrate de que el caso se sostenga en el juicio.","c":"#b0b8c8","track":"law-20"}];
+const QS=[{"q":"Elige un proyecto de fin de semana.","o":[{"t":"Construir un robot o un aparato inteligente","w":{"iot":2,"ot":1,"wireless":1}},{"t":"Hacer un videojuego o un mod","w":{"gamesec":2,"appsec":1}},{"t":"Ganarle al escape room más difícil de la ciudad","w":{"crypto":2,"red":1}},{"t":"Armar una red en casa y una PC gamer","w":{"network":2,"cloud":1}},{"t":"Organizar un club o un evento grande","w":{"grc":2,"socialeng":1}}]},{"q":"En un proyecto en equipo, tú eres quien...","o":[{"t":"Toma el control cuando todo sale mal","w":{"ir":2,"grc":1}},{"t":"Encuentra el error que nadie más vio","w":{"appsec":1,"blue":1,"forensics":1}},{"t":"Investiga todo antes de empezar","w":{"intel":2,"osint":1}},{"t":"Explica el plan para que todos lo entiendan","w":{"socialeng":2,"grc":1}},{"t":"De verdad construye la cosa","w":{"iot":2,"network":1}}]},{"q":"¿Qué misterio te gustaría más resolver?","o":[{"t":"Quién mandó un mensaje anónimo","w":{"osint":2,"forensics":1}},{"t":"Cómo funciona de verdad un truco de magia","w":{"malware":2,"red":1}},{"t":"Por qué se fue la luz en toda una ciudad","w":{"ot":2,"ir":1}},{"t":"Qué jugador está haciendo trampa en secreto","w":{"gamesec":2,"osint":1}},{"t":"Un código secreto escondido en una carta vieja","w":{"crypto":2,"intel":1}}]},{"q":"¿Tu materia favorita?","o":[{"t":"Matemáticas","w":{"crypto":2,"ai":1}},{"t":"Computación","w":{"appsec":1,"malware":1,"cloud":1,"ai":1}},{"t":"Ciencias o ingeniería","w":{"ot":1,"iot":1,"wireless":2}},{"t":"Historia o gobierno","w":{"law":2,"intel":1,"grc":1}},{"t":"Inglés, español o comunicación","w":{"socialeng":2,"grc":1}}]},{"q":"Elige un superpoder.","o":[{"t":"Ver las señales invisibles que vuelan por el aire","w":{"wireless":2,"network":1}},{"t":"Saber qué va a hacer el villano después","w":{"intel":2,"ai":1}},{"t":"Que nunca, jamás te engañen","w":{"socialeng":1,"blue":1,"iam":1}},{"t":"Regresar el tiempo para ver qué pasó de verdad","w":{"forensics":2,"ir":1}},{"t":"Atravesar paredes","w":{"red":2,"iot":1}}]},{"q":"Tu computadora empieza a portarse raro. ¿Qué haces primero?","o":[{"t":"Me desconecto del Wi-Fi y le aviso a alguien de inmediato","w":{"ir":2,"blue":1}},{"t":"Busco en internet qué está pasando","w":{"osint":2,"intel":1}},{"t":"Abro el Administrador de tareas y veo qué está corriendo","w":{"malware":2,"forensics":1}},{"t":"Reviso quién ha entrado a mis cuentas","w":{"iam":2,"ir":1}},{"t":"Reviso si compartieron mis archivos de la nube","w":{"cloud":2,"iam":1}}]},{"q":"¿De qué lado preferirías estar?","o":[{"t":"Atacar, con permiso, para encontrar los puntos débiles","w":{"red":2,"appsec":1,"wireless":1}},{"t":"Defender, y atrapar a los atacantes en el acto","w":{"blue":2,"network":1,"cloud":1}},{"t":"Investigar, y descubrir quién lo hizo","w":{"forensics":2,"osint":1,"intel":1}},{"t":"Hacer las reglas que todos tienen que seguir","w":{"grc":2,"iam":1}}]},{"q":"¿Qué tecnología te emociona más?","o":[{"t":"La IA y los chatbots","w":{"ai":2}},{"t":"Apps y sitios web que usan millones de personas","w":{"cloud":2,"appsec":1}},{"t":"Drones y casas inteligentes","w":{"iot":2,"wireless":1}},{"t":"Plantas de energía, plantas de agua y trenes","w":{"ot":2}},{"t":"Los juegos en línea","w":{"gamesec":2}}]},{"q":"¿Cómo te gusta trabajar?","o":[{"t":"Solo, concentrado por horas en un problema difícil","w":{"malware":1,"crypto":1,"appsec":1}},{"t":"En un equipo rápido donde todo cambia cada minuto","w":{"ir":2,"blue":1}},{"t":"En el campo, visitando lugares reales","w":{"ot":1,"wireless":1,"iot":1}},{"t":"Hablando y trabajando con mucha gente","w":{"socialeng":2,"grc":1}}]},{"q":"Elige una herramienta.","o":[{"t":"Lupa","w":{"forensics":2,"osint":1}},{"t":"Candado y llave","w":{"iam":2,"crypto":1}},{"t":"Mapa","w":{"network":2,"intel":1}},{"t":"Mazo de juez","w":{"law":2,"grc":1}},{"t":"Control de videojuegos","w":{"gamesec":2}}]},{"q":"¿Qué recompensa suena mejor?","o":[{"t":"Una empresa te paga por encontrar un fallo","w":{"red":1,"appsec":2}},{"t":"Detuviste un ataque antes de que alguien lo notara","w":{"blue":2,"ir":1}},{"t":"Ves que atrapan al malo","w":{"law":2,"forensics":1}},{"t":"Inventaste algo que nadie había hecho","w":{"ai":2,"crypto":1}}]},{"q":"Hackearon la cuenta de redes sociales de un amigo. Tú...","o":[{"t":"Le ayudas a asegurarla: contraseña nueva y verificación en dos pasos","w":{"iam":2,"socialeng":1}},{"t":"Averiguas exactamente cómo entró el hacker","w":{"forensics":1,"ir":1,"red":1}},{"t":"Rastreas quién fue a partir de sus publicaciones públicas","w":{"osint":2}},{"t":"Avisas a todos los demás sobre la estafa","w":{"socialeng":2}},{"t":"Le ayudas a reportarlo de la forma correcta","w":{"law":2}}]},{"q":"¿Qué suena más divertido?","o":[{"t":"Decodificar una señal de radio misteriosa","w":{"wireless":2,"crypto":1}},{"t":"Desarmar un virus de computadora en un laboratorio seguro","w":{"malware":2}},{"t":"Engañar a un chatbot para que rompa sus propias reglas","w":{"ai":2,"red":1}},{"t":"Diseñar la red de todo un estadio","w":{"network":2,"wireless":1}},{"t":"Escribir el plan de seguridad de una ciudad","w":{"grc":2,"ot":1}}]},{"q":"¿Dónde te gustaría trabajar algún día?","o":[{"t":"Una empresa de tecnología o una startup","w":{"cloud":2,"appsec":1}},{"t":"El gobierno, como el FBI","w":{"law":1,"intel":2}},{"t":"Una compañía de electricidad o de agua","w":{"ot":2}},{"t":"Un estudio de videojuegos","w":{"gamesec":2}},{"t":"Una empresa de seguridad","w":{"red":1,"blue":1,"malware":1}}]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+let i=0,ans=[];
+function show(id){["intro","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));scrollTo(0,0)}
+function render(){
+  const q=QS[i];$("qn").textContent="PREGUNTA "+(i+1)+" / "+QS.length;
+  const p=Math.round(i/QS.length*100);$("pct").textContent=p+"%";$("bar").style.width=p+"%";
+  $("qt").textContent=q.q;$("back").disabled=i===0;
+  $("opts").innerHTML=q.o.map((o,k)=>'<button class="opt'+(ans[i]===k?' sel':'')+'" data-k="'+k+'"><b>'+"ABCDE"[k]+'</b><span>'+esc(o.t)+'</span></button>').join("");
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;
+  ans[i]=+b.dataset.k;b.classList.add("sel");
+  setTimeout(()=>{if(i<QS.length-1){i++;render()}else finish()},160)});
+function score(){
+  const s={},last={};CAREERS.forEach(c=>{s[c.id]=0;last[c.id]=0});
+  ans.forEach((a,qi)=>{const w=QS[qi].o[a].w;for(const k in w){s[k]+=w[k];if(qi>=QS.length-4)last[k]+=w[k]}});
+  return CAREERS.map((c,n)=>({c,s:s[c.id],l:last[c.id],n})).sort((a,b)=>b.s-a.s||b.l-a.l||a.n-b.n);
+}
+function btns(c){return '<div class="acts"><a class="mbtn" href="../../lessons/'+c.id+'/es/">Lee la lección de 5 minutos</a><a class="mbtn o" href="../../missions/#'+c.track+'">Juega las misiones</a><a class="mbtn o" href="../../learn/es/#'+c.id+'">Guía de la carrera</a></div>'}
+function finish(){
+  const r=score(),t=r[0].c,max=r[0].s||1;
+  $("top").innerHTML='<div class="match" style="--c:'+t.c+'"><div class="kick">TU MEJOR OPCIÓN // ESTACIÓN '+t.n+'</div><h2>'+esc(t.title)+'</h2><p>'+esc(t.tag)+'</p>'+btns(t)+'</div>';
+  $("runs").innerHTML=r.slice(1,3).map(x=>'<div class="run" style="--c:'+x.c.c+'"><div class="kick" style="--c:'+x.c.c+'">ESTACIÓN '+x.c.n+'</div><h3>'+esc(x.c.title)+'</h3><p>'+esc(x.c.tag)+'</p>'+btns(x.c)+'</div>').join("");
+  try{localStorage.setItem("career_quiz",JSON.stringify(r.slice(0,3).map(x=>x.c.id)))}catch(e){}
+  show("result");
+}
+function restart(){i=0;ans=[];render();show("quiz")}
+$("start").onclick=restart;$("retake").onclick=restart;$("quit").onclick=()=>{i=0;ans=[];show("intro")};
+$("back").onclick=()=>{if(i>0){i--;render()}};
+</script>
+<script src="/assets/lang.js"></script>
+</body></html>

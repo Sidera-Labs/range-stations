@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join an event - Cyber Start Line</title>
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.94);--line:#1d4a66;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#a9cbdc;--bad:#ff6b78;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:18px 16px 60px}
+a{color:var(--gr)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#000;color:var(--gr);padding:6px 10px;z-index:9}
+.top{display:flex;justify-content:space-between;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.top a{color:var(--cy)}
+h1{font:700 clamp(30px,8vw,46px)/1.05 "Chakra Petch",system-ui,sans-serif;text-transform:uppercase;margin:6px 0 10px}
+h1 span{color:var(--cy)}
+h2{font:700 22px/1.2 "Chakra Petch",system-ui,sans-serif;margin:0 0 6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+label{display:block;font:14px var(--mono);color:var(--soft);margin:12px 0 4px}
+input[type=text],select{width:100%;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px}
+#code{text-transform:uppercase;letter-spacing:.2em;font-size:26px;text-align:center}
+.go{margin-top:14px;font:16px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:11px 18px;cursor:pointer}
+.go.alt{background:#1c3348;color:var(--ink);border:1px solid var(--line)}
+.go:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.msg{font:15px var(--mono);min-height:1.4em;margin-top:10px}
+.ok{color:var(--gr)}.no{color:var(--bad)}.wa{color:var(--warn)}
+.note{font-size:15px;color:var(--soft)}
+.ev{font:700 26px "Chakra Petch",system-ui,sans-serif;color:var(--gr)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+ul{margin:6px 0 0;padding-left:20px;color:#d7e8f0;font-size:15px}
+[hidden]{display:none!important}
+</style></head><body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<main id="main">
+<div class="top"><span data-t="crumb">CYBER START LINE // JOIN AN EVENT</span><span><a href="#" id="lang" lang="es">Español</a> · <a href="/" data-t="home">&lt; range home</a></span></div>
+<h1 data-t="h1">Join an <span>event</span></h1>
+
+<section class="panel" aria-labelledby="h-code">
+  <h2 id="h-code" data-t="step1">1. Event code</h2>
+  <form id="f-code">
+    <label for="code" data-t="codelabel">type the code your event leader shows you</label>
+    <input type="text" id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+    <button class="go" type="submit" data-t="find">find event</button>
+    <div class="msg" id="m-code" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="panel" id="p-event" hidden aria-labelledby="ev-name">
+  <p class="ev" id="ev-name"></p>
+  <p class="note" id="ev-state"></p>
+  <div id="teamwrap" hidden>
+    <label for="team" data-t="teamlabel">pick a team</label>
+    <select id="team"></select>
+  </div>
+
+  <div id="as-acct" hidden>
+    <p><span data-t="signedas">You're signed in as</span> <b id="who"></b>.</p>
+    <button class="go" type="button" id="joinacct" data-t="joinacct">join with my account</button>
+    <p class="note" data-t="acctnote">Your account keeps everything you solve. The event has its own scoreboard.</p>
+  </div>
+
+  <form id="as-quick" hidden>
+    <h2 data-t="quickh">Quick play</h2>
+    <ul>
+      <li data-t="q1">Just pick a nickname. No password, no email.</li>
+      <li data-t="q2"><b>Don't use your real name.</b> Keep it friendly.</li>
+      <li data-t="q3">Quick-play nicknames and scores are deleted a day after the event.</li>
+    </ul>
+    <label for="nick" data-t="nicklabel">nickname (3-20 letters, numbers or _)</label>
+    <input type="text" id="nick" maxlength="20" autocomplete="off" spellcheck="false" required>
+    <div class="hp" aria-hidden="true"><label for="website">leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+    <button class="go" type="submit" id="quickbtn" data-t="quickgo">join the event</button>
+    <p class="note"><span data-t="haveacct">Have an account and want to keep your score?</span> <a id="signinlink" href="/account/" data-t="signin">Sign in first</a>.</p>
+  </form>
+  <div class="msg" id="m-join" role="status" aria-live="polite"></div>
+</section>
+</main>
+<script src="/account/acct.js"></script>
+<script src="join.js"></script>
+</body></html>

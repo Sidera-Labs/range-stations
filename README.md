@@ -25,3 +25,32 @@ Answer keys are not in this repo.
   deliberately weak page can never reach a player's sign-in.
 - **API:** scrypt password hashes, proof-of-work sign-up, attempt limits per network and per account,
   hash-pinned dependencies (`server/requirements.txt`), no scripts on admin pages.
+
+## Learning site features (Dec 2026)
+
+- **Event mode** (admin dashboard → events): create an event with a name, a length and 0-8 teams and get a
+  6-character join code. Players open `/event/join/` (open without a range pass) and join with their account,
+  or pick a nickname for a quick-play account that is deleted a day after the event. Every event has its own
+  scoreboard (`/event/board/?code=CODE`, made for a projector) and only counts solves while it is live.
+  The admin can start, add 10 minutes, end or delete an event.
+- **Hints cost points:** hint 1 -10%, hint 2 -25%, walkthrough -50% of that challenge's points (only before
+  it's solved). Walkthroughs are still always available.
+- **Class progress** (admin → class progress): where players are stuck, per event or overall. Totals only.
+- **Recovery codes:** shown once at sign-up (and after each use) instead of email password resets.
+  The admin can still reset a password.
+- **Weekly challenge** (`/weekly/`, 150 points), **skill map** (`/map/`), **certificates** (`/certificate/`;
+  the name is typed at print time and never stored), **toolbox** (`/tools/`, `/terminal/`).
+- **Spanish:** the home page, lessons, career quiz, map, certificates, weekly challenge, missions
+  (`hub/missions/data/tracks_es.js`), sign-in and event pages. Missions answers and practice sites stay English.
+- **Backups:** the `backup` service copies the accounts database every night into the `apibackup` volume and
+  keeps 14 copies. **Uptime:** `.github/workflows/uptime.yml` checks the site every 15 minutes; a failed run
+  emails the repository owner.
+
+## Moving to a new domain (e.g. cyberstartline.com)
+
+1. DNS: `@`, `www`, `station1`, `plant`, `cyberchef`, `sites` → the VPS.
+2. `deploy/docker-compose.yml`: change every Traefik `Host(...)` rule; set the API's `PUBLIC_URL`,
+   `COOKIE_DOMAIN` (the bare domain) and `GATE_HOSTS` (e.g. `(www\.|station1\.|plant\.|cyberchef\.|sites\.)?cyberstartline\.com`).
+3. Change the CyberChef address in the mission generators (`cyberchef` in tracks.js) and the home page.
+4. Set the GitHub repository variable `RANGE_URL` for the uptime check.
+The missions page, account page and nginx forwarders work out the other addresses from the current domain.

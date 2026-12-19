@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="csp-wasm" content="1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux practice computer - Cyber Range</title>
+<link rel="stylesheet" href="../tools/practice.css">
+<link rel="stylesheet" href="vm/xterm.css">
+<style>
+.termwrap{border:1px solid var(--line);border-radius:12px;background:#01040a;padding:8px;margin:0 0 10px;overflow:hidden}
+#screen{min-height:120px}
+#screen .xterm{padding:2px}
+#screen:empty{display:none}
+.startbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 10px}
+#status{font:15px var(--mono);color:var(--gr);margin:0}
+#status.err{color:var(--rd)}
+progress{width:220px;height:10px;accent-color:var(--cy)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.keys button{padding:5px 10px;font-size:14px}
+#cmdform{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:8px 0 0}
+#cmdform .field{flex:1 1 240px}
+.opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:10px 0 0}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.facts .box{padding:12px 14px;font-size:15.5px}
+.facts b{color:var(--cy);font-family:var(--mono);font-weight:400;display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+</style></head><body>
+<a class="skip" href="#start">Skip to the practice computer</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; range home</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">home</a> / <a href="../tools/">toolbox</a> / terminal</div>
+<h1>Linux practice computer</h1>
+<p class="lead">A real Linux computer running inside your browser tab. It is Gila Flats Power Co.'s old file server, <b>gf-files</b>. Look around with commands, then solve the exercises below.</p>
+
+<div class="facts">
+  <div class="box"><b>Real Linux</b>The Alpine Linux kernel and BusyBox tools, running in an emulator called v86.</div>
+  <div class="box"><b>Safe</b>Nothing leaves your browser, it has no internet, and you can't break anything. Reload the page to start fresh.</div>
+  <div class="box"><b>Download</b>About 12&nbsp;MB the first time. Wi-Fi is a good idea on a phone.</div>
+</div>
+
+<div class="startbox">
+  <button type="button" class="solid" id="start">start the computer</button>
+  <button type="button" id="restart" disabled>restart</button>
+  <progress id="prog" max="100" value="0" hidden aria-label="Download progress"></progress>
+  <p id="status" role="status" aria-live="polite">Not started yet.</p>
+</div>
+
+<div class="termwrap"><div id="screen" aria-label="Linux terminal"></div>
+  <p class="small" id="howto" hidden>Click the black screen, then type. Press Enter to run a command. <b>Tab</b> finishes file names, the <b>Up arrow</b> brings back old commands, <b>q</b> quits <code>less</code>, and <b>Ctrl+C</b> stops a command.</p>
+</div>
+
+<form id="cmdform" hidden>
+  <div class="field"><label for="cmd">Or type a command here (handy on phones and with screen readers)</label>
+  <input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="for example: ls -la"></div>
+  <button type="submit" class="solid">run</button>
+</form>
+<div class="keys" id="keys" hidden><span class="small">Keys:</span>
+  <button type="button" data-k="tab">Tab</button>
+  <button type="button" data-k="up" aria-label="Up arrow (previous command)">↑</button>
+  <button type="button" data-k="down" aria-label="Down arrow (next command)">↓</button>
+  <button type="button" data-k="q" aria-label="q (quit less)">q</button>
+  <button type="button" data-k="ctrlc">Ctrl+C</button>
+  <button type="button" data-k="clear">clear screen</button>
+</div>
+<div class="opts" id="opts" hidden>
+  <label><input type="checkbox" id="srmode"> screen-reader mode (reads new output aloud)</label>
+  <label><input type="checkbox" id="bigtext"> bigger text</label>
+</div>
+
+<h2 id="ex">Exercises</h2>
+<p>Practice only: these don't add points to your score. Start with <code>man intro</code> if you're new to the command line.</p>
+<div id="practice"></div>
+
+<h2>About this computer</h2>
+<p class="small">Runs <a href="https://github.com/copy/v86">v86</a> (BSD-2-Clause) with SeaBIOS (LGPL-3.0), the Alpine Linux 3.21 kernel 6.12 (GPL-2.0), BusyBox 1.37 (GPL-2.0) and musl (MIT). The terminal is <a href="https://xtermjs.org/">xterm.js</a> (MIT). Everything on gf-files is made up for practice. <a href="vm/NOTICE.txt">Licenses and source code</a>.</p>
+</main>
+<script src="../account/acct.js"></script>
+<script src="../tools/practice.js"></script>
+<script src="exercises.js"></script>
+<script src="term.js"></script>
+</body></html>

@@ -1,18 +1,27 @@
-// Learning home: show each career's lesson and mission progress (saved in this browser; synced for signed-in players).
+// Learning home: each career's lesson and mission progress (saved in this browser; synced for signed-in players),
+// plus the "Suggested next" card (assets/next.js). Works on the English home (/) and the Spanish one (/es/).
 (() => {
-  const read = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } };
+  const es = (document.documentElement.lang || '').startsWith('es');
+  const S = es ? { ms: (d, t) => `misiones ${d}/${t}`, done: s => `lección hecha (${s.score}/${s.of})`, no: 'lección: sin empezar' }
+               : { ms: (d, t) => `missions ${d}/${t}`, done: s => `lesson done (${s.score}/${s.of})`, no: 'lesson: not started' };
   async function render() {
-    const P = read('ms_progress'), L = read('lesson_done');
-    if (window.RA && RA.signedIn()) {                    // signed in: count missions solved on any device
-      try { const me = await RA.me(); if (me && me.missions) me.missions.forEach(id => { P[id] = true; }); } catch (e) {}
+    let prog;
+    if (window.RangeNext) {
+      const r = await RangeNext.render(document.getElementById('next'), es ? '../' : '');
+      prog = r && r.prog;
     }
+    if (!prog) {
+      const read = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
+      prog = { P: read('ms_progress'), L: read('lesson_done') };
+    }
+    const P = prog.P, L = prog.L;
     document.querySelectorAll('.career').forEach(card => {
       const ids = card.dataset.ids.split(' ').filter(Boolean), done = ids.filter(id => P[id]).length;
       const les = L[card.dataset.lesson];
-      card.querySelector('.ms').textContent = `missions ${done}/${ids.length}`;
+      card.querySelector('.ms').textContent = S.ms(done, ids.length);
       card.querySelector('.ms').classList.toggle('done', done && done === ids.length);
       const ls = card.querySelector('.ls');
-      ls.textContent = les ? `lesson done (${les.score}/${les.of})` : 'lesson: not started';
+      ls.textContent = les ? S.done(les) : S.no;
       ls.classList.toggle('done', !!les);
       card.querySelector('.bar i').style.width = (ids.length ? Math.round(100 * done / ids.length) : 0) + '%';
       card.dataset.state = done || les ? 'progress' : 'new';
@@ -27,6 +36,6 @@
     });
   }));
   const acct = document.getElementById('acct');
-  if (acct && window.RA) acct.innerHTML = RA.barHTML();
+  if (acct && window.RA) { acct.innerHTML = RA.barHTML(); RA.wire(acct); }
   render();
 })();

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pentester (probador de penetración): lección - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#ff4d5e}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../../es/"><span class="dot"></span>CYBER RANGE // LECCIÓN</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../../es/">inicio</a> / estación 1 / lección</span><a class="lang" href="../" lang="en" hreflang="en">English</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Pentester (probador de penetración)</h1>
+<p class="meta">Estación 1 · Red Team · unos 6 min de lectura</p>
+<p class="hook">Las empresas le pagan a gente para que entre a la fuerza a sus propios sistemas. Suena al revés, pero es una de las cosas más inteligentes que puede hacer una empresa: encontrar los huecos antes que un atacante de verdad.</p>
+<div class="big"><span class="kick">La gran idea</span>Un pentester piensa como atacante, trabaja como científico y siempre tiene permiso por escrito.</div>
+<section><h2>Lo que de verdad hace un pentester</h2><p>Una prueba de penetración ("pentest", para abreviar) es un ataque planeado y legal contra los sitios web, las redes o las apps de una empresa. La empresa te contrata, te dice exactamente qué puedes probar y tú intentas entrar como lo haría un criminal.</p><p>La meta no es causar daño. La meta es demostrar que existe una debilidad, mostrar qué tan grave es y explicar cómo arreglarla. Tu producto final es un reporte, no un trofeo.</p></section><section><h2>Primero van las reglas</h2><p>Antes de empezar cualquier prueba, las dos partes acuerdan el <b>alcance</b> (scope): qué sistemas puedes tocar, cuáles no, las fechas y horarios, y a quién llamar si algo se rompe. Todo se pone por escrito y se firma.</p><p>Sin ese permiso por escrito, exactamente las mismas acciones son un delito. La habilidad es la misma; el permiso es lo que lo convierte en un trabajo y no en un arresto.</p></section><section><h2>Cómo se desarrolla una prueba</h2><p>La mayoría de las pruebas siguen los mismos pasos, ya sea contra un sitio web pequeño o contra una empresa gigante:</p><ul><li><b>Reconocimiento:</b> aprender en silencio todo lo público sobre el objetivo: páginas, nombres del personal, tecnología que usa.</li><li><b>Escaneo:</b> mapear lo que se puede alcanzar y buscar puntos débiles, como software viejo o páginas olvidadas.</li><li><b>Explotación:</b> probar con cuidado los puntos débiles para demostrar que son reales.</li><li><b>Reporte:</b> explicar cada problema en palabras sencillas, calificar qué tan grave es y dar la solución.</li></ul></section><section><h2>Dónde se esconden las victorias fáciles</h2><p>Sorprendentemente seguido, los atacantes no necesitan nada sofisticado. Los programadores dejan notas en el código de una página. Un archivo robots.txt pensado para los buscadores enumera carpetas "secretas". Nadie cambia las contraseñas predeterminadas. Las páginas confían en lo que sea que el navegador les mande.</p><p>Los pentesters aprenden a revisar primero estas cosas simples, porque los atacantes de verdad también lo hacen.</p></section>
+<section><h2>Palabras clave</h2><dl><dt>Prueba de penetración</dt><dd>Un ataque planeado y con permiso que encuentra debilidades para que se puedan arreglar.</dd><dt>Alcance (scope)</dt><dd>La lista por escrito de lo que un probador puede probar, y cuándo.</dd><dt>Reconocimiento (recon)</dt><dd>Reunir información antes de hacer pruebas.</dd><dt>Vulnerabilidad</dt><dd>Una debilidad que podría dejar que alguien haga algo que no debería.</dd><dt>Exploit</dt><dd>Usar una vulnerabilidad para demostrar que es real.</dd><dt>Código fuente de la página</dt><dd>El código HTML detrás de una página web, que cualquiera puede ver en su navegador.</dd><dt>robots.txt</dt><dd>Un archivo que les dice a los buscadores qué páginas no mostrar. Es público, así que puede revelar páginas escondidas.</dd><dt>Contraseña predeterminada</dt><dd>La contraseña con la que viene un aparato o una app. Los atacantes se las saben todas.</dd></dl></section>
+<section><h2>Míralo en acción</h2><div class="ex"><h3>Una prueba al sitio web de una empresa pequeña</h3><p>Una panadería ficticia, Saguaro Sweets, te contrata para probar su sitio web. El alcance dice: solo el sitio web público, entre semana, sin atacar a los clientes.</p><ol><li>Abres la página de inicio y presionas Ctrl+U (ver el código fuente). Un programador dejó un comentario: <code>&lt;!-- TODO: remove /staff-old before launch --&gt;</code>.</li><li>Visitas /robots.txt y aparece <code>Disallow: /backup/</code>. La carpeta está "escondida" de los buscadores, pero no de las personas.</li><li>La página /staff-old tiene un formulario de inicio de sesión. Pruebas el usuario predeterminado del fabricante, que viene en su manual público, y funciona.</li><li>Ahí te detienes: ya demostraste el riesgo. No lees datos de los clientes ni cambias nada.</li><li>Tu reporte enumera tres hallazgos, del más grave al menos grave, cada uno con una captura de pantalla, por qué importa y la solución: quitar las páginas viejas, cambiar las contraseñas predeterminadas y no confiar en robots.txt para esconder nada.</li></ol><p class="take"><b>Lo importante:</b> Tres errores pequeños encadenados se volvieron un riesgo grande. Encontrar esa cadena, y explicarla con claridad, es el trabajo.</p></div></section>
+<section><h2>Pruébalo en casa</h2><div class="tip"><ul><li>Abre cualquier sitio web que uses y presiona Ctrl+U (Cmd+Option+U en una Mac) para leer su código. Busca comentarios que empiecen con <code>&lt;!--</code>.</li><li>Visita el robots.txt de un sitio grande (por ejemplo, agrega /robots.txt al final de la dirección de un sitio) y mira qué les pide a los buscadores que se salten.</li><li>Juega picoCTF (https://picoctf.org), un juego de hacking gratis hecho por Carnegie Mellon para estudiantes, donde romper cosas está permitido (en inglés).</li></ul></div><div class="law"><b>Mantente dentro de la ley:</b> Solo prueba sistemas que sean tuyos o para los que tengas permiso por escrito. Ver el código público de una página está bien; entrar con una contraseña que no es tuya no, a menos que sea un sitio de práctica hecho para eso, como los de este range.</div></section>
+<section><h2>Repaso rápido</h2><form id="quiz" data-lesson="red"><fieldset class="q" data-a="1"><p>1. ¿Qué convierte el hackeo en un pentest legal?</p><label><input type="radio" name="q0" value="0">Usar herramientas profesionales</label><label><input type="radio" name="q0" value="1">Un permiso por escrito y un alcance acordado</label><label><input type="radio" name="q0" value="2">Hacer pruebas solo de noche</label><label><input type="radio" name="q0" value="3">No decirle a nadie</label><div class="why"><b></b> Las acciones pueden ser idénticas. El permiso firmado y un alcance claro son lo que lo hace legal.</div></fieldset><fieldset class="q" data-a="1"><p>2. ¿Por qué robots.txt a veces le sirve a un atacante?</p><label><input type="radio" name="q1" value="0">Contiene contraseñas</label><label><input type="radio" name="q1" value="1">Enumera páginas que el sitio no quiere que muestren los buscadores</label><label><input type="radio" name="q1" value="2">Hace que el sitio web se caiga</label><label><input type="radio" name="q1" value="3">Muestra quién visitó el sitio</label><div class="why"><b></b> Es un archivo público, así que las rutas "escondidas" que enumera las puede ver cualquiera que lo lea.</div></fieldset><fieldset class="q" data-a="0"><p>3. ¿Qué es lo principal que entrega un pentester?</p><label><input type="radio" name="q2" value="0">Un reporte que explica cada problema y cómo arreglarlo</label><label><input type="radio" name="q2" value="1">Una copia de los datos de la empresa</label><label><input type="radio" name="q2" value="2">Un sitio web nuevo</label><label><input type="radio" name="q2" value="3">Una lista de los empleados de la empresa</label><div class="why"><b></b> El reporte es el producto. Así es como la empresa de verdad se vuelve más segura.</div></fieldset><fieldset class="q" data-a="2"><p>4. Encontraste una contraseña predeterminada que funciona. ¿Qué haces después?</p><label><input type="radio" name="q3" value="0">Descargar todo lo que puedas</label><label><input type="radio" name="q3" value="1">Cambiar la contraseña para que nadie más entre</label><label><input type="radio" name="q3" value="2">Detenerte, guardar la prueba y ponerla en tu reporte</label><label><input type="radio" name="q3" value="3">Publicarla en internet para que la empresa aprenda la lección</label><div class="why"><b></b> Demuestra el riesgo, no causes daño y repórtalo para que lo arreglen.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Ahora pruébalo</h2><p>En las misiones de la Estación 1 vas a leer el código de páginas, revisar robots.txt, probar inicios de sesión y engañar a una página de pago: las mismas victorias fáciles de esta lección, en sitios de práctica hechos para eso.</p><div class="next"><a class="btn solid" href="../../../missions/#aftermath-1">&gt; juega las misiones de la estación 1</a><a class="btn" href="../../../learn/es/#red">&gt; guía de la carrera: habilidades, certificaciones, práctica gratis</a><a class="btn" href="../../blue/es/">&gt; siguiente lección: Analista de SOC</a></div></section></main>
+<script src="../../../assets/rain.js"></script><script src="../../../account/acct.js"></script><script src="../../../lessons/lesson.js"></script>
+</body></html>

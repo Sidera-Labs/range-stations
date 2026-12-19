@@ -48,8 +48,13 @@
     },
     async logout() { try { await this.api('/logout', 'POST'); } catch (e) {} this.clear(); },
     barHTML() {
-      if (this.signedIn()) return `<span class="acct">signed in as <b>${esc(this.user)}</b> · <a href="/account/leaderboard.html">leaderboard</a> · <a href="#" data-logout>logout</a></span>`;
-      return `<span class="acct">guest · <a href="/account/?next=${encodeURIComponent(location.pathname)}">sign in to save your score</a></span>`;
+      const es = LS.get('range_lang', 'en') === 'es';
+      if (this.signedIn()) return es
+        ? `<span class="acct">sesión de <b>${esc(this.user)}</b> · <a href="/account/leaderboard.html">posiciones</a> · <a href="/event/join/">evento</a> · <a href="#" data-logout>salir</a></span>`
+        : `<span class="acct">signed in as <b>${esc(this.user)}</b> · <a href="/account/leaderboard.html">leaderboard</a> · <a href="/event/join/">event</a> · <a href="#" data-logout>logout</a></span>`;
+      const nx = encodeURIComponent(location.pathname + location.hash);
+      return es ? `<span class="acct">invitado · <a href="/account/?next=${nx}">inicia sesión para guardar tu puntaje</a></span>`
+                : `<span class="acct">guest · <a href="/account/?next=${nx}">sign in to save your score</a></span>`;
     },
     wire(root) {
       (root || document).querySelectorAll('[data-logout]').forEach(a => a.onclick = async e => { e.preventDefault(); await RA.logout(); location.href = '/account/'; });

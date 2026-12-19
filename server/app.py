@@ -4,6 +4,11 @@ Optional accounts for the youth cyber range: username + password only (no email,
 no real names). Stores solved missions / event flags and serves a leaderboard.
 Bot protection: proof-of-work challenge, honeypot field, per-IP rate limits.
 Admin dashboard at /api/admin (set up once via a one-time link printed to the log).
+
+Also: hints that cost points (hint 1 -10%, hint 2 -25%, walkthrough -50% of a challenge's points),
+one-time recovery codes instead of email, the weekly challenge, and event mode: the admin creates an
+event with a join code, optional teams and a timer; players join with their account or a quick-play
+nickname (a temporary account deleted a day after the event); every event has its own scoreboard.
 """
 import hashlib, hmac, html, json, os, re, secrets, sqlite3, threading, time
 from flask import Flask, request, jsonify, make_response, redirect, g
@@ -11,6 +16,7 @@ from flask import Flask, request, jsonify, make_response, redirect, g
 DB_PATH = os.environ.get('DB_PATH', '/data/range.db')
 TRACKS_JS = os.environ.get('TRACKS_JS', '/site/hub/missions/data/tracks.js')
 FLAGS_JSON = os.environ.get('FLAGS_JSON', '/site/hub/check/flags.json')
+WEEKLY_JS = os.environ.get('WEEKLY_JS', '/site/hub/weekly/weekly.js')
 PUBLIC_URL = os.environ.get('PUBLIC_URL', 'https://range.2-24-65-48.sslip.io').rstrip('/')
 POW_BITS = int(os.environ.get('POW_BITS', '16'))
 SIGNUPS_PER_HOUR = int(os.environ.get('SIGNUPS_PER_HOUR', '5'))   # per IP; raise for event days (a classroom shares one IP)          # ~65k hashes on average: 1-3 s in a browser
@@ -20,7 +26,11 @@ GUEST_DAYS = 7
 PASS_COOKIE = 'range_pass'                       # the "you may enter the range" pass: an account session or a guest pass
 COOKIE_DOMAIN = os.environ.get('COOKIE_DOMAIN') or None   # e.g. 2-24-65-48.sslip.io, so the station sites see the pass too
 GATE_HOSTS = re.compile(os.environ.get('GATE_HOSTS', r'(range|station1|plant|cyberchef|sites)\.2-24-65-48\.sslip\.io'))
-POINTS = {'beginner': 100, 'advanced': 200}
+POINTS = {'beginner': 100, 'advanced': 200, 'weekly': 150}
+HINT_MULT = {0: 1.0, 1: 0.9, 2: 0.75, 3: 0.5}     # 1 = hint, 2 = stronger hint, 3 = walkthrough
+TEAM_NAMES = ['Falcons', 'Wolves', 'Sharks', 'Foxes', 'Owls', 'Tigers', 'Ravens', 'Dragons']
+CODE_ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'      # no 0/O, 1/I/L
+EVENT_MAX_PLAYERS = int(os.environ.get('EVENT_MAX_PLAYERS', '300'))
 FLAG_POINTS = 50
 
 app = Flask(__name__)
@@ -39,7 +49,16 @@ CREATE TABLE IF NOT EXISTS hits (k TEXT NOT NULL, ts INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS hits_k ON hits (k, ts);
 CREATE TABLE IF NOT EXISTS admin (id INTEGER PRIMARY KEY CHECK (id = 1), salt BLOB NOT NULL, pw BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS admin_sessions (h TEXT PRIMARY KEY, csrf TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS hint_uses (user_id INTEGER NOT NULL, item TEXT NOT NULL, level INTEGER NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (user_id, item));
+CREATE TABLE IF NOT EXISTS tries (user_id INTEGER NOT NULL, item TEXT NOT NULL, wrong INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (user_id, item));
+CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, teams INTEGER NOT NULL DEFAULT 0,
+  minutes INTEGER NOT NULL, created INTEGER NOT NULL, starts INTEGER, ends INTEGER, closed INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS event_members (event_id INTEGER NOT NULL, user_id INTEGER NOT NULL, team INTEGER, joined INTEGER NOT NULL, PRIMARY KEY (event_id, user_id));
+CREATE TABLE IF NOT EXISTS event_solves (event_id INTEGER NOT NULL, user_id INTEGER NOT NULL, kind TEXT NOT NULL, item TEXT NOT NULL, pts INTEGER NOT NULL,
+  ts INTEGER NOT NULL, PRIMARY KEY (event_id, user_id, kind, item));
 '''
+MIGRATIONS = [('users', 'rec_salt', 'BLOB'), ('users', 'rec', 'BLOB'), ('users', 'event_only', 'INTEGER NOT NULL DEFAULT 0'),
+              ('users', 'expires', 'INTEGER'), ('solves', 'hl', 'INTEGER NOT NULL DEFAULT 0')]
 _lock = threading.Lock()
 _board = {'t': 0, 'v': None}     # leaderboard cache (cleared whenever scores or visibility change)
 
@@ -66,6 +85,9 @@ def init():
     os.makedirs(os.path.dirname(DB_PATH) or '.', exist_ok=True)
     with app.app_context():
         c = db(); c.executescript(SCHEMA)
+        for table, col, typ in MIGRATIONS:
+            if col not in [r['name'] for r in c.execute(f'PRAGMA table_info({table})')]:
+                c.execute(f'ALTER TABLE {table} ADD COLUMN {col} {typ}')
         if not meta('secret'): set_meta('secret', secrets.token_hex(32))
         if not c.execute('SELECT 1 FROM admin').fetchone():
             tok = meta('setup_token')
@@ -85,7 +107,8 @@ DUMMY = (b'\0' * 16, b'\0' * 32)
 def pw_ok(pw, salt, stored): return hmac.compare_digest(hashlib.scrypt(pw.encode(), salt=salt, n=2 ** 14, r=8, p=1, dklen=32), stored)
 
 # ---------------------------------------------------------------- answer data (reloaded when files change)
-_data = {'tracks_mtime': None, 'challenges': {}, 'flags_mtime': None, 'flags': {}}
+_data = {'tracks_mtime': None, 'weekly_mtime': None, 'missions': {}, 'weekly': {}, 'challenges': {}, 'flags_mtime': None, 'flags': {},
+         'stations': {}, 'tracks': []}
 
 def norm(s):
     s = str(s).strip().lower()
@@ -94,16 +117,34 @@ def norm(s):
     s = re.sub(r'[_\-]+', ' ', s)
     return re.sub(r'\s+', ' ', s).strip()
 
+def _js_json(path):
+    raw = open(path, encoding='utf-8').read()
+    return json.loads(raw.split('=', 1)[1].strip().rstrip(';'))
+
 def challenges():
+    changed = False
     try:
         mt = os.path.getmtime(TRACKS_JS)
         if mt != _data['tracks_mtime']:
-            raw = open(TRACKS_JS, encoding='utf-8').read()
-            j = json.loads(raw.split('=', 1)[1].strip().rstrip(';'))
-            _data['challenges'] = {c['id']: {'answers': set(c['answers']), 'level': c['level']} for t in j['tracks'] for c in t['challenges']}
-            _data['tracks_mtime'] = mt
+            j = _js_json(TRACKS_JS)
+            _data['missions'] = {c['id']: {'answers': set(c['answers']), 'level': c['level'], 'title': re.sub(r'<[^>]+>', '', c.get('title', '')),
+                                           'track': t['id'], 'station': t['station']} for t in j['tracks'] for c in t['challenges']}
+            _data['stations'] = {s['n']: s for s in j.get('stations', [])}
+            _data['tracks'] = [{'id': t['id'], 'station': t['station'], 'name': t['name'], 'ids': [c['id'] for c in t['challenges']]} for t in j['tracks']]
+            _data['tracks_mtime'] = mt; changed = True
     except (OSError, ValueError, KeyError, IndexError):
         pass  # keep the last good copy (the file is replaced during redeploys)
+    try:
+        mt = os.path.getmtime(WEEKLY_JS)
+        if mt != _data['weekly_mtime']:
+            j = _js_json(WEEKLY_JS)
+            _data['weekly'] = {c['id']: {'answers': set(c['answers']), 'level': 'weekly', 'title': re.sub(r'<[^>]+>', '', c.get('title', '')),
+                                         'track': 'weekly', 'station': 0} for c in j['challenges']}
+            _data['weekly_mtime'] = mt; changed = True
+    except (OSError, ValueError, KeyError, IndexError):
+        pass
+    if changed or not _data['challenges']:
+        _data['challenges'] = {**_data['weekly'], **_data['missions']}
     return _data['challenges']
 
 def flags():
@@ -135,6 +176,19 @@ def hit(key):
     if secrets.randbelow(50) == 0:
         c.execute('DELETE FROM hits WHERE ts<?', (t - 86400,)); c.execute('DELETE FROM used_pow WHERE expires<?', (t,))
         c.execute('DELETE FROM tokens WHERE expires<?', (t,)); c.execute('DELETE FROM admin_sessions WHERE expires<?', (t,))
+        purge_quickplay(t)
+
+def delete_user(uid):
+    c = db()
+    for tbl in ('solves', 'tokens', 'hint_uses', 'tries', 'event_members', 'event_solves'):
+        c.execute(f'DELETE FROM {tbl} WHERE user_id=?', (uid,))
+    c.execute('DELETE FROM users WHERE id=?', (uid,))
+
+def purge_quickplay(t=None):
+    """Quick-play event accounts are temporary: delete them (and their scores) a day after their event."""
+    t = t or now()
+    for r in db().execute('SELECT id FROM users WHERE event_only=1 AND expires IS NOT NULL AND expires<?', (t,)).fetchall():
+        delete_user(r['id'])
 
 def unhit(key):
     """Refund the newest hit for `key` (used after a successful login)."""
@@ -246,6 +300,15 @@ def password_problem(pw, u):
     if pw.lower() in COMMON_PW or len(set(pw)) < 4: return 'That password is too easy to guess. Try a short phrase, like three random words.'
     return None
 
+# ---------------------------------------------------------------- recovery codes (instead of email)
+def norm_rec(code): return re.sub(r'[^A-Z0-9]', '', str(code).upper())[:32]
+
+def new_recovery(uid):
+    code = '-'.join(''.join(secrets.choice(CODE_ALPHA) for _ in range(4)) for _ in range(4))
+    salt, h = pw_hash(norm_rec(code))
+    db().execute('UPDATE users SET rec_salt=?, rec=? WHERE id=?', (salt, h, uid))
+    return code
+
 # ---------------------------------------------------------------- proof of work
 def pow_sig(salt, bits, expires): return hmac.new(secret(), f'{salt}|{bits}|{expires}'.encode(), hashlib.sha256).hexdigest()
 
@@ -302,7 +365,8 @@ def signup():
             return err('That username is taken. Try another.', 409)
         hit(f'signup:{ip}')
     tok = issue_token(cur.lastrowid)
-    return set_pass(jsonify(ok=True, token=tok, username=u), tok, TOKEN_DAYS)
+    rec = new_recovery(cur.lastrowid)
+    return set_pass(jsonify(ok=True, token=tok, username=u, recovery=rec), tok, TOKEN_DAYS)
 
 @app.post('/api/login')
 def login():
@@ -317,6 +381,36 @@ def login():
     tok = issue_token(r['id'])
     return set_pass(jsonify(ok=True, token=tok, username=r['username']), tok, TOKEN_DAYS)
 
+@app.post('/api/recover')
+def recover():
+    """Forgot your password: username + recovery code + new password. The old code stops working; a new one is shown once."""
+    b = body(); ip = client_ip()
+    u, code, pw = str(b.get('username', '')).strip().lower(), norm_rec(b.get('code', '')), str(b.get('password', ''))
+    keys = [(f'rec:{u}:{ip}', 6, 900), (f'recip:{ip}', 20, 900), (f'recacct:{u}', 30, 3600)]
+    if not take(keys): return err('Too many tries. Wait 15 minutes and try again.', 429)
+    r = db().execute('SELECT * FROM users WHERE uname=? AND event_only=0', (u,)).fetchone()
+    ok = bool(r and r['rec'] and r['rec_salt'] and pw_ok(code, r['rec_salt'], r['rec']))
+    if not ok:
+        if not r or not r['rec']: pw_ok(code, DUMMY[0], DUMMY[1])          # same work either way
+        return err("That username and recovery code don't match.", 401)
+    prob = password_problem(pw, r['username'])
+    if prob: return err(prob)
+    for k, _, _ in keys: unhit(k)
+    salt, h = pw_hash(pw)
+    db().execute('UPDATE users SET salt=?, pw=? WHERE id=?', (salt, h, r['id'])); db().execute('DELETE FROM tokens WHERE user_id=?', (r['id'],))
+    rec = new_recovery(r['id']); tok = issue_token(r['id'])
+    return set_pass(jsonify(ok=True, token=tok, username=r['username'], recovery=rec), tok, TOKEN_DAYS)
+
+@app.post('/api/me/recovery')
+def my_recovery():
+    """Make a new recovery code (needs the current password). Shown once."""
+    u = current_user()
+    if not u: return err('Not signed in.', 401)
+    if u['event_only']: return err('Quick-play event players don\'t have recovery codes.', 400)
+    if not take([(f'recnew:{u["id"]}', 10, 3600)]): return err('Too many tries. Wait a while and try again.', 429)
+    if not pw_ok(str(body().get('password', ''))[:128], u['salt'], u['pw']): return err('Wrong password.', 401)
+    return jsonify(ok=True, recovery=new_recovery(u['id']))
+
 @app.post('/api/logout')
 def logout():
     a = request.headers.get('Authorization', '')
@@ -325,18 +419,59 @@ def logout():
     if c and not c.startswith('g.'): db().execute('DELETE FROM tokens WHERE h=?', (sha(c),))
     return clear_pass(jsonify(ok=True))
 
+def worth(cid, hl=0):
+    c = challenges().get(cid)
+    return round(POINTS.get(c['level'], 100) * HINT_MULT.get(hl, 1.0)) if c else 0
+
+def hint_level(uid, cid):
+    r = db().execute('SELECT level FROM hint_uses WHERE user_id=? AND item=?', (uid, cid)).fetchone()
+    return r['level'] if r else 0
+
 def score(uid):
     ch = challenges(); pts = 0; n = 0
-    for r in db().execute('SELECT kind, item FROM solves WHERE user_id=?', (uid,)):
-        if r['kind'] == 'm' and r['item'] in ch: pts += POINTS.get(ch[r['item']]['level'], 100); n += 1
+    for r in db().execute('SELECT kind, item, hl FROM solves WHERE user_id=?', (uid,)):
+        if r['kind'] == 'm' and r['item'] in ch: pts += worth(r['item'], r['hl']); n += 1
         elif r['kind'] == 'f': pts += FLAG_POINTS; n += 1
     return pts, n
+
+# ---------------------------------------------------------------- events
+def event_state(e, t=None):
+    t = t or now()
+    if e['closed'] or (e['ends'] and t >= e['ends']): return 'ended'
+    if not e['starts'] or t < e['starts']: return 'waiting'
+    return 'live'
+
+def team_names(e): return TEAM_NAMES[:e['teams']] if e['teams'] else []
+
+def my_event(uid, live_only=False):
+    """The event this player is in right now (live, or waiting to start)."""
+    for e in db().execute('SELECT e.*, m.team FROM event_members m JOIN events e ON e.id=m.event_id WHERE m.user_id=? AND e.closed=0 ORDER BY m.joined DESC', (uid,)):
+        st = event_state(e)
+        if st == 'live' or (st == 'waiting' and not live_only): return e
+    return None
+
+def event_record(uid, kind, item, pts):
+    e = my_event(uid, live_only=True)
+    if e: db().execute('INSERT OR IGNORE INTO event_solves (event_id, user_id, kind, item, pts, ts) VALUES (?, ?, ?, ?, ?, ?)', (e['id'], uid, kind, item, pts, now())); _events_cache.clear()
+
+def event_json(e, uid=None):
+    t = now(); d = dict(code=e['code'], name=e['name'], state=event_state(e, t), starts=e['starts'], ends=e['ends'], minutes=e['minutes'], now=t,
+                        teams=[dict(i=i, name=n) for i, n in enumerate(team_names(e))])
+    if uid is not None:
+        rows = db().execute('SELECT kind, item, pts FROM event_solves WHERE event_id=? AND user_id=?', (e['id'], uid)).fetchall()
+        team = e['team'] if 'team' in e.keys() else None
+        d.update(team=team, team_name=(team_names(e)[team] if team is not None and team < len(team_names(e)) else None),
+                 solved=[r['item'] for r in rows if r['kind'] == 'm'], flags=[r['item'] for r in rows if r['kind'] == 'f'], points=sum(r['pts'] for r in rows))
+    return d
 
 def me_json(u):
     rows = db().execute('SELECT kind, item FROM solves WHERE user_id=?', (u['id'],)).fetchall()
     pts, n = score(u['id'])
-    return dict(ok=True, username=u['username'], hidden=bool(u['hidden']), points=pts, solved=n,
-                missions=[r['item'] for r in rows if r['kind'] == 'm'], flags=[r['item'] for r in rows if r['kind'] == 'f'])
+    hints = {r['item']: r['level'] for r in db().execute('SELECT item, level FROM hint_uses WHERE user_id=?', (u['id'],))}
+    e = my_event(u['id'])
+    return dict(ok=True, username=u['username'], hidden=bool(u['hidden']), points=pts, solved=n, quickplay=bool(u['event_only']),
+                has_recovery=bool(u['rec']), missions=[r['item'] for r in rows if r['kind'] == 'm'], flags=[r['item'] for r in rows if r['kind'] == 'f'],
+                hints=hints, event=event_json(e, u['id']) if e else None)
 
 @app.get('/api/me')
 def me():
@@ -359,10 +494,28 @@ def solve():
     b = body(); cid = str(b.get('id', ''))
     c = challenges().get(cid)
     if not c: return err('Unknown challenge.', 404)
-    if sha(norm(b.get('answer', ''))[:500]) not in c['answers']: return jsonify(ok=True, correct=False)
-    db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts) VALUES (?, ?, ?, ?)', (u['id'], 'm', cid, now())); _board['v'] = None
+    if sha(norm(b.get('answer', ''))[:500]) not in c['answers']:
+        db().execute('INSERT INTO tries (user_id, item, wrong) VALUES (?, ?, 1) ON CONFLICT(user_id, item) DO UPDATE SET wrong=wrong+1', (u['id'], cid))
+        return jsonify(ok=True, correct=False)
+    hl = hint_level(u['id'], cid)
+    db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts, hl) VALUES (?, ?, ?, ?, ?)', (u['id'], 'm', cid, now(), hl)); _board['v'] = None
+    event_record(u['id'], 'm', cid, worth(cid, hl))
     pts, n = score(u['id'])
-    return jsonify(ok=True, correct=True, points=pts, solved=n)
+    return jsonify(ok=True, correct=True, points=pts, solved=n, worth=worth(cid, hl))
+
+@app.post('/api/hint')
+def hint():
+    """Opening a hint lowers what that challenge is worth (unless it's already solved). Highest level opened counts."""
+    u = current_user()
+    if not u: return err('Not signed in.', 401)
+    if not take([(f'hint:{u["id"]}', 300, 600)]): return err('Slow down a little.', 429)
+    b = body(); cid = str(b.get('id', ''))
+    try: lvl = int(b.get('level'))
+    except (TypeError, ValueError): return err('Unknown hint.', 400)
+    if cid not in challenges() or lvl not in (1, 2, 3): return err('Unknown hint.', 404)
+    db().execute('INSERT INTO hint_uses (user_id, item, level, ts) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, item) DO UPDATE SET level=MAX(level, excluded.level)',
+                 (u['id'], cid, lvl, now()))
+    return jsonify(ok=True, level=hint_level(u['id'], cid), worth=worth(cid, hint_level(u['id'], cid)))
 
 @app.post('/api/flag')
 def flag():
@@ -380,6 +533,7 @@ def flag():
     if idx is None: return jsonify(ok=True, correct=False)
     item = f'{st}-{idx}'
     db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts) VALUES (?, ?, ?, ?)', (u['id'], 'f', item, now())); _board['v'] = None
+    event_record(u['id'], 'f', item, FLAG_POINTS)
     pts, n = score(u['id'])
     return jsonify(ok=True, correct=True, item=item, points=pts, solved=n)
 
@@ -387,7 +541,7 @@ def flag():
 def leaderboard():
     if not (pass_ok(request.cookies.get(PASS_COOKIE)) or current_user()): return err('Sign in first.', 401)
     if _board['v'] is not None and time.time() - _board['t'] < 10: return jsonify(ok=True, top=_board['v'])
-    rows = db().execute('SELECT id, username FROM users WHERE hidden=0 AND admin_hidden=0').fetchall()
+    rows = db().execute('SELECT id, username FROM users WHERE hidden=0 AND admin_hidden=0 AND event_only=0').fetchall()
     board = []
     for r in rows:
         pts, n = score(r['id'])
@@ -395,6 +549,123 @@ def leaderboard():
     board.sort(key=lambda x: (-x['points'], -x['solved'], x['username'].lower()))
     _board.update(t=time.time(), v=board[:50])
     return jsonify(ok=True, top=board[:50])
+
+# ---------------------------------------------------------------- event mode
+_events_cache = {}
+
+def find_event(code):
+    code = re.sub(r'[^A-Z0-9]', '', str(code or '').upper())[:12]
+    return db().execute('SELECT * FROM events WHERE code=?', (code,)).fetchone() if code else None
+
+def pick_team(e, wanted):
+    names = team_names(e)
+    if not names: return None
+    try:
+        w = int(wanted)
+        if 0 <= w < len(names): return w
+    except (TypeError, ValueError):
+        pass
+    counts = {i: 0 for i in range(len(names))}
+    for r in db().execute('SELECT team, COUNT(*) n FROM event_members WHERE event_id=? GROUP BY team', (e['id'],)):
+        if r['team'] in counts: counts[r['team']] = r['n']
+    return min(counts, key=lambda i: (counts[i], i))      # fewest players
+
+def add_member(e, uid, team):
+    n = db().execute('SELECT COUNT(*) FROM event_members WHERE event_id=?', (e['id'],)).fetchone()[0]
+    old = db().execute('SELECT team FROM event_members WHERE event_id=? AND user_id=?', (e['id'], uid)).fetchone()
+    if old:
+        if event_state(e) == 'waiting': db().execute('UPDATE event_members SET team=? WHERE event_id=? AND user_id=?', (team, e['id'], uid))
+        return True
+    if n >= EVENT_MAX_PLAYERS: return False
+    db().execute('INSERT INTO event_members (event_id, user_id, team, joined) VALUES (?, ?, ?, ?)', (e['id'], uid, team, now())); _events_cache.clear()
+    return True
+
+@app.get('/api/event/info')
+def event_info():
+    ip = client_ip()
+    if not take([(f'evinfo:{ip}', 120, 600)]): return err('Too many tries. Wait a few minutes.', 429)
+    e = find_event(request.args.get('code'))
+    if not e or event_state(e) == 'ended': return err("There's no open event with that code. Check it with your event leader.", 404)
+    d = event_json(e)
+    counts = {r['team']: r['n'] for r in db().execute('SELECT team, COUNT(*) n FROM event_members WHERE event_id=? GROUP BY team', (e['id'],))}
+    for t in d['teams']: t['players'] = counts.get(t['i'], 0)
+    return jsonify(ok=True, **d)
+
+@app.post('/api/event/join')
+def event_join():
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    if not take([(f'evjoin:{u["id"]}', 30, 600)]): return err('Too many tries. Wait a few minutes.', 429)
+    b = body(); e = find_event(b.get('code'))
+    if not e or event_state(e) == 'ended': return err("There's no open event with that code.", 404)
+    if not add_member(e, u['id'], pick_team(e, b.get('team'))): return err('This event is full.', 409)
+    return jsonify(me_json(u))
+
+@app.post('/api/event/quick')
+def event_quick():
+    """Quick play for events: a nickname only, no password. The account is deleted a day after the event."""
+    b = body(); ip = client_ip()
+    if b.get('website'): return err('Join failed.', 400)
+    if not take([(f'quick:{ip}', 300, 3600)]): return err('Too many players joined from here. Ask your event leader.', 429)
+    e = find_event(b.get('code'))
+    if not e or event_state(e) == 'ended': return err("There's no open event with that code. Check it with your event leader.", 404)
+    nick = str(b.get('nickname', '')).strip()
+    prob = username_problem(nick)
+    if prob: return err(prob.replace('Usernames', 'Nicknames').replace('username', 'nickname'))
+    expires = (e['ends'] or now() + e['minutes'] * 60 + 86400) + 86400
+    salt, h = pw_hash(secrets.token_urlsafe(24))
+    with _lock:
+        try:
+            cur = db().execute('INSERT INTO users (username, uname, salt, pw, created, hidden, event_only, expires) VALUES (?, ?, ?, ?, ?, 1, 1, ?)',
+                               (nick, nick.lower(), salt, h, now(), expires))
+        except sqlite3.IntegrityError:
+            return err('That nickname is taken. Try another.', 409)
+    uid = cur.lastrowid
+    if not add_member(e, uid, pick_team(e, b.get('team'))):
+        delete_user(uid); return err('This event is full.', 409)
+    tok = secrets.token_urlsafe(32)
+    db().execute('INSERT INTO tokens (h, user_id, expires) VALUES (?, ?, ?)', (sha(tok), uid, expires))
+    days = max(1, (expires - now()) // 86400 + 1)
+    return set_pass(jsonify(ok=True, token=tok, username=nick, quickplay=True), tok, days)
+
+@app.post('/api/event/leave')
+def event_leave():
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    e = find_event(body().get('code'))
+    if e:
+        db().execute('DELETE FROM event_members WHERE event_id=? AND user_id=?', (e['id'], u['id']))
+        db().execute('DELETE FROM event_solves WHERE event_id=? AND user_id=?', (e['id'], u['id'])); _events_cache.clear()
+    return jsonify(ok=True)
+
+def event_board(e):
+    hit_ = _events_cache.get(e['id'])
+    if hit_ and time.time() - hit_[0] < 3: return hit_[1]
+    names = team_names(e)
+    rows = db().execute('''SELECT u.username, u.hidden, u.event_only, u.admin_hidden, m.team, COALESCE(SUM(s.pts), 0) pts, COUNT(s.item) n, MAX(s.ts) last
+        FROM event_members m JOIN users u ON u.id=m.user_id LEFT JOIN event_solves s ON s.event_id=m.event_id AND s.user_id=m.user_id
+        WHERE m.event_id=? GROUP BY m.user_id''', (e['id'],)).fetchall()
+    players, teams = [], [dict(name=n, points=0, players=0, solved=0) for n in names]
+    for r in rows:
+        if r['team'] is not None and r['team'] < len(teams):
+            tm = teams[r['team']]; tm['points'] += r['pts']; tm['players'] += 1; tm['solved'] += r['n']
+        if r['admin_hidden'] or (r['hidden'] and not r['event_only']): continue
+        players.append(dict(username=r['username'], team=names[r['team']] if r['team'] is not None and r['team'] < len(names) else None,
+                            points=r['pts'], solved=r['n'], last=r['last'] or 0))
+    players.sort(key=lambda p: (-p['points'], p['last'] or 0, p['username'].lower()))     # ties: whoever got there first
+    for p in players: p.pop('last')
+    teams.sort(key=lambda t: (-t['points'], t['name']))
+    d = dict(ok=True, **event_json(e), players=players[:100], team_board=teams, total_players=len(rows))
+    _events_cache[e['id']] = (time.time(), d)
+    return d
+
+@app.get('/api/event/board')
+def event_board_api():
+    if not (pass_ok(request.cookies.get(PASS_COOKIE)) or current_user()): return err('Sign in first.', 401)
+    e = find_event(request.args.get('code'))
+    if not e: return err('No event with that code.', 404)
+    d = dict(event_board(e)); d['now'] = now()
+    return jsonify(d)
 
 @app.get('/api/health')
 def health(): return jsonify(ok=True, challenges=len(challenges()), stations=len(flags()))
@@ -406,11 +677,12 @@ h1{{font:700 30px "Chakra Petch",sans-serif;text-transform:uppercase;color:#2ef2
 .panel{{background:rgba(8,16,28,.92);border:1px solid #12334a;border-radius:12px;padding:16px;margin:14px 0}}input{{font:15px ui-monospace,monospace;color:#e6f6ff;background:#020409;border:1px solid #12334a;border-radius:8px;padding:8px}}
 button{{font:13px ui-monospace,monospace;color:#04070d;background:#2ef2ff;border:0;border-radius:7px;padding:7px 11px;cursor:pointer}}button.d{{background:#ff4d5e}}button.g{{background:#1c3348;color:#e6f6ff}}
 table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{border-bottom:1px solid #12334a;padding:7px 6px;text-align:left;vertical-align:top}}th{{color:#2ef2ff;font:12px ui-monospace,monospace;text-transform:uppercase}}
-form.i{{display:inline}}.ok{{color:#39ff88}}.no{{color:#ff4d5e}}.note{{color:#9fc3d6;font-size:13px}}code{{color:#39ff88}}a{{color:#39ff88}}</style></head><body><main>
-<div class="top"><span>CYBER RANGE // ADMIN</span><span>{right}</span></div><h1>{title}</h1>{body}</main></body></html>'''
+form.i{{display:inline}}.nav{{font:14px ui-monospace,monospace;margin:10px 0 0}}.big{{font:700 34px ui-monospace,monospace;color:#39ff88;letter-spacing:.12em}}select{{font:15px ui-monospace,monospace;color:#e6f6ff;background:#020409;border:1px solid #12334a;border-radius:8px;padding:8px}}.bar{{display:inline-block;height:10px;background:#2ef2ff;border-radius:3px;vertical-align:middle}}.bar.r{{background:#ff4d5e}}.ok{{color:#39ff88}}.no{{color:#ff4d5e}}.note{{color:#9fc3d6;font-size:13px}}code{{color:#39ff88}}a{{color:#39ff88}}</style></head><body><main>
+<div class="top"><span>CYBER RANGE // ADMIN</span><span>{right}</span></div>{nav}<h1>{title}</h1>{body}</main></body></html>'''
+NAV = '<p class="nav"><a href="/api/admin">players</a> · <a href="/api/admin/events">events</a> · <a href="/api/admin/progress">class progress</a></p>'
 
-def page(title, body_html, right=''):
-    r = make_response(PAGE.format(title=html.escape(title), body=body_html, right=right)); r.mimetype = 'text/html'; return r
+def page(title, body_html, right='', nav=True):
+    r = make_response(PAGE.format(title=html.escape(title), body=body_html, right=right, nav=NAV if nav else '')); r.mimetype = 'text/html'; return r
 
 def admin_session():
     c = request.cookies.get('range_admin')
@@ -428,10 +700,10 @@ def new_admin_session():
 
 @app.route('/api/admin/setup', methods=['GET', 'POST'])
 def admin_setup():
-    if db().execute('SELECT 1 FROM admin').fetchone(): return page('Setup', '<div class="panel">Admin is already set up. <a href="/api/admin">Sign in</a>.</div>')
+    if db().execute('SELECT 1 FROM admin').fetchone(): return page('Setup', '<div class="panel">Admin is already set up. <a href="/api/admin">Sign in</a>.</div>', nav=False)
     tok = request.values.get('token', '')
     real = meta('setup_token')
-    if not real or not hmac.compare_digest(tok, real): return page('Setup', '<div class="panel no">This setup link is invalid or already used.</div>')
+    if not real or not hmac.compare_digest(tok, real): return page('Setup', '<div class="panel no">This setup link is invalid or already used.</div>', nav=False)
     msg = ''
     if request.method == 'POST':
         p1, p2 = request.form.get('pw', ''), request.form.get('pw2', '')
@@ -446,12 +718,12 @@ def admin_setup():
             return set_admin_cookie(redirect('/api/admin'), new_admin_session())
     return page('Create admin password', f'''<div class="panel">{msg}<p>Choose the admin password for the range dashboard. This link works only once.</p>
 <form method="post"><input type="hidden" name="token" value="{html.escape(tok)}"><p><input type="password" name="pw" placeholder="admin password (12+ characters)" autocomplete="new-password" required></p>
-<p><input type="password" name="pw2" placeholder="type it again" autocomplete="new-password" required></p><button>save and sign in</button></form></div>''')
+<p><input type="password" name="pw2" placeholder="type it again" autocomplete="new-password" required></p><button>save and sign in</button></form></div>''', nav=False)
 
 @app.route('/api/admin/login', methods=['GET', 'POST'])
 def admin_login():
     a = db().execute('SELECT * FROM admin').fetchone()
-    if not a: return page('Admin', '<div class="panel">Admin isn\'t set up yet. Use the one-time setup link from the server log.</div>')
+    if not a: return page('Admin', '<div class="panel">Admin isn\'t set up yet. Use the one-time setup link from the server log.</div>', nav=False)
     msg = ''
     if request.method == 'POST':
         ip = client_ip()
@@ -461,7 +733,7 @@ def admin_login():
             for k, _, _ in keys: unhit(k)
             return set_admin_cookie(redirect('/api/admin'), new_admin_session())
         else: msg = '<p class="no">Wrong password.</p>'
-    return page('Admin sign in', f'<div class="panel">{msg}<form method="post"><p><input type="password" name="pw" placeholder="admin password" autocomplete="current-password" required></p><button>sign in</button></form></div>')
+    return page('Admin sign in', f'<div class="panel">{msg}<form method="post"><p><input type="password" name="pw" placeholder="admin password" autocomplete="current-password" required></p><button>sign in</button></form></div>', nav=False)
 
 @app.post('/api/admin/logout')
 def admin_logout():
@@ -474,7 +746,9 @@ def admin_home():
     s = admin_session()
     if not s: return redirect('/api/admin/login')
     note = request.args.get('note', '')
-    rows = db().execute('SELECT * FROM users ORDER BY created DESC').fetchall()
+    purge_quickplay()
+    rows = db().execute('SELECT * FROM users WHERE event_only=0 ORDER BY created DESC').fetchall()
+    nquick = db().execute('SELECT COUNT(*) FROM users WHERE event_only=1').fetchone()[0]
     cs = html.escape(s['csrf'])
     def ts(t): return time.strftime('%Y-%m-%d %H:%M', time.gmtime(t)) + ' UTC' if t else '-'
     def btn(uid, action, label, cls='g', extra='', confirm=''):
@@ -488,7 +762,8 @@ def admin_home():
 <td>{btn(r["id"], "reset", "reset password")}{btn(r["id"], "togglehide", "unhide" if r["admin_hidden"] else "hide")}
 {btn(r["id"], "rename", "rename", extra='<input name="newname" placeholder="new name" size="10">')}{btn(r["id"], "delete", "delete", "d", confirm="yes, delete")}</td></tr>''')
     body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note">{len(rows)} accounts. Players only give a username and password. Passwords are stored as scrypt hashes, so nobody can read them, including you.
-Reset gives a one-time temporary password to pass to the player.</p>
+Reset gives a one-time temporary password to pass to the player. Players can also use the recovery code they got at sign-up.
+{f"Not listed: {nquick} quick-play event players (deleted automatically a day after their event)." if nquick else ""}</p>
 <table><tr><th>player</th><th>score</th><th>dates</th><th>leaderboard</th><th>actions</th></tr>{"".join(trs) or '<tr><td colspan=5 class="note">No accounts yet.</td></tr>'}</table></div>'''
     body_html += f'''<div class="panel"><p class="note">Guest passes last {GUEST_DAYS} days. To lock everyone out who is playing as a guest right now (for example after an event), end all guest passes. Players with accounts are not affected.</p>
 <form method="post" action="/api/admin/guests"><input type="hidden" name="csrf" value="{cs}"><label class="note"><input type="checkbox" name="sure" value="1" required> yes, end them</label> <button class="d">end all guest passes</button></form></div>'''
@@ -528,10 +803,152 @@ def admin_action():
             except sqlite3.IntegrityError: note = 'Rename failed: that username is taken.'
     elif a == 'delete':
         if request.form.get('sure') != '1': return redirect('/api/admin?note=' + 'Tick the box to confirm a delete.')
-        db().execute('DELETE FROM solves WHERE user_id=?', (uid,)); db().execute('DELETE FROM tokens WHERE user_id=?', (uid,)); db().execute('DELETE FROM users WHERE id=?', (uid,)); note = f'Deleted {name}.'
+        delete_user(uid); note = f'Deleted {name}.'
     else: note = 'Unknown action.'
     from urllib.parse import quote
     return redirect('/api/admin?note=' + quote(note))
+
+# ---------------------------------------------------------------- admin: events
+def csrf_ok(s_): return hmac.compare_digest(request.form.get('csrf', ''), s_['csrf'])
+
+def fmt_left(e):
+    st = event_state(e)
+    if st == 'waiting': return 'waiting to start'
+    if st == 'ended': return 'ended'
+    m, sec = divmod(max(0, e['ends'] - now()), 60)
+    return f'live · {m}:{sec:02d} left'
+
+@app.get('/api/admin/events')
+def admin_events():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    purge_quickplay()
+    cs = html.escape(s_['csrf']); note = request.args.get('note', '')
+    def act(eid, action, label, cls='g', extra='', confirm=''):
+        if confirm: extra += f'<label class="note"><input type="checkbox" name="sure" value="1" required> {html.escape(confirm)}</label> '
+        return (f'<form class="i" method="post" action="/api/admin/events"><input type="hidden" name="csrf" value="{cs}"><input type="hidden" name="eid" value="{eid}">'
+                f'<input type="hidden" name="action" value="{action}">{extra}<button class="{cls}">{label}</button></form> ')
+    trs = []
+    for e in db().execute('SELECT * FROM events ORDER BY created DESC LIMIT 50').fetchall():
+        n = db().execute('SELECT COUNT(*) FROM event_members WHERE event_id=?', (e['id'],)).fetchone()[0]
+        st = event_state(e); code = html.escape(e['code'])
+        board = f'{PUBLIC_URL}/event/board/?code={code}'; join = f'{PUBLIC_URL}/event/join/?code={code}'
+        btns = ''
+        if st == 'waiting': btns += act(e['id'], 'start', 'start now')
+        if st == 'live': btns += act(e['id'], 'extend', '+10 min') + act(e['id'], 'end', 'end now', 'd', confirm='yes, end it')
+        btns += act(e['id'], 'delete', 'delete', 'd', confirm='yes, delete')
+        trs.append(f'''<tr><td><b>{html.escape(e["name"])}</b><br><span class="big">{code}</span></td><td class="note">{fmt_left(e)}<br>{e["minutes"]} min · {e["teams"] or "no"} teams · {n} players</td>
+<td class="note"><a href="{board}" target="_blank" rel="noopener">projector scoreboard</a><br><a href="{join}" target="_blank" rel="noopener">join page</a><br><a href="/api/admin/progress?event={e["id"]}">class progress</a></td><td>{btns}</td></tr>''')
+    body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note">Create an event, then show players the code (or the join page link).
+Players with accounts join with their account; anyone else picks a nickname for a quick-play account that is deleted a day after the event.
+Every event has its own scoreboard: solves only count while the event is live. Hints still cost points (hint 1 -10%, hint 2 -25%, walkthrough -50%).</p>
+<form method="post" action="/api/admin/events"><input type="hidden" name="csrf" value="{cs}"><input type="hidden" name="action" value="create">
+<p><label class="note">event name <input name="name" maxlength="60" placeholder="Youth cyber night" required></label></p>
+<p><label class="note">length (minutes) <input name="minutes" type="number" min="5" max="600" value="90" required></label>
+<label class="note">teams <select name="teams"><option value="0">no teams</option>{"".join(f'<option value="{i}">{i} teams</option>' for i in range(2, len(TEAM_NAMES) + 1))}</select></label></p>
+<p><label class="note"><input type="checkbox" name="startnow" value="1"> start the timer now</label> <span class="note">(or start it later from the list)</span></p><button>create event</button></form></div>
+<div class="panel"><table><tr><th>event / join code</th><th>status</th><th>links</th><th>actions</th></tr>{"".join(trs) or '<tr><td colspan=4 class="note">No events yet.</td></tr>'}</table>
+<p class="note">Tip: after an event, also end all guest passes on the players page. Raise SIGNUPS_PER_HOUR in the server settings if many players make accounts from one network.</p></div>'''
+    right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
+    return page('Events', body_html, right)
+
+@app.post('/api/admin/events')
+def admin_events_action():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    if not csrf_ok(s_): return page('Error', '<div class="panel no">Session check failed. Reload the page and try again.</div>'), 403
+    from urllib.parse import quote
+    a = request.form.get('action'); t = now()
+    if a == 'create':
+        name = re.sub(r'\s+', ' ', request.form.get('name', '')).strip()[:60] or 'Cyber range event'
+        try: minutes = max(5, min(600, int(request.form.get('minutes', '90'))))
+        except ValueError: minutes = 90
+        try: teams = int(request.form.get('teams', '0'))
+        except ValueError: teams = 0
+        teams = teams if 2 <= teams <= len(TEAM_NAMES) else 0
+        for _ in range(20):
+            code = ''.join(secrets.choice(CODE_ALPHA) for _ in range(6))
+            try:
+                db().execute('INSERT INTO events (code, name, teams, minutes, created) VALUES (?, ?, ?, ?, ?)', (code, name, teams, minutes, t)); break
+            except sqlite3.IntegrityError: continue
+        if request.form.get('startnow') == '1':
+            db().execute('UPDATE events SET starts=?, ends=? WHERE code=?', (t, t + minutes * 60, code))
+            db().execute('UPDATE users SET expires=? WHERE event_only=1 AND id IN (SELECT user_id FROM event_members WHERE event_id=(SELECT id FROM events WHERE code=?))', (t + minutes * 60 + 86400, code))
+        return redirect('/api/admin/events?note=' + quote(f'Created {name}. Join code: {code}'))
+    try: eid = int(request.form.get('eid', ''))
+    except ValueError: return redirect('/api/admin/events')
+    e = db().execute('SELECT * FROM events WHERE id=?', (eid,)).fetchone()
+    if not e: return redirect('/api/admin/events')
+    st = event_state(e); note = 'Nothing changed.'
+    if a == 'start' and st == 'waiting':
+        db().execute('UPDATE events SET starts=?, ends=? WHERE id=?', (t, t + e['minutes'] * 60, eid)); note = f'{e["name"]} started.'
+        db().execute('UPDATE users SET expires=? WHERE event_only=1 AND id IN (SELECT user_id FROM event_members WHERE event_id=?)', (t + e['minutes'] * 60 + 86400, eid))
+    elif a == 'extend' and st == 'live':
+        db().execute('UPDATE events SET ends=ends+600, minutes=minutes+10 WHERE id=?', (eid,)); note = f'Added 10 minutes to {e["name"]}.'
+        db().execute('UPDATE users SET expires=expires+600 WHERE event_only=1 AND id IN (SELECT user_id FROM event_members WHERE event_id=?)', (eid,))
+    elif a == 'end' and st == 'live':
+        if request.form.get('sure') != '1': return redirect('/api/admin/events?note=' + quote('Tick the box to confirm.'))
+        db().execute('UPDATE events SET ends=? WHERE id=?', (t, eid)); note = f'{e["name"]} ended. Quick-play players are deleted in a day.'
+        db().execute('UPDATE users SET expires=? WHERE event_only=1 AND id IN (SELECT user_id FROM event_members WHERE event_id=?)', (t + 86400, eid))
+    elif a == 'delete':
+        if request.form.get('sure') != '1': return redirect('/api/admin/events?note=' + quote('Tick the box to confirm a delete.'))
+        for r in db().execute('SELECT u.id FROM users u JOIN event_members m ON m.user_id=u.id WHERE m.event_id=? AND u.event_only=1', (eid,)).fetchall(): delete_user(r['id'])
+        db().execute('DELETE FROM event_solves WHERE event_id=?', (eid,)); db().execute('DELETE FROM event_members WHERE event_id=?', (eid,))
+        db().execute('DELETE FROM events WHERE id=?', (eid,)); note = f'Deleted {e["name"]} and its quick-play players.'
+    _events_cache.clear()
+    return redirect('/api/admin/events?note=' + quote(note))
+
+# ---------------------------------------------------------------- admin: class progress (totals only)
+@app.get('/api/admin/progress')
+def admin_progress():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    ch = challenges(); c = db()
+    ev = None
+    try: ev = c.execute('SELECT * FROM events WHERE id=?', (int(request.args.get('event', '')),)).fetchone()
+    except ValueError: pass
+    if ev:
+        users_sql = 'SELECT user_id FROM event_members WHERE event_id=?'; uargs = (ev['id'],)
+        solved = {r['item']: r['n'] for r in c.execute('SELECT item, COUNT(*) n FROM event_solves WHERE event_id=? AND kind=\'m\' GROUP BY item', (ev['id'],))}
+        nusers = c.execute('SELECT COUNT(*) FROM event_members WHERE event_id=?', (ev['id'],)).fetchone()[0]
+        scope = f'event <b>{html.escape(ev["name"])}</b> ({html.escape(ev["code"])}), {nusers} players'
+    else:
+        users_sql = 'SELECT id FROM users WHERE event_only=0'; uargs = ()
+        solved = {r['item']: r['n'] for r in c.execute(f'SELECT item, COUNT(*) n FROM solves WHERE kind=\'m\' AND user_id IN ({users_sql}) GROUP BY item', uargs)}
+        nusers = c.execute('SELECT COUNT(*) FROM users WHERE event_only=0').fetchone()[0]
+        scope = f'all {nusers} account players'
+    wrong = {r['item']: (r['w'], r['n']) for r in c.execute(f'SELECT item, SUM(wrong) w, COUNT(*) n FROM tries WHERE user_id IN ({users_sql}) GROUP BY item', uargs)}
+    hints = {}
+    for r in c.execute(f'SELECT item, level, COUNT(*) n FROM hint_uses WHERE user_id IN ({users_sql}) GROUP BY item, level', uargs):
+        hints.setdefault(r['item'], {})[r['level']] = r['n']
+    tried = {r['item']: r['n'] for r in c.execute(f'''SELECT item, COUNT(DISTINCT user_id) n FROM (SELECT user_id, item FROM tries UNION SELECT user_id, item FROM hint_uses
+        UNION SELECT user_id, item FROM solves WHERE kind='m') WHERE user_id IN ({users_sql}) GROUP BY item''', uargs)}
+    rows = []
+    for cid, info in ch.items():
+        t_ = tried.get(cid, 0)
+        if not t_: continue
+        sv = min(solved.get(cid, 0), t_); w, wn = wrong.get(cid, (0, 0)); h = hints.get(cid, {})
+        st_ = _data['stations'].get(info['station'], {}).get('k', 'Weekly' if info['track'] == 'weekly' else '?')
+        rows.append(dict(cid=cid, title=info['title'], station=st_, track=info['track'], level=info['level'], tried=t_, solved=sv, stuck=t_ - sv,
+                         wrong=w, h1=h.get(1, 0), h2=h.get(2, 0), h3=h.get(3, 0)))
+    def tr(r):
+        pct = round(100 * r['solved'] / r['tried']) if r['tried'] else 0
+        return (f'<tr><td>{html.escape(r["title"])}<br><span class="note">{html.escape(r["station"])} · {html.escape(r["track"])} · {r["level"]}</span></td>'
+                f'<td>{r["solved"]}/{r["tried"]}<br><span class="bar" style="width:{pct * 0.8:.0f}px"></span> <span class="note">{pct}%</span></td>'
+                f'<td><b class="{"no" if r["stuck"] else "ok"}">{r["stuck"]}</b></td><td class="note">{r["wrong"]}</td><td class="note">{r["h1"]} / {r["h2"]} / {r["h3"]}</td></tr>')
+    head = '<tr><th>challenge</th><th>solved / tried</th><th>stuck</th><th>wrong answers</th><th>hint 1 / hint 2 / walkthrough</th></tr>'
+    stuck = sorted([r for r in rows if r['stuck']], key=lambda r: (-r['stuck'], -r['wrong']))[:15]
+    by = sorted(rows, key=lambda r: (r['station'], r['track'], r['level'], r['title']))
+    evs = c.execute('SELECT id, name, code FROM events ORDER BY created DESC LIMIT 20').fetchall()
+    pick = '<form method="get" action="/api/admin/progress"><select name="event"><option value="">all account players</option>' + ''.join(
+        f'<option value="{e["id"]}"{" selected" if ev and ev["id"] == e["id"] else ""}>{html.escape(e["name"])} ({html.escape(e["code"])})</option>' for e in evs) + '</select> <button class="g">show</button></form>'
+    body_html = f'''<div class="panel">{pick}<p class="note">Showing {scope}. Totals only: no player names. "Stuck" = players who tried a challenge (wrong answer or a hint) but haven't solved it.
+Quick-play event players are counted in their event only.</p></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Where players are stuck</h2><table>{head}{"".join(map(tr, stuck)) or '<tr><td colspan=5 class="note">Nobody is stuck right now.</td></tr>'}</table></div>
+<div class="panel"><details><summary style="cursor:pointer;color:#2ef2ff">every challenge someone tried ({len(by)})</summary><table>{head}{"".join(map(tr, by))}</table></details></div>'''
+    cs = html.escape(s_['csrf'])
+    right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
+    return page('Class progress', body_html, right)
 
 init()
 

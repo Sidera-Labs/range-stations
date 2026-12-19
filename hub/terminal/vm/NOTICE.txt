@@ -1,0 +1,33 @@
+Linux practice computer (gf-files) - licenses and source code
+=============================================================
+
+This folder runs a small Linux computer inside the browser. It is built from these free software parts.
+They are used unchanged; the only addition is a small set of made-up Gila Flats practice files.
+
+v86 0.5.494 (libv86.js, v86.wasm)
+  x86 emulator in WebAssembly. License: BSD-2-Clause. Source: https://github.com/copy/v86
+  Copyright (c) 2012, The v86 contributors.
+
+SeaBIOS and SeaVGABIOS (seabios.bin, vgabios.bin), rel-1.16.2 as shipped by v86
+  License: LGPL-3.0. Source: https://www.seabios.org/  and  https://github.com/copy/v86/tree/master/bios
+
+Linux kernel 6.12.114 (bzimage.bin), Alpine Linux package linux-virt-6.12.114-r0 (x86)
+  License: GPL-2.0-only. Source: https://gitlab.alpinelinux.org/alpine/aports/-/tree/9e6466179030bcd67cb79cca4ddf7b7831d240e5/main/linux-lts
+  and https://cdn.kernel.org/pub/linux/kernel/v6.x/
+
+BusyBox 1.37.0 (inside rootfs.cpio.gz), Alpine package busybox-1.37.0-r14 (x86)
+  License: GPL-2.0-only. Source: https://busybox.net/downloads/busybox-1.37.0.tar.bz2
+  and https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.21-stable/main/busybox
+
+musl libc 1.2.5 (inside rootfs.cpio.gz), Alpine package musl (x86)
+  License: MIT. Source: https://musl.libc.org/
+
+xterm.js 6.0.0 (xterm.js, xterm.css)
+  License: MIT. Copyright (c) 2017-2019 The xterm.js authors. Source: https://github.com/xtermjs/xterm.js
+
+The kernel and BusyBox binaries were taken from the npm package external-sandbox-v86 0.4.0
+(Apache-2.0, https://github.com/prime-radiant-inc/external-sandbox-v86), which repackages the Alpine 3.21 builds
+listed above. The Gila Flats files, the start-up script (/init) and the practice versions of "man" and "file"
+were written for the cyber range; they are fictional and free to reuse.
+
+To get the exact source code for any GPL part, use the links above, or ask the range organizer.

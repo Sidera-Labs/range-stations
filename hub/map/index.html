@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill map - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+[hidden]{display:none!important}
+main{max-width:1040px}
+.note{color:var(--soft);font-size:15.5px;margin:0 0 12px}
+.sum{font:15px var(--mono);color:var(--gr);margin:0 0 18px}
+.bar{height:6px;border-radius:3px;background:#0d2233;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:0;background:var(--c)}
+.done{color:var(--gr)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+details summary{cursor:pointer;color:var(--cy);font:14px var(--mono)}
+
+.nextcard{--c:var(--cy);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);box-shadow:0 0 18px -6px var(--c);margin:0 0 14px}
+.nextcard h3{font:700 22px/1.2 "Chakra Petch",sans-serif;margin:4px 0 4px}.nextcard p{margin:0;color:#c2d6e2}
+.nextcard .btns{display:flex;flex-wrap:wrap;gap:8px}
+#next:empty{display:none}
+
+.tier{margin:0 0 26px}.tier h2{display:flex;align-items:center;gap:10px;margin-top:22px}
+.tn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--cy);color:var(--cy);font:700 18px var(--mono)}
+.nodes{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px dashed var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.node{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px}
+.node.cert{box-shadow:0 0 22px -8px var(--c);border-color:var(--c)}
+.node.new{opacity:.92}
+.ring{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#0d2233 0)}
+.ring span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#06101b;font:700 20px var(--mono);color:var(--c)}
+.node .body{flex:1}.node .kick{color:var(--c)}
+.node h3{font:700 19px/1.2 "Chakra Petch",sans-serif;margin:3px 0 4px}.node h3 a{color:var(--ink);text-decoration:none}.node h3 a:hover,.node h3 a:focus{color:var(--c)}
+.stat{font:13px var(--mono);color:var(--soft);margin:0}
+.node .btns{margin-top:10px}.node .btn{font-size:13px;padding:6px 10px}
+@media(max-width:560px){.nodes{padding-left:10px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><span><a href="../"><span class="dot"></span>CYBER RANGE // SKILL MAP</a><a class="lang" href="es/" lang="es" hreflang="es">Español</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs noprint" style="font:13px var(--mono);color:var(--soft);margin-bottom:6px"><a style="color:var(--cy)" href="../">home</a> / skill map</div>
+<h1>Skill <span>map</span></h1><p class="lead">All 20 career stations and how far you are in each. The ring fills up as you solve missions; finish them all to earn the certificate.</p><div id="next" aria-live="polite"></div><p class="sum" id="sum"></p><div id="map"></div><p class="small noprint">Progress is saved in this browser. Sign in to keep it across devices.</p></main>
+<script src="../assets/rain.js"></script><script src="../account/acct.js"></script><script src="../missions/data/tracks.js"></script><script src="../assets/next.js"></script><script src="../map/map.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toolbox - Cyber Range</title>
+<link rel="stylesheet" href="practice.css">
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:8px 0 18px}
+.card{border:1px solid var(--c);border-radius:12px;padding:16px 18px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.card h2{font-size:22px;margin:0;border:0;padding:0;color:var(--c)}
+.card p{color:#d6e8f2;font-size:16px;margin:0}
+.card .who{font:13px var(--mono);color:var(--soft)}
+.card .btn{align-self:flex-start;margin-top:auto}
+</style></head><body>
+<a class="skip" href="#tools">Skip to the tools</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; range home</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">home</a> / toolbox</div>
+<h1>Toolbox</h1>
+<p class="lead">Practice with the same kinds of tools cyber professionals use every day. Each one has exercises that follow the Gila Flats Power Co. investigation. Everything here is made up and safe to explore.</p>
+<div class="cards" id="tools">
+  <article class="card" style="--c:var(--gr)"><h2>Linux terminal</h2>
+    <p>A real Linux computer running inside your browser. Learn <code>ls</code>, <code>cd</code>, <code>grep</code>, <code>find</code> and file permissions while you search Gila Flats' old file server.</p>
+    <p class="who">Used by: almost everyone in cyber · 10 exercises</p>
+    <a class="btn solid" href="../terminal/">open the terminal</a></article>
+  <article class="card" style="--c:var(--cy)"><h2>Packet viewer</h2>
+    <p>See the network traffic from the night of the attack: pings, a port scan, a password sent without encryption, and a dangerous command to the substation.</p>
+    <p class="who">Used by: SOC analysts, network security, forensics · 6 exercises</p>
+    <a class="btn solid" href="packets/">open the packet viewer</a></article>
+  <article class="card" style="--c:var(--am)"><h2>Log viewer</h2>
+    <p>Search and filter a night of logs from the web portal, sign-ins, firewall, control panel and badge doors, and build a timeline of the attack.</p>
+    <p class="who">Used by: SOC analysts, incident responders · 5 exercises</p>
+    <a class="btn solid" href="logs/">open the log viewer</a></article>
+  <article class="card" style="--c:#c6a6ff"><h2>CyberChef</h2>
+    <p>The "cyber Swiss Army knife": decode base64, convert hex, unscramble ciphers and much more, all in your browser.</p>
+    <p class="who">Used by: analysts of every kind</p>
+    <a class="btn solid" id="chef" href="/missions/">open CyberChef</a></article>
+</div>
+<p class="small">Exercises here are practice only and don't add points. Your progress is saved in this browser.</p>
+</main>
+<script src="../account/acct.js"></script>
+<script src="practice.js"></script>
+<script src="tools.js"></script>
+</body></html>

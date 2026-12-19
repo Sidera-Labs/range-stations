@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-StCIqjboQ7nn3DSzWRQe3FvMw26AwvYyaFohK7e3QeA='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-pN5Ae8kCS71PSvb9NnDpuNaUpBjNucz9SeVlJSwgSrE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in - Cyber Range</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -31,55 +31,89 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--warn);border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-1px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#000;color:var(--gr);padding:6px 10px;z-index:99}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.reccode{font:700 clamp(22px,6vw,30px) var(--mono);color:var(--gr);letter-spacing:.08em;background:#020409;border:1px dashed var(--gr);border-radius:10px;padding:12px;text-align:center;margin:10px 0;user-select:all}
+.chk{display:flex;gap:8px;align-items:flex-start;font:15px Inter,system-ui,sans-serif;color:var(--ink);margin-top:10px}
 </style></head><body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 <canvas id="rain" aria-hidden="true"></canvas>
-<main>
-<div class="top"><span><span class="dot"></span>CYBER RANGE // ACCOUNT</span><a href="/">&lt; range home</a></div>
-<p class="boot">&gt; identity check<br>&gt; sign in, make an account, or play as a guest to enter the range.</p>
-<h1>Player <span>sign in</span></h1>
+<main id="main">
+<div class="top"><span><span class="dot"></span><span data-t="crumb">CYBER RANGE // ACCOUNT</span></span><span><a href="#" id="lang" lang="es">Español</a> · <a href="/" data-t="home">&lt; range home</a></span></div>
+<p class="boot" data-t="boot">&gt; identity check<br>&gt; sign in, make an account, or play as a guest to enter the range.</p>
+<h1 data-t="h1">Player <span>sign in</span></h1>
+
+<section class="panel" id="showrec" hidden aria-labelledby="rech">
+  <h2 id="rech" style="font:700 22px 'Chakra Petch',system-ui,sans-serif;margin:0" data-t="rech">Save your recovery code</h2>
+  <p data-t="recwhy">This code is the only way back into your account if you forget your password. We don't have your email, so we can't send you a reset link.</p>
+  <div class="reccode" id="reccode" aria-label="recovery code"></div>
+  <p class="note" data-t="rechow">Write it on paper, or take a screenshot and keep it somewhere private. Don't share it. Each code works once; you get a new one when you use it.</p>
+  <label class="chk"><input type="checkbox" id="recsaved"> <span data-t="recok">I saved my recovery code</span></label>
+  <button class="go" type="button" id="recgo" disabled data-t="continue">continue</button>
+</section>
 
 <section class="panel" id="signedin" hidden>
   <p>You're signed in as <b id="who"></b>. <span class="note" id="pts"></span></p>
-  <p><a href="/missions/">&gt; go to the missions</a> · <a href="/check/">&gt; event flag checker</a> · <a href="leaderboard.html">&gt; leaderboard</a></p>
-  <button class="go" id="out" style="background:#1c3348;color:#e6f6ff">sign out</button>
+  <p><a href="/missions/" data-t="gomissions">&gt; go to the missions</a> · <a href="/event/join/" data-t="joinev">&gt; join an event</a> · <a href="leaderboard.html" data-t="lb">&gt; leaderboard</a></p>
+  <p class="note" id="quicknote" hidden data-t="quicknote">You're playing with a quick-play event nickname. It's deleted a day after the event. Want to keep going after that? Make a free account.</p>
+  <details id="recnew"><summary style="cursor:pointer;color:var(--cy);font:14px var(--mono)" data-t="recnewsum">&gt; make a new recovery code</summary>
+    <p class="note" id="norec" hidden data-t="norec"><b>You don't have a recovery code yet.</b> Make one now so you can get back in if you forget your password.</p>
+    <form id="f-recnew"><label for="rp" data-t="curpw">your current password</label><input type="password" id="rp" autocomplete="current-password" required>
+    <button class="go" type="submit" data-t="makecode">make a new code</button><div class="msg" id="m-recnew" role="status" aria-live="polite"></div></form>
+    <p class="note" data-t="recnewnote">Your old code stops working when you make a new one.</p></details>
+  <button class="go" id="out" style="background:#1c3348;color:#e6f6ff" data-t="signout">sign out</button>
 </section>
 
 <section class="panel" id="forms">
   <div class="tabs" role="tablist">
-    <button class="tab on" data-tab="in" role="tab">Sign in</button>
-    <button class="tab" data-tab="up" role="tab">Create account</button>
-    <button class="tab" data-tab="guest" role="tab">Play as guest</button>
+    <button class="tab on" data-tab="in" role="tab" aria-selected="true" aria-controls="f-in" data-t="tabin">Sign in</button>
+    <button class="tab" data-tab="up" role="tab" aria-selected="false" aria-controls="f-up" data-t="tabup">Create account</button>
+    <button class="tab" data-tab="guest" role="tab" aria-selected="false" aria-controls="f-guest" data-t="tabguest">Play as guest</button>
+    <button class="tab" data-tab="rec" role="tab" aria-selected="false" aria-controls="f-rec" data-t="tabrec">Forgot password</button>
   </div>
 
   <form id="f-in" autocomplete="on">
-    <label for="iu">username</label><input type="text" id="iu" autocomplete="username" required>
-    <label for="ip">password</label><input type="password" id="ip" autocomplete="current-password" required>
-    <button class="go" type="submit">sign in</button>
-    <div class="msg" id="m-in"></div>
-    <p class="note">Forgot your password? Ask a station lead to reset it for you.</p>
+    <label for="iu" data-t="username">username</label><input type="text" id="iu" autocomplete="username" required>
+    <label for="ip" data-t="password">password</label><input type="password" id="ip" autocomplete="current-password" required>
+    <button class="go" type="submit" data-t="signin">sign in</button>
+    <div class="msg" id="m-in" role="status" aria-live="polite"></div>
+    <p class="note"><span data-t="forgot">Forgot your password?</span> <a href="#recover" data-t="userec">Use your recovery code</a><span data-t="orlead">, or ask an event leader to reset it.</span></p>
+    <p class="note"><span data-t="atevent">At an event?</span> <a href="/event/join/" data-t="joinwith">Join with the event code</a>.</p>
+  </form>
+
+  <form id="f-rec" autocomplete="off" hidden>
+    <p class="note" data-t="recintro">Use the recovery code you saved when you made your account.</p>
+    <label for="ru" data-t="username">username</label><input type="text" id="ru" autocomplete="username" required>
+    <label for="rc" data-t="rccode">recovery code (like ABCD-EFGH-JKLM-NPQR)</label><input type="text" id="rc" autocomplete="off" spellcheck="false" required>
+    <label for="rn" data-t="newpw">new password (8+ characters)</label><input type="password" id="rn" autocomplete="new-password" required>
+    <label for="rn2" data-t="again">type the password again</label><input type="password" id="rn2" autocomplete="new-password" required>
+    <button class="go" type="submit" data-t="resetpw">reset my password</button>
+    <div class="msg" id="m-rec" role="status" aria-live="polite"></div>
+    <p class="note" data-t="nocode">Lost your code too? Ask an event leader: they can reset your password.</p>
   </form>
 
   <form id="f-up" autocomplete="off" hidden>
-    <p class="note"><b>Before you sign up:</b></p>
+    <p class="note"><b data-t="before">Before you sign up:</b></p>
     <ul class="rules">
-      <li>We only store a <b>username and password</b>. No email, no real name.</li>
-      <li><b>Don't use your real name</b> or anything that identifies you in your username.</li>
-      <li>Your username can appear on the leaderboard (you can hide it any time).</li>
-      <li>Keep it friendly. Rude usernames get removed.</li>
+      <li data-t="r1">We only store a <b>username and password</b>. No email, no real name.</li>
+      <li data-t="r2"><b>Don't use your real name</b> or anything that identifies you in your username.</li>
+      <li data-t="r3">Your username can appear on the leaderboard (you can hide it any time).</li>
+      <li data-t="r4">Keep it friendly. Rude usernames get removed.</li>
+      <li data-t="r5">You'll get a <b>recovery code</b> to save, in case you forget your password.</li>
     </ul>
-    <label for="uu">pick a username (3-20 letters, numbers or _)</label><input type="text" id="uu" maxlength="20" autocomplete="off" required>
-    <label for="up">password (8+ characters)</label><input type="password" id="up" autocomplete="new-password" required>
-    <label for="up2">type the password again</label><input type="password" id="up2" autocomplete="new-password" required>
+    <label for="uu" data-t="pickuser">pick a username (3-20 letters, numbers or _)</label><input type="text" id="uu" maxlength="20" autocomplete="off" required>
+    <label for="up" data-t="newpw">password (8+ characters)</label><input type="password" id="up" autocomplete="new-password" required>
+    <label for="up2" data-t="again">type the password again</label><input type="password" id="up2" autocomplete="new-password" required>
     <div class="hp" aria-hidden="true"><label for="website">leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
-    <button class="go" type="submit" id="upbtn">create account</button>
-    <div class="msg" id="m-up"></div>
-    <p class="note">Write your password down somewhere safe. We can't email it to you.</p>
+    <button class="go" type="submit" id="upbtn" data-t="create">create account</button>
+    <div class="msg" id="m-up" role="status" aria-live="polite"></div>
+    <p class="note" data-t="writepw">Write your password down somewhere safe. We can't email it to you.</p>
   </form>
 
   <div id="f-guest" hidden>
-    <p>Guests can play every mission. Your progress is saved <b>only in this browser</b>, and you won't appear on the leaderboard.</p>
-    <button class="go" type="button" id="guestbtn">enter as a guest</button>
-    <div class="msg" id="m-guest"></div>
+    <p data-t="guestwhy">Guests can play every mission. Your progress is saved <b>only in this browser</b>, and you won't appear on the leaderboard.</p>
+    <button class="go" type="button" id="guestbtn" data-t="guestgo">enter as a guest</button>
+    <div class="msg" id="m-guest" role="status" aria-live="polite"></div>
   </div>
 </section>
 </main>
@@ -88,13 +122,44 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 "use strict";
 const $ = id => document.getElementById(id);
 // Where to go after signing in: a path on this site, or a page on one of the range's own station sites.
-const BASE = location.hostname.replace(/^range\./, '').replace(/\./g, '\\.');
-const SAFE_NEXT = new RegExp('^(\\/(?!\\/)[A-Za-z0-9_\\-\\/.]*([?#][A-Za-z0-9_\\-=&%.#]*)?|https:\\/\\/(range|station1|plant|cyberchef|sites)\\.' + BASE + '(\\/[A-Za-z0-9_\\-\\/.?=&%#+()!*~:,\']*)?)$');
+const BASE = location.hostname.replace(/^(range|www)\./, '').replace(/\./g, '\\.');
+const SAFE_NEXT = new RegExp('^(\\/(?!\\/)[A-Za-z0-9_\\-\\/.]*([?#][A-Za-z0-9_\\-=&%.#]*)?|https:\\/\\/((range|www|station1|plant|cyberchef|sites)\\.)?' + BASE + '(\\/[A-Za-z0-9_\\-\\/.?=&%#+()!*~:,\']*)?)$');
 const NEXT_RAW = new URLSearchParams(location.search).get('next');
 const next = NEXT_RAW && SAFE_NEXT.test(NEXT_RAW) ? NEXT_RAW : '/';
-function tab(t){ document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); $('f-in').hidden = t !== 'in'; $('f-up').hidden = t !== 'up'; $('f-guest').hidden = t !== 'guest'; }
+function tab(t){ document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-selected', b.dataset.tab === t); }); $('f-in').hidden = t !== 'in'; $('f-up').hidden = t !== 'up'; $('f-guest').hidden = t !== 'guest'; $('f-rec').hidden = t !== 'rec'; }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => tab(b.dataset.tab));
-const hashTab = () => { if (location.hash === '#signup') tab('up'); else if (location.hash === '#guest') tab('guest'); };
+const hashTab = () => { if (location.hash === '#signup') tab('up'); else if (location.hash === '#guest') tab('guest'); else if (location.hash === '#recover') tab('rec'); };
+/* ---- English / Spanish ---- */
+const ES = { skip:'Saltar al contenido', crumb:'CYBER RANGE // CUENTA', home:'&lt; inicio', boot:'&gt; verificación de identidad<br>&gt; inicia sesión, crea una cuenta o juega como invitado para entrar al range.',
+  h1:'Entrar como <span>jugador</span>', rech:'Guarda tu código de recuperación', recwhy:'Este código es la única forma de volver a tu cuenta si olvidas tu contraseña. No tenemos tu correo, así que no podemos enviarte un enlace.',
+  rechow:'Escríbelo en papel o toma una captura de pantalla y guárdala en un lugar privado. No lo compartas. Cada código funciona una vez; recibes uno nuevo cuando lo usas.',
+  recok:'Ya guardé mi código de recuperación', continue:'continuar', gomissions:'&gt; ir a las misiones', joinev:'&gt; unirme a un evento', lb:'&gt; tabla de posiciones',
+  quicknote:'Estás jugando con un apodo de juego rápido. Se borra un día después del evento. ¿Quieres seguir después? Crea una cuenta gratis.',
+  recnewsum:'&gt; crear un nuevo código de recuperación', norec:'<b>Todavía no tienes un código de recuperación.</b> Crea uno ahora para poder volver a entrar si olvidas tu contraseña.',
+  curpw:'tu contraseña actual', makecode:'crear un código nuevo', recnewnote:'Tu código anterior deja de funcionar cuando creas uno nuevo.', signout:'cerrar sesión',
+  tabin:'Iniciar sesión', tabup:'Crear cuenta', tabguest:'Jugar como invitado', tabrec:'Olvidé mi contraseña', username:'usuario', password:'contraseña', signin:'iniciar sesión',
+  forgot:'¿Olvidaste tu contraseña?', userec:'Usa tu código de recuperación', orlead:', o pide a un líder del evento que la restablezca.', atevent:'¿Estás en un evento?', joinwith:'Únete con el código del evento',
+  recintro:'Usa el código de recuperación que guardaste al crear tu cuenta.', rccode:'código de recuperación (como ABCD-EFGH-JKLM-NPQR)', newpw:'contraseña nueva (8+ caracteres)', again:'escribe la contraseña otra vez',
+  resetpw:'restablecer mi contraseña', nocode:'¿También perdiste tu código? Pide ayuda a un líder del evento: puede restablecer tu contraseña.',
+  before:'Antes de registrarte:', r1:'Solo guardamos un <b>usuario y una contraseña</b>. Sin correo, sin nombre real.', r2:'<b>No uses tu nombre real</b> ni nada que te identifique en tu usuario.',
+  r3:'Tu usuario puede aparecer en la tabla de posiciones (puedes ocultarlo cuando quieras).', r4:'Sé amable. Los usuarios groseros se eliminan.', r5:'Recibirás un <b>código de recuperación</b> para guardar, por si olvidas tu contraseña.',
+  pickuser:'elige un usuario (3-20 letras, números o _)', create:'crear cuenta', writepw:'Escribe tu contraseña en un lugar seguro. No podemos enviártela por correo.',
+  guestwhy:'Los invitados pueden jugar todas las misiones. Tu progreso se guarda <b>solo en este navegador</b> y no aparecerás en la tabla de posiciones.', guestgo:'entrar como invitado' };
+let LANG = 'en'; try { LANG = localStorage.getItem('range_lang') === 'es' ? 'es' : 'en'; } catch (e) {}
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-t]').forEach(el => { if (el.dataset.en === undefined) el.dataset.en = el.innerHTML; el.innerHTML = LANG === 'es' && ES[el.dataset.t] ? ES[el.dataset.t] : el.dataset.en; });
+  $('lang').textContent = LANG === 'es' ? 'English' : 'Español'; $('lang').lang = LANG === 'es' ? 'en' : 'es';
+}
+$('lang').onclick = e => { e.preventDefault(); LANG = LANG === 'es' ? 'en' : 'es'; try { localStorage.setItem('range_lang', LANG); } catch (x) {} applyLang(); };
+applyLang();
+/* ---- recovery code: shown once, must be acknowledged ---- */
+function showRecovery(code, then){
+  $('forms').hidden = true; $('signedin').hidden = true; $('showrec').hidden = false;
+  $('reccode').textContent = code; $('recsaved').checked = false; $('recgo').disabled = true;
+  $('recsaved').onchange = () => { $('recgo').disabled = !$('recsaved').checked; };
+  $('recgo').onclick = then; $('rech').tabIndex = -1; $('rech').focus();
+}
 hashTab(); addEventListener('hashchange', hashTab);
 const escH = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function msg(id, cls, html){ const m = $(id); m.className = 'msg ' + cls; m.innerHTML = html; }
@@ -107,7 +172,29 @@ async function showMe(){
   if (NEXT_RAW) { location.replace(next); return; }                 // sent here by the sign-in gate: go back
   $('who').textContent = me.username; $('pts').textContent = `${me.points} points · ${me.solved} solved`;
   $('signedin').hidden = false; $('forms').hidden = true;
+  $('quicknote').hidden = !me.quickplay; $('recnew').hidden = !!me.quickplay;
+  if (!me.quickplay && !me.has_recovery) { $('norec').hidden = false; $('recnew').open = true; }
 }
+$('f-recnew').onsubmit = async e => {
+  e.preventDefault(); msg('m-recnew', 'wa', '...');
+  try {
+    const r = await RA.api('/me/recovery', 'POST', { password: $('rp').value });
+    if (r.ok) { $('rp').value = ''; msg('m-recnew', 'ok', ''); showRecovery(r.recovery, () => location.reload()); }
+    else msg('m-recnew', 'no', escH(r.error || 'Try again.'));
+  } catch (err) { msg('m-recnew', 'no', "Can't reach the server right now."); }
+};
+$('f-rec').onsubmit = async e => {
+  e.preventDefault();
+  const p = $('rn').value;
+  if (p.length < 8) return msg('m-rec', 'no', 'Passwords need at least 8 characters.');
+  if (p !== $('rn2').value) return msg('m-rec', 'no', "The two passwords don't match.");
+  msg('m-rec', 'wa', 'checking...');
+  try {
+    const r = await RA.api('/recover', 'POST', { username: $('ru').value.trim(), code: $('rc').value, password: p });
+    if (r.ok) { RA.save(r.token, r.username); msg('m-rec', 'ok', 'Password changed.'); showRecovery(r.recovery, () => location.href = next); }
+    else msg('m-rec', 'no', escH(r.error || 'That didn\'t work.'));
+  } catch (err) { msg('m-rec', 'no', "Can't reach the server right now. Try again in a minute."); }
+};
 $('out').onclick = async () => { await RA.logout(); location.reload(); };
 $('guestbtn').onclick = async () => {
   msg('m-guest', 'wa', 'opening the range...');
@@ -154,7 +241,7 @@ $('f-up').onsubmit = async e => {
     const nonce = await solvePow(ch, n => msg('m-up', 'wa', `<span class="spin"></span>checking you're human... (${n.toLocaleString()} tries)`));
     msg('m-up', 'wa', '<span class="spin"></span>creating your account...');
     const r = await RA.api('/signup', 'POST', { username: u, password: p, website: $('website').value, pow: { salt: ch.salt, bits: ch.bits, expires: ch.expires, sig: ch.sig, nonce } });
-    if (r.ok) { RA.save(r.token, r.username); msg('m-up', 'ok', 'Account created! Taking you to the missions...'); setTimeout(() => location.href = next, 700); }
+    if (r.ok) { RA.save(r.token, r.username); msg('m-up', 'ok', 'Account created!'); if (r.recovery) showRecovery(r.recovery, () => location.href = next); else setTimeout(() => location.href = next, 700); }
     else { msg('m-up', 'no', escH(r.error || 'Sign-up failed.')); $('upbtn').disabled = false; }
   } catch (err) { msg('m-up', 'no', "Can't reach the server right now. Try again in a minute."); $('upbtn').disabled = false; }
 };
