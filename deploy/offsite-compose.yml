@@ -1,8 +1,10 @@
 # Off-server copy of the nightly accounts backup (Docker Manager project "range-offsite").
 # Every hour it looks at the newest backup the range-stations "backup" service made; if it hasn't sent that one yet,
 # it encrypts it (AES-256, key from BACKUP_PASSPHRASE) and uploads it to a private Cloudflare R2 bucket.
-# The bucket deletes copies after 30 days (a lifecycle rule). The R2 token can only write objects in that one bucket.
-# Environment (set in Docker Manager, never in this repo): CF_ACCOUNT, R2_BUCKET, R2_TOKEN, BACKUP_PASSPHRASE.
+# The bucket deletes copies after 30 days (a lifecycle rule). The key can only write objects in that one bucket.
+# Environment (set in Docker Manager, never in this repo): CF_ACCOUNT, R2_BUCKET, R2_KEY_ID, R2_SECRET, BACKUP_PASSPHRASE.
+# R2_KEY_ID / R2_SECRET: S3 credentials of a Cloudflare token limited to writing objects in this bucket
+# (key id = the token's id, secret = SHA-256 of the token value).
 # Restore: download the .enc file from the bucket, then
 #   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in range-YYYYMMDD-HHMM.db.enc -out range.db   (asks for the passphrase)
 services:
@@ -10,28 +12,30 @@ services:
     image: alpine:3.21
     restart: unless-stopped
     cap_drop: [ALL]
+    cap_add: [DAC_READ_SEARCH]          # read the backups (they belong to the API's user)
     security_opt: ["no-new-privileges:true"]
     mem_limit: 64m
     pids_limit: 16
     environment:
-      - CF_ACCOUNT
-      - R2_BUCKET
-      - R2_TOKEN
-      - BACKUP_PASSPHRASE
+      - CF_ACCOUNT=${CF_ACCOUNT}
+      - R2_BUCKET=${R2_BUCKET}
+      - R2_KEY_ID=${R2_KEY_ID}
+      - R2_SECRET=${R2_SECRET}
+      - BACKUP_PASSPHRASE=${BACKUP_PASSPHRASE}
     volumes:
       - backups:/backups:ro
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
         apk add --no-cache openssl curl >/dev/null || exit 1
-        echo "offsite backup copier started"
+        echo "offsite backup copier started; newest backup: $$(ls -1 /backups/range-*.db 2>/dev/null | tail -n 1)"
         while true; do
           f=$$(ls -1 /backups/range-*.db 2>/dev/null | tail -n 1)
           if [ -n "$$f" ] && [ "$$f" != "$$(cat /tmp/last 2>/dev/null)" ]; then
             n=$$(basename "$$f").enc
             if openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BACKUP_PASSPHRASE -in "$$f" -out /tmp/up.enc &&
-               curl -fsS -o /dev/null -X PUT -H "Authorization: Bearer $$R2_TOKEN" -H "Content-Type: application/octet-stream" \
-                 --data-binary @/tmp/up.enc "https://api.cloudflare.com/client/v4/accounts/$$CF_ACCOUNT/r2/buckets/$$R2_BUCKET/objects/$$n"; then
+               curl -fsS -o /dev/null --aws-sigv4 "aws:amz:auto:s3" --user "$$R2_KEY_ID:$$R2_SECRET" -H "x-amz-content-sha256: UNSIGNED-PAYLOAD" \
+                 -T /tmp/up.enc "https://$$CF_ACCOUNT.r2.cloudflarestorage.com/$$R2_BUCKET/$$n"; then
               echo "$$f" > /tmp/last; echo "uploaded $$n"
             else echo "upload of $$n failed; will retry in an hour"; fi
             rm -f /tmp/up.enc
