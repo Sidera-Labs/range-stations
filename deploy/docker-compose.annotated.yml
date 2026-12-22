@@ -131,6 +131,7 @@ services:
       - DB_PATH=/data/range.db
       - PUBLIC_URL=https://cyberstartline.com
       - COOKIE_DOMAIN=cyberstartline.com
+      - ACCESS_AUD=143aec6e65dd3086f3b7ff647e00595142441a4cd6e0b2c76f72e328666e15f4
       - SIGNUPS_PER_HOUR=30
       - HOME=/tmp
       - PYTHONPATH=/tmp/deps

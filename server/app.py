@@ -10,7 +10,7 @@ one-time recovery codes instead of email, the weekly challenge, and event mode: 
 event with a join code, optional teams and a timer; players join with their account or a quick-play
 nickname (a temporary account deleted a day after the event); every event has its own scoreboard.
 """
-import calendar, hashlib, hmac, html, ipaddress, json, os, re, secrets, sqlite3, threading, time
+import calendar, base64, hashlib, hmac, html, ipaddress, json, os, re, secrets, sqlite3, threading, time
 from flask import Flask, request, jsonify, make_response, redirect, g
 
 DB_PATH = os.environ.get('DB_PATH', '/data/range.db')
@@ -993,6 +993,51 @@ Quick-play event players are counted in their event only.</p></div>
     cs = html.escape(s_['csrf'])
     right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
     return page('Class progress', body_html, right)
+
+# ---------------------------------------------------------------- Cloudflare Access in front of /api/admin
+# Cloudflare Access asks for an emailed one-time code before /api/admin loads. The server checks Access's signed token too,
+# so the admin pages stay closed even to requests that skip Cloudflare. Off when ACCESS_AUD is empty (tests, local dev).
+ACCESS_AUD = os.environ.get('ACCESS_AUD', '').strip()
+ACCESS_TEAM = os.environ.get('ACCESS_TEAM', 'cyberstartline.cloudflareaccess.com').strip()
+ACCESS_EMAILS = {e.strip().lower() for e in os.environ.get('ACCESS_EMAILS', 'richins.b.michael@gmail.com').split(',') if e.strip()}
+_jwks = {'t': 0, 'keys': {}}
+
+def _b64u(x): return base64.urlsafe_b64decode(x + '=' * (-len(x) % 4))
+
+def access_keys(force=False):
+    if force or time.time() - _jwks['t'] > 3600 or not _jwks['keys']:
+        import urllib.request
+        from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicNumbers
+        with urllib.request.urlopen(f'https://{ACCESS_TEAM}/cdn-cgi/access/certs', timeout=10) as r: doc = json.load(r)
+        keys = {}
+        for k in doc.get('keys', []):
+            if k.get('kty') == 'RSA':
+                keys[k['kid']] = RSAPublicNumbers(int.from_bytes(_b64u(k['e']), 'big'), int.from_bytes(_b64u(k['n']), 'big')).public_key()
+        _jwks.update(t=time.time(), keys=keys)
+    return _jwks['keys']
+
+def access_ok(tok):
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+    try:
+        h64, p64, s64 = tok.split('.')
+        head, claims = json.loads(_b64u(h64)), json.loads(_b64u(p64))
+        if head.get('alg') != 'RS256': return False
+        keys = access_keys()
+        if head.get('kid') not in keys: keys = access_keys(force=True)
+        keys[head['kid']].verify(_b64u(s64), f'{h64}.{p64}'.encode(), padding.PKCS1v15(), hashes.SHA256())
+    except Exception:
+        return False
+    aud = claims.get('aud'); aud = aud if isinstance(aud, list) else [aud]
+    return (ACCESS_AUD in aud and claims.get('iss') == f'https://{ACCESS_TEAM}' and claims.get('exp', 0) > time.time() - 30
+            and str(claims.get('email', '')).lower() in ACCESS_EMAILS)
+
+@app.before_request
+def access_gate():
+    if ACCESS_AUD and request.path.startswith('/api/admin'):
+        tok = request.headers.get('Cf-Access-Jwt-Assertion', '')
+        if not tok or not access_ok(tok):
+            return ('Admin pages need the Cloudflare Access sign-in. Open https://cyberstartline.com/api/admin', 403, {'Content-Type': 'text/plain; charset=utf-8'})
 
 # ---------------------------------------------------------------- account deletion (by the player)
 @app.post('/api/me/delete')
