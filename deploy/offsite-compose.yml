@@ -1,9 +1,9 @@
 # Off-server copy of the nightly accounts backup (Docker Manager project "range-offsite").
 # Every hour it looks at the newest backup the range-stations "backup" service made; if it hasn't sent that one yet,
 # it encrypts it (AES-256, key from BACKUP_PASSPHRASE) and uploads it to a private Cloudflare R2 bucket.
-# The bucket deletes copies after 30 days (a lifecycle rule). The key can only write objects in that one bucket.
+# The bucket deletes copies after 30 days (a lifecycle rule). The key can only read and write files in that one bucket.
 # Environment (set in Docker Manager, never in this repo): CF_ACCOUNT, R2_BUCKET, R2_KEY_ID, R2_SECRET, BACKUP_PASSPHRASE.
-# R2_KEY_ID / R2_SECRET: S3 credentials of a Cloudflare token limited to writing objects in this bucket
+# R2_KEY_ID / R2_SECRET: S3 credentials of a Cloudflare token limited to the files in this bucket
 # (key id = the token's id, secret = SHA-256 of the token value).
 # Restore: download the .enc file from the bucket, then
 #   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in range-YYYYMMDD-HHMM.db.enc -out range.db   (asks for the passphrase)

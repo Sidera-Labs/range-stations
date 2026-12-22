@@ -77,8 +77,11 @@ compares that file with Cloudflare's published list and fails if they drift: upd
 - **Site traffic:** `acct.js` sends a cookieless page view to `/api/v` (random per-tab id, page, previous page, day, language,
   signed in / guest / none; no IP, no account; Do Not Track and GPC respected). Admin > traffic shows top pages, entry and exit
   pages, page-to-page moves and recent visit paths. Kept indefinitely (not linked to anyone).
-- **Off-server backups:** `deploy/offsite-compose.yml` (Docker Manager project `range-offsite`) encrypts each nightly backup and
-  uploads it to a private Cloudflare R2 bucket that deletes copies after 30 days.
+- **Off-server backups:** `deploy/offsite-compose.yml` (Docker Manager project `range-offsite`) encrypts each nightly backup
+  (AES-256, passphrase kept by the owner) and uploads it to the private R2 bucket `cyberstartline-backups`, which deletes copies
+  after 30 days. Its key (Cloudflare token "range-offsite backups") only reaches files in that bucket. Restore: download a
+  `.enc` file in the Cloudflare dashboard (R2 > cyberstartline-backups), then
+  `openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in range-....db.enc -out range.db` and enter the passphrase.
 
 ## Deploying a change
 
