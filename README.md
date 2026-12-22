@@ -61,6 +61,13 @@ will allow ports 80 and 443 only from Cloudflare's IPv4 ranges (`deploy/cloudfla
 After that, the old sslip addresses stop working and a direct connection to 2.24.65.48 times out. The uptime workflow
 compares that file with Cloudflare's published list and fails if they drift: update the firewall rules and the file together.
 
+## Deploying a change
+
+Push to GitHub, then run **Update** (not Restart) on the `range-stations` project in Hostinger's Docker Manager. Update
+downloads the files first and starts the web servers after, so changes to `deploy/nginx/*.conf` take effect too; a plain
+Restart reloads the servers while the files are still downloading, so they keep their old settings. Pages and scripts are
+sent with `Cache-Control: no-cache`, so browsers pick up changes on the next visit.
+
 ## Moving to another domain
 
 1. DNS: `@`, `www`, `station1`, `plant`, `cyberchef`, `sites`, `quiz` → the VPS.
