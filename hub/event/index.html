@@ -60,4 +60,5 @@ function rain(){cx.fillStyle="rgba(4,7,13,.12)";cx.fillRect(0,0,cv.width,cv.heig
 cols.forEach((y,i)=>{cx.fillStyle=i%7?"#1fb86a":"#2ef2ff";cx.fillText("0123456789ABCDEF"[Math.random()*16|0],i*fs,y*fs);cols[i]=y*fs>cv.height&&Math.random()>.97?0:y+1})}
 size();addEventListener("resize",size);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rain,70);}
 </script>
+<script src="/account/acct.js"></script>
 </body></html>

@@ -63,6 +63,8 @@ details summary{cursor:pointer;color:var(--cy);font:14px var(--mono)}
 .cert .brand small{display:block;margin-top:6px;letter-spacing:.1em;font-size:11px;color:#55636f;filter:none}
 .cert h2{font:400 clamp(24px,4vw,40px)/1.1 Georgia,serif;margin:10px 0 0;text-transform:uppercase;letter-spacing:.08em}
 .cert .line{font-size:clamp(14px,1.8vw,19px);margin:6px 0;color:#38454f}
+.cert .code{font:600 clamp(12px,1.5vw,15px) var(--mono);color:#0b5d3b;letter-spacing:.03em}
+@media print{.noprint{display:none!important}}
 .cert .name{font:italic 700 clamp(26px,4.6vw,48px)/1.15 Georgia,serif;border-bottom:2px solid #9aa7b1;display:inline-block;min-width:60%;padding:0 12px 4px;margin:4px auto;color:#0d1820;overflow-wrap:anywhere}
 .cert .name.empty{color:#a8b3bb;font-weight:400}
 .cert .career{font:700 clamp(20px,3.4vw,34px)/1.15 Georgia,serif;color:var(--c);filter:brightness(.6);margin:4px 0}
@@ -86,7 +88,7 @@ details summary{cursor:pointer;color:var(--cy);font:14px var(--mono)}
 <div class="controls"><div><label for="name">Name to print on the certificate</label><input id="name" maxlength="60" autocomplete="off" spellcheck="false"></div>
 <button type="button" id="printbtn">print</button><button type="button" class="ghost" id="backbtn">&lt; all certificates</button></div></div>
 <div class="cert" id="cert"><div class="brand">CYBER START LINE<small>cyberstartline.com</small></div><div><h2 id="c-title"></h2><p class="line" id="c-certifies"></p><div class="name empty" id="c-name"></div>
-<p class="line" id="c-completed"></p><div class="career" id="c-career"></div><p class="line" id="c-station"></p><p class="line" id="c-missions"></p></div>
+<p class="line" id="c-completed"></p><div class="career" id="c-career"></div><p class="line" id="c-station"></p><p class="line" id="c-missions"></p><p class="line code" id="c-code" hidden></p></div>
 <div class="foot"><div><b id="c-date"></b>Date</div><div class="seal" aria-hidden="true">&#9733;</div><div><b>Cyber Start Line</b>Hands-on cyber range · all scenarios are fictional</div></div></div></section><p class="small noprint">Certificates come from the progress saved in this browser (or your account, when signed in).</p></main>
 <script src="../assets/rain.js"></script><script src="../account/acct.js"></script><script src="../missions/data/tracks.js"></script><script src="../assets/next.js"></script><script src="../certificate/cert.js"></script>
 </body></html>

@@ -1,0 +1,5 @@
+Expo security scanned the QR code on a staff badge that was reported stolen. The scanner shows:
+
+    U1RBRkYgR0FURSBDT0RFOiBTVU5ESUFM
+
+The expo's own badges never store anything but a badge number.

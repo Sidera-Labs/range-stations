@@ -1,0 +1,86 @@
+[
+ {
+  "date": "2027-01-09",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: January",
+  "storyline": "Operation Haboob"
+ },
+ {
+  "date": "2027-02-13",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: February",
+  "storyline": "Mesquite Springs: Aftermath"
+ },
+ {
+  "date": "2027-03-13",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: March",
+  "storyline": "Operation Cactus League"
+ },
+ {
+  "date": "2027-04-10",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: April",
+  "storyline": "Operation Pixel Heist"
+ },
+ {
+  "date": "2027-05-08",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: May",
+  "storyline": "Operation Haboob"
+ },
+ {
+  "date": "2027-06-12",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: June",
+  "storyline": "Mesquite Springs: Aftermath"
+ },
+ {
+  "date": "2027-07-10",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: July",
+  "storyline": "Operation Cactus League"
+ },
+ {
+  "date": "2027-08-14",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: August",
+  "storyline": "Operation Pixel Heist"
+ },
+ {
+  "date": "2027-09-11",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: September",
+  "storyline": "Operation Haboob"
+ },
+ {
+  "date": "2027-10-09",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: October",
+  "storyline": "Mesquite Springs: Aftermath"
+ },
+ {
+  "date": "2027-11-13",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: November",
+  "storyline": "Operation Cactus League"
+ },
+ {
+  "date": "2027-12-11",
+  "time": "10:00",
+  "minutes": 120,
+  "name": "Monthly live event: December",
+  "storyline": "Operation Pixel Heist"
+ }
+]

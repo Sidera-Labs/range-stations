@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-pN5Ae8kCS71PSvb9NnDpuNaUpBjNucz9SeVlJSwgSrE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-NSWFYtfvAWzTWJSoHy9n+z6TwYXVhL0ApgRWXAupI+A='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in - Cyber Range</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -34,6 +34,10 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#000;color:var(--gr);padding:6px 10px;z-index:99}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .reccode{font:700 clamp(22px,6vw,30px) var(--mono);color:var(--gr);letter-spacing:.08em;background:#020409;border:1px dashed var(--gr);border-radius:10px;padding:12px;text-align:center;margin:10px 0;user-select:all}
+.sum{cursor:pointer;color:var(--cy);font:14px var(--mono);margin-top:12px}
+details{margin-top:8px}
+.badge{display:inline-block;font:13px var(--mono);color:#04070d;background:var(--warn);border-radius:999px;padding:2px 10px;margin-right:6px}
+.foot{font:13px var(--mono);color:var(--soft);text-align:center;margin-top:22px}.foot a{color:var(--cy)}
 .chk{display:flex;gap:8px;align-items:flex-start;font:15px Inter,system-ui,sans-serif;color:var(--ink);margin-top:10px}
 </style></head><body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -55,12 +59,23 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 <section class="panel" id="signedin" hidden>
   <p>You're signed in as <b id="who"></b>. <span class="note" id="pts"></span></p>
   <p><a href="/missions/" data-t="gomissions">&gt; go to the missions</a> · <a href="/event/join/" data-t="joinev">&gt; join an event</a> · <a href="leaderboard.html" data-t="lb">&gt; leaderboard</a></p>
+  <p id="badges" hidden></p>
   <p class="note" id="quicknote" hidden data-t="quicknote">You're playing with a quick-play event nickname. It's deleted a day after the event. Want to keep going after that? Make a free account.</p>
   <details id="recnew"><summary style="cursor:pointer;color:var(--cy);font:14px var(--mono)" data-t="recnewsum">&gt; make a new recovery code</summary>
     <p class="note" id="norec" hidden data-t="norec"><b>You don't have a recovery code yet.</b> Make one now so you can get back in if you forget your password.</p>
     <form id="f-recnew"><label for="rp" data-t="curpw">your current password</label><input type="password" id="rp" autocomplete="current-password" required>
     <button class="go" type="submit" data-t="makecode">make a new code</button><div class="msg" id="m-recnew" role="status" aria-live="polite"></div></form>
     <p class="note" data-t="recnewnote">Your old code stops working when you make a new one.</p></details>
+  <details id="cls"><summary class="sum" data-t="clsum">&gt; my class or club</summary>
+    <p class="note" data-t="clwhy">Got a class code from your teacher or club leader? Add it here. Your teacher will see your <b>username</b>, how many missions you've solved, your points, which careers you've tried and your certificates. Nothing else.</p>
+    <ul id="mycls" class="rules"></ul>
+    <form id="f-cls"><label for="clcode" data-t="clcode">class code</label><input type="text" id="clcode" maxlength="12" autocomplete="off" spellcheck="false" required>
+    <button class="go" type="submit" data-t="cljoin">join the class</button><div class="msg" id="m-cls" role="status" aria-live="polite"></div></form></details>
+  <details id="del"><summary class="sum" data-t="delsum">&gt; delete my account</summary>
+    <p class="note" data-t="delwhy">This deletes your account, your scores, your certificate codes and your classes, for good. It can't be undone.</p>
+    <form id="f-del"><span id="delpwbox"><label for="dp" data-t="curpw">your current password</label><input type="password" id="dp" autocomplete="current-password"></span>
+    <label class="chk"><input type="checkbox" id="delsure" required> <span data-t="delsure">Yes, delete my account forever</span></label>
+    <button class="go" type="submit" style="background:var(--bad)" data-t="delgo">delete my account</button><div class="msg" id="m-del" role="status" aria-live="polite"></div></form></details>
   <button class="go" id="out" style="background:#1c3348;color:#e6f6ff" data-t="signout">sign out</button>
 </section>
 
@@ -116,6 +131,7 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
     <div class="msg" id="m-guest" role="status" aria-live="polite"></div>
   </div>
 </section>
+<p class="foot"><a href="/about/" data-t="fabout">about Cyber Start Line</a> · <a href="/privacy/" data-t="fpriv">privacy</a> · <a href="/security/" data-t="fsec">found a bug?</a> · <a href="/verify/" data-t="fver">check a certificate</a></p>
 </main>
 <script src="acct.js"></script>
 <script>
@@ -144,7 +160,13 @@ const ES = { skip:'Saltar al contenido', crumb:'CYBER RANGE // CUENTA', home:'&l
   before:'Antes de registrarte:', r1:'Solo guardamos un <b>usuario y una contraseña</b>. Sin correo, sin nombre real.', r2:'<b>No uses tu nombre real</b> ni nada que te identifique en tu usuario.',
   r3:'Tu usuario puede aparecer en la tabla de posiciones (puedes ocultarlo cuando quieras).', r4:'Sé amable. Los usuarios groseros se eliminan.', r5:'Recibirás un <b>código de recuperación</b> para guardar, por si olvidas tu contraseña.',
   pickuser:'elige un usuario (3-20 letras, números o _)', create:'crear cuenta', writepw:'Escribe tu contraseña en un lugar seguro. No podemos enviártela por correo.',
-  guestwhy:'Los invitados pueden jugar todas las misiones. Tu progreso se guarda <b>solo en este navegador</b> y no aparecerás en la tabla de posiciones.', guestgo:'entrar como invitado' };
+  guestwhy:'Los invitados pueden jugar todas las misiones. Tu progreso se guarda <b>solo en este navegador</b> y no aparecerás en la tabla de posiciones.', guestgo:'entrar como invitado',
+  clsum:'&gt; mi clase o club', clwhy:'¿Tu maestro o líder del club te dio un código de clase? Agrégalo aquí. Tu maestro verá tu <b>usuario</b>, cuántas misiones resolviste, tus puntos, qué carreras probaste y tus certificados. Nada más.',
+  clcode:'código de clase', cljoin:'unirme a la clase', delsum:'&gt; borrar mi cuenta', delwhy:'Esto borra tu cuenta, tus puntos, tus códigos de certificado y tus clases, para siempre. No se puede deshacer.',
+  delsure:'Sí, borrar mi cuenta para siempre', delgo:'borrar mi cuenta', fabout:'acerca de Cyber Start Line', fpriv:'privacidad', fsec:'¿encontraste un error?', fver:'verificar un certificado' };
+const TX = { en: { leave:'leave', joined:'You joined ', bye:'Your account is deleted. Goodbye!', pick:'Tick the box first.', bug:'Bug hunter' },
+             es: { leave:'salir', joined:'Te uniste a ', bye:'Tu cuenta está borrada. ¡Adiós!', pick:'Marca la casilla primero.', bug:'Cazador de errores' } };
+const tx = k => (TX[LANG] || TX.en)[k];
 let LANG = 'en'; try { LANG = localStorage.getItem('range_lang') === 'es' ? 'es' : 'en'; } catch (e) {}
 function applyLang(){
   document.documentElement.lang = LANG;
@@ -174,7 +196,39 @@ async function showMe(){
   $('signedin').hidden = false; $('forms').hidden = true;
   $('quicknote').hidden = !me.quickplay; $('recnew').hidden = !!me.quickplay;
   if (!me.quickplay && !me.has_recovery) { $('norec').hidden = false; $('recnew').open = true; }
+  const bs = me.badges || [];
+  $('badges').hidden = !bs.length; $('badges').innerHTML = bs.map(b => `<span class="badge">${escH(b.id === 'bug' ? tx('bug') : b.name)}</span>`).join('');
+  $('cls').hidden = !!me.quickplay; $('delpwbox').hidden = !!me.quickplay; $('dp').required = !me.quickplay;
+  showClasses(me.classes || []);
+  let want = new URLSearchParams(location.search).get('class'); try { want = want || sessionStorage.getItem('range_class'); sessionStorage.removeItem('range_class'); } catch (e) {}
+  if (want && !me.quickplay) { $('clcode').value = want.toUpperCase().replace(/[^A-Z0-9]/g, ''); $('cls').open = true; }
 }
+function showClasses(list){
+  $('mycls').innerHTML = list.map(c => `<li><b>${escH(c.name)}</b> <span class="note">(${escH(c.code)})</span> <button class="tab" type="button" data-leave="${escH(c.code)}">${tx('leave')}</button></li>`).join('');
+  $('mycls').querySelectorAll('[data-leave]').forEach(b => b.onclick = async () => {
+    const r = await RA.api('/class/leave', 'POST', { code: b.dataset.leave }); if (r.ok) showClasses(r.classes || []);
+  });
+}
+try { const q = new URLSearchParams(location.search).get('class'); if (q) sessionStorage.setItem('range_class', q); } catch (e) {}
+$('f-cls').onsubmit = async e => {
+  e.preventDefault(); msg('m-cls', 'wa', '...');
+  try {
+    const r = await RA.api('/class/join', 'POST', { code: $('clcode').value });
+    if (r.ok) { $('clcode').value = ''; showClasses(r.classes || []); const c = (r.classes || []).slice(-1)[0]; msg('m-cls', 'ok', c ? tx('joined') + escH(c.name) + '.' : ''); }
+    else msg('m-cls', 'no', escH(r.error || 'Try again.'));
+  } catch (err) { msg('m-cls', 'no', "Can't reach the server right now."); }
+};
+$('f-del').onsubmit = async e => {
+  e.preventDefault();
+  if (!$('delsure').checked) return msg('m-del', 'no', tx('pick'));
+  msg('m-del', 'wa', '...');
+  try {
+    const r = await RA.api('/me/delete', 'POST', { password: $('dp').value });
+    if (r.ok) { try { await RA.logout(); } catch (x) {} ['ms_progress', 'lesson_done', 'weekly_done', 'ms_hints', 'career_quiz'].forEach(k => { try { localStorage.removeItem(k); } catch (x) {} });
+      $('signedin').hidden = true; $('forms').hidden = false; msg('m-in', 'ok', tx('bye')); }
+    else msg('m-del', 'no', escH(r.error || 'Try again.'));
+  } catch (err) { msg('m-del', 'no', "Can't reach the server right now."); }
+};
 $('f-recnew').onsubmit = async e => {
   e.preventDefault(); msg('m-recnew', 'wa', '...');
   try {

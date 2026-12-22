@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/privacy/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/security/">found a bug?</a><a href="/verify/">check a certificate</a><a href="/standards/">for teachers</a><a href="/privacy/es/" lang="es">Español</a><a href="/account/">sign in &gt;</a></nav></div>
+<p class="boot">&gt; privacy<br>&gt; updated 2026-12-22</p>
+<h1>Privacy <span>notice</span></h1>
+<p class="lead">Cyber Start Line is for 12 to 18 year olds, so we keep as little as we can. Here is all of it, in plain words.</p>
+<div class="prose">
+<h2>What we never ask for</h2>
+<p>Email, real name, age, school, phone number, address or photos. There are no ads, no third-party analytics or trackers and no social media buttons. We don't sell or share data.</p>
+<h2>What we keep if you make an account</h2>
+<ul><li><b>Your username</b> (we ask you not to use your real name).</li>
+<li><b>Your password and recovery code</b>, stored as hashes: nobody can read them, including us.</li>
+<li><b>Your progress:</b> which missions you solved and when, which hints you opened, and how many wrong answers you gave on each mission.</li>
+<li><b>Dates:</b> when you made the account and when you last signed in.</li>
+<li><b>If you join them:</b> your events, teams and classes, your certificate codes and your badges.</li></ul>
+<h2>Guests and quick play</h2>
+<p>If you play as a guest, the server keeps nothing about you: your progress stays in your browser only. Quick-play event accounts (a nickname only) are deleted a day after the event.</p>
+<h2>What your browser keeps</h2>
+<p>One cookie (<code>range_pass</code>) that keeps you in the site, and in browser storage: your progress, your language, the hints you opened and your career quiz result. You can clear these in your browser settings.</p>
+<h2>Counting visits</h2>
+<p>To learn which pages help and where people get lost, our own server counts visits. Each browser tab gets a random visit number (kept only until the tab closes). For each page it records the page's address (without anything after <code>?</code>; on the missions page, which storyline is open), the page before it, the day (not the time), the language, and whether the visitor was signed in, a guest, or neither. It doesn't use cookies, doesn't store IP addresses and isn't linked to any account, so it can't tell who anyone is. We keep these counts. If your browser sends "Do Not Track" or "Global Privacy Control", nothing is counted.</p>
+<h2>IP addresses</h2>
+<p>To stop abuse (like guessing passwords), the server briefly records the IP address with each attempt. Those records are deleted in about a day.</p>
+<h2>Who can see what</h2>
+<ul><li><b>Leaderboard and event scoreboards:</b> your username and points (you can hide yourself from the leaderboard).</li>
+<li><b>Your teacher:</b> only if you join their class: your username, missions, points, careers tried, certificates, hints opened and last sign-in date.</li>
+<li><b>Anyone with your certificate code:</b> your username, the career and the date.</li>
+<li><b>The site admin:</b> usernames and points, to help out (for example, resetting a password).</li></ul>
+<h2>Services we use</h2>
+<ul><li><b>Hostinger</b> hosts the server where the site and the database live.</li>
+<li><b>Cloudflare</b> protects the site and delivers its pages. It sees visitors' IP addresses to do that. It also stores an encrypted copy of the backups.</li>
+<li><b>GitHub</b> stores the site's code and missions, not player data.</li></ul>
+<h2>Backups</h2>
+<p>Each night the database is copied: kept 14 days on the server and, encrypted, 30 days at Cloudflare. Then it's deleted.</p>
+<h2>Deleting your account</h2>
+<p>On your account page, open <b>delete my account</b>. Your account, points, certificate codes and classes are deleted. They're gone from the backups within 30 days. Can't sign in? A parent or guardian can email <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> with the username, and we'll ask for the recovery code to confirm.</p>
+<h2>Changes</h2>
+<p>If we change what we keep, we'll update this page and the date at the top.</p>
+</div>
+<p class="foot">Cyber Start Line is free and has no ads or third-party trackers. Questions: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script>
+</body></html>

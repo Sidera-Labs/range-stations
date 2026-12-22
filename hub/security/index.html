@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report a bug - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/security/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/security/">found a bug?</a><a href="/verify/">check a certificate</a><a href="/standards/">for teachers</a><a href="/security/es/" lang="es">Español</a><a href="/account/">sign in &gt;</a></nav></div>
+<p class="boot">&gt; report a bug<br>&gt; thanks for helping keep the site safe.</p>
+<h1>Found a <span>bug</span>?</h1>
+<p class="lead">If you find a security problem in the real Cyber Start Line site, tell us. That's how real security researchers work: it's called <b>responsible disclosure</b>.</p>
+<div class="prose">
+<h2>How to report it</h2>
+<p>Email <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> with:</p>
+<ul><li>what you found and on which page,</li><li>the steps to make it happen again,</li><li>your username, if you'd like the badge.</li></ul>
+<p>We'll reply within a week.</p>
+<h2>The rules</h2>
+<ul><li><b>The missions are not the real site.</b> The practice sites inside the missions are made to be attacked. This program is for everything else: sign-in, accounts, the API and the pages.</li>
+<li><b>Only use your own account.</b> Don't get into other people's accounts or look at other players' data.</li>
+<li><b>Don't knock it over.</b> No denial-of-service attacks, and no automated scanners that send thousands of requests.</li>
+<li><b>Don't trick people</b> (fake emails, phone calls).</li>
+<li><b>Keep it secret</b> until we've fixed it.</li></ul>
+<p>If you follow these rules, we'll treat your report as help, not as an attack.</p>
+<h2>The Bug hunter badge</h2>
+<p>If your report is real and we fix it, you can get the <b>Bug hunter</b> badge next to your username on the leaderboard. There are no cash rewards.</p>
+<h2>For researchers</h2>
+<p>Our <a href="/.well-known/security.txt">security.txt</a> follows RFC 9116.</p>
+</div>
+<p class="foot">Cyber Start Line is free and has no ads or third-party trackers. Questions: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script>
+</body></html>

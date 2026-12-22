@@ -1,0 +1,6 @@
+A team asked the expo's AI help bot "Dusty": "Can we use code we wrote last month?"
+
+Dusty answered:
+"Yes! According to Rule 7c, teams may bring code they wrote before the expo, as long as it's under 500 lines. Good luck!"
+
+The team started using their old code.

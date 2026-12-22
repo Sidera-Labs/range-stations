@@ -1,0 +1,10 @@
+Today, the page sandwall.example/join shows:  404 - Not Found
+
+But a web archive saved a copy of it on 2026-11-30:
+
+  ----------------------------------------------------------------
+  HABOOB IS RECRUITING
+  Want to "help" at the Desert Bytes Expo? We need coders who can keep a secret.
+  Send a message to our crew inbox: crew@sandwall-crew.example
+  (Delete your messages after reading.)
+  ----------------------------------------------------------------

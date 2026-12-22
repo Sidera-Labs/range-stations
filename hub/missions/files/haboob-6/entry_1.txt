@@ -1,0 +1,1 @@
+Desert Sprint: a racing game where robots dodge tumbleweeds. Play it at desertbytes.example/jam/desert-sprint

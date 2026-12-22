@@ -1,0 +1,7 @@
+DESERT BYTES EXPO - GAME JAM RULES (official)
+Rule 5   Teams are 2 to 5 students.
+Rule 6   Games must be suitable for all ages.
+Rule 7a  All code must be written during the expo (Friday 5 PM to Saturday 3 PM).
+Rule 7b  Free art, sound and music from other people is allowed if you credit it.
+Rule 8   Submit your game and README by Saturday 3 PM.
+Rule 9   Judges' decisions are final.

@@ -1,0 +1,11 @@
+A USB stick labeled "EXPO STAFF - SCHEDULE" was left at the registration desk. Expo security listed what's on it
+(on a safe test computer, without opening anything):
+
+Name                         Size       Type
+Expo_Map.pdf                 1.2 MB     PDF document
+Team_Photos.zip              18.4 MB    Compressed folder
+Judging_Rubric.docx          88 KB      Word document
+Expo_Schedule.pdf.exe        2.1 MB     Application
+README.txt                   1 KB       Text document
+
+Windows hides "known file extensions" by default, so on a normal computer the 4th file shows up as "Expo_Schedule.pdf".

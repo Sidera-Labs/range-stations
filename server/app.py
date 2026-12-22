@@ -10,7 +10,7 @@ one-time recovery codes instead of email, the weekly challenge, and event mode: 
 event with a join code, optional teams and a timer; players join with their account or a quick-play
 nickname (a temporary account deleted a day after the event); every event has its own scoreboard.
 """
-import hashlib, hmac, html, ipaddress, json, os, re, secrets, sqlite3, threading, time
+import calendar, hashlib, hmac, html, ipaddress, json, os, re, secrets, sqlite3, threading, time
 from flask import Flask, request, jsonify, make_response, redirect, g
 
 DB_PATH = os.environ.get('DB_PATH', '/data/range.db')
@@ -62,9 +62,20 @@ CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, code TEXT NOT NULL UN
 CREATE TABLE IF NOT EXISTS event_members (event_id INTEGER NOT NULL, user_id INTEGER NOT NULL, team INTEGER, joined INTEGER NOT NULL, PRIMARY KEY (event_id, user_id));
 CREATE TABLE IF NOT EXISTS event_solves (event_id INTEGER NOT NULL, user_id INTEGER NOT NULL, kind TEXT NOT NULL, item TEXT NOT NULL, pts INTEGER NOT NULL,
   ts INTEGER NOT NULL, PRIMARY KEY (event_id, user_id, kind, item));
+CREATE TABLE IF NOT EXISTS classes (id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, view_h TEXT NOT NULL,
+  created INTEGER NOT NULL, closed INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS class_members (class_id INTEGER NOT NULL, user_id INTEGER NOT NULL, joined INTEGER NOT NULL, PRIMARY KEY (class_id, user_id));
+CREATE TABLE IF NOT EXISTS pv_daily (day TEXT NOT NULL, path TEXT NOT NULL, views INTEGER NOT NULL, PRIMARY KEY (day, path));
+CREATE TABLE IF NOT EXISTS pv_moves (day TEXT NOT NULL, src TEXT NOT NULL, dst TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, src, dst));
+CREATE TABLE IF NOT EXISTS visits (vid TEXT PRIMARY KEY, day TEXT NOT NULL, steps TEXT NOT NULL, n INTEGER NOT NULL, lang TEXT, kind TEXT);
+CREATE TABLE IF NOT EXISTS certs (code TEXT PRIMARY KEY, user_id INTEGER NOT NULL, station INTEGER NOT NULL, issued INTEGER NOT NULL,
+  missions INTEGER NOT NULL, UNIQUE (user_id, station));
 '''
 MIGRATIONS = [('users', 'rec_salt', 'BLOB'), ('users', 'rec', 'BLOB'), ('users', 'event_only', 'INTEGER NOT NULL DEFAULT 0'),
-              ('users', 'expires', 'INTEGER'), ('solves', 'hl', 'INTEGER NOT NULL DEFAULT 0')]
+              ('users', 'expires', 'INTEGER'), ('solves', 'hl', 'INTEGER NOT NULL DEFAULT 0'),
+              ('users', 'badges', "TEXT NOT NULL DEFAULT ''"), ('events', 'tracks', "TEXT NOT NULL DEFAULT ''"),
+              ('events', 'public', 'INTEGER NOT NULL DEFAULT 0'), ('events', 'sched', 'TEXT')]
+BADGES = {'bug': 'Bug hunter'}      # awarded by the admin (players page)
 _lock = threading.Lock()
 _board = {'t': 0, 'v': None}     # leaderboard cache (cleared whenever scores or visibility change)
 
@@ -196,7 +207,7 @@ def hit(key):
 
 def delete_user(uid):
     c = db()
-    for tbl in ('solves', 'tokens', 'hint_uses', 'tries', 'event_members', 'event_solves'):
+    for tbl in ('solves', 'tokens', 'hint_uses', 'tries', 'event_members', 'event_solves', 'class_members', 'certs'):
         c.execute(f'DELETE FROM {tbl} WHERE user_id=?', (uid,))
     c.execute('DELETE FROM users WHERE id=?', (uid,))
 
@@ -468,11 +479,15 @@ def my_event(uid, live_only=False):
 
 def event_record(uid, kind, item, pts):
     e = my_event(uid, live_only=True)
+    if e and e['tracks']:
+        allowed = set(e['tracks'].split(','))
+        if kind != 'm' or challenges().get(item, {}).get('track') not in allowed: return
     if e: db().execute('INSERT OR IGNORE INTO event_solves (event_id, user_id, kind, item, pts, ts) VALUES (?, ?, ?, ?, ?, ?)', (e['id'], uid, kind, item, pts, now())); _events_cache.clear()
 
 def event_json(e, uid=None):
     t = now(); d = dict(code=e['code'], name=e['name'], state=event_state(e, t), starts=e['starts'], ends=e['ends'], minutes=e['minutes'], now=t,
-                        teams=[dict(i=i, name=n) for i, n in enumerate(team_names(e))])
+                        teams=[dict(i=i, name=n) for i, n in enumerate(team_names(e))],
+                        tracks=[x for x in (e['tracks'] or '').split(',') if x], storylines=storylines_of(e))
     if uid is not None:
         rows = db().execute('SELECT kind, item, pts FROM event_solves WHERE event_id=? AND user_id=?', (e['id'], uid)).fetchall()
         team = e['team'] if 'team' in e.keys() else None
@@ -487,7 +502,11 @@ def me_json(u):
     e = my_event(u['id'])
     return dict(ok=True, username=u['username'], hidden=bool(u['hidden']), points=pts, solved=n, quickplay=bool(u['event_only']),
                 has_recovery=bool(u['rec']), missions=[r['item'] for r in rows if r['kind'] == 'm'], flags=[r['item'] for r in rows if r['kind'] == 'f'],
-                hints=hints, event=event_json(e, u['id']) if e else None)
+                hints=hints, event=event_json(e, u['id']) if e else None,
+                badges=[dict(id=b, name=BADGES[b]) for b in (u['badges'] or '').split(',') if b in BADGES],
+                classes=[dict(code=r['code'], name=r['name']) for r in db().execute(
+                    'SELECT c.code, c.name FROM class_members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND c.closed=0', (u['id'],))],
+                certs={str(r['station']): r['code'] for r in db().execute('SELECT station, code FROM certs WHERE user_id=?', (u['id'],))})
 
 @app.get('/api/me')
 def me():
@@ -557,11 +576,11 @@ def flag():
 def leaderboard():
     if not (pass_ok(request.cookies.get(PASS_COOKIE)) or current_user()): return err('Sign in first.', 401)
     if _board['v'] is not None and time.time() - _board['t'] < 10: return jsonify(ok=True, top=_board['v'])
-    rows = db().execute('SELECT id, username FROM users WHERE hidden=0 AND admin_hidden=0 AND event_only=0').fetchall()
+    rows = db().execute('SELECT id, username, badges FROM users WHERE hidden=0 AND admin_hidden=0 AND event_only=0').fetchall()
     board = []
     for r in rows:
         pts, n = score(r['id'])
-        if n: board.append(dict(username=r['username'], points=pts, solved=n))
+        if n: board.append(dict(username=r['username'], points=pts, solved=n, badges=[BADGES[b] for b in (r['badges'] or '').split(',') if b in BADGES]))
     board.sort(key=lambda x: (-x['points'], -x['solved'], x['username'].lower()))
     _board.update(t=time.time(), v=board[:50])
     return jsonify(ok=True, top=board[:50])
@@ -695,7 +714,7 @@ button{{font:13px ui-monospace,monospace;color:#04070d;background:#2ef2ff;border
 table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{border-bottom:1px solid #12334a;padding:7px 6px;text-align:left;vertical-align:top}}th{{color:#2ef2ff;font:12px ui-monospace,monospace;text-transform:uppercase}}
 form.i{{display:inline}}.nav{{font:14px ui-monospace,monospace;margin:10px 0 0}}.big{{font:700 34px ui-monospace,monospace;color:#39ff88;letter-spacing:.12em}}select{{font:15px ui-monospace,monospace;color:#e6f6ff;background:#020409;border:1px solid #12334a;border-radius:8px;padding:8px}}.bar{{display:inline-block;height:10px;background:#2ef2ff;border-radius:3px;vertical-align:middle}}.bar.r{{background:#ff4d5e}}.ok{{color:#39ff88}}.no{{color:#ff4d5e}}.note{{color:#9fc3d6;font-size:13px}}code{{color:#39ff88}}a{{color:#39ff88}}</style></head><body><main>
 <div class="top"><span>CYBER RANGE // ADMIN</span><span>{right}</span></div>{nav}<h1>{title}</h1>{body}</main></body></html>'''
-NAV = '<p class="nav"><a href="/api/admin">players</a> · <a href="/api/admin/events">events</a> · <a href="/api/admin/progress">class progress</a></p>'
+NAV = '<p class="nav"><a href="/api/admin">players</a> · <a href="/api/admin/events">events</a> · <a href="/api/admin/classes">classes</a> · <a href="/api/admin/progress">class progress</a> · <a href="/api/admin/traffic">traffic</a></p>'
 
 def page(title, body_html, right='', nav=True):
     r = make_response(PAGE.format(title=html.escape(title), body=body_html, right=right, nav=NAV if nav else '')); r.mimetype = 'text/html'; return r
@@ -776,6 +795,7 @@ def admin_home():
         vis = 'hidden by admin' if r['admin_hidden'] else ('hidden by player' if r['hidden'] else 'on leaderboard')
         trs.append(f'''<tr><td><b>{html.escape(r["username"])}</b></td><td>{pts} pts<br><span class="note">{n} solved</span></td><td class="note">{ts(r["created"])}<br>last: {ts(r["last_login"])}</td><td class="note">{vis}</td>
 <td>{btn(r["id"], "reset", "reset password")}{btn(r["id"], "togglehide", "unhide" if r["admin_hidden"] else "hide")}
+{btn(r["id"], "bug", "remove Bug hunter badge" if "bug" in (r["badges"] or "").split(",") else "give Bug hunter badge")}
 {btn(r["id"], "rename", "rename", extra='<input name="newname" placeholder="new name" size="10">')}{btn(r["id"], "delete", "delete", "d", confirm="yes, delete")}</td></tr>''')
     body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note">{len(rows)} accounts. Players only give a username and password. Passwords are stored as scrypt hashes, so nobody can read them, including you.
 Reset gives a one-time temporary password to pass to the player. Players can also use the recovery code they got at sign-up.
@@ -811,6 +831,11 @@ def admin_action():
         return page('Password reset', f'<div class="panel"><p>New temporary password for <b>{html.escape(name)}</b>:</p><p style="font:22px ui-monospace,monospace" class="ok">{temp}</p><p class="note">It is shown only once. The player is signed out everywhere.</p><a href="/api/admin">back to the dashboard</a></div>')
     if a == 'togglehide':
         db().execute('UPDATE users SET admin_hidden=1-admin_hidden WHERE id=?', (uid,)); note = f'Updated leaderboard visibility for {name}.'
+    elif a == 'bug':
+        have = [b for b in (u['badges'] or '').split(',') if b]
+        have = [b for b in have if b != 'bug'] if 'bug' in have else have + ['bug']
+        db().execute('UPDATE users SET badges=? WHERE id=?', (','.join(have), uid))
+        note = f'{"Gave" if "bug" in have else "Removed"} the Bug hunter badge {"to" if "bug" in have else "from"} {name}.'
     elif a == 'rename':
         nn = request.form.get('newname', '').strip(); prob = username_problem(nn)
         if prob: note = f'Rename failed: {prob}'
@@ -829,7 +854,7 @@ def csrf_ok(s_): return hmac.compare_digest(request.form.get('csrf', ''), s_['cs
 
 def fmt_left(e):
     st = event_state(e)
-    if st == 'waiting': return 'waiting to start'
+    if st == 'waiting': return ('starts ' + az_time(e['starts'])) if e['starts'] else 'waiting to start'
     if st == 'ended': return 'ended'
     m, sec = divmod(max(0, e['ends'] - now()), 60)
     return f'live · {m}:{sec:02d} left'
@@ -838,7 +863,7 @@ def fmt_left(e):
 def admin_events():
     s_ = admin_session()
     if not s_: return redirect('/api/admin/login')
-    purge_quickplay()
+    purge_quickplay(); sync_monthly(force=True)
     cs = html.escape(s_['csrf']); note = request.args.get('note', '')
     def act(eid, action, label, cls='g', extra='', confirm=''):
         if confirm: extra += f'<label class="note"><input type="checkbox" name="sure" value="1" required> {html.escape(confirm)}</label> '
@@ -853,7 +878,8 @@ def admin_events():
         if st == 'waiting': btns += act(e['id'], 'start', 'start now')
         if st == 'live': btns += act(e['id'], 'extend', '+10 min') + act(e['id'], 'end', 'end now', 'd', confirm='yes, end it')
         btns += act(e['id'], 'delete', 'delete', 'd', confirm='yes, delete')
-        trs.append(f'''<tr><td><b>{html.escape(e["name"])}</b><br><span class="big">{code}</span></td><td class="note">{fmt_left(e)}<br>{e["minutes"]} min · {e["teams"] or "no"} teams · {n} players</td>
+        sl = ', '.join(storylines_of(e)) or 'every mission'; pub = ' · <b class="ok">monthly (on the home page)</b>' if e['public'] else ''
+        trs.append(f'''<tr><td><b>{html.escape(e["name"])}</b><br><span class="big">{code}</span></td><td class="note">{fmt_left(e)}<br>{e["minutes"]} min · {e["teams"] or "no"} teams · {n} players<br>{html.escape(sl)}{pub}</td>
 <td class="note"><a href="{board}" target="_blank" rel="noopener">projector scoreboard</a><br><a href="{join}" target="_blank" rel="noopener">join page</a><br><a href="/api/admin/progress?event={e["id"]}">class progress</a></td><td>{btns}</td></tr>''')
     body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note">Create an event, then show players the code (or the join page link).
 Players with accounts join with their account; anyone else picks a nickname for a quick-play account that is deleted a day after the event.
@@ -862,6 +888,7 @@ Every event has its own scoreboard: solves only count while the event is live. H
 <p><label class="note">event name <input name="name" maxlength="60" placeholder="Youth cyber night" required></label></p>
 <p><label class="note">length (minutes) <input name="minutes" type="number" min="5" max="600" value="90" required></label>
 <label class="note">teams <select name="teams"><option value="0">no teams</option>{"".join(f'<option value="{i}">{i} teams</option>' for i in range(2, len(TEAM_NAMES) + 1))}</select></label></p>
+<p><label class="note">missions that count <select name="storyline"><option value="">every mission</option>{"".join(f'<option>{html.escape(n)}</option>' for n in storyline_names())}</select></label></p>
 <p><label class="note"><input type="checkbox" name="startnow" value="1"> start the timer now</label> <span class="note">(or start it later from the list)</span></p><button>create event</button></form></div>
 <div class="panel"><table><tr><th>event / join code</th><th>status</th><th>links</th><th>actions</th></tr>{"".join(trs) or '<tr><td colspan=4 class="note">No events yet.</td></tr>'}</table>
 <p class="note">Tip: after an event, also end all guest passes on the players page. Raise SIGNUPS_PER_HOUR in the server settings if many players make accounts from one network.</p></div>'''
@@ -885,7 +912,8 @@ def admin_events_action():
         for _ in range(20):
             code = ''.join(secrets.choice(CODE_ALPHA) for _ in range(6))
             try:
-                db().execute('INSERT INTO events (code, name, teams, minutes, created) VALUES (?, ?, ?, ?, ?)', (code, name, teams, minutes, t)); break
+                db().execute('INSERT INTO events (code, name, teams, minutes, created, tracks) VALUES (?, ?, ?, ?, ?, ?)',
+                             (code, name, teams, minutes, t, tracks_for(request.form.get('storyline', '')))); break
             except sqlite3.IntegrityError: continue
         if request.form.get('startnow') == '1':
             db().execute('UPDATE events SET starts=?, ends=? WHERE code=?', (t, t + minutes * 60, code))
@@ -965,6 +993,302 @@ Quick-play event players are counted in their event only.</p></div>
     cs = html.escape(s_['csrf'])
     right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
     return page('Class progress', body_html, right)
+
+# ---------------------------------------------------------------- account deletion (by the player)
+@app.post('/api/me/delete')
+def delete_me():
+    u = current_user()
+    if not u: return err('Not signed in.', 401)
+    if not take([(f'del:{u["id"]}', 10, 3600)]): return err('Too many tries. Wait a while.', 429)
+    if not u['event_only'] and not pw_ok(str(body().get('password', ''))[:256], u['salt'], u['pw']): return err('Wrong password.', 403)
+    delete_user(u['id']); _board['v'] = None; _events_cache.clear()
+    return clear_pass(jsonify(ok=True))
+
+# ---------------------------------------------------------------- storylines (for events)
+def storyline_names():
+    challenges(); seen = []
+    for t in _data['tracks']:
+        if t['name'] not in seen: seen.append(t['name'])
+    return seen
+
+def tracks_for(storyline):
+    challenges()
+    return ','.join(t['id'] for t in _data['tracks'] if t['name'] == storyline) if storyline else ''
+
+def storylines_of(e):
+    challenges(); ids = set((e['tracks'] or '').split(','))
+    out = []
+    for t in _data['tracks']:
+        if t['id'] in ids and t['name'] not in out: out.append(t['name'])
+    return out
+
+# ---------------------------------------------------------------- monthly live events (server/monthly.json)
+AZ = 7 * 3600          # Arizona: UTC-7 all year (no daylight saving)
+MONTHLY_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'monthly.json')
+_monthly = {'t': 0}
+
+def az_time(t): return time.strftime('%a %b %d, %I:%M %p', time.gmtime(t - AZ)).replace(' 0', ' ') + ' Arizona time'
+
+def sync_monthly(force=False):
+    """Create any scheduled monthly event that doesn't exist yet. Each one starts and ends on its own at its planned time."""
+    if not force and time.time() - _monthly['t'] < 60: return
+    _monthly['t'] = time.time()
+    try: plan = json.load(open(MONTHLY_JSON, encoding='utf-8'))
+    except (OSError, ValueError): return
+    for p in plan:
+        try:
+            key = str(p['date']); hh, mm = map(int, str(p.get('time', '10:00')).split(':'))
+            y, mo, d = map(int, key.split('-'))
+            start = calendar.timegm((y, mo, d, hh, mm, 0)) + AZ; minutes = int(p.get('minutes', 120))
+        except (KeyError, ValueError, TypeError): continue
+        if start + minutes * 60 < now() or db().execute('SELECT 1 FROM events WHERE sched=?', (key,)).fetchone(): continue
+        name = str(p.get('name') or 'Monthly live event')[:60]; tr = tracks_for(str(p.get('storyline', '')))
+        for _ in range(20):
+            code = ''.join(secrets.choice(CODE_ALPHA) for _ in range(6))
+            try:
+                db().execute('INSERT INTO events (code, name, teams, minutes, created, starts, ends, tracks, public, sched) VALUES (?, ?, 0, ?, ?, ?, ?, ?, 1, ?)',
+                             (code, name, minutes, now(), start, start + minutes * 60, tr, key)); break
+            except sqlite3.IntegrityError: continue
+
+@app.get('/api/event/next')
+def event_next():
+    """The next (or current) public monthly event, for the home page and the About page. No sign-in needed."""
+    sync_monthly()
+    e = db().execute('SELECT * FROM events WHERE public=1 AND closed=0 AND ends>? ORDER BY starts LIMIT 1', (now(),)).fetchone()
+    if not e: return jsonify(ok=True, event=None)
+    return jsonify(ok=True, event=dict(code=e['code'], name=e['name'], state=event_state(e), starts=e['starts'], ends=e['ends'],
+                                       when=az_time(e['starts']), storylines=storylines_of(e), now=now()))
+
+# ---------------------------------------------------------------- classes (teachers and clubs)
+CLASS_MAX = 5
+
+def find_class(code):
+    code = re.sub(r'[^A-Z0-9]', '', str(code or '').upper())[:12]
+    return db().execute('SELECT * FROM classes WHERE code=? AND closed=0', (code,)).fetchone() if code else None
+
+@app.get('/api/class/info')
+def class_info():
+    if not take([(f'clinfo:{client_ip()}', 60, 600)]): return err('Too many tries. Wait a few minutes.', 429)
+    c = find_class(request.args.get('code'))
+    return jsonify(ok=True, name=c['name'], code=c['code']) if c else err("There's no class with that code. Check it with your teacher.", 404)
+
+@app.post('/api/class/join')
+def class_join():
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    if u['event_only']: return err('Quick-play event players can\'t join a class. Make an account first.', 403)
+    if not take([(f'cljoin:{u["id"]}', 20, 600)]): return err('Too many tries. Wait a few minutes.', 429)
+    c = find_class(body().get('code'))
+    if not c: return err("There's no class with that code. Check it with your teacher.", 404)
+    n = db().execute('SELECT COUNT(*) FROM class_members WHERE user_id=?', (u['id'],)).fetchone()[0]
+    if n >= CLASS_MAX: return err(f'You can be in up to {CLASS_MAX} classes. Leave one first.', 409)
+    db().execute('INSERT OR IGNORE INTO class_members (class_id, user_id, joined) VALUES (?, ?, ?)', (c['id'], u['id'], now()))
+    return jsonify(me_json(u))
+
+@app.post('/api/class/leave')
+def class_leave():
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    code = re.sub(r'[^A-Z0-9]', '', str(body().get('code', '')).upper())[:12]
+    db().execute('DELETE FROM class_members WHERE user_id=? AND class_id=(SELECT id FROM classes WHERE code=?)', (u['id'], code))
+    return jsonify(me_json(u))
+
+@app.post('/api/class/view')
+def class_view():
+    """Teacher view: each student's username and totals. The private teacher link carries the key (in the part after #)."""
+    if not take([(f'clview:{client_ip()}', 60, 600)]): return err('Too many tries. Wait a few minutes.', 429)
+    key = str(body().get('key', ''))[:100]
+    c = db().execute('SELECT * FROM classes WHERE view_h=? AND closed=0', (sha(key),)).fetchone() if key else None
+    if not c: return err('This teacher link is not valid. Ask the site admin for a new one.', 404)
+    ch = challenges(); st = {}
+    for cid, info in ch.items():
+        if info['track'] != 'weekly': st.setdefault(info['station'], set()).add(cid)
+    out = []
+    for r in db().execute('SELECT u.id, u.username, u.last_login, m.joined FROM class_members m JOIN users u ON u.id=m.user_id WHERE m.class_id=?', (c['id'],)):
+        done = {x['item'] for x in db().execute("SELECT item FROM solves WHERE user_id=? AND kind='m'", (r['id'],))}
+        pts, n = score(r['id'])
+        hints = db().execute('SELECT COUNT(*) FROM hint_uses WHERE user_id=?', (r['id'],)).fetchone()[0]
+        out.append(dict(username=r['username'], points=pts, missions=len(done & set(ch)), hints=hints,
+                        careers=sum(1 for s in st.values() if done & s), certificates=sum(1 for s in st.values() if s and s <= done),
+                        last=time.strftime('%Y-%m-%d', time.gmtime(r['last_login'])) if r['last_login'] else None,
+                        joined=time.strftime('%Y-%m-%d', time.gmtime(r['joined']))))
+    out.sort(key=lambda x: (-x['points'], x['username'].lower()))
+    return jsonify(ok=True, name=c['name'], code=c['code'], students=out, missions_total=sum(len(s) for s in st.values()), careers_total=len(st))
+
+@app.get('/api/admin/classes')
+def admin_classes():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    cs = html.escape(s_['csrf']); note = request.args.get('note', '')
+    def act(cid, action, label, cls='g', confirm=''):
+        extra = f'<label class="note"><input type="checkbox" name="sure" value="1" required> {html.escape(confirm)}</label> ' if confirm else ''
+        return (f'<form class="i" method="post" action="/api/admin/classes"><input type="hidden" name="csrf" value="{cs}"><input type="hidden" name="cid" value="{cid}">'
+                f'<input type="hidden" name="action" value="{action}">{extra}<button class="{cls}">{label}</button></form> ')
+    trs = []
+    for c in db().execute('SELECT * FROM classes WHERE closed=0 ORDER BY created DESC').fetchall():
+        n = db().execute('SELECT COUNT(*) FROM class_members WHERE class_id=?', (c['id'],)).fetchone()[0]
+        trs.append(f'<tr><td><b>{html.escape(c["name"])}</b><br><span class="big">{html.escape(c["code"])}</span></td><td class="note">{n} students<br>made {time.strftime("%Y-%m-%d", time.gmtime(c["created"]))}</td>'
+                   f'<td>{act(c["id"], "newlink", "new teacher link")}{act(c["id"], "delete", "delete class", "d", "yes, delete (students keep their accounts)")}</td></tr>')
+    body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note">A class lasts until you delete it (a semester, a club year).
+Students join with the class code on their account page (they need an account, not quick play). The teacher gets a private link that shows each student's
+username, missions solved, points, careers tried and certificates. Nothing else: no answers, no passwords. The teacher link is shown only once; make a new one if it's lost
+(the old one stops working).</p>
+<form method="post" action="/api/admin/classes"><input type="hidden" name="csrf" value="{cs}"><input type="hidden" name="action" value="create">
+<label class="note">class name <input name="name" maxlength="60" placeholder="Desert Vista cyber club" required></label> <button>create class</button></form></div>
+<div class="panel"><table><tr><th>class / code</th><th>students</th><th>actions</th></tr>{"".join(trs) or '<tr><td colspan=3 class="note">No classes yet.</td></tr>'}</table></div>'''
+    right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
+    return page('Classes', body_html, right)
+
+def teacher_link_panel(c, key):
+    link = f'{PUBLIC_URL}/teacher/#{key}'
+    return (f'<div class="panel ok"><p>Class <b>{html.escape(c["name"])}</b>. Students join with code <span class="big">{html.escape(c["code"])}</span></p>'
+            f'<p>Private teacher link (shown only this once; copy it now):</p><p><code style="font-size:15px;word-break:break-all">{html.escape(link)}</code></p>'
+            f'<p class="note">Students add the code on their account page: {html.escape(PUBLIC_URL)}/account/</p><a href="/api/admin/classes">back to classes</a></div>')
+
+@app.post('/api/admin/classes')
+def admin_classes_action():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    if not csrf_ok(s_): return page('Error', '<div class="panel no">Session check failed. Reload the page and try again.</div>'), 403
+    from urllib.parse import quote
+    a = request.form.get('action')
+    if a == 'create':
+        name = re.sub(r'\s+', ' ', request.form.get('name', '')).strip()[:60] or 'Class'
+        key = secrets.token_urlsafe(24)
+        for _ in range(20):
+            code = ''.join(secrets.choice(CODE_ALPHA) for _ in range(6))
+            try: db().execute('INSERT INTO classes (code, name, view_h, created) VALUES (?, ?, ?, ?)', (code, name, sha(key), now())); break
+            except sqlite3.IntegrityError: continue
+        return page('Class created', teacher_link_panel(find_class(code), key))
+    try: cid = int(request.form.get('cid', ''))
+    except ValueError: return redirect('/api/admin/classes')
+    c = db().execute('SELECT * FROM classes WHERE id=?', (cid,)).fetchone()
+    if not c: return redirect('/api/admin/classes')
+    if a == 'newlink':
+        key = secrets.token_urlsafe(24); db().execute('UPDATE classes SET view_h=? WHERE id=?', (sha(key), cid))
+        return page('New teacher link', teacher_link_panel(c, key))
+    if a == 'delete':
+        if request.form.get('sure') != '1': return redirect('/api/admin/classes?note=' + quote('Tick the box to confirm a delete.'))
+        db().execute('DELETE FROM class_members WHERE class_id=?', (cid,)); db().execute('DELETE FROM classes WHERE id=?', (cid,))
+        return redirect('/api/admin/classes?note=' + quote(f'Deleted {c["name"]}.'))
+    return redirect('/api/admin/classes')
+
+# ---------------------------------------------------------------- certificates anyone can check
+def cert_code():
+    return 'CSL-' + ''.join(secrets.choice(CODE_ALPHA) for _ in range(4)) + '-' + ''.join(secrets.choice(CODE_ALPHA) for _ in range(4))
+
+@app.post('/api/cert/issue')
+def cert_issue():
+    """A player who has solved every mission of a career gets a certificate code (the same one every time)."""
+    u = current_user()
+    if not u: return err('Sign in with an account to get a certificate code.', 401)
+    if u['event_only']: return err('Quick-play event players can\'t get certificate codes. Make an account to keep your progress.', 403)
+    if not take([(f'cert:{u["id"]}', 60, 600)]): return err('Slow down a little.', 429)
+    try: st = int(body().get('station'))
+    except (TypeError, ValueError): return err('Unknown career.', 404)
+    ch = challenges(); need = {cid for cid, i in ch.items() if i['station'] == st and i['track'] != 'weekly'}
+    if not need: return err('Unknown career.', 404)
+    old = db().execute('SELECT code FROM certs WHERE user_id=? AND station=?', (u['id'], st)).fetchone()
+    if old: return jsonify(ok=True, code=old['code'])
+    done = {r['item'] for r in db().execute("SELECT item FROM solves WHERE user_id=? AND kind='m'", (u['id'],))}
+    left = len(need - done)
+    if left: return err(f'Solve the last {left} mission{"s" if left != 1 else ""} of this career first.', 409)
+    with _lock:
+        for _ in range(20):
+            code = cert_code()
+            try: db().execute('INSERT INTO certs (code, user_id, station, issued, missions) VALUES (?, ?, ?, ?, ?)', (code, u['id'], st, now(), len(need))); break
+            except sqlite3.IntegrityError:
+                old = db().execute('SELECT code FROM certs WHERE user_id=? AND station=?', (u['id'], st)).fetchone()
+                if old: return jsonify(ok=True, code=old['code'])
+    return jsonify(ok=True, code=code)
+
+@app.get('/api/cert/verify')
+def cert_verify():
+    """Public check of a certificate code (for a school, club or employer). Shows the username, career and date only."""
+    if not take([(f'verify:{client_ip()}', 60, 600)]): return err('Too many checks. Wait a few minutes.', 429)
+    raw = re.sub(r'[^A-Z0-9]', '', str(request.args.get('code', '')).upper())
+    if raw.startswith('CSL'): raw = raw[3:]
+    code = f'CSL-{raw[:4]}-{raw[4:8]}' if len(raw) == 8 else ''
+    r = db().execute('SELECT c.*, u.username FROM certs c JOIN users u ON u.id=c.user_id WHERE c.code=?', (code,)).fetchone() if code else None
+    if not r: return jsonify(ok=True, valid=False)
+    challenges(); s = _data['stations'].get(r['station'], {})
+    return jsonify(ok=True, valid=True, code=r['code'], username=r['username'], station=r['station'], career=s.get('career', ''), field=s.get('k', ''),
+                   missions=r['missions'], issued=time.strftime('%Y-%m-%d', time.gmtime(r['issued'])))
+
+
+# ---------------------------------------------------------------- site traffic (first-party, no cookies, no IPs, no accounts)
+# Each browser tab gets a random visit id (sessionStorage); the page sends {v, p, f, lang, kind} as it loads.
+# Stored: daily page counts, daily page-to-page moves, and each visit's ordered list of pages with its day only (no times).
+# Nothing links a visit to an account or an IP address. Browsers with Do Not Track / Global Privacy Control send nothing.
+PV_PATH = re.compile(r'^/[a-z0-9/_\-.]{0,100}(#[a-z0-9\-]{1,40})?$')
+VISIT_MAX = 60
+
+def clean_path(p):
+    p = str(p or '')[:140].lower()
+    p = re.sub(r'index\.html(?=$|#)', '', p)
+    return p if PV_PATH.fullmatch(p) else None
+
+@app.post('/api/v')
+def page_view():
+    if not take([(f'pv:{client_ip()}', 600, 3600)]): return ('', 204)
+    b = body(); vid = str(b.get('v', ''))
+    if not re.fullmatch(r'[a-z0-9]{16}', vid): return ('', 204)
+    p = clean_path(b.get('p')); f = clean_path(b.get('f')) if b.get('f') else None
+    if not p: return ('', 204)
+    day = time.strftime('%Y-%m-%d', time.gmtime()); lang = 'es' if b.get('lang') == 'es' else 'en'
+    kind = b.get('kind') if b.get('kind') in ('account', 'guest', 'none') else 'none'
+    c = db()
+    c.execute('INSERT INTO pv_daily (day, path, views) VALUES (?, ?, 1) ON CONFLICT(day, path) DO UPDATE SET views=views+1', (day, p))
+    r = c.execute('SELECT steps, n FROM visits WHERE vid=?', (vid,)).fetchone()
+    if r is None:
+        c.execute('INSERT OR IGNORE INTO visits (vid, day, steps, n, lang, kind) VALUES (?, ?, ?, 1, ?, ?)', (vid, day, p, lang, kind))
+    elif r['n'] < VISIT_MAX:
+        last = r['steps'].rsplit(' ', 1)[-1]
+        if last != p:
+            c.execute("UPDATE visits SET steps=steps || ' ' || ?, n=n+1, kind=CASE WHEN ?='account' THEN 'account' ELSE kind END WHERE vid=?", (p, kind, vid))
+            c.execute('INSERT INTO pv_moves (day, src, dst, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, src, dst) DO UPDATE SET n=n+1', (day, last, p))
+    return ('', 204)
+
+@app.get('/api/admin/traffic')
+def admin_traffic():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    try: days = max(1, min(3650, int(request.args.get('days', '30'))))
+    except ValueError: days = 30
+    since = time.strftime('%Y-%m-%d', time.gmtime(now() - (days - 1) * 86400)); c = db()
+    daily = c.execute('SELECT day, SUM(views) v FROM pv_daily WHERE day>=? GROUP BY day ORDER BY day', (since,)).fetchall()
+    vdaily = {r['day']: r['n'] for r in c.execute('SELECT day, COUNT(*) n FROM visits WHERE day>=? GROUP BY day', (since,))}
+    pages = c.execute('SELECT path, SUM(views) v FROM pv_daily WHERE day>=? GROUP BY path ORDER BY v DESC LIMIT 40', (since,)).fetchall()
+    moves = c.execute('SELECT src, dst, SUM(n) n FROM pv_moves WHERE day>=? GROUP BY src, dst ORDER BY n DESC LIMIT 40', (since,)).fetchall()
+    vis = c.execute('SELECT steps, n, lang, kind FROM visits WHERE day>=?', (since,)).fetchall()
+    entry, exit_, kinds, langs, lengths = {}, {}, {}, {}, []
+    for v in vis:
+        st = v['steps'].split(' '); entry[st[0]] = entry.get(st[0], 0) + 1; exit_[st[-1]] = exit_.get(st[-1], 0) + 1
+        kinds[v['kind']] = kinds.get(v['kind'], 0) + 1; langs[v['lang']] = langs.get(v['lang'], 0) + 1; lengths.append(v['n'])
+    views_by = {r['path']: r['v'] for r in pages}
+    recent = c.execute('SELECT day, steps, kind, lang FROM visits WHERE day>=? AND n>1 ORDER BY rowid DESC LIMIT 25', (since,)).fetchall()
+    E_ = html.escape; tot_v = sum(r['v'] for r in daily); nvis = len(vis)
+    def bars(rows, key, val, maxv=None, fmt=lambda r: ''):
+        mx = maxv or max([r[val] for r in rows] + [1])
+        return ''.join(f'<tr><td>{E_(str(r[key]))}</td><td><span class="bar" style="width:{max(2, 260 * r[val] / mx):.0f}px"></span> {r[val]}{fmt(r)}</td></tr>' for r in rows)
+    def top(d, n=15): return [dict(k=k, v=v) for k, v in sorted(d.items(), key=lambda x: -x[1])[:n]]
+    pick = ' · '.join(f'<a href="/api/admin/traffic?days={d}">{"all time" if d == 3650 else f"{d} days"}</a>' for d in (1, 7, 30, 90, 365, 3650))
+    med = sorted(lengths)[len(lengths) // 2] if lengths else 0
+    one = sum(1 for x in lengths if x == 1)
+    body_html = f'''<div class="panel"><p class="note">{pick}</p><p>Last {"all time" if days == 3650 else f"{days} days"}: <b>{tot_v}</b> page views in <b>{nvis}</b> visits.
+Median visit: {med} pages. One-page visits: {round(100 * one / nvis) if nvis else 0}%.
+Visitors: {", ".join(f"{E_(k)} {v}" for k, v in sorted(kinds.items())) or "-"}. Language: {", ".join(f"{E_(k)} {v}" for k, v in sorted(langs.items())) or "-"}.</p>
+<p class="note">Counted on this server only: no cookies, no IP addresses, no accounts. A visit is one browser tab. Browsers that ask not to be tracked aren't counted.
+"account" / "guest" / "none" = signed in, playing as a guest, or not signed in (yet) during the visit.</p></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Page views per day</h2><table>{"".join(f'<tr><td>{E_(r["day"])}</td><td><span class="bar" style="width:{max(2, 260 * r["v"] / max([x["v"] for x in daily] + [1])):.0f}px"></span> {r["v"]} <span class="note">({vdaily.get(r["day"], 0)} visits)</span></td></tr>' for r in daily) or '<tr><td class="note">No visits yet.</td></tr>'}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Top pages</h2><table>{bars([dict(k=r["path"], v=r["v"]) for r in pages], "k", "v")}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Where visits start</h2><table>{bars(top(entry), "k", "v")}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Where visits end</h2><p class="note">Share = visits that ended here out of all views of the page.</p><table>{bars(top(exit_), "k", "v", fmt=lambda r: f' <span class="note">({round(100 * r["v"] / max(1, views_by.get(r["k"], r["v"])))}% of its views)</span>')}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Most common moves (page &rarr; next page)</h2><table>{"".join(f'<tr><td>{E_(r["src"])} &rarr; {E_(r["dst"])}</td><td><span class="bar" style="width:{max(2, 260 * r["n"] / max([x["n"] for x in moves] + [1])):.0f}px"></span> {r["n"]}</td></tr>' for r in moves)}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Recent visit paths</h2><table>{"".join(f'<tr><td class="note">{E_(r["day"])}<br>{E_(r["kind"])} · {E_(r["lang"] or "")}</td><td>{" &rarr; ".join(E_(x) for x in r["steps"].split(" "))}</td></tr>' for r in recent) or '<tr><td class="note">No multi-page visits yet.</td></tr>'}</table></div>'''
+    cs = html.escape(s_['csrf'])
+    right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
+    return page('Site traffic', body_html, right)
 
 init()
 

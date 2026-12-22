@@ -61,4 +61,33 @@
     }
   };
   window.RA = RA;
+
+  /* Site traffic, counted on our own server (see /privacy/): a random id for this browser tab, the page, and the page before it.
+     No cookies, nothing about the player, no IP stored. Browsers that ask not to be tracked send nothing. */
+  (function () {
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    const PUBLIC = /^\/(account|about|privacy|security|verify|teacher|standards|event\/join)(\/|$)/;
+    const SS = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+    let vid = SS.get('csl_v');
+    if (!vid || !/^[a-z0-9]{16}$/.test(vid)) {
+      const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; });
+      vid = Array.from(a, b => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join(''); SS.set('csl_v', vid);
+    }
+    function here() {
+      let p = location.pathname.toLowerCase().replace(/index\.html$/, '');
+      if (p === '/missions/' && /^#[a-z0-9-]{1,40}$/.test(location.hash)) p += location.hash;   // which storyline is open
+      return p;
+    }
+    function send() {
+      const p = here(), f = SS.get('csl_p');
+      if (p === f) return;
+      SS.set('csl_p', p);
+      const kind = RA.signedIn() ? 'account' : (PUBLIC.test(p) ? 'none' : 'guest');
+      const lang = (document.documentElement.lang || LS.get('range_lang', 'en')).slice(0, 2);
+      try { fetch('/api/v', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', keepalive: true,
+                              body: JSON.stringify({ v: vid, p, f: f || '', lang, kind }) }).catch(() => {}); } catch (e) {}
+    }
+    if (/^(station1|plant|sites|cyberchef|quiz)\./.test(location.hostname)) return;   // station sites count nothing
+    send(); addEventListener('hashchange', send);
+  })();
 })();

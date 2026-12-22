@@ -1,0 +1,5 @@
+HABOOB scrambled this message with XOR and one secret byte, then posted it as hex:
+
+    081b141d1f2135343f0538232e3f05313f23290538283f3b31053c3b292e27
+
+Expo security note: messages from the range team always start with RANGE{

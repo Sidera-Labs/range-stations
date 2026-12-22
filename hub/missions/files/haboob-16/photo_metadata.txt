@@ -1,0 +1,12 @@
+HABOOB posted a photo captioned "we're already inside ;)". Expo security saved the photo's hidden metadata (EXIF):
+
+File name ............ IMG_0417.jpg
+Date taken ........... 2026:12:18 14:22:09
+Camera make .......... VendorCam
+Camera model ......... KioskCam 2
+Software ............. PhotoBooth Pro 4.1
+Artist ............... Desert Bytes Photo Booth - Hall C
+GPS .................. (none)
+Image size ........... 3024 x 4032
+
+Expo note: there is one photo booth kiosk in each hall (A, B, C and D).

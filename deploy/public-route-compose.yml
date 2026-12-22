@@ -1,0 +1,21 @@
+# Docker Manager project "range-public": lets the public pages skip the sign-in gate.
+# The whoami container only carries Traefik labels; requests go to the range-stations hub service.
+services:
+  route:
+    image: traefik/whoami:latest
+    restart: unless-stopped
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 32m
+    command: ["--port", "8080"]
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.range-public-dummy.loadbalancer.server.port=8080
+      - traefik.http.routers.range-public.rule=(Host(`cyberstartline.com`) || Host(`www.cyberstartline.com`)) && (PathRegexp(`^/(about|privacy|security|verify|teacher|standards)(/|$)`) || Path(`/.well-known/security.txt`))
+      - traefik.http.routers.range-public.priority=1050
+      - traefik.http.routers.range-public.entrypoints=websecure
+      - traefik.http.routers.range-public.tls.certresolver=letsencrypt
+      - traefik.http.routers.range-public.middlewares=range-moved@docker
+      - traefik.http.routers.range-public.service=range-hub@docker

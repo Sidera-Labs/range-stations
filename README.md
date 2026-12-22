@@ -61,6 +61,25 @@ will allow ports 80 and 443 only from Cloudflare's IPv4 ranges (`deploy/cloudfla
 After that, the old sslip addresses stop working and a direct connection to 2.24.65.48 times out. The uptime workflow
 compares that file with Cloudflare's published list and fails if they drift: update the firewall rules and the file together.
 
+## Public pages, classes, certificates, monthly events, traffic (Dec 2026)
+
+- **Public pages (no sign-in):** `/about/`, `/privacy/`, `/security/` (bug reports + Bug hunter badge), `/verify/` (certificate codes),
+  `/standards/` (NICE work roles + CSTA standards per career), `/teacher/` (a teacher's private class view; the key is after `#`),
+  `/.well-known/security.txt`. Routed past the sign-in gate by the small `range-public` Docker Manager project (`deploy/public-route-compose.yml`).
+- **Classes:** admin > classes makes a class code and a private teacher link (shown once; "new teacher link" replaces it).
+  Students add the code on their account page. The teacher sees usernames and totals only.
+- **Certificates:** a signed-in player who solves every mission of a career gets a code (`CSL-XXXX-XXXX`) on the printed certificate;
+  anyone can check it at `/verify/`.
+- **Accounts:** players can delete their own account (account page); deletion removes scores, classes and certificate codes.
+- **Monthly live events:** `server/monthly.json` (date, time in Arizona time, minutes, storyline). The API creates each event
+  when it comes up; it starts and ends on its own, and only that storyline's missions count. Home and About show the next one.
+- **Operation Haboob:** second storyline for stations 6, 7, 9, 16, 19 (`scripts/missions/haboob.py`, Spanish in `haboob_es.py`).
+- **Site traffic:** `acct.js` sends a cookieless page view to `/api/v` (random per-tab id, page, previous page, day, language,
+  signed in / guest / none; no IP, no account; Do Not Track and GPC respected). Admin > traffic shows top pages, entry and exit
+  pages, page-to-page moves and recent visit paths. Kept indefinitely (not linked to anyone).
+- **Off-server backups:** `deploy/offsite-compose.yml` (Docker Manager project `range-offsite`) encrypts each nightly backup and
+  uploads it to a private Cloudflare R2 bucket that deletes copies after 30 days.
+
 ## Deploying a change
 
 Push to GitHub, then run **Update** (not Restart) on the `range-stations` project in Hostinger's Docker Manager. Update

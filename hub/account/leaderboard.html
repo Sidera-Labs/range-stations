@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-LZIefjlbfo9q5EU2sz1sldCFrHE31/X6f44Ij1WUNtk='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-uxyHNMDtqzCmMQTxa/FFbv4PQPyWMaAB5mTslsLc3u4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leaderboard - Cyber Range</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -32,6 +32,7 @@ input[type=text],input[type=password]{width:100%;font:16px var(--mono);color:var
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font:12px var(--mono);color:var(--cy);text-transform:uppercase}td.r{font:18px "Chakra Petch",sans-serif;color:var(--cy);width:48px}tr.me td{background:rgba(57,255,136,.08)}.tg{font:13px var(--mono);border-radius:7px;padding:5px 10px;cursor:pointer;border:1px solid var(--gr);color:var(--gr);background:transparent}
+.bdg{font:12px var(--mono,monospace);color:#04070d;background:#ffb020;border-radius:999px;padding:1px 8px;white-space:nowrap}
 </style></head><body>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main>
@@ -57,7 +58,7 @@ async function load(){
   if (me) $('hide').onclick = async () => { await RA.api('/me/hide', 'POST', { hidden: !me.hidden }); load(); };
   try {
     const r = await RA.api('/leaderboard');
-    $('rows').innerHTML = (r.top && r.top.length) ? r.top.map((p, i) => `<tr class="${me && p.username === me.username ? 'me' : ''}"><td class="r">${i + 1}</td><td>${esc(p.username)}</td><td>${p.points}</td><td>${p.solved}</td></tr>`).join('')
+    $('rows').innerHTML = (r.top && r.top.length) ? r.top.map((p, i) => `<tr class="${me && p.username === me.username ? 'me' : ''}"><td class="r">${i + 1}</td><td>${esc(p.username)}${(p.badges || []).map(b => ` <span class="bdg" title="${esc(b)}: found and reported a real bug">${esc(b)}</span>`).join('')}</td><td>${p.points}</td><td>${p.solved}</td></tr>`).join('')
       : '<tr><td colspan="4" class="note">No scores yet. Be the first!</td></tr>';
   } catch (e) { $('rows').innerHTML = '<tr><td colspan="4" class="note">Can\'t reach the server right now.</td></tr>'; }
 }

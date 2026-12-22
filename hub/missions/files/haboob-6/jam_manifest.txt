@@ -1,0 +1,6 @@
+GAME JAM SUBMISSIONS: SHA-256 fingerprints recorded when each team submitted
+(a fingerprint changes completely if even one letter of the file changes)
+
+entry_1.txt  Team Saguaro Circuit    2af583e440fe5d20032df2b65d4468580834d8dfb78dfd75d9befe13be9f5c07
+entry_2.txt  Team Mirage             6e850a64a9e120d6e3925d785b60a95daef8731aad5d3cb5c7ca42fc698a8b4c
+entry_3.txt  Team Kiva Coders        a6b0a916e84e0fd4e6f914f830cdfddc218c512b2b7f114f7b462b1a59c63463

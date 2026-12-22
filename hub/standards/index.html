@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standards alignment - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/standards/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+.tbl table{min-width:720px}td code{font-size:13px}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/security/">found a bug?</a><a href="/verify/">check a certificate</a><a href="/standards/">for teachers</a><a href="/account/">sign in &gt;</a></nav></div>
+<p class="boot">&gt; for teachers<br>&gt; how the careers line up with workforce and classroom standards.</p>
+<h1>Standards <span>alignment</span></h1>
+<p class="lead">Each career on Cyber Start Line is tagged with the closest work roles in the NICE Framework (the U.S. government's cybersecurity workforce framework) and with CSTA computer science standards for grades 6-12.</p>
+<div class="prose">
+<p class="small">NICE: NICE Framework Components v2.2.0 (April 2026). <a href="https://niccs.cisa.gov/tools/nice-framework">Browse the NICE Framework at NICCS</a>. CSTA: CSTA K-12 Computer Science Standards (2017; a revision is in progress); codes are grade band (2 = grades 6-8, 3A = 9-10, 3B = 11-12), concept (NI = networks &amp; the internet, IC = impacts of computing, DA = data &amp; analysis) and number. <a href="https://csteachers.org/k12standards/">Read the CSTA standards</a>. The short descriptions here are our summaries; the official wording is on the CSTA site.</p>
+<p>Every career also supports <code>2-IC-20</code> (trade-offs of computing technologies, including effects on career options): each one shows a real job, what the work is like, and how to get started.</p>
+</div>
+<div class="tbl"><table><thead><tr><th>career</th><th>NICE work roles</th><th>CSTA standards</th></tr></thead><tbody><tr><td><b>1. Penetration Tester</b><br><span class="small">12 missions · Mesquite Springs: Aftermath, Operation Cactus League, Operation Pixel Heist</span></td><td>Vulnerability Analysis <code>PD-WRL-007</code></td><td><code>2-NI-05</code> How physical and digital security measures protect information<br><code>3A-NI-07</code> Compare security measures: usability versus security<br><code>3B-NI-04</code> How software developers protect devices and information from unauthorized access</td></tr><tr><td><b>2. SOC Analyst</b><br><span class="small">12 missions · Mesquite Springs: Aftermath, Operation Cactus League, Operation Pixel Heist</span></td><td>Defensive Cybersecurity <code>PD-WRL-001</code></td><td><code>3A-NI-05</code> How malware and other attacks can affect sensitive data<br><code>2-DA-08</code> Collect data with computing tools and transform it to be more useful and reliable</td></tr><tr><td><b>3. Forensics Investigator</b><br><span class="small">12 missions · Mesquite Springs: Aftermath, Operation Cactus League, Operation Pixel Heist</span></td><td>Digital Forensics <code>PD-WRL-002</code><br>Digital Evidence Analysis <code>IN-WRL-002</code></td><td><code>2-DA-08</code> Collect data with computing tools and transform it to be more useful and reliable<br><code>3A-NI-05</code> How malware and other attacks can affect sensitive data</td></tr><tr><td><b>4. Threat Intelligence Analyst</b><br><span class="small">12 missions · Mesquite Springs: Aftermath, Operation Cactus League, Operation Pixel Heist</span></td><td>Threat Analysis <code>PD-WRL-006</code></td><td><code>2-DA-08</code> Collect data with computing tools and transform it to be more useful and reliable<br><code>3A-NI-08</code> Explain trade-offs when choosing and putting in place security recommendations</td></tr><tr><td><b>5. ICS / OT Security Engineer</b><br><span class="small">12 missions · Mesquite Springs: Aftermath, Operation Cactus League, Operation Pixel Heist</span></td><td>Operational Technology (OT) Cybersecurity Engineering <code>DD-WRL-009</code></td><td><code>2-NI-05</code> How physical and digital security measures protect information<br><code>3A-NI-06</code> Recommend security measures for a scenario (efficiency, feasibility, ethics)</td></tr><tr><td><b>6. Cryptographer</b><br><span class="small">8 missions · Mesquite Springs: Aftermath, Operation Haboob</span></td><td>Communications Security (COMSEC) Management <code>OG-WRL-001</code><br>Technology Research and Development <code>DD-WRL-008</code><br>Cryptography <code>NF-COM-006</code> (competency area)</td><td><code>2-NI-06</code> Use several encryption methods to model sending information securely</td></tr><tr><td><b>7. Malware Analyst</b><br><span class="small">8 missions · Mesquite Springs: Aftermath, Operation Haboob</span></td><td>Digital Forensics <code>PD-WRL-002</code><br>Threat Analysis <code>PD-WRL-006</code></td><td><code>3A-NI-05</code> How malware and other attacks can affect sensitive data</td></tr><tr><td><b>8. Cloud Security Engineer</b><br><span class="small">4 missions · Mesquite Springs: Aftermath</span></td><td>Cybersecurity Architecture <code>DD-WRL-001</code><br>Systems Security Analysis <code>IO-WRL-006</code></td><td><code>3A-NI-06</code> Recommend security measures for a scenario (efficiency, feasibility, ethics)<br><code>3A-NI-07</code> Compare security measures: usability versus security</td></tr><tr><td><b>9. AI Security Specialist</b><br><span class="small">8 missions · Mesquite Springs: Aftermath, Operation Haboob</span></td><td>Technology Research and Development <code>DD-WRL-008</code><br>Artificial Intelligence (AI) Security <code>NF-COM-002</code> (competency area)</td><td><code>3A-IC-29</code> Privacy concerns from data that automated systems collect<br><code>3A-NI-06</code> Recommend security measures for a scenario (efficiency, feasibility, ethics)</td></tr><tr><td><b>10. Network Security Engineer</b><br><span class="small">4 missions · Mesquite Springs: Aftermath</span></td><td>Network Operations <code>IO-WRL-004</code><br>Infrastructure Support <code>PD-WRL-004</code></td><td><code>2-NI-05</code> How physical and digital security measures protect information<br><code>3A-NI-06</code> Recommend security measures for a scenario (efficiency, feasibility, ethics)</td></tr><tr><td><b>11. Application Security Engineer</b><br><span class="small">4 missions · Operation Cactus League</span></td><td>Secure Software Development <code>DD-WRL-003</code><br>Software Security Assessment <code>DD-WRL-005</code></td><td><code>3B-NI-04</code> How software developers protect devices and information from unauthorized access</td></tr><tr><td><b>12. Security Awareness Specialist</b><br><span class="small">4 missions · Operation Pixel Heist</span></td><td>Cybersecurity Instruction <code>OG-WRL-005</code><br>Cybersecurity Curriculum Development <code>OG-WRL-004</code></td><td><code>3A-NI-05</code> How malware and other attacks can affect sensitive data<br><code>2-IC-23</code> Trade-offs between making information public and keeping it private</td></tr><tr><td><b>13. Incident Responder</b><br><span class="small">4 missions · Mesquite Springs: Aftermath</span></td><td>Incident Response <code>PD-WRL-003</code></td><td><code>3A-NI-06</code> Recommend security measures for a scenario (efficiency, feasibility, ethics)<br><code>3A-NI-08</code> Explain trade-offs when choosing and putting in place security recommendations</td></tr><tr><td><b>14. Governance, Risk &amp; Compliance Analyst</b><br><span class="small">4 missions · Operation Cactus League</span></td><td>Security Control Assessment <code>OG-WRL-012</code><br>Cybersecurity Policy and Planning <code>OG-WRL-002</code></td><td><code>3A-NI-08</code> Explain trade-offs when choosing and putting in place security recommendations<br><code>3A-IC-30</code> Social and economic effects of privacy: safety, law and ethics</td></tr><tr><td><b>15. Identity &amp; Access Management Engineer</b><br><span class="small">4 missions · Mesquite Springs: Aftermath</span></td><td>Systems Administration <code>IO-WRL-005</code><br>Systems Security Analysis <code>IO-WRL-006</code></td><td><code>2-NI-05</code> How physical and digital security measures protect information<br><code>3A-NI-07</code> Compare security measures: usability versus security</td></tr><tr><td><b>16. OSINT Investigator</b><br><span class="small">8 missions · Operation Haboob, Operation Pixel Heist</span></td><td>Threat Analysis <code>PD-WRL-006</code><br>Cybercrime Investigation <code>IN-WRL-001</code></td><td><code>2-IC-23</code> Trade-offs between making information public and keeping it private<br><code>3A-IC-30</code> Social and economic effects of privacy: safety, law and ethics</td></tr><tr><td><b>17. IoT &amp; Embedded Security Engineer</b><br><span class="small">4 missions · Operation Cactus League</span></td><td>Secure Systems Development <code>DD-WRL-004</code><br>Systems Testing and Evaluation <code>DD-WRL-007</code></td><td><code>3A-NI-07</code> Compare security measures: usability versus security<br><code>3A-IC-29</code> Privacy concerns from data that automated systems collect</td></tr><tr><td><b>18. Wireless &amp; RF Security Specialist</b><br><span class="small">4 missions · Mesquite Springs: Aftermath</span></td><td>Vulnerability Analysis <code>PD-WRL-007</code><br>Network Operations <code>IO-WRL-004</code></td><td><code>2-NI-05</code> How physical and digital security measures protect information<br><code>3A-NI-07</code> Compare security measures: usability versus security</td></tr><tr><td><b>19. Game Security &amp; Anti-Cheat Engineer</b><br><span class="small">8 missions · Operation Haboob, Operation Pixel Heist</span></td><td>Secure Software Development <code>DD-WRL-003</code><br>Software Security Assessment <code>DD-WRL-005</code></td><td><code>3B-NI-04</code> How software developers protect devices and information from unauthorized access</td></tr><tr><td><b>20. Cyber Crime Investigator &amp; Cyber Lawyer</b><br><span class="small">4 missions · Mesquite Springs: Aftermath</span></td><td>Cybercrime Investigation <code>IN-WRL-001</code><br>Cybersecurity Legal Advice <code>OG-WRL-006</code></td><td><code>3A-IC-30</code> Social and economic effects of privacy: safety, law and ethics<br><code>2-IC-23</code> Trade-offs between making information public and keeping it private</td></tr></tbody></table></div>
+<div class="prose"><h2>Using it in class</h2>
+<ul><li>Ask for a class code at <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> to follow your students' progress.</li>
+<li>Each career's lesson takes about 5 minutes and ends with a short check. Missions take 10 to 30 minutes each.</li>
+<li>Certificates have a code you can <a href="/verify/">check</a>, for portfolios and applications.</li></ul></div>
+<p class="foot">Cyber Start Line is free and has no ads or third-party trackers. Questions: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script>
+</body></html>

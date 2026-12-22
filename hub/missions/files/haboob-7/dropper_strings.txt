@@ -1,0 +1,17 @@
+Printable strings pulled from Expo_Schedule.pdf.exe (DEFANGED: this is text only, nothing here can run)
+
+!This program cannot be run in DOS mode.
+.text
+.rdata
+kernel32.dll
+GetTickCount
+Sleep
+CreateFileW
+expo_sync
+schtasks /create /tn ExpoSyncUpdater /sc onlogon /tr %APPDATA%\ExpoSync\sync.exe
+aHR0cHM6Ly9zdGF0aWMtaGFib29iLmV4YW1wbGUvYmVhY29u
+Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+%USERPROFILE%\Documents\RoboticsCode
+POST
+zip
+Opening schedule...

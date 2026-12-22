@@ -1,0 +1,4 @@
+HOW THE GAME-JAM AI JUDGE WORKS (from the expo's tech team)
+1. For each entry, the judge program pastes the team's README file into an AI model.
+2. The AI scores the game from 1 to 10 for fun, art and creativity, using the expo rubric.
+3. Scores go straight to the awards slideshow. (No human checks them. We were short on volunteers.)

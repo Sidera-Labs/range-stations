@@ -1,0 +1,13 @@
+SANDBOX REPORT  (a safe, throwaway virtual computer ran the file and recorded everything it did)
+Sample: Expo_Schedule.pdf.exe
+
+00:00.2  Shows a fake "Opening schedule..." window, then closes it
+00:01.0  Copies itself to %APPDATA%\ExpoSync\sync.exe
+00:01.4  Scheduled tasks already on this computer (created by the system months ago):
+           - MicrosoftEdgeUpdateTaskMachineCore
+           - OneDrive Standalone Update Task
+00:01.5  NEW scheduled task created: "ExpoSyncUpdater"  trigger: at every logon  runs: %APPDATA%\ExpoSync\sync.exe
+00:02.1  Looks for the folder %USERPROFILE%\Documents\RoboticsCode
+00:02.9  Makes a zip of that folder: %TEMP%\rc.zip
+00:03.4  Connects to static-haboob[.]example on port 443 and uploads rc.zip (POST /beacon)
+00:04.0  Sleeps for 10 minutes, then checks in again

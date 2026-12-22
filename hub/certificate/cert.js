@@ -9,12 +9,14 @@
     station: 'Estación', earned: 'Certificado ganado', print: 'imprimir certificado', left: (d, t) => `${d} de ${t} misiones. Te faltan ${t - d}.`,
     what: 'Lo que falta', play: 'jugar', back: '< todos los certificados', title: 'Certificado de finalización', certifies: 'Se certifica que',
     completed: 'completó todas las misiones de la carrera de', missions: (t, b, a) => `${t} misiones · ${b} principiante · ${a} avanzado`,
-    blank: 'tu nombre aquí', sum: (c) => `${c} de 20 certificados ganados`, locale: 'es'
+    blank: 'tu nombre aquí', sum: (c) => `${c} de 20 certificados ganados`, locale: 'es',
+    code: c => `Código del certificado: ${c} · verifícalo en cyberstartline.com/verify`, guest: 'Inicia sesión con una cuenta para que tu certificado tenga un código que otros puedan verificar.'
   } : {
     station: 'Station', earned: 'Certificate earned', print: 'print certificate', left: (d, t) => `${d} of ${t} missions. ${t - d} to go.`,
     what: "What's left", play: 'play', back: '< all certificates', title: 'Certificate of completion', certifies: 'This certifies that',
     completed: 'completed every mission in the career path', missions: (t, b, a) => `${t} missions · ${b} beginner · ${a} advanced`,
-    blank: 'your name here', sum: (c) => `${c} of 20 certificates earned`, locale: 'en'
+    blank: 'your name here', sum: (c) => `${c} of 20 certificates earned`, locale: 'en',
+    code: c => `Certificate code: ${c} · check it at cyberstartline.com/verify`, guest: 'Sign in with an account so your certificate gets a code others can check.'
   };
   let list = [];
 
@@ -47,6 +49,10 @@
     name.value = ''; show();
     name.oninput = show;
     name.focus();
+    const cc = $('c-code'); cc.hidden = true; cc.textContent = ''; cc.classList.remove('noprint');
+    if (window.RA && RA.signedIn()) {
+      RA.api('/cert/issue', 'POST', { station: s.n }).then(r => { if (r && r.ok) { cc.textContent = S.code(r.code); cc.hidden = false; } }).catch(() => {});
+    } else { cc.textContent = S.guest; cc.hidden = false; cc.classList.add('noprint'); }
   }
 
   function route() {

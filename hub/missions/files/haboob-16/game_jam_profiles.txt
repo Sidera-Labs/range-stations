@@ -1,0 +1,6 @@
+Public player profiles on the Desert Bytes game-jam site (fictional):
+
+handle: tumbleweed_tess   team: Team Saguaro Circuit   bio: robots + racing games = happy
+handle: dunewolf44        team: Team Mirage            bio: beware the wall of sand. mazes are my thing.
+handle: dune_wolf_4       team: Team Kiva Coders       bio: wolf pics and pixel art
+handle: kiva_kai          team: Team Kiva Coders       bio: monsoon season is the best season
