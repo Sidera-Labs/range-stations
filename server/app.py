@@ -1088,11 +1088,13 @@ def sync_monthly(force=False):
         except (KeyError, ValueError, TypeError): continue
         if start + minutes * 60 < now() or db().execute('SELECT 1 FROM events WHERE sched=?', (key,)).fetchone(): continue
         name = str(p.get('name') or 'Monthly live event')[:60]; tr = tracks_for(str(p.get('storyline', '')))
+        pub = 0 if p.get('public') is False else 1          # "public": false = a private run (rehearsal); not on the home page
+        want = re.sub(r'[^A-Z0-9]', '', str(p.get('code', '')).upper())[:8]
         for _ in range(20):
-            code = ''.join(secrets.choice(CODE_ALPHA) for _ in range(6))
+            code = want if want and not db().execute('SELECT 1 FROM events WHERE code=?', (want,)).fetchone() else ''.join(secrets.choice(CODE_ALPHA) for _ in range(6))
             try:
-                db().execute('INSERT INTO events (code, name, teams, minutes, created, starts, ends, tracks, public, sched) VALUES (?, ?, 0, ?, ?, ?, ?, ?, 1, ?)',
-                             (code, name, minutes, now(), start, start + minutes * 60, tr, key)); break
+                db().execute('INSERT INTO events (code, name, teams, minutes, created, starts, ends, tracks, public, sched) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                             (code, name, int(p.get('teams', 0) or 0), minutes, now(), start, start + minutes * 60, tr, pub, key)); break
             except sqlite3.IntegrityError: continue
 
 @app.get('/api/event/next')
