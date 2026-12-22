@@ -9,6 +9,9 @@
     if (window.RangeNext) {
       const r = await RangeNext.render(document.getElementById('next'), es ? '../' : '');
       prog = r && r.prog;
+      // When "Suggested next" is already the career quiz, hide the fixed quiz box so the page doesn't show it twice.
+      const box = document.querySelector('.box.start');
+      if (box) box.style.display = r && r.pick && r.pick.type === 'quiz' ? 'none' : '';
     }
     if (!prog) {
       const read = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
