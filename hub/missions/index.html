@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-svqYw8sjEsLIcnMg/oJ8ZNOoFtV8Qrdavcr/5zRfdCE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-/ybK4Xc4sNXfpqkXkSRRQmsQkufCgYzadNffshWHVr4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Range Missions</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -104,6 +104,7 @@ table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
 .hbody ol{margin:4px 0 0;padding-left:22px}
 .worth{font:13px var(--mono);color:var(--soft)}
 .evbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px solid var(--gr);background:rgba(57,255,136,.07);border-radius:10px;padding:10px 14px;margin:0 0 16px;font:14px var(--mono)}
+.evonly{flex-basis:100%;font-size:14px;color:var(--soft)}.evonly a{color:var(--gr)}
 .evbar b{color:var(--gr)}.evbar .tl{font-size:18px;color:var(--gr)}.evbar .tl.low{color:var(--warn)}
 .langsw{color:var(--cy)}
 </style></head><body>
@@ -145,7 +146,7 @@ const UI = {
     'open website':'abrir el sitio web', download:'descargar', copy:'copiar', copied:'copiado', close:'cerrar', 'loading...':'cargando...',
     'hint 1':'pista 1', 'hint 2':'pista 2', 'step by step':'paso a paso', 'free':'gratis', 'worth {p} points':'vale {p} puntos',
     'solved: hints are free now':'resuelto: ahora las pistas son gratis', 'Skip to content':'Saltar al contenido', lang:'English',
-    'EVENT':'EVENTO', 'team':'equipo', 'scoreboard':'marcador', 'left':'restantes', 'waiting to start':'esperando a que empiece', 'event points':'puntos del evento',
+    'EVENT':'EVENTO', 'team':'equipo', 'scoreboard':'marcador', 'Only these missions count':'Solo cuentan estas misiones', 'left':'restantes', 'waiting to start':'esperando a que empiece', 'event points':'puntos del evento',
     'In the event, only solves while it is live count. Solve them again here to score.':'En el evento solo cuentan los retos resueltos mientras está en vivo. Resuélvelos otra vez aquí para sumar puntos.',
     'Opening this lowers what this challenge is worth to {p} points. Open it?':'Abrir esto baja el valor de este reto a {p} puntos. ¿Abrirlo?',
     'Tip: download the image to read its hidden details (metadata).':'Consejo: descarga la imagen para leer sus detalles ocultos (metadatos).',
@@ -406,7 +407,7 @@ function evBar(){
   if (!EV) return '';
   const tl = EV.state === 'live' ? `<span class="tl" id="evleft">--:--</span> ${t('left')}` : t('waiting to start');
   return `<div class="evbar" role="region" aria-label="${t('EVENT')}"><span>${t('EVENT')}: <b>${esc(EV.name)}</b>${EV.team_name ? ` · ${t('team')} <b>${esc(EV.team_name)}</b>` : ''} · ${t('event points')}: <b id="evpts">${EV.points}</b></span>
-<span>${tl} · <a href="/event/board/?code=${encodeURIComponent(EV.code)}" target="_blank" rel="noopener">${t('scoreboard')}</a></span></div>`;
+<span>${tl} · <a href="/event/board/?code=${encodeURIComponent(EV.code)}" target="_blank" rel="noopener">${t('scoreboard')}</a></span>${(EV.tracks || []).length ? `<span class="evonly">${t('Only these missions count')}: ${(EV.storylines || []).map(n => `<a href="#${esc(EV.tracks[0])}">${esc(n)}</a>`).join(', ')}</span>` : ''}</div>`;
 }
 function tickEvent(){
   const el = $('evleft'); if (!el || !EV || !EV.ends) return;
