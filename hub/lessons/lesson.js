@@ -34,6 +34,13 @@
         const prev = L[form.dataset.lesson];
         if (!prev || ok >= prev.score) L[form.dataset.lesson] = { score: ok, of: qs.length };
         localStorage.setItem('lesson_done', JSON.stringify(L));
+        const id = form.dataset.lesson;
+        if (!id.startsWith('f-')) {                 // a career lesson: its spaced review comes back in 3 days
+          if (window.RA && RA.signedIn()) RA.api('/review/start', 'POST', { career: id }).catch(() => {});
+          else { const R = JSON.parse(localStorage.getItem('review_v1') || '{}'); if (!R[id]) { R[id] = { stage: 0, due: Date.now() / 1000 + 3 * 86400 }; localStorage.setItem('review_v1', JSON.stringify(R)); } }
+        } else if (window.RA && RA.signedIn() && ['internet', 'passwords', 'scams', 'privacy', 'deepfakes', 'apps', 'code', 'permission'].every(k => L['f-' + k])) {
+          RA.api('/badge/claim', 'POST', { badge: 'found' }).catch(() => {});   // all eight foundations done
+        }
       } catch (e) {}
     }
   });

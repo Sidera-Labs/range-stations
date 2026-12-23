@@ -72,6 +72,7 @@ CREATE TABLE IF NOT EXISTS mstats (month TEXT NOT NULL, item TEXT NOT NULL, trie
   wrong INTEGER NOT NULL DEFAULT 0, h1 INTEGER NOT NULL DEFAULT 0, h2 INTEGER NOT NULL DEFAULT 0, h3 INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (month, item));
 CREATE TABLE IF NOT EXISTS tstats (month TEXT NOT NULL, track TEXT NOT NULL, started INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (month, track));
+CREATE TABLE IF NOT EXISTS reviews (user_id INTEGER NOT NULL, career TEXT NOT NULL, stage INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL, PRIMARY KEY (user_id, career));
 CREATE TABLE IF NOT EXISTS survey (id INTEGER PRIMARY KEY, day TEXT NOT NULL, event TEXT, learned TEXT NOT NULL, back TEXT NOT NULL, note TEXT);
 CREATE TABLE IF NOT EXISTS certs (code TEXT PRIMARY KEY, user_id INTEGER NOT NULL, station INTEGER NOT NULL, issued INTEGER NOT NULL,
   missions INTEGER NOT NULL, UNIQUE (user_id, station));
@@ -80,7 +81,33 @@ MIGRATIONS = [('users', 'rec_salt', 'BLOB'), ('users', 'rec', 'BLOB'), ('users',
               ('users', 'expires', 'INTEGER'), ('solves', 'hl', 'INTEGER NOT NULL DEFAULT 0'),
               ('users', 'badges', "TEXT NOT NULL DEFAULT ''"), ('events', 'tracks', "TEXT NOT NULL DEFAULT ''"),
               ('events', 'public', 'INTEGER NOT NULL DEFAULT 0'), ('events', 'sched', 'TEXT'), ('events', 'nostats', 'INTEGER NOT NULL DEFAULT 0')]
-BADGES = {'bug': 'Bug hunter'}      # awarded by the admin (players page)
+BADGES = {'bug': 'Bug hunter', 'found': 'Foundations', 'two': 'Two storylines', 'deep': 'Deep diver', 'fix': 'Fixer', 'memory': 'Memory keeper'}
+ADMIN_BADGES = {'bug'}                 # given by the admin; the rest are earned automatically (found is claimed by the browser)
+CAREER_OF = {1: 'red', 2: 'blue', 3: 'forensics', 4: 'intel', 5: 'ot', 6: 'crypto', 7: 'malware', 8: 'cloud', 9: 'ai', 10: 'network', 11: 'appsec',
+             12: 'socialeng', 13: 'ir', 14: 'grc', 15: 'iam', 16: 'osint', 17: 'iot', 18: 'wireless', 19: 'gamesec', 20: 'law'}
+REVIEW_DAYS = (3, 7, 21)               # a review comes back 3 days after starting a career, then 7, then 21
+
+def earned_badges(uid, stored=''):
+    """Badge ids for a player: the stored ones (admin + claimed) plus the depth badges worked out from progress."""
+    out = [b for b in (stored or '').split(',') if b in BADGES]
+    challenges(); done = {r['item'] for r in db().execute("SELECT item FROM solves WHERE user_id=? AND kind='m'", (uid,))}
+    by_station = {}
+    for t in _data['tracks']: by_station.setdefault(t['station'], []).append(t)
+    two = deep = fix = False
+    for st, ts in by_station.items():
+        stories = {t['name'] for t in ts if not t['id'].startswith('lab-') and t['ids'] and set(t['ids']) <= done}
+        if len(stories) >= 2: two = True
+        ids = [i for t in ts for i in t['ids']]
+        if ids and set(ids) <= done: deep = True
+    fix = any(_data['missions'].get(i, {}).get('kind') == 'fix' for i in done)
+    mem = db().execute('SELECT 1 FROM reviews WHERE user_id=? AND stage>=?', (uid, len(REVIEW_DAYS))).fetchone() is not None
+    for b, ok in (('two', two), ('deep', deep), ('fix', fix), ('memory', mem)):
+        if ok and b not in out: out.append(b)
+    return out
+
+def review_start(uid, career, when=None):
+    if career not in CAREER_OF.values(): return
+    db().execute('INSERT OR IGNORE INTO reviews (user_id, career, stage, due) VALUES (?, ?, 0, ?)', (uid, career, (when or now()) + REVIEW_DAYS[0] * 86400))      # awarded by the admin (players page)
 _lock = threading.Lock()
 _board = {'t': 0, 'v': None}     # leaderboard cache (cleared whenever scores or visibility change)
 
@@ -151,7 +178,7 @@ def challenges():
         if mt != _data['tracks_mtime']:
             j = _js_json(TRACKS_JS)
             _data['missions'] = {c['id']: {'answers': set(c['answers']), 'level': c['level'], 'title': re.sub(r'<[^>]+>', '', c.get('title', '')),
-                                           'track': t['id'], 'station': t['station']} for t in j['tracks'] for c in t['challenges']}
+                                           'track': t['id'], 'station': t['station'], 'kind': c.get('kind', '')} for t in j['tracks'] for c in t['challenges']}
             _data['stations'] = {s['n']: s for s in j.get('stations', [])}
             _data['tracks'] = [{'id': t['id'], 'station': t['station'], 'name': t['name'], 'ids': [c['id'] for c in t['challenges']]} for t in j['tracks']]
             _data['tracks_mtime'] = mt; changed = True
@@ -213,7 +240,7 @@ def hit(key):
 
 def delete_user(uid):
     c = db()
-    for tbl in ('solves', 'tokens', 'hint_uses', 'tries', 'event_members', 'event_solves', 'class_members', 'certs'):
+    for tbl in ('solves', 'tokens', 'hint_uses', 'tries', 'event_members', 'event_solves', 'class_members', 'certs', 'reviews'):
         c.execute(f'DELETE FROM {tbl} WHERE user_id=?', (uid,))
     c.execute('DELETE FROM users WHERE id=?', (uid,))
 
@@ -614,7 +641,7 @@ def me_json(u):
     return dict(ok=True, username=u['username'], hidden=bool(u['hidden']), points=pts, solved=n, quickplay=bool(u['event_only']),
                 has_recovery=bool(u['rec']), missions=[r['item'] for r in rows if r['kind'] == 'm'], flags=[r['item'] for r in rows if r['kind'] == 'f'],
                 hints=hints, event=event_json(e, u['id']) if e else None,
-                badges=[dict(id=b, name=BADGES[b]) for b in (u['badges'] or '').split(',') if b in BADGES],
+                badges=[dict(id=b, name=BADGES[b]) for b in earned_badges(u['id'], u['badges'])],
                 classes=[dict(code=r['code'], name=r['name']) for r in db().execute(
                     'SELECT c.code, c.name FROM class_members m JOIN classes c ON c.id=m.class_id WHERE m.user_id=? AND c.closed=0', (u['id'],))],
                 certs={str(r['station']): r['code'] for r in db().execute('SELECT station, code FROM certs WHERE user_id=?', (u['id'],))})
@@ -648,6 +675,7 @@ def solve():
     hl = hint_level(u['id'], cid)
     cur = db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts, hl) VALUES (?, ?, ?, ?, ?)', (u['id'], 'm', cid, now(), hl)); _board['v'] = None
     if cur.rowcount and stats_on(u['id']): _bump(cid, solved=1); stat_finished(u['id'], cid)
+    if cur.rowcount and not u['event_only']: review_start(u['id'], CAREER_OF.get(c['station']))
     event_record(u['id'], 'm', cid, worth(cid, hl))
     pts, n = score(u['id'])
     return jsonify(ok=True, correct=True, points=pts, solved=n, worth=worth(cid, hl))
@@ -696,8 +724,9 @@ def leaderboard():
     board = []
     for r in rows:
         pts, n = score(r['id'])
-        if n: board.append(dict(username=r['username'], points=pts, solved=n, badges=[BADGES[b] for b in (r['badges'] or '').split(',') if b in BADGES]))
+        if n: board.append(dict(username=r['username'], points=pts, solved=n, _id=r['id'], _b=r['badges']))
     board.sort(key=lambda x: (-x['points'], -x['solved'], x['username'].lower()))
+    board = [dict(username=x['username'], points=x['points'], solved=x['solved'], badges=[BADGES[b] for b in earned_badges(x['_id'], x['_b'])]) for x in board[:50]]
     _board.update(t=time.time(), v=board[:50])
     return jsonify(ok=True, top=board[:50])
 
@@ -1568,6 +1597,58 @@ For one event or the account players' current progress, use <a href="/api/admin/
     cs = html.escape(s_['csrf'])
     right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
     return page('Missions report', body_html, right)
+
+# ---------------------------------------------------------------- spaced review (accounts; guests keep theirs in the browser)
+@app.get('/api/review')
+def review_list():
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    if u['event_only']: return err('Reviews and badges need a full account.', 403)
+    t = now()
+    rows = db().execute('SELECT career, stage, due FROM reviews WHERE user_id=? ORDER BY due', (u['id'],)).fetchall()
+    return jsonify(ok=True, now=t, items=[dict(career=r['career'], stage=r['stage'], due=r['due'], ready=r['stage'] < len(REVIEW_DAYS) and r['due'] <= t,
+                                               done=r['stage'] >= len(REVIEW_DAYS)) for r in rows])
+
+@app.post('/api/review/start')
+def review_start_api():
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    if u['event_only']: return err('Reviews and badges need a full account.', 403)
+    career = str(body().get('career', ''))
+    if career not in CAREER_OF.values(): return err('Unknown career.', 404)
+    review_start(u['id'], career)
+    return jsonify(ok=True)
+
+@app.post('/api/review/done')
+def review_done():
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    if u['event_only']: return err('Reviews and badges need a full account.', 403)
+    b = body(); career = str(b.get('career', ''))
+    try: right, of = int(b.get('right', 0)), int(b.get('of', 0))
+    except (TypeError, ValueError): return err('Bad score.')
+    r = db().execute('SELECT stage, due FROM reviews WHERE user_id=? AND career=?', (u['id'], career)).fetchone()
+    if not r: return err('No review for that career yet.', 404)
+    if r['stage'] >= len(REVIEW_DAYS) or r['due'] > now(): return err('That review is not due yet.', 409)
+    if of <= 0 or right < 0 or right > of: return err('Bad score.')
+    if right * 3 >= of * 2:                                   # 2 of 3 or better: move on to the next, longer gap
+        st = r['stage'] + 1
+        due = now() + (REVIEW_DAYS[st] * 86400 if st < len(REVIEW_DAYS) else 0)
+    else:                                                      # try again tomorrow
+        st, due = r['stage'], now() + 86400
+    db().execute('UPDATE reviews SET stage=?, due=? WHERE user_id=? AND career=?', (st, due, u['id'], career))
+    return jsonify(ok=True, stage=st, due=due, done=st >= len(REVIEW_DAYS))
+
+@app.post('/api/badge/claim')
+def badge_claim():
+    """The browser claims the Foundations badge once all eight foundations checks are finished (practice, so trusted)."""
+    u = current_user()
+    if not u: return err('Sign in first.', 401)
+    if u['event_only']: return err('Reviews and badges need a full account.', 403)
+    if body().get('badge') != 'found': return err('Unknown badge.', 404)
+    have = [x for x in (u['badges'] or '').split(',') if x]
+    if 'found' not in have: have.append('found'); db().execute('UPDATE users SET badges=? WHERE id=?', (','.join(have), u['id']))
+    return jsonify(ok=True)
 
 # ---------------------------------------------------------------- post-event survey (anonymous: no account, no IP stored)
 SURVEY_LEARNED = ['codes', 'phishing', 'malware', 'ai', 'osint', 'web', 'logs', 'games', 'careers', 'other']

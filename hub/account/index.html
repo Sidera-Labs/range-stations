@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-NSWFYtfvAWzTWJSoHy9n+z6TwYXVhL0ApgRWXAupI+A='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-g0JhTDp/GXq5lRJ1B33pSnBk8z7TfEVReBtzmlyJxAY='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sign in - Cyber Range</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -60,6 +60,7 @@ details{margin-top:8px}
   <p>You're signed in as <b id="who"></b>. <span class="note" id="pts"></span></p>
   <p><a href="/missions/" data-t="gomissions">&gt; go to the missions</a> · <a href="/event/join/" data-t="joinev">&gt; join an event</a> · <a href="leaderboard.html" data-t="lb">&gt; leaderboard</a></p>
   <p id="badges" hidden></p>
+  <p id="badges-left" class="small"></p>
   <p class="note" id="quicknote" hidden data-t="quicknote">You're playing with a quick-play event nickname. It's deleted a day after the event. Want to keep going after that? Make a free account.</p>
   <details id="recnew"><summary style="cursor:pointer;color:var(--cy);font:14px var(--mono)" data-t="recnewsum">&gt; make a new recovery code</summary>
     <p class="note" id="norec" hidden data-t="norec"><b>You don't have a recovery code yet.</b> Make one now so you can get back in if you forget your password.</p>
@@ -164,8 +165,10 @@ const ES = { skip:'Saltar al contenido', crumb:'CYBER RANGE // CUENTA', home:'&l
   clsum:'&gt; mi clase o club', clwhy:'¿Tu maestro o líder del club te dio un código de clase? Agrégalo aquí. Tu maestro verá tu <b>usuario</b>, cuántas misiones resolviste, tus puntos, qué carreras probaste y tus certificados. Nada más.',
   clcode:'código de clase', cljoin:'unirme a la clase', delsum:'&gt; borrar mi cuenta', delwhy:'Esto borra tu cuenta, tus puntos, tus códigos de certificado y tus clases, para siempre. No se puede deshacer.',
   delsure:'Sí, borrar mi cuenta para siempre', delgo:'borrar mi cuenta', fabout:'acerca de Cyber Start Line', fpriv:'privacidad', fsec:'¿encontraste un error?', fver:'verificar un certificado' };
-const TX = { en: { leave:'leave', joined:'You joined ', bye:'Your account is deleted. Goodbye!', pick:'Tick the box first.', bug:'Bug hunter' },
-             es: { leave:'salir', joined:'Te uniste a ', bye:'Tu cuenta está borrada. ¡Adiós!', pick:'Marca la casilla primero.', bug:'Cazador de errores' } };
+const TX = { en: { leave:'leave', joined:'You joined ', bye:'Your account is deleted. Goodbye!', pick:'Tick the box first.', bug:'Bug hunter',
+                   B:{ bug:['Bug hunter','found and reported a real bug'], found:['Foundations','finished all eight Foundations lessons'], two:['Two storylines','finished two storylines in the same career'], deep:['Deep diver','finished every mission in a career'], fix:['Fixer','finished a "now fix it" mission'], memory:['Memory keeper','passed all three spaced reviews for a career'] } },
+             es: { leave:'salir', joined:'Te uniste a ', bye:'Tu cuenta está borrada. ¡Adiós!', pick:'Marca la casilla primero.', bug:'Cazador de errores',
+                   B:{ bug:['Cazador de errores','encontró y reportó un error real'], found:['Fundamentos','terminó las ocho lecciones de Fundamentos'], two:['Dos historias','terminó dos historias en la misma carrera'], deep:['Buceo profundo','terminó todas las misiones de una carrera'], fix:['Reparador','terminó una misión de "ahora arréglalo"'], memory:['Memoria de acero','pasó los tres repasos espaciados de una carrera'] } } };
 const tx = k => (TX[LANG] || TX.en)[k];
 let LANG = 'en'; try { LANG = localStorage.getItem('range_lang') === 'es' ? 'es' : 'en'; } catch (e) {}
 function applyLang(){
@@ -197,7 +200,9 @@ async function showMe(){
   $('quicknote').hidden = !me.quickplay; $('recnew').hidden = !!me.quickplay;
   if (!me.quickplay && !me.has_recovery) { $('norec').hidden = false; $('recnew').open = true; }
   const bs = me.badges || [];
-  $('badges').hidden = !bs.length; $('badges').innerHTML = bs.map(b => `<span class="badge">${escH(b.id === 'bug' ? tx('bug') : b.name)}</span>`).join('');
+  $('badges').hidden = !bs.length; $('badges').innerHTML = bs.map(b => { const d = tx('B')[b.id] || [b.name, '']; return `<span class="badge" title="${escH(d[1])}">${escH(d[0])}</span>`; }).join('');
+  const have = new Set(bs.map(b => b.id)), left = Object.entries(tx('B')).filter(([k]) => k !== 'bug' && !have.has(k));
+  $('badges-left').textContent = left.length ? (LANG === 'es' ? 'Insignias por ganar: ' : 'Badges to earn: ') + left.map(([, d]) => `${d[0]} (${d[1]})`).join('; ') + '.' : '';
   $('cls').hidden = !!me.quickplay; $('delpwbox').hidden = !!me.quickplay; $('dp').required = !me.quickplay;
   showClasses(me.classes || []);
   let want = new URLSearchParams(location.search).get('class'); try { want = want || sessionStorage.getItem('range_class'); sessionStorage.removeItem('range_class'); } catch (e) {}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-uxyHNMDtqzCmMQTxa/FFbv4PQPyWMaAB5mTslsLc3u4='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-ilim0OKsSn1ybuu6F620CB7QvaaxlNhWXfLcJBOC7Qo='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leaderboard - Cyber Range</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--bad:#ff4d5e;--warn:#ffb020;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -58,7 +58,8 @@ async function load(){
   if (me) $('hide').onclick = async () => { await RA.api('/me/hide', 'POST', { hidden: !me.hidden }); load(); };
   try {
     const r = await RA.api('/leaderboard');
-    $('rows').innerHTML = (r.top && r.top.length) ? r.top.map((p, i) => `<tr class="${me && p.username === me.username ? 'me' : ''}"><td class="r">${i + 1}</td><td>${esc(p.username)}${(p.badges || []).map(b => ` <span class="bdg" title="${esc(b)}: found and reported a real bug">${esc(b)}</span>`).join('')}</td><td>${p.points}</td><td>${p.solved}</td></tr>`).join('')
+    const BD = { 'Bug hunter': 'found and reported a real bug', 'Foundations': 'finished all eight Foundations lessons', 'Two storylines': 'finished two storylines in the same career', 'Deep diver': 'finished every mission in a career', 'Fixer': 'finished a "now fix it" mission', 'Memory keeper': 'passed all three spaced reviews for a career' };
+    $('rows').innerHTML = (r.top && r.top.length) ? r.top.map((p, i) => `<tr class="${me && p.username === me.username ? 'me' : ''}"><td class="r">${i + 1}</td><td>${esc(p.username)}${(p.badges || []).map(b => ` <span class="bdg" title="${esc(b)}: ${esc(BD[b] || '')}">${esc(b)}</span>`).join('')}</td><td>${p.points}</td><td>${p.solved}</td></tr>`).join('')
       : '<tr><td colspan="4" class="note">No scores yet. Be the first!</td></tr>';
   } catch (e) { $('rows').innerHTML = '<tr><td colspan="4" class="note">Can\'t reach the server right now.</td></tr>'; }
 }

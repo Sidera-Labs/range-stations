@@ -30,6 +30,21 @@
       card.dataset.state = done || les ? 'progress' : 'new';
     });
   }
+  // Reviews that are due (spaced review): accounts ask the server, guests read this browser's list.
+  (async () => {
+    const el = document.getElementById('reviews'); if (!el) return;
+    let n = 0;
+    try {
+      if (window.RA && RA.signedIn()) { const r = await RA.api('/review'); if (r && r.ok) n = r.items.filter(x => x.ready).length; }
+      else { const L = JSON.parse(localStorage.getItem('review_v1') || '{}'), t = Date.now() / 1000; n = Object.values(L).filter(x => x.stage < 3 && x.due <= t).length; }
+    } catch (err) {}
+    if (!n) return;
+    const msg = es ? (n === 1 ? '1 repaso listo' : `${n} repasos listos`) : (n === 1 ? '1 review ready' : `${n} reviews ready`);
+    el.innerHTML = `<div class="nextcard" style="--c:#9dff5a"><div><div class="kick" style="color:#9dff5a">${es ? 'Repaso espaciado' : 'Spaced review'}</div>` +
+      `<h3>${msg}</h3><p>${es ? 'Tres preguntas rápidas para que no se te olvide lo que aprendiste.' : "Three quick questions so what you learned sticks."}</p></div>` +
+      `<div class="btns"><a class="btn solid" style="--c:#9dff5a" href="${es ? '../review/es/' : 'review/'}">&gt; ${es ? 'repasar' : 'review'}</a></div></div>`;
+    el.hidden = false;
+  })();
   // The next monthly live event (from the server's schedule), shown above "Suggested next".
   (async () => {
     const el = document.getElementById('monthly'); if (!el) return;
