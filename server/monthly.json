@@ -1,16 +1,5 @@
 [
  {
-  "key": "rehearsal-jan",
-  "date": "2026-12-23",
-  "time": "14:55",
-  "minutes": 150,
-  "name": "Rehearsal: January event",
-  "storyline": "Operation Haboob",
-  "public": false,
-  "stats": false,
-  "code": "REHJAN"
- },
- {
   "date": "2027-01-09",
   "time": "10:00",
   "minutes": 120,

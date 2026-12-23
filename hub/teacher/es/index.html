@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-Xg8Pz47QCEfFxd0vt/hA92VbmCcpEbNzCLlqm+qlnrE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vista del maestro - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/teacher/es/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+.tbl table{min-width:640px}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/es/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/es/">acerca de</a><a href="/privacy/es/">privacidad</a><a href="/security/es/">¿encontraste un error?</a><a href="/verify/es/">verificar un certificado</a><a href="/standards/es/">para maestros</a><a href="/teacher/" lang="en" class="keephash">English</a><a href="/account/">iniciar sesión &gt;</a></nav></div>
+<p class="boot">&gt; vista del maestro<br>&gt; enlace privado: no lo compartas con los estudiantes.</p>
+<h1>Progreso de <span id="name">la clase</span></h1>
+<p id="st" role="status" aria-live="polite"></p>
+<div id="out" hidden>
+<div class="box"><p style="margin:0">Código de la clase para los estudiantes: <b id="code" style="font:700 24px var(--mono);color:var(--gr);letter-spacing:.12em"></b></p>
+<p class="small" style="margin:6px 0 0">Los estudiantes inician sesión, abren su página de cuenta y agregan el código en "mi clase o club". Necesitan una cuenta (no juego rápido). Pueden salirse de una clase cuando quieran.</p></div>
+<p class="small" id="sum"></p>
+<div class="tbl"><table><thead><tr><th>estudiante</th><th>misiones</th><th>puntos</th><th>carreras probadas</th><th>certificados</th><th>pistas abiertas</th><th>último inicio de sesión</th><th>se unió</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><button class="go" id="again" type="button">actualizar</button> <button class="go" id="csv" type="button" style="background:#1c3348;color:#e6f6ff">descargar CSV</button></p>
+<div class="prose"><p class="small">Solo ves nombres de usuario y totales: ni respuestas ni contraseñas. Los nombres de usuario son apodos que escogieron los estudiantes. Las pistas cuestan puntos (pista 1: -10%, pista 2: -25%, guía paso a paso: -50%). ¿Perdiste este enlace o crees que un estudiante lo tiene? Pídele uno nuevo al administrador del sitio en <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a>; el enlace viejo deja de funcionar.</p></div>
+</div>
+<p class="foot">Cyber Start Line es gratis y no tiene anuncios ni rastreadores de terceros. Preguntas: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script><script>(()=>{const $=id=>document.getElementById(id),es=document.documentElement.lang==='es',esc=s=>String(s==null?'-':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=es?{need:'Esta página necesita el enlace privado del maestro (termina con # y una clave).',bad:'Este enlace de maestro no es válido. Pídele uno nuevo al administrador del sitio.',load:'cargando...',retry:'Intenta más tarde.',sum:(n,m,c)=>`${n} estudiante${n===1?'':'s'} · ${m} misiones en ${c} carreras en el sitio`,none:'Todavía no hay estudiantes. Los estudiantes agregan el código de la clase en su página de cuenta.',down:'No se puede conectar con el servidor ahora.'}
+:{need:'This page needs the private teacher link (it ends with # and a key).',load:'loading...',retry:'Try again later.',sum:(n,m,c)=>`${n} student${n===1?'':'s'} · ${m} missions across ${c} careers on the site`,none:'No students yet. Students add the class code on their account page.',down:"Can't reach the server right now."};
+document.querySelectorAll('a.keephash').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+location.hash;});
+const key=location.hash.slice(1);let rows=[];
+async function load(){if(!key){$('st').className='no';$('st').textContent=T.need;return;}
+$('st').className='wa';$('st').textContent=T.load;
+try{const r=await fetch('/api/class/view',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});const j=await r.json();
+if(!j.ok){$('st').className='no';$('st').textContent=es?(r.status===404?T.bad:T.retry):(j.error||T.retry);return;}
+rows=j.students;$('name').textContent=j.name;$('code').textContent=j.code;$('st').className='';$('st').textContent='';
+$('sum').textContent=T.sum(rows.length,j.missions_total,j.careers_total);
+$('rows').innerHTML=rows.length?rows.map(s=>`<tr><td><b>${esc(s.username)}</b></td><td>${s.missions}</td><td>${s.points}</td><td>${s.careers}</td><td>${s.certificates}</td><td>${s.hints}</td><td>${esc(s.last)}</td><td>${esc(s.joined)}</td></tr>`).join('')
+:`<tr><td colspan="8" class="small">${T.none}</td></tr>`;$('out').hidden=false;}
+catch(e){$('st').className='no';$('st').textContent=T.down;}}
+$('csv').onclick=()=>{const h=['username','missions','points','careers_tried','certificates','hints_opened','last_sign_in','joined'];
+const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+const t=[h.join(',')].concat(rows.map(s=>[s.username,s.missions,s.points,s.careers,s.certificates,s.hints,s.last,s.joined].map(q).join(','))).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='class-progress.csv';document.body.appendChild(a);a.click();a.remove();};
+$('again').onclick=load;load();})();</script>
+</body></html>

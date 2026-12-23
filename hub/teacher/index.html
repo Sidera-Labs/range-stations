@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-DbGiwVnVO5aPP9OYmHvEANMY4q6QDzUT6K3uESb3E5s='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-Xg8Pz47QCEfFxd0vt/hA92VbmCcpEbNzCLlqm+qlnrE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teacher view - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
 <link rel="canonical" href="https://cyberstartline.com/teacher/">
 <style>
@@ -61,7 +61,7 @@ code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);borde
 <a class="skip" href="#main">Skip to content</a>
 <div class="glow"></div>
 <main id="main">
-<div class="top"><a href="/about/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/security/">found a bug?</a><a href="/verify/">check a certificate</a><a href="/standards/">for teachers</a><a href="/account/">sign in &gt;</a></nav></div>
+<div class="top"><a href="/about/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/security/">found a bug?</a><a href="/verify/">check a certificate</a><a href="/standards/">for teachers</a><a href="/teacher/es/" lang="es" class="keephash">Español</a><a href="/account/">sign in &gt;</a></nav></div>
 <p class="boot">&gt; teacher view<br>&gt; private link: don't share it with students.</p>
 <h1>Class <span id="name">progress</span></h1>
 <p id="st" role="status" aria-live="polite"></p>
@@ -74,17 +74,20 @@ code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);borde
 <div class="prose"><p class="small">You see usernames and totals only: no answers, no passwords. Usernames are nicknames students chose. Hints cost points (hint 1: -10%, hint 2: -25%, walkthrough: -50%). Lost this link or think a student has it? Ask the site admin at <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> for a new one; the old link stops working.</p></div>
 </div>
 <p class="foot">Cyber Start Line is free and has no ads or third-party trackers. Questions: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
-</main><script src="/account/acct.js"></script><script>(()=>{const $=id=>document.getElementById(id),esc=s=>String(s==null?'-':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+</main><script src="/account/acct.js"></script><script>(()=>{const $=id=>document.getElementById(id),es=document.documentElement.lang==='es',esc=s=>String(s==null?'-':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=es?{need:'Esta página necesita el enlace privado del maestro (termina con # y una clave).',bad:'Este enlace de maestro no es válido. Pídele uno nuevo al administrador del sitio.',load:'cargando...',retry:'Intenta más tarde.',sum:(n,m,c)=>`${n} estudiante${n===1?'':'s'} · ${m} misiones en ${c} carreras en el sitio`,none:'Todavía no hay estudiantes. Los estudiantes agregan el código de la clase en su página de cuenta.',down:'No se puede conectar con el servidor ahora.'}
+:{need:'This page needs the private teacher link (it ends with # and a key).',load:'loading...',retry:'Try again later.',sum:(n,m,c)=>`${n} student${n===1?'':'s'} · ${m} missions across ${c} careers on the site`,none:'No students yet. Students add the class code on their account page.',down:"Can't reach the server right now."};
+document.querySelectorAll('a.keephash').forEach(a=>{a.href=a.getAttribute('href').split('#')[0]+location.hash;});
 const key=location.hash.slice(1);let rows=[];
-async function load(){if(!key){$('st').className='no';$('st').textContent='This page needs the private teacher link (it ends with # and a key).';return;}
-$('st').className='wa';$('st').textContent='loading...';
+async function load(){if(!key){$('st').className='no';$('st').textContent=T.need;return;}
+$('st').className='wa';$('st').textContent=T.load;
 try{const r=await fetch('/api/class/view',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});const j=await r.json();
-if(!j.ok){$('st').className='no';$('st').textContent=j.error||'Try again later.';return;}
+if(!j.ok){$('st').className='no';$('st').textContent=es?(r.status===404?T.bad:T.retry):(j.error||T.retry);return;}
 rows=j.students;$('name').textContent=j.name;$('code').textContent=j.code;$('st').className='';$('st').textContent='';
-$('sum').textContent=`${rows.length} student${rows.length===1?'':'s'} · ${j.missions_total} missions across ${j.careers_total} careers on the site`;
+$('sum').textContent=T.sum(rows.length,j.missions_total,j.careers_total);
 $('rows').innerHTML=rows.length?rows.map(s=>`<tr><td><b>${esc(s.username)}</b></td><td>${s.missions}</td><td>${s.points}</td><td>${s.careers}</td><td>${s.certificates}</td><td>${s.hints}</td><td>${esc(s.last)}</td><td>${esc(s.joined)}</td></tr>`).join('')
-:'<tr><td colspan="8" class="small">No students yet. Students add the class code on their account page.</td></tr>';$('out').hidden=false;}
-catch(e){$('st').className='no';$('st').textContent="Can't reach the server right now.";}}
+:`<tr><td colspan="8" class="small">${T.none}</td></tr>`;$('out').hidden=false;}
+catch(e){$('st').className='no';$('st').textContent=T.down;}}
 $('csv').onclick=()=>{const h=['username','missions','points','careers_tried','certificates','hints_opened','last_sign_in','joined'];
 const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 const t=[h.join(',')].concat(rows.map(s=>[s.username,s.missions,s.points,s.careers,s.certificates,s.hints,s.last,s.joined].map(q).join(','))).join('\n');

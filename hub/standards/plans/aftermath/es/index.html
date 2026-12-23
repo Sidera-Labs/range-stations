@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-xMKQla/DLvAvP/smwJ+em00HZkF0EQBdFW7zkqfY8VE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesquite Springs: Las consecuencias: plan de clase - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/standards/plans/aftermath/es/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+.plan h2{font:700 22px "Chakra Petch",sans-serif;color:var(--cy);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.plan ol li,.plan ul li{margin:0 0 6px}.plan dt{font-weight:700;color:var(--gr)}.plan dd{margin:0 0 8px 0;color:#d3e4ee}
+.time{font:13px var(--mono);color:var(--am);white-space:nowrap}.printbtn{margin:0 0 14px}.lines{border-bottom:1px solid #9aa;height:26px}
+@media print{body{background:#fff!important;color:#000!important;font-size:12pt}body::after,.glow,.top,.foot,.printbtn,.skip{display:none!important}
+main{max-width:none;padding:0}h1,h1 span,.plan h2,.plan dt,.time,th,.kick,.boot{color:#000!important;text-shadow:none!important}.box{background:#fff!important;border:1px solid #999}
+.prose p,.prose li,.plan dd,td,.lead,.small,code{color:#000!important;background:none!important}a{color:#000!important}.ticket{break-before:page}}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/es/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/es/">acerca de</a><a href="/privacy/es/">privacidad</a><a href="/security/es/">¿encontraste un error?</a><a href="/verify/es/">verificar un certificado</a><a href="/standards/es/">para maestros</a><a href="/standards/plans/aftermath/" lang="en">English</a><a href="/account/">iniciar sesión &gt;</a></nav></div>
+<p class="boot">&gt; paquete de lección · Grados 7-12 · unos 45 minutos</p>
+<h1>Mesquite Springs: Las consecuencias: <span>plan de clase</span></h1>
+<p class="lead">Después del primer ataque de Mesquite Springs, una compañía de electricidad descubre que una banda llamada DUST DEVIL planea atacar su subestación en Nochebuena. Los estudiantes trabajan como el equipo cibernético de la compañía en catorce carreras, desde Red Team, SOC y Forense hasta ICS/OT, Nube, Seguridad de IA, Respuesta a incidentes y Derecho cibernético.</p>
+<p class="printbtn"><button class="go" type="button" id="pr">imprimir esta lección</button> <a class="btn" href="/standards/es/">todos los paquetes y estándares</a></p>
+<div class="plan prose">
+<div class="box"><p style="margin:0"><b>Idea principal:</b> Proteger una red eléctrica necesita a todo un equipo: personas que atacan con permiso, personas que vigilan, personas que investigan y personas que hacen el plan.</p></div>
+<h2>Objetivos de aprendizaje</h2><p>Los estudiantes podrán:</p><ol><li>Describir al menos tres carreras de ciberseguridad y lo que hace cada una durante un ataque.</li><li>Explicar por qué los sistemas que controlan cosas físicas (como la electricidad) necesitan protección extra.</li><li>Leer evidencia sencilla (un registro, un archivo, un mensaje) y decir qué muestra.</li><li>Explicar la diferencia entre una prueba legal y con permiso, y un delito.</li></ol>
+<h2>Estándares</h2>
+<p><b>Roles de trabajo de NICE (nombres oficiales en inglés):</b> Vulnerability Analysis <code>PD-WRL-007</code>, Defensive Cybersecurity <code>PD-WRL-001</code>, Digital Forensics <code>PD-WRL-002</code>, Digital Evidence Analysis <code>IN-WRL-002</code>, Threat Analysis <code>PD-WRL-006</code>, Operational Technology (OT) Cybersecurity Engineering <code>DD-WRL-009</code>, Communications Security (COMSEC) Management <code>OG-WRL-001</code>, Technology Research and Development <code>DD-WRL-008</code>, Cybersecurity Architecture <code>DD-WRL-001</code>, Systems Security Analysis <code>IO-WRL-006</code>, Network Operations <code>IO-WRL-004</code>, Infrastructure Support <code>PD-WRL-004</code>, Incident Response <code>PD-WRL-003</code>, Systems Administration <code>IO-WRL-005</code>, Cybercrime Investigation <code>IN-WRL-001</code>, Cybersecurity Legal Advice <code>OG-WRL-006</code></p>
+<p><b>CSTA:</b> <code>2-NI-05</code> Cómo las medidas de seguridad físicas y digitales protegen la información; <code>3A-NI-07</code> Comparar medidas de seguridad: facilidad de uso contra seguridad; <code>3B-NI-04</code> Cómo los desarrolladores de software protegen aparatos e información del acceso no autorizado; <code>3A-NI-05</code> Cómo el malware y otros ataques pueden afectar los datos delicados; <code>2-DA-08</code> Juntar datos con herramientas de cómputo y transformarlos para que sean más útiles y confiables; <code>3A-NI-08</code> Explicar las ventajas y desventajas al escoger y poner en práctica recomendaciones de seguridad; <code>3A-NI-06</code> Recomendar medidas de seguridad para un caso (eficiencia, factibilidad, ética); <code>2-NI-06</code> Usar varios métodos de cifrado para representar el envío seguro de información; <code>3A-IC-29</code> Preocupaciones de privacidad por los datos que recogen los sistemas automáticos; <code>3A-IC-30</code> Efectos sociales y económicos de la privacidad: seguridad, ley y ética; <code>2-IC-23</code> Ventajas y desventajas de hacer pública la información o mantenerla privada</p>
+<h2>Antes de la clase (15 minutos)</h2>
+<ul><li>Juega tú mismo las dos misiones de principiante de una carrera para saber lo que van a ver los estudiantes.</li>
+<li>Decide cómo van a entrar los estudiantes. Las cuentas (solo usuario y contraseña, sin correo) les dejan guardar su progreso. Para una sola clase, pide un código de evento privado en <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> y los estudiantes pueden entrar solo con un apodo.</li>
+<li>¿Quieres seguir su progreso? Pide un código de clase y un enlace privado para maestros en la misma dirección.</li>
+<li>Las respuestas no están en el sitio web. Los maestros pueden pedir la guía del facilitador por correo.</li></ul>
+<h2>Materiales</h2>
+<ul><li>Un aparato por estudiante o por pareja: laptop, Chromebook, tableta o teléfono con navegador.</li>
+<li>Un proyector para la historia y, si lo haces como evento, para el marcador en vivo.</li>
+<li>El boleto de salida (la última página al imprimir).</li></ul>
+<h2>Vocabulario clave</h2><dl><dt>ICS / OT</dt><dd>sistemas de control industrial: computadoras que manejan equipo físico como la electricidad y el agua</dd><dt>respuesta a incidentes</dt><dd>el plan y los pasos que sigue un equipo cuando pasa un ataque</dd><dt>baliza (beacon)</dt><dd>tráfico regular de &quot;reporte&quot; del malware a quien lo controla</dd><dt>segmentación</dt><dd>dividir una red para que una intrusión en una parte no llegue al resto</dd><dt>alcance</dt><dd>exactamente lo que un evaluador tiene permitido probar</dd><dt>cadena de custodia</dt><dd>el registro que demuestra que la evidencia no cambió</dd></dl>
+<h2>Plan de la clase</h2>
+<table><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody>
+<tr><td class="time">0-5 min</td><td><b>Gancho.</b> Proyecta la primera página de la historia y lee el escenario en voz alta. Pregunta: "¿A quién creen que contratan para detener algo así?"</td></tr>
+<tr><td class="time">5-10 min</td><td><b>Mini lección.</b> Repasa el vocabulario. Recalca la regla detrás de cada misión: las pruebas de seguridad solo son legales con permiso por escrito, y todo en el range es inventado (direcciones <code>.example</code>, empresas ficticias).</td></tr>
+<tr><td class="time">10-35 min</td><td><b>Misiones.</b> Los estudiantes (solos o en parejas) escogen una carrera y hacen sus dos primeras misiones. Las pistas siempre están ahí: la pista 1 cuesta 10% de los puntos, la pista 2 cuesta 25% y la guía paso a paso 50%. Quienes terminen rápido pasan a las misiones avanzadas o a una segunda carrera.</td></tr>
+<tr><td class="time">35-42 min</td><td><b>Cierre.</b> Usa las preguntas para conversar de abajo. Pide a un estudiante de cada carrera que explique en una oración qué hace esa carrera.</td></tr>
+<tr><td class="time">42-45 min</td><td><b>Boleto de salida.</b></td></tr></tbody></table>
+<h2>Carreras y misiones (14 carreras, 56 misiones)</h2>
+<div class="tbl"><table><thead><tr><th>carrera</th><th>misiones de principiante (empieza aquí)</th><th>misiones avanzadas</th></tr></thead><tbody><tr><td><b>Pentester (probador de penetración)</b></td><td>Lee el código de la página<br>Sigue el script</td><td>El respaldo olvidado<br>Los reportes de otras personas</td></tr><tr><td><b>Analista de SOC</b></td><td>¿Quién toca la puerta?<br>Una logró pasar</td><td>Cazando la baliza<br>El paciente cero</td></tr><tr><td><b>Investigador forense digital</b></td><td>Detecta lo falso<br>¿Qué hizo la macro?</td><td>Borrado no significa desaparecido<br>Malo conocido</td></tr><tr><td><b>Analista de inteligencia de amenazas</b></td><td>¿Sigue en pie?<br>Plan B</td><td>Pivotea en la infraestructura<br>Sigue el dinero</td></tr><tr><td><b>Ingeniero de seguridad ICS / OT</b></td><td>¿Otra vez la de fábrica?<br>El comando intruso</td><td>Restablece la luz sin riesgos<br>Segmenta la red</td></tr><tr><td><b>Criptógrafo</b></td><td>Fuerza bruta<br>Capas</td><td>La clave<br>Abre la bóveda</td></tr><tr><td><b>Analista de malware</b></td><td>Llamando a casa<br>Comandos ocultos</td><td>El interruptor de apagado<br>Cómo sobrevive a un reinicio</td></tr><tr><td><b>Ingeniero de seguridad en la nube</b></td><td>Abierto al mundo<br>Clave filtrada</td><td>Ciérralo bien<br>Demasiado poder</td></tr><tr><td><b>Especialista en seguridad de IA</b></td><td>¿Solo hay que pedirlo?<br>Documento envenenado</td><td>El truco del juego de roles<br>Defiende a Sparky</td></tr><tr><td><b>Ingeniero de seguridad de redes</b></td><td>Contraseñas a plena vista<br>El puente</td><td>Contrabando por DNS<br>Asegura la red de control</td></tr><tr><td><b>Especialista en respuesta a incidentes</b></td><td>Conoce el manual<br>¿Qué arreglamos primero?</td><td>Simulacro de Nochebuena<br>La que se escapó</td></tr><tr><td><b>Ingeniero de gestión de identidades y accesos (IAM)</b></td><td>Una mala regla<br>Cuenta fantasma</td><td>¿Quién es el admin de más?<br>Cierra las puertas</td></tr><tr><td><b>Especialista en seguridad inalámbrica y de radio (RF)</b></td><td>El gemelo malvado<br>¿Quién mordió la carnada?</td><td>Lee las ondas<br>El control remoto copiado</td></tr><tr><td><b>Investigador de delitos cibernéticos y abogado cibernético</b></td><td>¿Legal o no?<br>Quédate dentro del alcance</td><td>Cadena rota<br>Haz que el caso se sostenga</td></tr></tbody></table></div>
+<p class="small">Los nombres de las misiones aparecen como los ven los estudiantes en español.</p>
+<h2>Preguntas para conversar</h2><ol><li>Si tuvieras que proteger la subestación con solo tres carreras, ¿cuáles escogerías y por qué?</li><li>¿Por qué meterse a una compañía de electricidad es mucho más grave que meterse a un sitio web?</li><li>¿Qué hace legal una prueba de seguridad? ¿Qué pasa si un evaluador se sale de su alcance?</li></ol>
+<h2>Diferenciación</h2>
+<ul><li><b>Necesitan más apoyo:</b> forma parejas y deja que usen la pista 2 o la guía paso a paso. Las guías explican cada paso, así que igual aprenden la habilidad.</li>
+<li><b>Listos para más:</b> Esta historia es grande: hazla en dos o tres clases, con grupos de estudiantes que toman una carrera cada uno y le reportan al grupo como el &quot;equipo de respuesta a incidentes&quot;.</li>
+<li><b>Idioma:</b> todas las misiones están en español y en inglés (el botón de idioma en la página de misiones). Algunas respuestas se escriben en inglés; la misión lo dice.</li></ul>
+<h2>Seguridad y ética</h2>
+<p>Todas las empresas, personas y sitios web de la historia son ficticios, y el "malware" es texto inofensivo. Recuerda a los estudiantes que probar estas técnicas en sitios web, cuentas o aparatos reales sin permiso por escrito es ilegal, aunque sea "solo para ver".</p>
+</div>
+<div class="box ticket plan"><h2 style="margin-top:0">Boleto de salida: Mesquite Springs: Las consecuencias</h2><p class="small">Apodo: ______________________</p><p><b>1.</b> Nombra dos carreras de ciberseguridad y una cosa que hace cada una.</p><div class="lines"></div><div class="lines"></div><p><b>2.</b> ¿Por qué los sistemas de electricidad y agua necesitan protección extra?</p><div class="lines"></div><div class="lines"></div><p><b>3.</b> ¿Qué es algo que hace legal una prueba de seguridad?</p><div class="lines"></div><div class="lines"></div></div>
+<p class="foot">Cyber Start Line es gratis y no tiene anuncios ni rastreadores de terceros. Preguntas: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script><script>document.getElementById('pr').onclick=()=>print();</script>
+</body></html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-xMKQla/DLvAvP/smwJ+em00HZkF0EQBdFW7zkqfY8VE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operación Cielo Oscuro: plan de clase - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/standards/plans/dark-sky/es/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+.plan h2{font:700 22px "Chakra Petch",sans-serif;color:var(--cy);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.plan ol li,.plan ul li{margin:0 0 6px}.plan dt{font-weight:700;color:var(--gr)}.plan dd{margin:0 0 8px 0;color:#d3e4ee}
+.time{font:13px var(--mono);color:var(--am);white-space:nowrap}.printbtn{margin:0 0 14px}.lines{border-bottom:1px solid #9aa;height:26px}
+@media print{body{background:#fff!important;color:#000!important;font-size:12pt}body::after,.glow,.top,.foot,.printbtn,.skip{display:none!important}
+main{max-width:none;padding:0}h1,h1 span,.plan h2,.plan dt,.time,th,.kick,.boot{color:#000!important;text-shadow:none!important}.box{background:#fff!important;border:1px solid #999}
+.prose p,.prose li,.plan dd,td,.lead,.small,code{color:#000!important;background:none!important}a{color:#000!important}.ticket{break-before:page}}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/es/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/es/">acerca de</a><a href="/privacy/es/">privacidad</a><a href="/security/es/">¿encontraste un error?</a><a href="/verify/es/">verificar un certificado</a><a href="/standards/es/">para maestros</a><a href="/standards/plans/dark-sky/" lang="en">English</a><a href="/account/">iniciar sesión &gt;</a></nav></div>
+<p class="boot">&gt; paquete de lección · Grados 6-12 · unos 45 minutos</p>
+<h1>Operación Cielo Oscuro: <span>plan de clase</span></h1>
+<p class="lead">En un festival de ciencia de cielo oscuro, unos estudiantes lanzan un CubeSat mientras una banda llamada ECLIPSE trata de secuestrar su estación terrena y apagar la transmisión del observatorio. Los estudiantes trabajan como el equipo cibernético del festival en diez carreras, incluidas Seguridad en la nube, Seguridad de redes, Seguridad de aplicaciones, Respuesta a incidentes, GRC, Identidad y acceso, Seguridad IoT, Inalámbrico y RF, y Derecho cibernético.</p>
+<p class="printbtn"><button class="go" type="button" id="pr">imprimir esta lección</button> <a class="btn" href="/standards/es/">todos los paquetes y estándares</a></p>
+<div class="plan prose">
+<div class="box"><p style="margin:0"><b>Idea principal:</b> Hasta un pequeño satélite estudiantil depende de muchos sistemas: la nube, las redes, las apps, la radio y las personas. Cada uno necesita la protección correcta, y la ley decide cómo responden los defensores.</p></div>
+<h2>Objetivos de aprendizaje</h2><p>Los estudiantes podrán:</p><ol><li>Explicar la tríada CIA (confidencialidad, integridad, disponibilidad) con un ejemplo del festival.</li><li>Describir por qué un satélite (o cualquier aparato) solo debe aceptar comandos autenticados.</li><li>Explicar por qué el respaldo más nuevo no siempre es el seguro para restaurar.</li><li>Describir cómo un dato público puede ayudar a un estafador, y una regla que detiene el pretexting en una mesa de ayuda.</li></ol>
+<h2>Estándares</h2>
+<p><b>Roles de trabajo de NICE (nombres oficiales en inglés):</b> Cybersecurity Architecture <code>DD-WRL-001</code>, Systems Security Analysis <code>IO-WRL-006</code>, Network Operations <code>IO-WRL-004</code>, Infrastructure Support <code>PD-WRL-004</code>, Secure Software Development <code>DD-WRL-003</code>, Software Security Assessment <code>DD-WRL-005</code>, Cybersecurity Instruction <code>OG-WRL-005</code>, Cybersecurity Curriculum Development <code>OG-WRL-004</code>, Incident Response <code>PD-WRL-003</code>, Security Control Assessment <code>OG-WRL-012</code>, Cybersecurity Policy and Planning <code>OG-WRL-002</code>, Systems Administration <code>IO-WRL-005</code>, Secure Systems Development <code>DD-WRL-004</code>, Systems Testing and Evaluation <code>DD-WRL-007</code>, Vulnerability Analysis <code>PD-WRL-007</code>, Cybercrime Investigation <code>IN-WRL-001</code>, Cybersecurity Legal Advice <code>OG-WRL-006</code></p>
+<p><b>CSTA:</b> <code>3A-NI-06</code> Recomendar medidas de seguridad para un caso (eficiencia, factibilidad, ética); <code>3A-NI-07</code> Comparar medidas de seguridad: facilidad de uso contra seguridad; <code>2-NI-05</code> Cómo las medidas de seguridad físicas y digitales protegen la información; <code>3B-NI-04</code> Cómo los desarrolladores de software protegen aparatos e información del acceso no autorizado; <code>3A-NI-05</code> Cómo el malware y otros ataques pueden afectar los datos delicados; <code>2-IC-23</code> Ventajas y desventajas de hacer pública la información o mantenerla privada; <code>3A-NI-08</code> Explicar las ventajas y desventajas al escoger y poner en práctica recomendaciones de seguridad; <code>3A-IC-30</code> Efectos sociales y económicos de la privacidad: seguridad, ley y ética; <code>3A-IC-29</code> Preocupaciones de privacidad por los datos que recogen los sistemas automáticos</p>
+<h2>Antes de la clase (15 minutos)</h2>
+<ul><li>Juega tú mismo las dos misiones de principiante de una carrera para saber lo que van a ver los estudiantes.</li>
+<li>Decide cómo van a entrar los estudiantes. Las cuentas (solo usuario y contraseña, sin correo) les dejan guardar su progreso. Para una sola clase, pide un código de evento privado en <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> y los estudiantes pueden entrar solo con un apodo.</li>
+<li>¿Quieres seguir su progreso? Pide un código de clase y un enlace privado para maestros en la misma dirección.</li>
+<li>Las respuestas no están en el sitio web. Los maestros pueden pedir la guía del facilitador por correo.</li></ul>
+<h2>Materiales</h2>
+<ul><li>Un aparato por estudiante o por pareja: laptop, Chromebook, tableta o teléfono con navegador.</li>
+<li>Un proyector para la historia y, si lo haces como evento, para el marcador en vivo.</li>
+<li>El boleto de salida (la última página al imprimir).</li></ul>
+<h2>Vocabulario clave</h2><dl><dt>CubeSat</dt><dd>un satélite pequeño y barato que muchas veces construyen estudiantes</dd><dt>SSRF</dt><dd>engañar a un servidor para que pida algo que solo él puede alcanzar</dd><dt>JWT</dt><dd>un token de inicio de sesión; su firma demuestra que lo hizo el servidor</dd><dt>orden de volatilidad</dt><dd>juntar primero la evidencia que desaparece más rápido</dd><dt>interferencia (jamming)</dt><dd>ahogar una señal de radio con ruido (ilegal en Estados Unidos)</dd><dt>MLAT</dt><dd>un tratado que deja que los países se ayuden a juntar evidencia</dd></dl>
+<h2>Plan de la clase</h2>
+<table><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody>
+<tr><td class="time">0-5 min</td><td><b>Gancho.</b> Proyecta la primera página de la historia y lee el escenario en voz alta. Pregunta: "¿A quién creen que contratan para detener algo así?"</td></tr>
+<tr><td class="time">5-10 min</td><td><b>Mini lección.</b> Repasa el vocabulario. Recalca la regla detrás de cada misión: las pruebas de seguridad solo son legales con permiso por escrito, y todo en el range es inventado (direcciones <code>.example</code>, empresas ficticias).</td></tr>
+<tr><td class="time">10-35 min</td><td><b>Misiones.</b> Los estudiantes (solos o en parejas) escogen una carrera y hacen sus dos primeras misiones. Las pistas siempre están ahí: la pista 1 cuesta 10% de los puntos, la pista 2 cuesta 25% y la guía paso a paso 50%. Quienes terminen rápido pasan a las misiones avanzadas o a una segunda carrera.</td></tr>
+<tr><td class="time">35-42 min</td><td><b>Cierre.</b> Usa las preguntas para conversar de abajo. Pide a un estudiante de cada carrera que explique en una oración qué hace esa carrera.</td></tr>
+<tr><td class="time">42-45 min</td><td><b>Boleto de salida.</b></td></tr></tbody></table>
+<h2>Carreras y misiones (10 carreras, 40 misiones)</h2>
+<div class="tbl"><table><thead><tr><th>carrera</th><th>misiones de principiante (empieza aquí)</th><th>misiones avanzadas</th></tr></thead><tbody><tr><td><b>Ingeniero de seguridad en la nube</b></td><td>Cualquiera con el enlace<br>Una sorpresa en la factura</td><td>El truco de las miniaturas<br>Borrada, pero sigue ahí</td></tr><tr><td><b>Ingeniero de seguridad de redes</b></td><td>La guía telefónica equivocada<br>Una puerta de más</td><td>¿De quién es el certificado?<br>Datos que salen de noche</td></tr><tr><td><b>Ingeniero de seguridad de aplicaciones</b></td><td>Demasiada información<br>No es una foto</td><td>El token sin firma<br>Revisa las librerías</td></tr><tr><td><b>Especialista en concientización de seguridad</b></td><td>La pasantía soñada<br>Remitentes parecidos</td><td>Dónde salió mal<br>Reglas de la mesa de ayuda</td></tr><tr><td><b>Especialista en respuesta a incidentes</b></td><td>¿Real o falsa alarma?<br>¿Qué desaparece primero?</td><td>Busca más<br>Restaura el respaldo correcto</td></tr><tr><td><b>Analista de gobernanza, riesgo y cumplimiento (GRC)</b></td><td>¿Quién rompió la política?<br>La tríada CIA</td><td>Encuentra el hueco<br>Los datos más delicados</td></tr><tr><td><b>Ingeniero de gestión de identidades y accesos (IAM)</b></td><td>Demasiados roles<br>Un robot en el teclado</td><td>El admin escondido<br>Revisión de accesos</td></tr><tr><td><b>Ingeniero de seguridad IoT y sistemas embebidos</b></td><td>En línea para todos<br>Versión vulnerable</td><td>El puerto de depuración habla<br>Domo seguro</td></tr><tr><td><b>Especialista en seguridad inalámbrica y de radio (RF)</b></td><td>¿Quién está transmitiendo?<br>Interferencia</td><td>Un comando de afuera<br>Protege la subida de datos</td></tr><tr><td><b>Investigador de delitos cibernéticos y abogado cibernético</b></td><td>¿Quién se encarga de las interferencias?<br>¿Podemos publicar esta foto?</td><td>¿Podemos confiar en esta copia?<br>Evidencia en otro país</td></tr></tbody></table></div>
+<p class="small">Los nombres de las misiones aparecen como los ven los estudiantes en español.</p>
+<h2>Preguntas para conversar</h2><ol><li>¿Qué sistema del festival protegerías primero, y por qué?</li><li>¿Por qué los investigadores no pueden simplemente ir por la evidencia a un servidor de otro país?</li><li>La mesa de ayuda hizo una &quot;excepción&quot; para alguien importante. ¿Por qué las buenas reglas no se doblan por personas importantes?</li></ol>
+<h2>Diferenciación</h2>
+<ul><li><b>Necesitan más apoyo:</b> forma parejas y deja que usen la pista 2 o la guía paso a paso. Las guías explican cada paso, así que igual aprenden la habilidad.</li>
+<li><b>Listos para más:</b> Los grupos arman un pequeño &quot;plan de seguridad de la misión&quot; para SAGUARO-1 con una protección para cada sistema (nube, red, app, radio, personas).</li>
+<li><b>Idioma:</b> todas las misiones están en español y en inglés (el botón de idioma en la página de misiones). Algunas respuestas se escriben en inglés; la misión lo dice.</li></ul>
+<h2>Seguridad y ética</h2>
+<p>Todas las empresas, personas y sitios web de la historia son ficticios, y el "malware" es texto inofensivo. Recuerda a los estudiantes que probar estas técnicas en sitios web, cuentas o aparatos reales sin permiso por escrito es ilegal, aunque sea "solo para ver".</p>
+</div>
+<div class="box ticket plan"><h2 style="margin-top:0">Boleto de salida: Operación Cielo Oscuro</h2><p class="small">Apodo: ______________________</p><p><b>1.</b> Nombra las tres partes de la tríada CIA.</p><div class="lines"></div><div class="lines"></div><p><b>2.</b> ¿Por qué un satélite debe rechazar los comandos sin autenticación?</p><div class="lines"></div><div class="lines"></div><p><b>3.</b> ¿Qué respaldo debes restaurar después de una intrusión, y por qué?</p><div class="lines"></div><div class="lines"></div></div>
+<p class="foot">Cyber Start Line es gratis y no tiene anuncios ni rastreadores de terceros. Preguntas: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script><script>document.getElementById('pr').onclick=()=>print();</script>
+</body></html>
