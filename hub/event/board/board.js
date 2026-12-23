@@ -16,7 +16,9 @@
     if (data.state === 'waiting') { el.textContent = fmt(data.minutes * 60); $('state').textContent = 'waiting to start'; return; }
     const left = Math.max(0, Math.round(data.ends - t));
     el.textContent = fmt(left);
-    if (data.state === 'ended' || left === 0) { el.classList.add('over'); $('state').textContent = 'time is up'; }
+    const over = data.state === 'ended' || left === 0;
+    $('survey').hidden = !over; if (over) $('surl').textContent = location.host + '/survey/';
+    if (over) { el.classList.add('over'); $('state').textContent = 'time is up'; }
     else { if (left <= 300) el.classList.add('low'); $('state').textContent = 'time left'; }
   }
   function fmt(s) { const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }

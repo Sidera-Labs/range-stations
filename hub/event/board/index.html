@@ -38,6 +38,7 @@ tr.top1 td{color:#fff}tr.top1 td.r{color:var(--warn)}
 @media (max-width:800px){.cols{grid-template-columns:1fr}.head{grid-template-columns:1fr}.timer,.state{text-align:left}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 [hidden]{display:none!important}
+.survey{border-color:var(--am,#ffb020);font-size:22px;margin:0 0 16px}.survey .u{font-family:var(--mono,monospace);color:var(--gr,#39ff88);white-space:nowrap}
 </style></head><body>
 <main>
 <div class="top"><span>CYBER START LINE // EVENT SCOREBOARD</span><span><button id="fs" type="button">full screen</button> <a href="/">&lt; range home</a></span></div>
@@ -48,6 +49,8 @@ tr.top1 td{color:#fff}tr.top1 td.r{color:var(--warn)}
     <div><h1 id="name"></h1><p class="join">join at <span id="url"></span> &nbsp;·&nbsp; code <b id="evcode"></b></p></div>
     <div><div class="timer" id="timer" aria-live="off">--:--</div><div class="state" id="state"></div></div>
   </div>
+  <div class="panel survey" id="survey" hidden><b>Time's up!</b> Players: tell us how it went. Two quick questions, no names:
+    <span class="u" id="surl"></span></div>
   <div class="cols" id="cols">
     <div class="panel"><h2>Top players</h2><table><thead><tr><th>#</th><th>player</th><th>team</th><th style="text-align:right">points</th></tr></thead><tbody id="rows"></tbody></table>
       <p class="note" id="count"></p></div>

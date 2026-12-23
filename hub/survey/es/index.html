@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-+CLVJd4hf12Iz1Qigxijkd4mnhkTon7NWxy2dxYDFYQ='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encuesta - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/survey/es/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{margin:0 0 8px;font-size:18px}.ch{display:block;margin:0 0 6px;cursor:pointer}.ch input{width:18px;height:18px;margin-right:8px;vertical-align:-3px;accent-color:var(--gr)}textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/es/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/es/">acerca de</a><a href="/privacy/es/">privacidad</a><a href="/security/es/">¿encontraste un error?</a><a href="/verify/es/">verificar un certificado</a><a href="/standards/">para maestros</a><a href="/survey/" lang="en">English</a><a href="/account/">iniciar sesión &gt;</a></nav></div>
+<p class="boot">&gt; encuesta<br>&gt; anónima: sin cuenta, sin nombres</p>
+<h1>¿Cómo te <span>fue?</span></h1>
+<p class="lead">Dos preguntas rápidas sobre el evento. Tus respuestas no se conectan con tu cuenta.</p>
+<form id="f" class="box">
+<fieldset><legend><b>1.</b> ¿Qué aprendiste? (elige todas las que quieras)</legend><label class="ch"><input type="checkbox" name="learned" value="codes"> códigos y cifrados</label><label class="ch"><input type="checkbox" name="learned" value="phishing"> detectar phishing y estafas</label><label class="ch"><input type="checkbox" name="learned" value="malware"> cómo funciona el malware</label><label class="ch"><input type="checkbox" name="learned" value="ai"> seguridad de la IA</label><label class="ch"><input type="checkbox" name="learned" value="osint"> encontrar pistas en internet (OSINT)</label><label class="ch"><input type="checkbox" name="learned" value="web"> seguridad de sitios web</label><label class="ch"><input type="checkbox" name="learned" value="logs"> leer registros y evidencia</label><label class="ch"><input type="checkbox" name="learned" value="games"> seguridad en videojuegos</label><label class="ch"><input type="checkbox" name="learned" value="careers"> carreras en ciberseguridad</label><label class="ch"><input type="checkbox" name="learned" value="other"> otra cosa</label></fieldset>
+<fieldset><legend><b>2.</b> ¿Volverías a otro evento?</legend><label class="ch"><input type="radio" name="back" value="yes" required> Sí</label><label class="ch"><input type="radio" name="back" value="maybe" required> Tal vez</label><label class="ch"><input type="radio" name="back" value="no" required> No</label></fieldset>
+<label for="note"><b>¿Algo más? (opcional)</b></label>
+<p class="small" style="margin:2px 0 6px">No escribas tu nombre ni nada sobre ti.</p>
+<textarea id="note" maxlength="200" rows="3"></textarea><p class="small" id="left" style="margin:2px 0 0"></p>
+<button class="go" id="go">enviar</button> <span id="st" role="status" aria-live="polite"></span></form>
+<div id="done" class="cert" hidden><p style="margin:0"><b>¡Gracias!</b> Tus respuestas nos ayudan a mejorar los próximos eventos.</p>
+<p style="margin:10px 0 0"><a class="btn" href="/missions/">&gt; seguir jugando</a></p></div>
+<p class="foot">Cyber Start Line es gratis y no tiene anuncios ni rastreadores de terceros. Preguntas: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script><script>(()=>{const es=document.documentElement.lang==='es',$=id=>document.getElementById(id);
+const ev=(new URLSearchParams(location.search).get('event')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
+try{if(ev&&localStorage.getItem('csl_survey_'+ev)){$('f').hidden=true;$('done').hidden=false;}}catch(e){}
+$('note').addEventListener('input',()=>{$('left').textContent=(200-$('note').value.length)+(es?' caracteres':' characters left');});
+$('f').onsubmit=async e=>{e.preventDefault();const back=($('f').querySelector('input[name=back]:checked')||{}).value;
+if(!back){$('st').className='no';$('st').textContent=es?'Elige una respuesta para la pregunta 2.':'Pick an answer for question 2.';return;}
+const learned=[...$('f').querySelectorAll('input[name=learned]:checked')].map(x=>x.value);
+$('st').className='wa';$('st').textContent='...';$('go').disabled=true;
+try{const r=await fetch('/api/survey',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({event:ev,learned,back,note:$('note').value})});
+const j=await r.json();if(!j.ok){$('st').className='no';$('st').textContent=j.error||'Try again later.';$('go').disabled=false;return;}
+try{localStorage.setItem('csl_survey_'+(ev||'site'),'1');}catch(x){}$('f').hidden=true;$('done').hidden=false;$('st').textContent='';}
+catch(x){$('st').className='no';$('st').textContent=es?'No se puede conectar ahora.':"Can't reach the server right now.";$('go').disabled=false;}};})();</script>
+</body></html>

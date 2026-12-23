@@ -68,6 +68,11 @@ CREATE TABLE IF NOT EXISTS class_members (class_id INTEGER NOT NULL, user_id INT
 CREATE TABLE IF NOT EXISTS pv_daily (day TEXT NOT NULL, path TEXT NOT NULL, views INTEGER NOT NULL, PRIMARY KEY (day, path));
 CREATE TABLE IF NOT EXISTS pv_moves (day TEXT NOT NULL, src TEXT NOT NULL, dst TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, src, dst));
 CREATE TABLE IF NOT EXISTS visits (vid TEXT PRIMARY KEY, day TEXT NOT NULL, steps TEXT NOT NULL, n INTEGER NOT NULL, lang TEXT, kind TEXT);
+CREATE TABLE IF NOT EXISTS mstats (month TEXT NOT NULL, item TEXT NOT NULL, tried INTEGER NOT NULL DEFAULT 0, solved INTEGER NOT NULL DEFAULT 0,
+  wrong INTEGER NOT NULL DEFAULT 0, h1 INTEGER NOT NULL DEFAULT 0, h2 INTEGER NOT NULL DEFAULT 0, h3 INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (month, item));
+CREATE TABLE IF NOT EXISTS tstats (month TEXT NOT NULL, track TEXT NOT NULL, started INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (month, track));
+CREATE TABLE IF NOT EXISTS survey (id INTEGER PRIMARY KEY, day TEXT NOT NULL, event TEXT, learned TEXT NOT NULL, back TEXT NOT NULL, note TEXT);
 CREATE TABLE IF NOT EXISTS certs (code TEXT PRIMARY KEY, user_id INTEGER NOT NULL, station INTEGER NOT NULL, issued INTEGER NOT NULL,
   missions INTEGER NOT NULL, UNIQUE (user_id, station));
 '''
@@ -106,6 +111,7 @@ def init():
             if col not in [r['name'] for r in c.execute(f'PRAGMA table_info({table})')]:
                 c.execute(f'ALTER TABLE {table} ADD COLUMN {col} {typ}')
         if not meta('secret'): set_meta('secret', secrets.token_hex(32))
+        if not meta('mstats_backfill'): backfill_mstats(); set_meta('mstats_backfill', '1')
         if not c.execute('SELECT 1 FROM admin').fetchone():
             tok = meta('setup_token')
             if not tok: tok = secrets.token_urlsafe(24); set_meta('setup_token', tok)
@@ -302,15 +308,49 @@ def session_from_token():
     return set_pass(jsonify(ok=True), a[7:].strip(), TOKEN_DAYS)
 
 # ---------------------------------------------------------------- usernames
-BAD = ['fuck', 'shit', 'bitch', 'cunt', 'dick', 'cock', 'pussy', 'nigg', 'fag', 'slut', 'whore', 'rape', 'nazi', 'hitler', 'porn', 'sex', 'penis', 'vagina', 'bastard', 'asshole', 'retard', 'kkk', 'kys']
+# Name filter. Names show on the projector scoreboard in front of a room of kids, so it errs on the side of blocking.
+# Each name is checked several ways: as typed, with number/symbol swaps undone (5h1t), with repeats squashed (fuuuck)
+# and with 1 read as both i and l. A few ordinary words that contain a blocked word are allowed first (peacock, Sussex).
+BAD = ['fuck', 'phuck', 'shit', 'bitch', 'btch', 'biatch', 'cunt', 'dick', 'cock', 'pussy', 'nigg', 'nigga',
+       'niga', 'fag', 'slut', 'whore', 'rape', 'rapist', 'nazi', 'hitler', 'heil', 'swastika', 'porn', 'sex', 'penis', 'vagina', 'bastard',
+       'asshole', 'ashole', 'arsehole', 'retard', 'kkk', 'killyourself', 'killurself', 'kmsnow', 'twat', 'wank', 'prick', 'piss', 'bollock',
+       'dildo', 'jizz', 'horny', 'milf', 'nude', 'naked', 'boob', 'tits', 'titties', 'hentai', 'molest', 'pedophile', 'paedo',
+       'chink', 'spic', 'kike', 'wetback', 'beaner', 'tranny', 'gook', 'coon', 'raghead', 'towelhead', 'jihad', 'lynch',
+       'suicide', 'cutmyself', 'skank', 'hoebag', 'douche', 'jackass', 'dumbass', 'smartass', 'badass', 'fatass', 'damnit',
+       'goddamn', 'motherf', 'stfu', 'gtfo', 'lmfao', 'n1gg', 'f4g', 'sh1t', 'd1ck', 'cuck', 'incel']
+ALLOW = ['peacock', 'cockatoo', 'cockatiel', 'cockpit', 'hancock', 'hitchcock', 'babcock', 'shuttlecock', 'woodcock', 'dickens',
+         'dickinson', 'sussex', 'essex', 'middlesex', 'scunthorpe', 'shiitake', 'cocktail', 'spice', 'spicy', 'spick', 'raccoon', 'cocoon',
+         'tycoon', 'coonhound', 'grape', 'drape', 'scrape', 'trapeze', 'therapist', 'skiing', 'assassin', 'passion', 'class', 'grass',
+         'glass', 'brass', 'bass', 'mass', 'pass', 'sass', 'lass', 'kiss', 'swiss', 'mississippi', 'pissarro', 'titan', 'title', 'titus',
+         'pussycat', 'puss', 'analyst', 'documents', 'cucumber', 'scuba', 'shitake', 'pistachio', 'nigeria', 'niger', 'snigger',
+         'sexton', 'sextant', 'sextet', 'bobo', 'coachbob']
+SHORT = {'fuk', 'fuq', 'fck', 'sht', 'kys', 'kms', 'wtf', 'ngr', 'xxx', 'thot', 'simp', 'isis', 'mofo', 'cum', 'ass', 'hoe', 'tit', 'fu'}   # whole words only
 RESERVED = {'admin', 'administrator', 'root', 'system', 'moderator', 'mod', 'staff', 'lead', 'support', 'range', 'guest', 'null', 'undefined', 'api', 'owner'}
+LEET = str.maketrans('0134578@$!|+9', 'oieastbasiitg')
+
+def _squash(s): return re.sub(r'(.)\1+', r'\1', s)
+
+def name_forms(name):
+    """The spellings a name is checked in (lower case, underscores and allowed words removed)."""
+    low = re.sub(r'[^a-z0-9@$!|+]', '', str(name).lower())
+    for w in ALLOW: low = low.replace(w, '')
+    forms = {low, low.translate(LEET), low.replace('1', 'l').translate(LEET), low.replace('ph', 'f').translate(LEET)}
+    forms |= {_squash(f) for f in forms}
+    return forms
+
+def name_is_rude(name):
+    forms = name_forms(name)
+    if any(b in f or (len(_squash(b)) >= 4 and _squash(b) in f) for f in forms for b in BAD): return True
+    words = set()
+    for part in re.split(r'[_\s]+|(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])|(?<=[a-z])(?=[A-Z])', str(name)):
+        p = part.lower(); words |= {p, p.translate(LEET), _squash(p.translate(LEET))}
+    return bool(words & SHORT)
 
 def username_problem(u):
     if not re.fullmatch(r'[A-Za-z0-9_]{3,20}', u or ''): return 'Usernames are 3-20 letters, numbers or underscores.'
     low = u.lower(); squashed = low.replace('_', '')
-    trans = squashed.translate(str.maketrans('013457@$', 'oieastas'))
-    if low in RESERVED or squashed in RESERVED: return 'That username is reserved. Try another.'
-    if any(b in squashed or b in trans for b in BAD): return 'Please pick a different username.'
+    if low in RESERVED or squashed in RESERVED or squashed.translate(LEET) in RESERVED: return 'That username is reserved. Try another.'
+    if name_is_rude(u): return 'Please pick a different username.'
     if re.search(r'\d{7,}', u): return "Usernames can't look like phone numbers."
     if re.search(r'(gmail|yahoo|hotmail|outlook|icloud)', low): return "Usernames can't look like email addresses."
     return None
@@ -461,6 +501,67 @@ def score(uid):
         elif r['kind'] == 'f': pts += FLAG_POINTS; n += 1
     return pts, n
 
+# ---------------------------------------------------------------- mission stats (counts only, never linked to a player)
+# Kept separately from the player tables so the numbers survive when quick-play accounts are deleted after an event.
+def month(): return time.strftime('%Y-%m', time.gmtime())
+
+def _bump(item, **cols):
+    sets = ', '.join(f'{k}={k}+?' for k in cols)
+    db().execute(f'INSERT INTO mstats (month, item) VALUES (?, ?) ON CONFLICT(month, item) DO NOTHING', (month(), item))
+    db().execute(f'UPDATE mstats SET {sets} WHERE month=? AND item=?', (*cols.values(), month(), item))
+
+def _touched(uid, cid):
+    c = db()
+    return bool(c.execute('SELECT 1 FROM tries WHERE user_id=? AND item=?', (uid, cid)).fetchone() or
+                c.execute('SELECT 1 FROM hint_uses WHERE user_id=? AND item=?', (uid, cid)).fetchone() or
+                c.execute("SELECT 1 FROM solves WHERE user_id=? AND kind='m' AND item=?", (uid, cid)).fetchone())
+
+def stat_touch(uid, cid):
+    """Call before recording a player's first try, hint or solve on a mission."""
+    if _touched(uid, cid): return
+    _bump(cid, tried=1)
+    tr = challenges().get(cid, {}).get('track')
+    ids = next((t['ids'] for t in _data['tracks'] if t['id'] == tr), None)
+    if ids and not any(_touched(uid, x) for x in ids if x != cid):
+        db().execute('INSERT INTO tstats (month, track) VALUES (?, ?) ON CONFLICT(month, track) DO NOTHING', (month(), tr))
+        db().execute('UPDATE tstats SET started=started+1 WHERE month=? AND track=?', (month(), tr))
+
+def stat_finished(uid, cid):
+    tr = challenges().get(cid, {}).get('track')
+    ids = next((t['ids'] for t in _data['tracks'] if t['id'] == tr), None)
+    if not ids: return
+    done = {r['item'] for r in db().execute("SELECT item FROM solves WHERE user_id=? AND kind='m'", (uid,))}
+    if set(ids) <= done:
+        db().execute('INSERT INTO tstats (month, track) VALUES (?, ?) ON CONFLICT(month, track) DO NOTHING', (month(), tr))
+        db().execute('UPDATE tstats SET finished=finished+1 WHERE month=? AND track=?', (month(), tr))
+
+def backfill_mstats():
+    """One time: start the counters from what is already in the database."""
+    challenges(); c = db(); m = month(); users = {}
+    for tbl, q in (('tries', 'SELECT user_id, item, wrong FROM tries'), ('hint_uses', 'SELECT user_id, item, level FROM hint_uses'),
+                   ('solves', "SELECT user_id, item FROM solves WHERE kind='m'")):
+        for r in c.execute(q):
+            d = users.setdefault((r['user_id'], r['item']), dict(wrong=0, level=0, solved=0))
+            if tbl == 'tries': d['wrong'] = r['wrong']
+            elif tbl == 'hint_uses': d['level'] = r['level']
+            else: d['solved'] = 1
+    agg = {}
+    for (uid, item), d in users.items():
+        a = agg.setdefault(item, dict(tried=0, solved=0, wrong=0, h1=0, h2=0, h3=0))
+        a['tried'] += 1; a['solved'] += d['solved']; a['wrong'] += d['wrong']
+        for l in range(1, d['level'] + 1): a[f'h{l}'] += 1
+    for item, a in agg.items():
+        c.execute('INSERT OR REPLACE INTO mstats (month, item, tried, solved, wrong, h1, h2, h3) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                  (m, item, a['tried'], a['solved'], a['wrong'], a['h1'], a['h2'], a['h3']))
+    by_user = {}
+    for (uid, item) in users: by_user.setdefault(uid, set()).add(item)
+    solved = {}
+    for (uid, item), d in users.items():
+        if d['solved']: solved.setdefault(uid, set()).add(item)
+    for t in _data['tracks']:
+        ids = set(t['ids']); st = sum(1 for u, its in by_user.items() if its & ids); fin = sum(1 for u, its in solved.items() if ids <= its)
+        if st: c.execute('INSERT OR REPLACE INTO tstats (month, track, started, finished) VALUES (?, ?, ?, ?)', (m, t['id'], st, fin))
+
 # ---------------------------------------------------------------- events
 def event_state(e, t=None):
     t = t or now()
@@ -529,11 +630,14 @@ def solve():
     b = body(); cid = str(b.get('id', ''))
     c = challenges().get(cid)
     if not c: return err('Unknown challenge.', 404)
+    stat_touch(u['id'], cid)
     if sha(norm(b.get('answer', ''))[:500]) not in c['answers']:
+        _bump(cid, wrong=1)
         db().execute('INSERT INTO tries (user_id, item, wrong) VALUES (?, ?, 1) ON CONFLICT(user_id, item) DO UPDATE SET wrong=wrong+1', (u['id'], cid))
         return jsonify(ok=True, correct=False)
     hl = hint_level(u['id'], cid)
-    db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts, hl) VALUES (?, ?, ?, ?, ?)', (u['id'], 'm', cid, now(), hl)); _board['v'] = None
+    cur = db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts, hl) VALUES (?, ?, ?, ?, ?)', (u['id'], 'm', cid, now(), hl)); _board['v'] = None
+    if cur.rowcount: _bump(cid, solved=1); stat_finished(u['id'], cid)
     event_record(u['id'], 'm', cid, worth(cid, hl))
     pts, n = score(u['id'])
     return jsonify(ok=True, correct=True, points=pts, solved=n, worth=worth(cid, hl))
@@ -548,6 +652,8 @@ def hint():
     try: lvl = int(b.get('level'))
     except (TypeError, ValueError): return err('Unknown hint.', 400)
     if cid not in challenges() or lvl not in (1, 2, 3): return err('Unknown hint.', 404)
+    stat_touch(u['id'], cid); old_lvl = hint_level(u['id'], cid)
+    if lvl > old_lvl: _bump(cid, **{f'h{l}': 1 for l in range(old_lvl + 1, lvl + 1)})
     db().execute('INSERT INTO hint_uses (user_id, item, level, ts) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, item) DO UPDATE SET level=MAX(level, excluded.level)',
                  (u['id'], cid, lvl, now()))
     return jsonify(ok=True, level=hint_level(u['id'], cid), worth=worth(cid, hint_level(u['id'], cid)))
@@ -714,7 +820,7 @@ button{{font:13px ui-monospace,monospace;color:#04070d;background:#2ef2ff;border
 table{{border-collapse:collapse;width:100%;font-size:14px}}td,th{{border-bottom:1px solid #12334a;padding:7px 6px;text-align:left;vertical-align:top}}th{{color:#2ef2ff;font:12px ui-monospace,monospace;text-transform:uppercase}}
 form.i{{display:inline}}.nav{{font:14px ui-monospace,monospace;margin:10px 0 0}}.big{{font:700 34px ui-monospace,monospace;color:#39ff88;letter-spacing:.12em}}select{{font:15px ui-monospace,monospace;color:#e6f6ff;background:#020409;border:1px solid #12334a;border-radius:8px;padding:8px}}.bar{{display:inline-block;height:10px;background:#2ef2ff;border-radius:3px;vertical-align:middle}}.bar.r{{background:#ff4d5e}}.ok{{color:#39ff88}}.no{{color:#ff4d5e}}.note{{color:#9fc3d6;font-size:13px}}code{{color:#39ff88}}a{{color:#39ff88}}</style></head><body><main>
 <div class="top"><span>CYBER RANGE // ADMIN</span><span>{right}</span></div>{nav}<h1>{title}</h1>{body}</main></body></html>'''
-NAV = '<p class="nav"><a href="/api/admin">players</a> · <a href="/api/admin/events">events</a> · <a href="/api/admin/classes">classes</a> · <a href="/api/admin/progress">class progress</a> · <a href="/api/admin/traffic">traffic</a></p>'
+NAV = '<p class="nav"><a href="/api/admin">players</a> · <a href="/api/admin/events">events</a> · <a href="/api/admin/classes">classes</a> · <a href="/api/admin/progress">class progress</a> · <a href="/api/admin/missions">missions report</a> · <a href="/api/admin/survey">survey</a> · <a href="/api/admin/traffic">traffic</a></p>'
 
 def page(title, body_html, right='', nav=True):
     r = make_response(PAGE.format(title=html.escape(title), body=body_html, right=right, nav=NAV if nav else '')); r.mimetype = 'text/html'; return r
@@ -793,7 +899,8 @@ def admin_home():
     for r in rows:
         pts, n = score(r['id'])
         vis = 'hidden by admin' if r['admin_hidden'] else ('hidden by player' if r['hidden'] else 'on leaderboard')
-        trs.append(f'''<tr><td><b>{html.escape(r["username"])}</b></td><td>{pts} pts<br><span class="note">{n} solved</span></td><td class="note">{ts(r["created"])}<br>last: {ts(r["last_login"])}</td><td class="note">{vis}</td>
+        flag_ = '<br><span class="no">fails the name filter</span>' if name_is_rude(r['username']) else ''
+        trs.append(f'''<tr><td><b>{html.escape(r["username"])}</b>{flag_}</td><td>{pts} pts<br><span class="note">{n} solved</span></td><td class="note">{ts(r["created"])}<br>last: {ts(r["last_login"])}</td><td class="note">{vis}</td>
 <td>{btn(r["id"], "reset", "reset password")}{btn(r["id"], "togglehide", "unhide" if r["admin_hidden"] else "hide")}
 {btn(r["id"], "bug", "remove Bug hunter badge" if "bug" in (r["badges"] or "").split(",") else "give Bug hunter badge")}
 {btn(r["id"], "rename", "rename", extra='<input name="newname" placeholder="new name" size="10">')}{btn(r["id"], "delete", "delete", "d", confirm="yes, delete")}</td></tr>''')
@@ -880,7 +987,7 @@ def admin_events():
         btns += act(e['id'], 'delete', 'delete', 'd', confirm='yes, delete')
         sl = ', '.join(storylines_of(e)) or 'every mission'; pub = ' · <b class="ok">monthly (on the home page)</b>' if e['public'] else ''
         trs.append(f'''<tr><td><b>{html.escape(e["name"])}</b><br><span class="big">{code}</span></td><td class="note">{fmt_left(e)}<br>{e["minutes"]} min · {e["teams"] or "no"} teams · {n} players<br>{html.escape(sl)}{pub}</td>
-<td class="note"><a href="{board}" target="_blank" rel="noopener">projector scoreboard</a><br><a href="{join}" target="_blank" rel="noopener">join page</a><br><a href="/api/admin/progress?event={e["id"]}">class progress</a></td><td>{btns}</td></tr>''')
+<td class="note"><a href="{board}" target="_blank" rel="noopener">projector scoreboard</a><br><a href="{join}" target="_blank" rel="noopener">join page</a><br><a href="/api/admin/event?id={e["id"]}">players (hide a name)</a><br><a href="/api/admin/progress?event={e["id"]}">where players get stuck</a></td><td>{btns}</td></tr>''')
     body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note">Create an event, then show players the code (or the join page link).
 Players with accounts join with their account; anyone else picks a nickname for a quick-play account that is deleted a day after the event.
 Every event has its own scoreboard: solves only count while the event is live. Hints still cost points (hint 1 -10%, hint 2 -25%, walkthrough -50%).</p>
@@ -941,6 +1048,58 @@ def admin_events_action():
         db().execute('DELETE FROM events WHERE id=?', (eid,)); note = f'Deleted {e["name"]} and its quick-play players.'
     _events_cache.clear()
     return redirect('/api/admin/events?note=' + quote(note))
+
+# ---------------------------------------------------------------- admin: one event's players (hide a name from the projector)
+@app.get('/api/admin/event')
+def admin_event_players():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    try: e = db().execute('SELECT * FROM events WHERE id=?', (int(request.args.get('id', '')),)).fetchone()
+    except ValueError: e = None
+    if not e: return redirect('/api/admin/events')
+    cs = html.escape(s_['csrf']); note = request.args.get('note', '')
+    rows = db().execute('''SELECT u.id, u.username, u.event_only, u.hidden, u.admin_hidden, COALESCE(SUM(s.pts), 0) pts, COUNT(s.item) n
+        FROM event_members m JOIN users u ON u.id=m.user_id LEFT JOIN event_solves s ON s.event_id=m.event_id AND s.user_id=m.user_id
+        WHERE m.event_id=? GROUP BY u.id ORDER BY pts DESC, u.username''', (e['id'],)).fetchall()
+    def act(uid, action, label, cls='g', extra=''):
+        return (f'<form class="i" method="post" action="/api/admin/event"><input type="hidden" name="csrf" value="{cs}"><input type="hidden" name="eid" value="{e["id"]}">'
+                f'<input type="hidden" name="uid" value="{uid}"><input type="hidden" name="action" value="{action}">{extra}<button class="{cls}">{label}</button></form> ')
+    trs = []
+    for r in sorted(rows, key=lambda r: (not name_is_rude(r['username']), -r['pts'])):
+        shown = not (r['admin_hidden'] or (r['hidden'] and not r['event_only']))
+        trs.append(f'''<tr><td><b>{html.escape(r["username"])}</b>{'<br><span class="no">fails the name filter</span>' if name_is_rude(r["username"]) else ''}</td>
+<td class="note">{"quick play" if r["event_only"] else "account"}</td><td>{r["pts"]} pts <span class="note">({r["n"]} solved)</span></td>
+<td class="{"ok" if shown else "no"}">{"on the scoreboard" if shown else "hidden"}</td>
+<td>{act(r["id"], "togglehide", "show again" if r["admin_hidden"] else "hide from scoreboard", "g" if r["admin_hidden"] else "d")}{act(r["id"], "rename", "rename", extra='<input name="newname" placeholder="new name" size="10">')}</td></tr>''')
+    body_html = (f'<div class="panel ok">{html.escape(note)}</div>' if note else '') + f'''<div class="panel"><p class="note"><b>{html.escape(e["name"])}</b> ({html.escape(e["code"])}), {fmt_left(e)}, {len(rows)} players.
+Hiding a name takes it off the projector scoreboard within a few seconds. The player keeps playing and keeps their points; their team still gets the points.
+Names that fail the name filter are listed first. <a href="/api/admin/events">back to events</a></p>
+<table><tr><th>player</th><th>kind</th><th>points</th><th>scoreboard</th><th>actions</th></tr>{"".join(trs) or '<tr><td colspan=5 class="note">Nobody has joined yet.</td></tr>'}</table></div>'''
+    right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
+    return page('Event players', body_html, right)
+
+@app.post('/api/admin/event')
+def admin_event_players_action():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    if not csrf_ok(s_): return page('Error', '<div class="panel no">Session check failed. Reload the page and try again.</div>'), 403
+    from urllib.parse import quote
+    try: eid = int(request.form.get('eid', '')); uid = int(request.form.get('uid', ''))
+    except ValueError: return redirect('/api/admin/events')
+    u = db().execute('SELECT u.* FROM users u JOIN event_members m ON m.user_id=u.id WHERE m.event_id=? AND u.id=?', (eid, uid)).fetchone()
+    if not u: return redirect(f'/api/admin/event?id={eid}')
+    a = request.form.get('action'); note = 'Nothing changed.'
+    if a == 'togglehide':
+        db().execute('UPDATE users SET admin_hidden=1-admin_hidden WHERE id=?', (uid,))
+        note = f'{"Showing" if u["admin_hidden"] else "Hid"} {u["username"]} {"on" if u["admin_hidden"] else "from"} the scoreboard.'
+    elif a == 'rename':
+        nn = request.form.get('newname', '').strip(); prob = username_problem(nn)
+        if prob: note = f'Rename failed: {prob}'
+        else:
+            try: db().execute('UPDATE users SET username=?, uname=? WHERE id=?', (nn, nn.lower(), uid)); note = f'Renamed {u["username"]} to {nn}.'
+            except sqlite3.IntegrityError: note = 'Rename failed: that name is taken.'
+    _events_cache.clear(); _board['v'] = None
+    return redirect(f'/api/admin/event?id={eid}&note=' + quote(note))
 
 # ---------------------------------------------------------------- admin: class progress (totals only)
 @app.get('/api/admin/progress')
@@ -1336,6 +1495,121 @@ Visitors: {", ".join(f"{E_(k)} {v}" for k, v in sorted(kinds.items())) or "-"}. 
     cs = html.escape(s_['csrf'])
     right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
     return page('Site traffic', body_html, right)
+
+# ---------------------------------------------------------------- admin: missions report (where players get stuck, from the lasting counters)
+@app.get('/api/admin/missions')
+def admin_missions():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    try: months = max(1, min(60, int(request.args.get('months', '3'))))
+    except ValueError: months = 3
+    t = time.gmtime(); y, m = t.tm_year, t.tm_mon
+    yy, mm = y, m - months + 1
+    while mm < 1: mm += 12; yy -= 1
+    since = f'{yy}-{mm:02d}'
+    ch = challenges(); c = db()
+    agg = {}
+    for r in c.execute('SELECT item, SUM(tried) tried, SUM(solved) solved, SUM(wrong) wrong, SUM(h1) h1, SUM(h2) h2, SUM(h3) h3 FROM mstats WHERE month>=? GROUP BY item', (since,)):
+        if r['item'] in ch and r['tried']: agg[r['item']] = dict(r)
+    tagg = {r['track']: dict(r) for r in c.execute('SELECT track, SUM(started) started, SUM(finished) finished FROM tstats WHERE month>=? GROUP BY track', (since,))}
+    names = {t_['id']: t_ for t_ in _data['tracks']}
+    def flag(a):
+        if a['tried'] < 5: return '<span class="note">too few players to judge</span>'
+        rate = a['solved'] / a['tried']; hint = a['h1'] / a['tried']
+        if rate < 0.4: return '<b class="no">looks too hard</b>'
+        if rate >= 0.95 and hint < 0.1: return '<b class="ok">maybe too easy</b>'
+        if a['h3'] / a['tried'] > 0.5: return '<b class="no">most players need the walkthrough</b>'
+        return ''
+    def mrow(cid, a):
+        info = ch[cid]; pct = round(100 * a['solved'] / a['tried']); st_ = _data['stations'].get(info['station'], {}).get('k', 'Weekly' if info['track'] == 'weekly' else '?')
+        return (f'<tr><td>{html.escape(info["title"])}<br><span class="note">{html.escape(st_)} · {html.escape(names.get(info["track"], {}).get("name", info["track"]))} · {info["level"]}</span></td>'
+                f'<td>{a["solved"]}/{a["tried"]}<br><span class="bar" style="width:{pct * 0.8:.0f}px"></span> <span class="note">{pct}%</span></td>'
+                f'<td class="note">{a["wrong"]}</td><td class="note">{a["h1"]} / {a["h2"]} / {a["h3"]}</td><td>{flag(a)}</td></tr>')
+    head = '<tr><th>mission</th><th>solved / tried</th><th>wrong answers</th><th>hint 1 / hint 2 / walkthrough</th><th>note</th></tr>'
+    hard = sorted(agg.items(), key=lambda kv: (kv[1]['solved'] / kv[1]['tried'], -kv[1]['tried']))
+    hard = [kv for kv in hard if kv[1]['tried'] >= 3 and kv[1]['solved'] < kv[1]['tried']][:12]
+    # storylines: per career track, started vs finished, and the mission where most players stop
+    groups = {}
+    for tid, t_ in names.items():
+        ta = tagg.get(tid)
+        if not ta or not ta['started']: continue
+        stop = None; worst = -1
+        for cid in t_['ids']:
+            a = agg.get(cid)
+            if a and a['tried'] - a['solved'] > worst: worst = a['tried'] - a['solved']; stop = cid
+        groups.setdefault(t_['name'], []).append((t_, ta, stop, worst))
+    srows = ''
+    for gname in sorted(groups):
+        for t_, ta, stop, worst in sorted(groups[gname], key=lambda x: x[0]['station']):
+            pct = round(100 * ta['finished'] / ta['started']) if ta['started'] else 0
+            st_ = _data['stations'].get(t_['station'], {}).get('k', '?')
+            srows += (f'<tr><td><b>{html.escape(gname)}</b><br><span class="note">{html.escape(st_)}</span></td><td>{ta["started"]}</td><td>{ta["finished"]} <span class="note">({pct}%)</span></td>'
+                      f'<td class="note">{html.escape(ch[stop]["title"]) + f" ({worst} stopped)" if stop and worst > 0 else "-"}</td></tr>')
+    pick = ''.join(f'<option value="{n}"{" selected" if n == months else ""}>last {n} months</option>' for n in (1, 3, 6, 12, 60))
+    body_html = f'''<div class="panel"><form method="get" action="/api/admin/missions"><select name="months">{pick}</select> <button class="g">show</button></form>
+<p class="note">Counts only, from {since} on: no player names, and nothing that links back to a player. Every player is counted, including quick-play event players, and the
+counts stay after their accounts are deleted. "Tried" = players who answered, opened a hint or solved. Judge a mission only once 5 or more players have tried it.
+For one event or the account players' current progress, use <a href="/api/admin/progress">class progress</a>.</p></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Hardest missions</h2><table>{head}{"".join(mrow(k, a) for k, a in hard) or '<tr><td colspan=5 class="note">No data yet.</td></tr>'}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Storylines: who starts and who finishes</h2>
+<table><tr><th>storyline / career</th><th>started</th><th>finished every mission</th><th>where most players stop</th></tr>{srows or '<tr><td colspan=4 class="note">No data yet.</td></tr>'}</table></div>
+<div class="panel"><details><summary style="cursor:pointer;color:#2ef2ff">every mission someone tried ({len(agg)})</summary><table>{head}{"".join(mrow(k, agg[k]) for k in sorted(agg, key=lambda k: (ch[k]['station'], ch[k]['track'], ch[k]['level'])))}</table></details></div>'''
+    cs = html.escape(s_['csrf'])
+    right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
+    return page('Missions report', body_html, right)
+
+# ---------------------------------------------------------------- post-event survey (anonymous: no account, no IP stored)
+SURVEY_LEARNED = ['codes', 'phishing', 'malware', 'ai', 'osint', 'web', 'logs', 'games', 'careers', 'other']
+SURVEY_BACK = ['yes', 'maybe', 'no']
+_SCRUB = [(re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+'), '[removed]'), (re.compile(r'(\+?\d[\d\s().-]{6,}\d)'), '[removed]'),
+          (re.compile(r'https?://\S+|www\.\S+', re.I), '[link removed]')]
+
+@app.post('/api/survey')
+def survey_submit():
+    if not (pass_ok(request.cookies.get(PASS_COOKIE)) or current_user()): return err('Sign in first.', 401)
+    if not take([(f'survey:{client_ip()}', 60, 3600)]): return err('Thanks! We already have a lot of answers from here.', 429)
+    b = body()
+    learned = [x for x in (b.get('learned') or []) if x in SURVEY_LEARNED][:10] if isinstance(b.get('learned'), list) else []
+    back = str(b.get('back', ''))
+    if back not in SURVEY_BACK: return err('Pick an answer for "Would you come back?"')
+    note = re.sub(r'\s+', ' ', str(b.get('note', ''))).strip()[:200]
+    for rx, rep in _SCRUB: note = rx.sub(rep, note)
+    e = find_event(b.get('event'))
+    db().execute('INSERT INTO survey (day, event, learned, back, note) VALUES (?, ?, ?, ?, ?)',
+                 (time.strftime('%Y-%m-%d', time.gmtime()), e['code'] if e else None, ','.join(learned), back, note or None))
+    return jsonify(ok=True)
+
+@app.get('/api/admin/survey')
+def admin_survey():
+    s_ = admin_session()
+    if not s_: return redirect('/api/admin/login')
+    c = db(); code = re.sub(r'[^A-Z0-9]', '', request.args.get('event', '').upper())[:12]
+    where, args = ('WHERE event=?', (code,)) if code else ('', ())
+    rows = c.execute(f'SELECT * FROM survey {where} ORDER BY id DESC', args).fetchall()
+    n = len(rows)
+    labels = dict(codes='codes and ciphers', phishing='spotting phishing and scams', malware='how malware works', ai='AI safety', osint='finding clues online (OSINT)',
+                  web='website security', logs='reading logs and evidence', games='game security', careers='cyber careers', other='something else')
+    cnt = {k: 0 for k in SURVEY_LEARNED}; back = {k: 0 for k in SURVEY_BACK}
+    for r in rows:
+        for x in (r['learned'] or '').split(','):
+            if x in cnt: cnt[x] += 1
+        back[r['back']] = back.get(r['back'], 0) + 1
+    def bar(k, v): pct = round(100 * v / n) if n else 0; return f'<tr><td>{html.escape(k)}</td><td>{v} <span class="bar" style="width:{pct * 2:.0f}px"></span> <span class="note">{pct}%</span></td></tr>'
+    evs = [r['event'] for r in c.execute('SELECT DISTINCT event FROM survey WHERE event IS NOT NULL ORDER BY event')]
+    evname = {r['code']: r['name'] for r in c.execute('SELECT code, name FROM events')}
+    pick = '<form method="get" action="/api/admin/survey"><select name="event"><option value="">all answers</option>' + ''.join(
+        f'<option value="{html.escape(e)}"{" selected" if e == code else ""}>{html.escape(evname.get(e, e))} ({html.escape(e)})</option>' for e in evs) + '</select> <button class="g">show</button></form>'
+    notes = ''.join(f'<tr><td class="note">{r["day"]}</td><td>{html.escape(r["note"])}</td></tr>' for r in rows if r['note'])
+    flagged = sum(1 for r in rows if r['note'] and name_is_rude(r['note']))
+    body_html = f'''<div class="panel">{pick}<p class="note">{n} answers. The survey is anonymous: it isn't linked to an account and no IP address is stored.
+Emails, phone numbers and links are removed from comments before they're saved.</p></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Would you come back?</h2><table>{"".join(bar(k, v) for k, v in back.items())}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">What did you learn?</h2><table>{"".join(bar(labels[k], v) for k, v in sorted(cnt.items(), key=lambda kv: -kv[1]))}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Comments</h2>{f'<p class="note no">{flagged} comment(s) contain words the name filter blocks.</p>' if flagged else ''}
+<table>{notes or '<tr><td class="note">No comments yet.</td></tr>'}</table></div>'''
+    cs = html.escape(s_['csrf'])
+    right = f'<form class="i" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="{cs}"><button class="g">sign out</button></form>'
+    return page('Survey answers', body_html, right)
 
 init()
 

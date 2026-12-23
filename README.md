@@ -83,6 +83,13 @@ compares that file with Cloudflare's published list and fails if they drift: upd
   `.enc` file in the Cloudflare dashboard (R2 > cyberstartline-backups), then
   `openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in range-....db.enc -out range.db` and enter the passphrase.
 
+## Event safety, mission report, survey, lesson packs (Dec 2026)
+- **Name filter**: usernames and quick-play nicknames are checked against a word list, with number/symbol swaps (5h1t), repeated letters (fuuu) and short words as whole words only. A few ordinary words are allowed (peacock, Sussex). Lists are `BAD`, `ALLOW` and `SHORT` in `server/app.py`.
+- **Hide a name during an event**: admin > events > "players (hide a name)" (`/api/admin/event?id=N`). Hiding takes the name off the projector within a few seconds; the player keeps playing. Names that fail the filter are listed first and flagged on the players page too.
+- **Missions report** (`/api/admin/missions`): per-mission tried / solved / wrong / hints and per-career started / finished, kept as plain counts (`mstats`, `tstats`) that survive account deletion. Flags missions that look too hard or too easy.
+- **Survey** (`/survey/`, behind the sign-in gate): two questions after an event, offered on the missions page and on the scoreboard when time is up. Stored without an account or IP; emails, phone numbers and links are removed from comments. Results: `/api/admin/survey`.
+- **Lesson packs**: printable 45-minute plans per storyline at `/standards/plans/<storyline>/` (public), built by `site_public.py` from `plans_data.py`. No answers on them.
+
 ## Deploying a change
 
 Push to GitHub, then run **Update** (not Restart) on the `range-stations` project in Hostinger's Docker Manager. Update
