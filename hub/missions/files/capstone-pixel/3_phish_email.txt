@@ -1,0 +1,7 @@
+SOCIAL ENGINEERING evidence. The fake "free Nitro" email:
+
+From: rewards@nitro-gifts.example
+Subject: claim your prize
+P.S. code word: jackpot
+
+Word 3 is the code word in the P.S.

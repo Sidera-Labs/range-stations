@@ -1,0 +1,8 @@
+RED TEAM evidence. Source of a hidden ticket page:
+
+<html><body>
+<h1>Tickets</h1>
+<!-- staff word: bullpen -->
+</body></html>
+
+Word 1 is the staff word in the comment.

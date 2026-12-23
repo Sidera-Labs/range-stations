@@ -1,0 +1,9 @@
+SOC ANALYST evidence. One buyer bought far more tickets than anyone else.
+
+buyer     tickets
+fan_lisa  4
+fan_omar  2
+scalper   812
+fan_jen   6
+
+Word 2 is that buyer's name.

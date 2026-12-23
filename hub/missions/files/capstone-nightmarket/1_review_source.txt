@@ -1,0 +1,5 @@
+APPLICATION SECURITY evidence. Page source of a review:
+
+<b>p0cket</b>: yum <script>/* word: churro */</script>
+
+Word 1 is the word hidden in the script.

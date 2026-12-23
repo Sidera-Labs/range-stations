@@ -1,0 +1,5 @@
+WIRELESS evidence. A downlink frame in hex:
+
+    57 4F 52 44 20 5A 45 4E 49 54 48
+
+Word 3 is the word after WORD.

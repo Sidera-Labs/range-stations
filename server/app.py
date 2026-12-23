@@ -92,7 +92,8 @@ def earned_badges(uid, stored=''):
     out = [b for b in (stored or '').split(',') if b in BADGES]
     challenges(); done = {r['item'] for r in db().execute("SELECT item FROM solves WHERE user_id=? AND kind='m'", (uid,))}
     by_station = {}
-    for t in _data['tracks']: by_station.setdefault(t['station'], []).append(t)
+    for t in _data['tracks']:
+        if t['station']: by_station.setdefault(t['station'], []).append(t)     # station 0 = capstones, not a career
     two = deep = fix = False
     for st, ts in by_station.items():
         stories = {t['name'] for t in ts if not t['id'].startswith('lab-') and t['ids'] and set(t['ids']) <= done}

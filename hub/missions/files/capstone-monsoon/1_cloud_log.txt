@@ -1,0 +1,6 @@
+CLOUD SECURITY evidence. Audit log:
+
+19:33  CreateUser  name=riverbot
+19:34  AttachPolicy  user=riverbot  policy=AdministratorAccess
+
+Word 1 is the user the attacker created.

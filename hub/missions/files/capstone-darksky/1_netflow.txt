@@ -1,0 +1,7 @@
+NETWORK SECURITY evidence. Night traffic. The host sending gigabytes has a nickname.
+
+10.60.0.21  2 MB    nickname=console
+10.60.0.40  4.1 GB  nickname=comet
+10.60.0.50  3 MB    nickname=weather
+
+Word 1 is the nickname of the host sending far too much.

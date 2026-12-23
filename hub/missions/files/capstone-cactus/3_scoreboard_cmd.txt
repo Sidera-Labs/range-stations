@@ -1,0 +1,5 @@
+MALWARE ANALYSIS evidence. A string from the scoreboard implant, in Base64:
+
+    anVtYm90cm9u
+
+Word 3 is the decoded word.

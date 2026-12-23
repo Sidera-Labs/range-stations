@@ -1,0 +1,7 @@
+IOT SECURITY evidence. Strings from a cloned card reader's firmware:
+
+ReaderOS 1.0
+user=pp
+pass=lantern
+
+Word 2 is the password.

@@ -1,0 +1,5 @@
+INCIDENT RESPONSE evidence. The attacker got in on Aug 13 at 23:40. Pick the newest backup before that; its label is word 2.
+
+Aug 12 01:00  label=orbit
+Aug 13 01:00  label=nebula
+Aug 14 01:00  label=crater

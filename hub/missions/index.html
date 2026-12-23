@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-7Xnts91PQ1T7v9ChgoJ6fuYqQPf1h7xYn8HNP01Hja0='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-8Tf4e/0heEMf1F51hU5i8b6TqbxWClVxzKCHpFqJBBg='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Range Missions</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -128,7 +128,8 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt
 function norm(s){ s = String(s).trim().toLowerCase(); const m = s.match(/^range\s*\{(.*)\}$/); if (m) s = m[1]; return s.replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim(); }
 async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
 function unhide(s){ return atob(s.split('').reverse().join('')); }
-function stById(n){ return D.stations.find(s => s.n === n); }
+function tbtn(tr){ const d = trackDone(tr), n = tr.challenges.length; return `<button class="tbtn" data-t="${tr.id}"><span>${esc(tr.name)}</span><small class="${d===n?'done':''}">${d===n?'&#10003; '+t('done'):d+'/'+n}</small></button>`; }
+function stById(n){ return D.stations.find(s => s.n === n) || {n: 0, c: '#ffd166', k: t('Capstone'), career: t('Uses skills from several careers')}; }
 const LESSON = {1:'red',2:'blue',3:'forensics',4:'intel',5:'ot',6:'crypto',7:'malware',8:'cloud',9:'ai',10:'network',11:'appsec',12:'socialeng',13:'ir',14:'grc',15:'iam',16:'osint',17:'iot',18:'wireless',19:'gamesec',20:'law'};
 /* ---------- language (English / Spanish). Spanish text comes from data/tracks_es.js, loaded only when needed. ---------- */
 let LANG = 'en'; try { LANG = localStorage.getItem('range_lang') === 'es' ? 'es' : 'en'; } catch (e) {}
@@ -140,7 +141,7 @@ const UI = {
     'STATION':'ESTACIÓN', 'done':'listo', 'NEW':'NUEVO', foot1:'Operación Mesquite Springs, Cactus League y Pixel Heist son ficticios. Regla #1: solo hackea lo que tienes permiso de hackear.',
     'reset my progress on this device':'borrar mi progreso en este dispositivo', 'click again to erase your progress':'haz clic otra vez para borrar tu progreso',
     '< all missions':'< todas las misiones', 'Station':'Estación', 'new to this? read the 5-minute {k} lesson first':'¿eres nuevo? lee primero la lección de 5 minutos de {k}',
-    beginner:'principiante', intermediate:'intermedio', advanced:'avanzado', 'Level up':'Sube de nivel', 'fix it':'arréglalo', 'Start here':'Empieza aquí', 'Ready for more?':'¿Listo para más?', 'All companies, people and events are fictional.':'Todas las empresas, personas y eventos son ficticios.',
+    Capstone:'Reto final', Capstones:'Retos finales', 'Uses skills from several careers':'Usa habilidades de varias carreras', 'One big final challenge per storyline. Each one needs skills from several careers.':'Un gran reto final por historia. Cada uno necesita habilidades de varias carreras.', beginner:'principiante', intermediate:'intermedio', advanced:'avanzado', 'Level up':'Sube de nivel', 'fix it':'arréglalo', 'Start here':'Empieza aquí', 'Ready for more?':'¿Listo para más?', 'All companies, people and events are fictional.':'Todas las empresas, personas y eventos son ficticios.',
     check:'comprobar', '&#10003; solved':'&#10003; resuelto', '&#10003; Correct!':'&#10003; ¡Correcto!', 'Type an answer first.':'Primero escribe una respuesta.',
     'Nice work, analyst.':'¡Buen trabajo, analista!', 'Close! Check the exact wording or format.':'¡Casi! Revisa las palabras exactas o el formato.',
     'Not quite. Try again, or open the hint.':'Todavía no. Intenta de nuevo o abre una pista.', 'progress: {d}/{n} challenges solved':'progreso: {d}/{n} retos resueltos', '  // MISSION COMPLETE':'  // MISIÓN COMPLETA',
@@ -206,7 +207,8 @@ ${topBar(t('CYBER RANGE // MISSIONS'))}${acctBar()}${evBar()}
 <p class="lead" style="font-size:15px">${t('lead2', {cc: D.cyberchef})}</p>
 <div class="grid">${D.stations.map(s => `
 <section class="panel st" style="--c:${s.c}" aria-label="${t('Station')} ${s.n}: ${esc(s.career)}"><div class="sth"><div class="num" aria-hidden="true"><small>${t('STATION')}</small>${s.n}</div><div><div class="kick">${esc(s.k)}${s.isNew?`<span class="new">${t('NEW')}</span>`:''}</div><h2 style="font-size:19px;margin:0">${esc(s.career)}</h2></div></div>
-<div class="tracks">${D.tracks.filter(t => t.station === s.n).map(tr => { const d = trackDone(tr), n = tr.challenges.length; return `<button class="tbtn" data-t="${tr.id}"><span>${esc(tr.name)}</span><small class="${d===n?'done':''}">${d===n?'&#10003; '+t('done'):d+'/'+n}</small></button>`; }).join('')}</div></section>`).join('')}</div>
+<div class="tracks">${D.tracks.filter(t => t.station === s.n).map(tbtn).join('')}</div></section>`).join('')}</div>
+${D.tracks.some(x => !x.station) ? `<section class="panel st" style="--c:#ffd166;margin-top:18px" aria-label="${t('Capstones')}"><div class="sth"><div><div class="kick">${t('Capstones')}</div><h2 style="font-size:19px;margin:0">${t('One big final challenge per storyline. Each one needs skills from several careers.')}</h2></div></div><div class="tracks">${D.tracks.filter(x => !x.station).map(tbtn).join('')}</div></section>` : ''}
 <p class="foot">${t('foot1')}<br><br><button id="reset">${t('reset my progress on this device')}</button></p>`;
   document.querySelectorAll('.tbtn').forEach(b => b.onclick = () => { location.hash = b.dataset.t; });
   wireTop();
@@ -237,10 +239,10 @@ ${c.widget ? `<div class="widget" id="w-${c.id}"></div>` : ''}
 <div class="why"><b class="ok">${t('&#10003; Correct!')}</b> ${c.why}</div>
 ${hintsHTML(c)}</div>`;
   $('app').innerHTML = `
-${topBar(`${t('STATION')} ${s.n} // ${esc(s.k.toUpperCase())}`)}${acctBar()}${evBar()}
+${topBar(s.n ? `${t('STATION')} ${s.n} // ${esc(s.k.toUpperCase())}` : esc(t('Capstone').toUpperCase()))}${acctBar()}${evBar()}
 <button class="back" id="back">${t('< all missions').replace('<','&lt;')}</button>
-<section class="panel story" style="--c:${s.c}"><div class="kick">${t('Station')} ${s.n} · ${esc(s.career)}</div><h1 style="font-size:clamp(26px,6vw,40px);text-transform:none;margin:4px 0">${esc(tr.name)}</h1>${tr.intro}
-<p class="lessonlink"><a href="../lessons/${LESSON[s.n]}/${LANG === 'es' ? 'es/' : ''}">&gt; ${t('new to this? read the 5-minute {k} lesson first', {k: esc(s.k)})}</a></p>
+<section class="panel story" style="--c:${s.c}"><div class="kick">${s.n ? t('Station') + ' ' + s.n + ' · ' : ''}${esc(s.career)}</div><h1 style="font-size:clamp(26px,6vw,40px);text-transform:none;margin:4px 0">${esc(tr.name)}</h1>${tr.intro}
+${LESSON[s.n] ? `<p class="lessonlink"><a href="../lessons/${LESSON[s.n]}/${LANG === 'es' ? 'es/' : ''}">&gt; ${t('new to this? read the 5-minute {k} lesson first', {k: esc(s.k)})}</a></p>` : ''}
 <div class="legend"><span class="progress" id="prog" role="status"></span></div></section>
 ${[['beginner', 'Start here'], ['intermediate', 'Level up'], ['advanced', 'Ready for more?']].filter(([L]) => lv(L).length).map(([L, h]) => `<div class="lvlhead"><span class="badge" style="--b:${LV[L]}">${t(L)}</span><h2>${t(h)}</h2></div>${lv(L).map(chHTML).join('')}`).join('')}
 <p class="foot">${t('All companies, people and events are fictional.')}</p>`;

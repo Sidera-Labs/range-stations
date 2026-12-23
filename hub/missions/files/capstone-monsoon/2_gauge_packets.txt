@@ -1,0 +1,6 @@
+WIRELESS evidence. Gauge packets; one counter goes backwards (a replay). Its note is word 2.
+
+counter 501  note=normal
+counter 502  note=normal
+counter 450  note=surge
+counter 504  note=normal

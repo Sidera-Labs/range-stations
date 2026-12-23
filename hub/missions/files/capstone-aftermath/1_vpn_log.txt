@@ -1,0 +1,10 @@
+SOC ANALYST evidence. VPN log. Find the account that failed many times and then got in at night.
+
+01:02  login_failed  user=jlopez
+01:40  login_failed  user=frost
+01:41  login_failed  user=frost
+01:41  login_failed  user=frost
+01:42  login_ok      user=frost
+07:30  login_ok      user=jlopez
+
+Word 1 is that user name.

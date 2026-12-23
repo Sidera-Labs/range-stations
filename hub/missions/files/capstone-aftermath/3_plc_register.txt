@@ -1,0 +1,5 @@
+ICS / OT evidence. The rogue command wrote these bytes to the PLC, in hex:
+
+    42 52 45 41 4B 45 52
+
+Word 3 is the text they spell.

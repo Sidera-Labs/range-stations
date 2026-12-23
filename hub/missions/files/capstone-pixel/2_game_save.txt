@@ -1,0 +1,5 @@
+GAME SECURITY evidence. A cheater's save file, in Base64:
+
+    eyJ1bmxvY2siOiJyZXNwYXduIn0=
+
+Word 2 is the value of "unlock".

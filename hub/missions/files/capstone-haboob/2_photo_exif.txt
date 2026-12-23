@@ -1,0 +1,5 @@
+OSINT evidence. Metadata from a HABOOB photo:
+
+Artist: Photo booth "STORM" (Hall C)
+
+Word 2 is the photo booth's name, in lowercase.

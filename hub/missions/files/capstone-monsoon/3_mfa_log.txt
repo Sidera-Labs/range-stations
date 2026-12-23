@@ -1,0 +1,7 @@
+IDENTITY &amp; ACCESS evidence. MFA pushes:
+
+lchee   approved
+tsmith  denied x 1, approved
+mbaker  denied x 12, approved   (device name: siren)
+
+Word 3 is the device name of the account that was spammed with pushes.
