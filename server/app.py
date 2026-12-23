@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS certs (code TEXT PRIMARY KEY, user_id INTEGER NOT NUL
 MIGRATIONS = [('users', 'rec_salt', 'BLOB'), ('users', 'rec', 'BLOB'), ('users', 'event_only', 'INTEGER NOT NULL DEFAULT 0'),
               ('users', 'expires', 'INTEGER'), ('solves', 'hl', 'INTEGER NOT NULL DEFAULT 0'),
               ('users', 'badges', "TEXT NOT NULL DEFAULT ''"), ('events', 'tracks', "TEXT NOT NULL DEFAULT ''"),
-              ('events', 'public', 'INTEGER NOT NULL DEFAULT 0'), ('events', 'sched', 'TEXT')]
+              ('events', 'public', 'INTEGER NOT NULL DEFAULT 0'), ('events', 'sched', 'TEXT'), ('events', 'nostats', 'INTEGER NOT NULL DEFAULT 0')]
 BADGES = {'bug': 'Bug hunter'}      # awarded by the admin (players page)
 _lock = threading.Lock()
 _board = {'t': 0, 'v': None}     # leaderboard cache (cleared whenever scores or visibility change)
@@ -516,9 +516,13 @@ def _touched(uid, cid):
                 c.execute('SELECT 1 FROM hint_uses WHERE user_id=? AND item=?', (uid, cid)).fetchone() or
                 c.execute("SELECT 1 FROM solves WHERE user_id=? AND kind='m' AND item=?", (uid, cid)).fetchone())
 
+def stats_on(uid):
+    """False for players in a test event marked "stats": false, so test runs don't skew the missions report."""
+    return not db().execute('SELECT 1 FROM event_members m JOIN events e ON e.id=m.event_id WHERE m.user_id=? AND e.nostats=1', (uid,)).fetchone()
+
 def stat_touch(uid, cid):
     """Call before recording a player's first try, hint or solve on a mission."""
-    if _touched(uid, cid): return
+    if not stats_on(uid) or _touched(uid, cid): return
     _bump(cid, tried=1)
     tr = challenges().get(cid, {}).get('track')
     ids = next((t['ids'] for t in _data['tracks'] if t['id'] == tr), None)
@@ -632,12 +636,12 @@ def solve():
     if not c: return err('Unknown challenge.', 404)
     stat_touch(u['id'], cid)
     if sha(norm(b.get('answer', ''))[:500]) not in c['answers']:
-        _bump(cid, wrong=1)
+        if stats_on(u['id']): _bump(cid, wrong=1)
         db().execute('INSERT INTO tries (user_id, item, wrong) VALUES (?, ?, 1) ON CONFLICT(user_id, item) DO UPDATE SET wrong=wrong+1', (u['id'], cid))
         return jsonify(ok=True, correct=False)
     hl = hint_level(u['id'], cid)
     cur = db().execute('INSERT OR IGNORE INTO solves (user_id, kind, item, ts, hl) VALUES (?, ?, ?, ?, ?)', (u['id'], 'm', cid, now(), hl)); _board['v'] = None
-    if cur.rowcount: _bump(cid, solved=1); stat_finished(u['id'], cid)
+    if cur.rowcount and stats_on(u['id']): _bump(cid, solved=1); stat_finished(u['id'], cid)
     event_record(u['id'], 'm', cid, worth(cid, hl))
     pts, n = score(u['id'])
     return jsonify(ok=True, correct=True, points=pts, solved=n, worth=worth(cid, hl))
@@ -653,7 +657,7 @@ def hint():
     except (TypeError, ValueError): return err('Unknown hint.', 400)
     if cid not in challenges() or lvl not in (1, 2, 3): return err('Unknown hint.', 404)
     stat_touch(u['id'], cid); old_lvl = hint_level(u['id'], cid)
-    if lvl > old_lvl: _bump(cid, **{f'h{l}': 1 for l in range(old_lvl + 1, lvl + 1)})
+    if lvl > old_lvl and stats_on(u['id']): _bump(cid, **{f'h{l}': 1 for l in range(old_lvl + 1, lvl + 1)})
     db().execute('INSERT INTO hint_uses (user_id, item, level, ts) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, item) DO UPDATE SET level=MAX(level, excluded.level)',
                  (u['id'], cid, lvl, now()))
     return jsonify(ok=True, level=hint_level(u['id'], cid), worth=worth(cid, hint_level(u['id'], cid)))
@@ -1241,19 +1245,20 @@ def sync_monthly(force=False):
     except (OSError, ValueError): return
     for p in plan:
         try:
-            key = str(p['date']); hh, mm = map(int, str(p.get('time', '10:00')).split(':'))
-            y, mo, d = map(int, key.split('-'))
+            key = str(p.get('key') or p['date']); hh, mm = map(int, str(p.get('time', '10:00')).split(':'))
+            y, mo, d = map(int, str(p['date']).split('-'))
             start = calendar.timegm((y, mo, d, hh, mm, 0)) + AZ; minutes = int(p.get('minutes', 120))
         except (KeyError, ValueError, TypeError): continue
         if start + minutes * 60 < now() or db().execute('SELECT 1 FROM events WHERE sched=?', (key,)).fetchone(): continue
         name = str(p.get('name') or 'Monthly live event')[:60]; tr = tracks_for(str(p.get('storyline', '')))
         pub = 0 if p.get('public') is False else 1          # "public": false = a private run (rehearsal); not on the home page
+        nost = 1 if p.get('stats') is False else 0         # "stats": false = a test run kept out of the missions report
         want = re.sub(r'[^A-Z0-9]', '', str(p.get('code', '')).upper())[:8]
         for _ in range(20):
             code = want if want and not db().execute('SELECT 1 FROM events WHERE code=?', (want,)).fetchone() else ''.join(secrets.choice(CODE_ALPHA) for _ in range(6))
             try:
-                db().execute('INSERT INTO events (code, name, teams, minutes, created, starts, ends, tracks, public, sched) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                             (code, name, int(p.get('teams', 0) or 0), minutes, now(), start, start + minutes * 60, tr, pub, key)); break
+                db().execute('INSERT INTO events (code, name, teams, minutes, created, starts, ends, tracks, public, sched, nostats) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                             (code, name, int(p.get('teams', 0) or 0), minutes, now(), start, start + minutes * 60, tr, pub, key, nost)); break
             except sqlite3.IntegrityError: continue
 
 @app.get('/api/event/next')
