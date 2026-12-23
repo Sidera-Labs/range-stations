@@ -1,0 +1,11 @@
+Devices on the WashWatch sensor network (10.40.0.0/24), from the router's DHCP list.
+The county's own gear is made by RiverSense or Kiva Networks.
+
+IP           MAC address         Maker (from MAC)     Hostname
+10.40.0.1    00:1B:2C:10:00:01   Kiva Networks        core-router
+10.40.0.11   3C:71:BF:22:41:0A   RiverSense           gauge-01
+10.40.0.12   3C:71:BF:22:41:0B   RiverSense           gauge-02
+10.40.0.13   3C:71:BF:22:41:0C   RiverSense           gauge-07
+10.40.0.20   00:1B:2C:10:00:20   Kiva Networks        siren-ctrl
+10.40.0.66   B8:27:EB:9A:3E:5F   Raspberry Pi Found.  raspberrypi
+10.40.0.30   00:1B:2C:10:00:30   Kiva Networks        dashboard-gw

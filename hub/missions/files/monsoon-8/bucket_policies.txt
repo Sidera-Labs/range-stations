@@ -1,0 +1,11 @@
+Storage bucket policies for WashWatch (simplified). "Principal" says WHO the rule is for.
+
+Bucket: washwatch-public
+  Allow  Principal: *                          Action: read   (maps and shelter lists for residents)
+
+Bucket: washwatch-sensor-raw
+  Allow  Principal: *                          Action: read, write
+  Allow  Principal: role/sensor-uploader       Action: write
+
+Bucket: washwatch-alerts
+  Allow  Principal: role/alert-sender          Action: read, write

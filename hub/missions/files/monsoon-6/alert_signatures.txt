@@ -1,0 +1,7 @@
+Three alerts reached phones tonight. Each came with a signature (HMAC-SHA256).
+The county signs real alerts with a secret key. For this practice the test key is: washwatch-test-key
+(In real life that key is never shared.)
+
+alert_1.txt  8665ece1b0e6f72a18269fe6114e6cb975196778192b80a41a60e93c035e394e
+alert_2.txt  09198fdf0514e4632084d66953c068722282433000abb000ee9a9424838cb44b
+alert_3.txt  a941079bf679b029ae686e4ae22b3bffdbb9cdc4c5bdec369dcc0b9e9442ba2f

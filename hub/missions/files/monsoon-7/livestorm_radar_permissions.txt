@@ -1,0 +1,11 @@
+App: "LiveStorm Radar PRO - Free!"  (shared in a neighborhood group chat, NOT from the official app store)
+Permissions it asks for when installed:
+
+ACCESS_FINE_LOCATION     - your exact location
+INTERNET                 - connect to the internet
+RECEIVE_SMS              - read text messages as they arrive
+SEND_SMS                 - send text messages from your phone
+POST_NOTIFICATIONS       - show notifications
+VIBRATE                  - vibrate the phone
+
+The real county radar app asks only for location, internet and notifications.

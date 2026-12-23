@@ -1,0 +1,8 @@
+Firewall rules between the internet and the WashWatch networks (checked top to bottom, first match wins).
+
+#  Action  From                 To                      Port   Note
+1  ALLOW   internet             dashboard-gw            443    public flood dashboard (HTTPS)
+2  ALLOW   county-office-vpn    siren-ctrl              22     staff manage sirens over SSH
+3  ALLOW   internet             siren-ctrl              23     "temporary for the vendor, remove after install" (added 2024)
+4  ALLOW   gauge network        dashboard-gw            8883   sensors send readings (encrypted MQTT)
+5  DENY    any                  any                     any    block everything else

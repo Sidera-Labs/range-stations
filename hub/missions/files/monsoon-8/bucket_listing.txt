@@ -1,0 +1,8 @@
+Anyone on the internet can list the storage bucket "washwatch-public". Its contents:
+
+Key                                   Size     Last modified
+flood-zone-map.png                    2.4 MB   2026-06-30
+evacuation-routes.pdf                 880 KB   2026-07-01
+shelter-list.csv                      3 KB     2026-07-02
+siren-controller-backup.json          12 KB    2026-07-02
+press-release-washwatch.pdf           210 KB   2026-07-03

@@ -1,0 +1,8 @@
+Security ticket queue, 9:40 PM. The storm is at its worst. You can only work one ticket right now.
+
+ID      Reported   What happened
+IR-301  8:10 PM    Printer in the planning office keeps jamming
+IR-302  9:02 PM    Staff member clicked a link in a "flood bonus" email, then closed the page
+IR-303  9:38 PM    About 18,000 residents got an EVACUATE NOW text that the county did not send; people are driving into flooded roads
+IR-304  9:15 PM    Website for the county library is loading slowly
+IR-305  9:20 PM    Antivirus blocked a file on a laptop and deleted it

@@ -1,0 +1,12 @@
+HR list of people who LEFT the county this year:
+  Dana Whitfield     left 2026-02-14
+  Marco Ruiz         left 2026-04-30
+  Priya Nair         left 2026-06-06
+
+Accounts that are still ACTIVE in the identity system (last sign-in shown):
+  lchee        Lin Chee          2026-07-18
+  mbaker       Maya Baker        2026-07-18
+  mruiz        Marco Ruiz        2026-07-17
+  jramos       Jen Ramos         2026-07-18
+  tsmith       Tom Smith         2026-07-18
+  dwhitfield   Dana Whitfield    disabled 2026-02-14

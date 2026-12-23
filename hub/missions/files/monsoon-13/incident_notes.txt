@@ -1,0 +1,7 @@
+Notes from three people, written in a hurry (not in order). Put them in order by time.
+
+Dispatcher:  "At 9:38 the 911 lines lit up. Callers said they got an evacuation text."
+IT admin:    "I saw the alert-sender account log in from an address in another country at 9:21."
+Help desk:   "At 8:52 someone on the alerts team reported a 'flood bonus' email asking for their password. They typed it in."
+Alerts team: "The fake EVACUATE NOW alert went out at 9:36 from the alert-sender account."
+IT admin:    "At 9:44 we turned off the alert-sender account and reset its password."

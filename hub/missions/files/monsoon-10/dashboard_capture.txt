@@ -1,0 +1,10 @@
+Network capture from the old maintenance page on dashboard-gw. It still uses plain HTTP (no S), so every byte is readable.
+
+GET /maintenance/sirens HTTP/1.1
+Host: 10.40.0.30:8080
+User-Agent: Mozilla/5.0
+Authorization: Basic c2lyZW5hZG1pbjpNb25zb29uITIwMjY=
+Accept: text/html
+
+HTTP/1.1 200 OK
+Content-Type: text/html

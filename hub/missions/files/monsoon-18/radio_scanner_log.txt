@@ -1,0 +1,8 @@
+A volunteer's radio scanner picked up weather alert broadcasts tonight.
+Real NOAA Weather Radio stations only use these 7 frequencies (MHz): 162.400  162.425  162.450  162.475  162.500  162.525  162.550
+
+Time    Frequency (MHz)   Message
+21:00   162.475           "Flash flood warning for Saguaro Wash until 11 PM. Move to higher ground."
+21:30   162.550           "Flash flood warning continues. Avoid Mesa Wash Road."
+21:41   162.610           "All clear. The flood warning is cancelled. Sirens tonight are a test."
+22:00   162.475           "Flash flood warning remains in effect."

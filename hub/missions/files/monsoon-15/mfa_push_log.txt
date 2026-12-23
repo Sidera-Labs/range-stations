@@ -1,0 +1,10 @@
+Phone sign-in approvals (MFA push) for county staff, night of July 18.
+A push asks the person on their phone: "Is this you signing in? Approve / Deny"
+
+Time      User        Push result
+21:02     lchee       approved   (lchee signing in at the office)
+21:05     mbaker      approved   (mbaker signing in from home)
+21:06-21:14  jramos   denied x 14
+21:15     jramos      approved
+21:20     tsmith      denied x 1
+21:22     tsmith      approved

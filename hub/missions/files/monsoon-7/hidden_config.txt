@@ -1,0 +1,5 @@
+The malware keeps its settings scrambled. Analysts pulled this blob out of it (hex):
+
+    00111d04080149091e0c001c091e021c1042115f5d1117130003180a491e1f110a025045445f490b1f15084f3f323a2837160b1b1d2d04002b011d192c1101111f0a041b1b021d09
+
+In the code, right before the blob is used, there is one readable word: storm

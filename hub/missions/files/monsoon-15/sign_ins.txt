@@ -1,0 +1,10 @@
+Sign-ins to the siren console, 8:00-8:05 PM. Each account should belong to ONE person.
+
+Time   Account     Workstation
+20:00  lchee       EOC-WS-01
+20:01  sirenops    EOC-WS-02
+20:01  sirenops    EOC-WS-05
+20:02  mbaker      EOC-WS-03
+20:02  sirenops    EOC-WS-07
+20:03  sirenops    LAPTOP-FIELD-2
+20:04  tsmith      EOC-WS-04

@@ -1,0 +1,9 @@
+Cloud audit log, night of July 18 (times are Arizona time). Access key AKIA...7Q2 belongs to the "dashboard-build" robot account.
+The key was accidentally pushed to a public code site at 19:02.
+
+19:31:05  key=AKIA...7Q2  ip=198.51.100.23  ListBuckets                              result=OK
+19:31:40  key=AKIA...7Q2  ip=198.51.100.23  GetObject  washwatch-public/flood-zone-map.png   result=OK
+19:33:12  key=AKIA...7Q2  ip=198.51.100.23  CreateUser  name=maintenance-bot               result=OK
+19:33:20  key=AKIA...7Q2  ip=198.51.100.23  AttachPolicy  user=maintenance-bot  policy=AdministratorAccess  result=OK
+19:34:02  key=AKIA...9F1  ip=198.51.100.23  CreateAccessKey  user=maintenance-bot        result=OK
+19:40:55  key=AKIA...9F1  ip=198.51.100.23  PutObject  washwatch-alerts/queued/evac.json   result=OK

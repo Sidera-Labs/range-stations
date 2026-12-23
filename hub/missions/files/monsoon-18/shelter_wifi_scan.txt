@@ -1,0 +1,8 @@
+Wi-Fi scan at the Saguaro Wash High School gym shelter. The county set up ONE network for families: "WashShelter-Free".
+County access points are made by Kiva Networks and use WPA2 with a password posted on the wall.
+
+SSID               BSSID (MAC)          Maker               Channel  Security  Signal
+WashShelter-Free   00:1B:2C:44:10:01    Kiva Networks       6        WPA2      -61 dBm
+WashShelter-Free   DE:AD:BE:EF:00:66    unknown             11       OPEN      -38 dBm
+SWHS-Staff         00:1B:2C:44:10:02    Kiva Networks       1        WPA2-Ent  -64 dBm
+Coach_Hotspot      A4:5E:60:12:9C:11    Apple               6        WPA2      -70 dBm

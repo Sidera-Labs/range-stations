@@ -1,0 +1,9 @@
+SANDBOX REPORT: LiveStorm Radar PRO, run on a test phone with a fake SIM card
+
+00:00  Shows a real-looking radar map (copied from a public weather site)
+00:03  Asks to be the default text messaging app
+00:05  Waits for new text messages
+00:41  Test text arrives: "Your WashWatch login code is 482913"
+00:41  App copies the text and sends it as a new text message to +1-555-0147
+00:42  App deletes the copy from the phone's sent folder
+00:42  App uploads the phone's location to radar-pro-cdn[.]example
