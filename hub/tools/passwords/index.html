@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passwords and hashing lab - Cyber Range</title>
+<link rel="stylesheet" href="../practice.css">
+<style>.lab{display:grid;gap:16px}.lab .box h2{margin-top:0}#pwout .lvl0,#pwout .lvl1{color:var(--rd)}#pwout .lvl2{color:var(--am)}#pwout .lvl3,#pwout .lvl4{color:var(--gr)}
+.gauge{height:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:4px 0 8px}.gauge span{display:block;height:100%}
+.gauge .lvl0,.gauge .lvl1{background:var(--rd)}.gauge .lvl2{background:var(--am)}.gauge .lvl3,.gauge .lvl4{background:var(--gr)}
+.times{border-collapse:collapse;font:14px var(--mono);width:100%}.times td{padding:4px 6px;border-bottom:1px solid rgba(29,74,102,.55)}.times td+td{color:var(--cy);text-align:right;white-space:nowrap}
+#hout{font:15px var(--mono);color:var(--gr);overflow-wrap:anywhere;background:#020409;border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:2.6em}
+.leak{border-collapse:collapse;font:13px var(--mono);width:100%}.leak td{padding:3px 6px;border-bottom:1px solid rgba(29,74,102,.55);overflow-wrap:anywhere}.leak code{font-size:12px}
+#crackout li.cr{color:var(--rd)}.wide{width:100%}</style></head><body>
+<a class="skip" href="#practice">Skip to the exercises</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; range home</a><span><a href="es/" lang="es">Español</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">home</a> / <a href="../">toolbox</a> / passwords and hashing</div>
+<h1>Passwords and hashing</h1>
+<p class="lead">Why do some passwords fall in a second while others would take longer than the age of the universe? And why do websites store a scrambled fingerprint instead of your actual password? Try it here.</p>
+<p class="note">Never type a password you really use. Everything here runs only in your browser; nothing is sent anywhere.</p>
+<div class="lab">
+<section class="box" aria-labelledby="h1s"><h2 id="h1s">1. Strength checker</h2>
+<p>It estimates how many guesses an attacker would need, then how long that takes in three situations.</p>
+<div class="row"><div class="field" style="flex:1"><label for="pw">Practice password</label><input id="pw" type="password" class="wide" autocomplete="off" spellcheck="false"></div>
+<label><input type="checkbox" id="show"> show</label></div><div id="pwout" aria-live="polite"></div></section>
+<section class="box" aria-labelledby="h2s"><h2 id="h2s">2. Hasher</h2>
+<p>A hash is a one-way fingerprint: the same text always gives the same hash, one changed letter gives a totally different one, and you can't turn the hash back into the text. A <b>salt</b> is extra random text added before hashing, different for every user.</p>
+<div class="row"><div class="field"><label for="hsalt">Salt (optional)</label><input id="hsalt" size="8" autocomplete="off" spellcheck="false"></div>
+<div class="field" style="flex:1"><label for="htext">Text</label><input id="htext" class="wide" value="cactus" autocomplete="off" spellcheck="false"></div></div>
+<p class="small" style="margin:8px 0 4px">SHA-256</p><div id="hout" aria-live="polite"></div></section>
+<section class="box" aria-labelledby="h3s"><h2 id="h3s">3. The leak</h2>
+<p>A made-up game site saved each password as a plain SHA-256 hash, with no salt. The list leaked. Attackers don't "reverse" hashes: they hash millions of likely passwords and look for matches.</p>
+<table class="leak"><caption class="sr">Leaked hashes</caption><tbody id="leak"></tbody></table>
+<p class="small" style="margin-top:10px">Common-password list: <span id="words"></span></p>
+<button class="solid" type="button" id="crack">try the common-password list</button><div id="crackout" aria-live="polite"></div></section>
+</div>
+<h2 id="ex">Exercises</h2><p>Practice only: these don't add points.</p>
+<div id="practice"></div></main>
+<script src="../../account/acct.js"></script>
+<script src="../practice.js"></script>
+<script src="data.js"></script>
+<script src="exercises.js"></script>
+<script src="passwords.js"></script>
+</body></html>

@@ -4,6 +4,14 @@
 (function () {
   "use strict";
   const KEY = 'practice_done_v1';
+  const ES = document.documentElement.lang === 'es';
+  const S = ES ? { reset: 'borrar mi progreso', solved: '✓ resuelto', hint: 'Pista', ans: n => `Respuesta al ejercicio ${n}`, ph: 'tu respuesta', check: 'revisar',
+    count: (n, t) => `${n} de ${t} resueltos` + (n === t ? ' · ¡todo listo, buen trabajo!' : ''), empty: 'Escribe una respuesta primero.', ok: '¡Correcto!',
+    no: 'Todavía no. Revisa cómo lo escribiste o abre la pista.', lvl: { beginner: 'principiante', intermediate: 'intermedio' } }
+    : { reset: 'reset my progress', solved: '✓ solved', hint: 'Hint', ans: n => `Answer to exercise ${n}`, ph: 'your answer', check: 'check',
+    count: (n, t) => `${n} of ${t} solved` + (n === t ? ' · all done, nice work!' : ''), empty: 'Type an answer first.', ok: 'Correct!',
+    no: 'Not quite. Check the spelling, or open the hint.', lvl: { beginner: 'beginner', intermediate: 'intermediate' } };
+  const g = (it, k) => (ES && it[k + '_es']) || it[k];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function norm(s) {
@@ -61,14 +69,14 @@
     const done = load();
     const items = P.items;
     const ids = items.map(it => P.key + ':' + it.id);
-    root.innerHTML = `<div class="bar"><p class="count" id="pcount" aria-live="polite"></p><button type="button" id="preset">reset my progress</button></div>` +
+    root.innerHTML = `<div class="bar"><p class="count" id="pcount" aria-live="polite"></p><button type="button" id="preset">${S.reset}</button></div>` +
       items.map((it, i) => `<article class="pex" id="ex-${esc(it.id)}">
-        <h3><span class="num">${i + 1}.</span>${esc(it.title)}<span class="lvl ${esc(it.level)}">${esc(it.level)}</span><span class="tick" hidden>✓ solved</span></h3>
-        <p>${it.task}</p>
-        <details><summary>Hint</summary><p>${it.hint}</p></details>
-        <form data-i="${i}" novalidate><label class="sr" for="ans-${esc(it.id)}">Answer to exercise ${i + 1}</label>
-          <input id="ans-${esc(it.id)}" name="a" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your answer">
-          <button type="submit">check</button></form>
+        <h3><span class="num">${i + 1}.</span>${esc(g(it, 'title'))}<span class="lvl ${esc(it.level)}">${esc(S.lvl[it.level] || it.level)}</span><span class="tick" hidden>${S.solved}</span></h3>
+        <p>${g(it, 'task')}</p>
+        <details><summary>${S.hint}</summary><p>${g(it, 'hint')}</p></details>
+        <form data-i="${i}" novalidate><label class="sr" for="ans-${esc(it.id)}">${S.ans(i + 1)}</label>
+          <input id="ans-${esc(it.id)}" name="a" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${S.ph}">
+          <button type="submit">${S.check}</button></form>
         <p class="res" role="status"></p></article>`).join('');
     const paint = () => {
       const d = load(); let n = 0;
@@ -77,19 +85,19 @@
         const el = document.getElementById('ex-' + it.id);
         el.classList.toggle('done', ok); el.querySelector('.tick').hidden = !ok;
       });
-      document.getElementById('pcount').textContent = `${n} of ${items.length} solved` + (n === items.length ? ' · all done, nice work!' : '');
+      document.getElementById('pcount').textContent = S.count(n, items.length);
     };
     root.querySelectorAll('form').forEach(f => f.addEventListener('submit', async ev => {
       ev.preventDefault();
       const i = +f.dataset.i, it = items[i], out = f.parentElement.querySelector('.res');
       const v = f.elements.a.value;
-      if (!v.trim()) { out.className = 'res no'; out.textContent = 'Type an answer first.'; return; }
+      if (!v.trim()) { out.className = 'res no'; out.textContent = S.empty; return; }
       const h = await sha256(norm(v));
       if (it.answers.includes(h)) {
         const d = load(); d[ids[i]] = 1; save(d);
-        out.className = 'res ok'; out.textContent = 'Correct!';
+        out.className = 'res ok'; out.textContent = S.ok;
       } else {
-        out.className = 'res no'; out.textContent = 'Not quite. Check the spelling, or open the hint.';
+        out.className = 'res no'; out.textContent = S.no;
       }
       paint();
     }));

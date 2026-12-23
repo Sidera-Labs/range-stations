@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detection rule lab - Cyber Range</title>
+<link rel="stylesheet" href="../practice.css">
+<style>main{max-width:1180px}.tablewrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#050c16;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font:13.5px/1.4 var(--mono)}th,td{padding:4px 8px;text-align:left;border-bottom:1px solid rgba(29,74,102,.55);white-space:nowrap}
+td:nth-last-child(2){white-space:normal;overflow-wrap:anywhere}th{position:sticky;top:0;background:#071322;color:var(--cy);font-weight:400;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+tr.hit td{background:rgba(57,255,136,.10)}tr.miss td{background:rgba(255,92,108,.22)}tr.fa td{background:rgba(255,176,32,.20)}td.flag{font-weight:700}
+.pex form{flex-direction:column;align-items:stretch}textarea{font:16px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+.pex form button{align-self:flex-start}.cheat{columns:2 320px;font-size:15.5px}.cheat li{margin:0 0 4px;break-inside:avoid}</style></head><body>
+<a class="skip" href="#practice">Skip to the exercises</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; range home</a><span><a href="es/" lang="es">Español</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">home</a> / <a href="../">toolbox</a> / detection rules</div>
+<h1>Detection rules</h1>
+<p class="lead">SOC analysts don't read every log by hand. They write <b>rules</b> that check millions of events and raise an alert when something looks wrong. A good rule catches every attack <b>and</b> doesn't cry wolf, because too many false alarms make people stop looking.</p>
+<p class="note">Made-up practice data.</p>
+<div class="box"><h2>How to write a rule</h2><ul class="cheat">
+<li><code>event = login_failed</code>: the field equals a value</li><li><code>user != admin</code>: not equal</li>
+<li><code>url contains ../</code>: contains some text</li><li><code>src_ip startswith 10.</code>: starts with</li><li><code>process endswith .exe</code>: ends with</li>
+<li><code>hour &gt;= 22</code>: numbers with &gt;, &lt;, &gt;=, &lt;=</li><li><code>A AND B</code>, <code>A OR B</code>, <code>NOT A</code> and parentheses</li>
+<li><code>"text with spaces"</code>: use quotes for spaces or symbols</li><li><code>... | count by src_ip &gt; 3</code>: only groups of more than 3</li>
+<li>Upper and lower case don't matter.</li></ul></div>
+<h2 id="ex">Exercises</h2><p>Practice only: these don't add points. When you run a rule the rows light up: green = attack caught, red = attack missed, yellow = false alarm.</p>
+<div id="practice"></div></main>
+<script src="../../account/acct.js"></script>
+<script src="data.js"></script>
+<script src="rules.js"></script>
+</body></html>

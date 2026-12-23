@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herramientas - Cyber Range</title>
+<link rel="stylesheet" href="../practice.css">
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:8px 0 18px}
+.card{border:1px solid var(--c);border-radius:12px;padding:16px 18px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.card h2{font-size:22px;margin:0;border:0;padding:0;color:var(--c)}
+.card p{color:#d6e8f2;font-size:16px;margin:0}
+.card .who{font:13px var(--mono);color:var(--soft)}
+.card .btn{align-self:flex-start;margin-top:auto}
+</style></head><body>
+<a class="skip" href="#tools">Ir a las herramientas</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; inicio</a><span><a href="../" lang="en">English</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">inicio</a> / herramientas</div>
+<h1>Herramientas</h1>
+<p class="lead">Practica con el mismo tipo de herramientas que usan los profesionales de ciberseguridad todos los días. Todo aquí es inventado y seguro.</p>
+<div class="cards" id="tools">
+  <article class="card" style="--c:var(--rd)"><h2>Reglas de detección</h2>
+    <p>Escribe las reglas que hacen sonar las alarmas de un SOC. Atrapa inicios fallidos, rociado de contraseñas, PowerShell sospechoso y ataques web, sin falsas alarmas.</p>
+    <p class="who">La usan: analistas de SOC, ingenieros de detección · 6 ejercicios</p>
+    <a class="btn solid" href="../rules/es/">abrir el laboratorio de reglas</a></article>
+  <article class="card" style="--c:#7cf0b0"><h2>Contraseñas y hash</h2>
+    <p>Descubre por qué una frase larga le gana a una contraseña ingeniosa, mira cómo cambia un hash y descifra una filtración inventada para entender la sal.</p>
+    <p class="who">La usan: identidad y acceso, seguridad de aplicaciones, todos · 7 ejercicios</p>
+    <a class="btn solid" href="../passwords/es/">abrir el laboratorio de contraseñas</a></article>
+  <article class="card" style="--c:var(--gr)"><h2>Terminal de Linux <span class="small">(en inglés)</span></h2>
+    <p>Una computadora Linux real dentro de tu navegador: <code>ls</code>, <code>cd</code>, <code>grep</code>, <code>find</code> y permisos de archivos.</p>
+    <a class="btn solid" href="../../terminal/">abrir la terminal</a></article>
+  <article class="card" style="--c:var(--cy)"><h2>Visor de paquetes <span class="small">(en inglés)</span></h2>
+    <p>Mira el tráfico de red de la noche del ataque: un escaneo de puertos, una contraseña sin cifrar y un comando peligroso.</p>
+    <a class="btn solid" href="../packets/">abrir el visor de paquetes</a></article>
+  <article class="card" style="--c:var(--am)"><h2>Visor de registros <span class="small">(en inglés)</span></h2>
+    <p>Busca y filtra una noche de registros para armar la línea de tiempo del ataque.</p>
+    <a class="btn solid" href="../logs/">abrir el visor de registros</a></article>
+  <article class="card" style="--c:#c6a6ff"><h2>CyberChef</h2>
+    <p>La "navaja suiza" cibernética: decodifica base64, convierte hexadecimal y descifra códigos.</p>
+    <a class="btn solid" id="chef" href="/missions/">abrir CyberChef</a></article>
+</div>
+<p class="small">Los ejercicios aquí son de práctica y no suman puntos. Tu progreso se guarda en este navegador.</p>
+</main>
+<script src="../../account/acct.js"></script>
+<script src="../practice.js"></script>
+<script src="../tools.js"></script>
+</body></html>

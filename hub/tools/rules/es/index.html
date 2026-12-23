@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de reglas de detección - Cyber Range</title>
+<link rel="stylesheet" href="../../practice.css">
+<style>main{max-width:1180px}.tablewrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#050c16;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font:13.5px/1.4 var(--mono)}th,td{padding:4px 8px;text-align:left;border-bottom:1px solid rgba(29,74,102,.55);white-space:nowrap}
+td:nth-last-child(2){white-space:normal;overflow-wrap:anywhere}th{position:sticky;top:0;background:#071322;color:var(--cy);font-weight:400;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+tr.hit td{background:rgba(57,255,136,.10)}tr.miss td{background:rgba(255,92,108,.22)}tr.fa td{background:rgba(255,176,32,.20)}td.flag{font-weight:700}
+.pex form{flex-direction:column;align-items:stretch}textarea{font:16px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+.pex form button{align-self:flex-start}.cheat{columns:2 320px;font-size:15.5px}.cheat li{margin:0 0 4px;break-inside:avoid}</style></head><body>
+<a class="skip" href="#practice">Ir a los ejercicios</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/">&lt; inicio</a><span><a href="../" lang="en">English</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/">inicio</a> / <a href="../../es/">herramientas</a> / reglas de detección</div>
+<h1>Reglas de detección</h1>
+<p class="lead">Los analistas de un SOC no leen cada registro a mano: escriben <b>reglas</b> que revisan millones de eventos y dan la alarma cuando algo se ve mal. Una buena regla atrapa todos los ataques <b>y</b> no da falsas alarmas, porque demasiadas alarmas hacen que la gente deje de mirarlas.</p>
+<p class="note">Datos de práctica inventados. Los nombres de campos están en inglés, como en las herramientas reales.</p>
+<div class="box"><h2>Cómo se escribe una regla</h2><ul class="cheat">
+<li><code>event = login_failed</code>: el campo es igual a un valor</li><li><code>user != admin</code>: no es igual</li>
+<li><code>url contiene ../</code>: contiene un texto</li><li><code>src_ip empieza 10.</code>: empieza con</li><li><code>process termina .exe</code>: termina con</li>
+<li><code>hour &gt;= 22</code>: números con &gt;, &lt;, &gt;=, &lt;=</li><li><code>A Y B</code>, <code>A O B</code>, <code>NO A</code> y paréntesis</li>
+<li><code>"texto con espacios"</code>: usa comillas para espacios o símbolos</li><li><code>... | contar por src_ip &gt; 3</code>: solo grupos de más de 3</li>
+<li>También funciona en inglés: AND, OR, NOT, contains, startswith, endswith, count by</li></ul></div>
+<h2 id="ex">Ejercicios</h2><p>Práctica solamente: no suman puntos. Cuando pruebas una regla, las filas se colorean: verde = ataque atrapado, rojo = ataque que se escapó, amarillo = falsa alarma.</p>
+<div id="practice"></div></main>
+<script src="../../../account/acct.js"></script>
+<script src="../data.js"></script>
+<script src="../rules.js"></script>
+</body></html>
