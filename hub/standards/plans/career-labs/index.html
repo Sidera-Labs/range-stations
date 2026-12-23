@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-xMKQla/DLvAvP/smwJ+em00HZkF0EQBdFW7zkqfY8VE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Lab lesson plan - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/standards/plans/career-labs/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+.plan h2{font:700 22px "Chakra Petch",sans-serif;color:var(--cy);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.plan ol li,.plan ul li{margin:0 0 6px}.plan dt{font-weight:700;color:var(--gr)}.plan dd{margin:0 0 8px 0;color:#d3e4ee}
+.time{font:13px var(--mono);color:var(--am);white-space:nowrap}.printbtn{margin:0 0 14px}.lines{border-bottom:1px solid #9aa;height:26px}
+@media print{body{background:#fff!important;color:#000!important;font-size:12pt}body::after,.glow,.top,.foot,.printbtn,.skip{display:none!important}
+main{max-width:none;padding:0}h1,h1 span,.plan h2,.plan dt,.time,th,.kick,.boot{color:#000!important;text-shadow:none!important}.box{background:#fff!important;border:1px solid #999}
+.prose p,.prose li,.plan dd,td,.lead,.small,code{color:#000!important;background:none!important}a{color:#000!important}.ticket{break-before:page}}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/security/">found a bug?</a><a href="/verify/">check a certificate</a><a href="/standards/">for teachers</a><a href="/account/">sign in &gt;</a></nav></div>
+<p class="boot">&gt; lesson pack · Grades 8-12 · about 45 minutes</p>
+<h1>Career Lab <span>lesson plan</span></h1>
+<p class="lead">Every career has a Career Lab: practice without a storyline. Two intermediate challenges are real tasks from the job, and two &quot;now fix it&quot; challenges ask students to find a problem and choose or write the fix. Use them after the beginner storyline missions.</p>
+<p class="printbtn"><button class="go" type="button" id="pr">print this lesson</button> <a class="btn" href="/standards/">all lesson packs and standards</a></p>
+<div class="plan prose">
+<div class="box"><p style="margin:0"><b>Big idea:</b> Security work is not just finding problems. Professionals also fix them, check that the fix worked and make sure the problem doesn&#x27;t come back.</p></div>
+<h2>Learning objectives</h2><p>Students will be able to:</p><ol><li>Complete an intermediate task from a chosen career (for example tuning an alert, reading a register or checking a scope).</li><li>Identify the exact change that fixes a security problem (a config line, a rule, a permission or a process step).</li><li>Explain why the fix works and what could go wrong without it.</li></ol>
+<h2>Standards</h2>
+<p><b>NICE work roles:</b> Vulnerability Analysis <code>PD-WRL-007</code>, Defensive Cybersecurity <code>PD-WRL-001</code>, Digital Forensics <code>PD-WRL-002</code>, Digital Evidence Analysis <code>IN-WRL-002</code>, Threat Analysis <code>PD-WRL-006</code>, Operational Technology (OT) Cybersecurity Engineering <code>DD-WRL-009</code>, Communications Security (COMSEC) Management <code>OG-WRL-001</code>, Technology Research and Development <code>DD-WRL-008</code>, Cybersecurity Architecture <code>DD-WRL-001</code>, Systems Security Analysis <code>IO-WRL-006</code>, Network Operations <code>IO-WRL-004</code>, Infrastructure Support <code>PD-WRL-004</code>, Secure Software Development <code>DD-WRL-003</code>, Software Security Assessment <code>DD-WRL-005</code>, Cybersecurity Instruction <code>OG-WRL-005</code>, Cybersecurity Curriculum Development <code>OG-WRL-004</code>, Incident Response <code>PD-WRL-003</code>, Security Control Assessment <code>OG-WRL-012</code>, Cybersecurity Policy and Planning <code>OG-WRL-002</code>, Systems Administration <code>IO-WRL-005</code>, Cybercrime Investigation <code>IN-WRL-001</code>, Secure Systems Development <code>DD-WRL-004</code>, Systems Testing and Evaluation <code>DD-WRL-007</code>, Cybersecurity Legal Advice <code>OG-WRL-006</code></p>
+<p><b>CSTA:</b> <code>2-NI-05</code> How physical and digital security measures protect information; <code>3A-NI-07</code> Compare security measures: usability versus security; <code>3B-NI-04</code> How software developers protect devices and information from unauthorized access; <code>3A-NI-05</code> How malware and other attacks can affect sensitive data; <code>2-DA-08</code> Collect data with computing tools and transform it to be more useful and reliable; <code>3A-NI-08</code> Explain trade-offs when choosing and putting in place security recommendations; <code>3A-NI-06</code> Recommend security measures for a scenario (efficiency, feasibility, ethics); <code>2-NI-06</code> Use several encryption methods to model sending information securely; <code>3A-IC-29</code> Privacy concerns from data that automated systems collect; <code>2-IC-23</code> Trade-offs between making information public and keeping it private; <code>3A-IC-30</code> Social and economic effects of privacy: safety, law and ethics</p>
+<h2>Before class (15 minutes)</h2>
+<ul><li>Play the two beginner missions for one career yourself, so you know what students will see.</li>
+<li>Decide how students sign in. Accounts (username and password only, no email) let them keep progress. For a one-off lesson, ask for a private event code at <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> and students can join with just a nickname.</li>
+<li>Want to follow progress? Ask for a class code and a private teacher link at the same address.</li>
+<li>Answer keys are not on the website. Teachers can ask for the facilitator guide by email.</li></ul>
+<h2>Materials</h2>
+<ul><li>One device per student or pair: laptop, Chromebook, tablet or phone with a web browser.</li>
+<li>A projector for the story and, if you run it as an event, the live scoreboard.</li>
+<li>The exit ticket (the last page when printed).</li></ul>
+<h2>Key vocabulary</h2><dl><dt>remediation</dt><dd>the fix for a security problem</dd><dt>retest</dt><dd>trying the original attack again to prove a fix worked</dd><dt>root cause</dt><dd>the underlying reason a problem happened</dd><dt>least privilege</dt><dd>giving every account only the access its job needs</dd></dl>
+<h2>Lesson plan</h2>
+<table><thead><tr><th>time</th><th>what happens</th></tr></thead><tbody>
+<tr><td class="time">0-5 min</td><td><b>Hook.</b> Project the storyline's first page and read the scenario aloud. Ask: "Who do you think gets hired to stop something like this?"</td></tr>
+<tr><td class="time">5-10 min</td><td><b>Mini-lesson.</b> Go over the vocabulary. Stress the rule behind every mission: security testing is only legal with written permission, and everything on the range is made up (<code>.example</code> addresses, fictional companies).</td></tr>
+<tr><td class="time">10-35 min</td><td><b>Missions.</b> Students (alone or in pairs) pick one career and do its two beginner missions. Hints are always there: hint 1 costs 10% of the points, hint 2 costs 25%, the step-by-step walkthrough 50%. Fast finishers move to the advanced missions or a second career.</td></tr>
+<tr><td class="time">35-42 min</td><td><b>Debrief.</b> Use the discussion questions below. Ask one student from each career to explain what that career does, in one sentence.</td></tr>
+<tr><td class="time">42-45 min</td><td><b>Exit ticket.</b></td></tr></tbody></table>
+<h2>Careers and missions (20 careers, 80 missions)</h2>
+<div class="tbl"><table><thead><tr><th>career</th><th>beginner missions (start here)</th><th>advanced missions</th></tr></thead><tbody><tr><td><b>Penetration Tester</b></td><td></td><td>Check the scope<br>Don&#x27;t lock anyone out<br>Fix: directory listing<br>Fix: did it really get fixed?</td></tr><tr><td><b>SOC Analyst</b></td><td></td><td>Tune the noise<br>Who had that address?<br>Fix: the rule that missed<br>Fix: set the threshold</td></tr><tr><td><b>Forensics Investigator</b></td><td></td><td>Read the timestamp<br>Not really a picture<br>Fix: the custody gap<br>Fix: the &quot;different&quot; hash</td></tr><tr><td><b>Threat Intelligence Analyst</b></td><td></td><td>Seen everywhere<br>Speak ATT&amp;amp;CK<br>Fix: the blocklist<br>Fix: the wrong label</td></tr><tr><td><b>ICS / OT Security Engineer</b></td><td></td><td>Read the register<br>The buffer zone<br>Fix: the alarm that can&#x27;t ring<br>Fix: who can talk to the PLC</td></tr><tr><td><b>Cryptographer</b></td><td></td><td>Name that hash<br>Same password, same hash<br>Fix: password storage<br>Fix: the leaked key</td></tr><tr><td><b>Malware Analyst</b></td><td></td><td>Look it up<br>Starts with Windows<br>Fix: the YARA rule<br>Fix: the incomplete cleanup</td></tr><tr><td><b>Cloud Security Engineer</b></td><td></td><td>Open to everyone<br>Encryption off<br>Fix: the policy<br>Fix: SSH from everywhere</td></tr><tr><td><b>AI Security Specialist</b></td><td></td><td>Poisoned labels<br>Private info in the prompt<br>Fix: secret in the prompt<br>Fix: a tool with too much power</td></tr><tr><td><b>Network Security Engineer</b></td><td></td><td>Inside the subnet?<br>ARP spoofing<br>Fix: rule order<br>Fix: the cameras&#x27; VLAN</td></tr><tr><td><b>Application Security Engineer</b></td><td></td><td>Anybody&#x27;s grades<br>Guessable tokens<br>Fix: the query<br>Fix: the comment box</td></tr><tr><td><b>Security Awareness Specialist</b></td><td></td><td>Count the red flags<br>Where did they learn that?<br>Fix: the payment process<br>Fix: the visitor rules</td></tr><tr><td><b>Incident Responder</b></td><td></td><td>Set the priority<br>Which phase?<br>Fix: the playbook order<br>Fix: the root cause</td></tr><tr><td><b>Governance, Risk &amp; Compliance Analyst</b></td><td></td><td>Handling a risk<br>What kind of control?<br>Fix: the outdated policy<br>Fix: the missing owner</td></tr><tr><td><b>Identity &amp; Access Management Engineer</b></td><td></td><td>Which factor?<br>Outside the front door<br>Fix: the all-powerful robot<br>Fix: account recovery</td></tr><tr><td><b>OSINT Investigator</b></td><td></td><td>Search like an investigator<br>Same face, different site<br>Fix: the oversharing profile<br>Fix: the photo before posting</td></tr><tr><td><b>IoT &amp; Embedded Security Engineer</b></td><td></td><td>Factory password<br>Pick the encrypted port<br>Fix: the broker config<br>Fix: safe updates</td></tr><tr><td><b>Wireless &amp; RF Security Specialist</b></td><td></td><td>Overlapping channels<br>Find the rogue<br>Fix: Wi-Fi security<br>Fix: the open speaker</td></tr><tr><td><b>Game Security &amp; Anti-Cheat Engineer</b></td><td></td><td>Speed hack<br>Copied items<br>Fix: trusting the client<br>Fix: the copying bug</td></tr><tr><td><b>Cyber Crime Investigator &amp; Cyber Lawyer</b></td><td></td><td>Exceeding access<br>Breach notice deadline<br>Fix: the authorization letter<br>Fix: the kids&#x27; app</td></tr></tbody></table></div>
+<h2>Discussion questions</h2><ol><li>Why is fixing a problem harder than finding it?</li><li>How do you know a fix really worked?</li><li>Which fix-it task was hardest, and what made it hard?</li></ol>
+<h2>Differentiation</h2>
+<ul><li><b>Need more support:</b> pair students, and let them use hint 2 or the walkthrough. Walkthroughs explain each step, so students still learn the skill.</li>
+<li><b>Ready for more:</b> Students pick one fix-it challenge and write a short &quot;change request&quot;: the problem, the fix, the risk of not fixing it and how to test it.</li>
+<li><b>Spanish:</b> the missions are also in Spanish (the language button on the missions page).</li></ul>
+<h2>Safety and ethics</h2>
+<p>All companies, people and websites in the storyline are fictional, and the "malware" is harmless text. Remind students that trying these techniques on real websites, accounts or devices without written permission is illegal, even "just to see."</p>
+</div>
+<div class="box ticket plan"><h2 style="margin-top:0">Exit ticket: Career Lab</h2><p class="small">Nickname: ______________________</p><p><b>1.</b> Name one fix-it task you finished and the change you made.</p><div class="lines"></div><div class="lines"></div><p><b>2.</b> What is a root cause?</p><div class="lines"></div><div class="lines"></div><p><b>3.</b> Why do professionals retest after a fix?</p><div class="lines"></div><div class="lines"></div></div>
+<p class="foot">Cyber Start Line is free and has no ads or third-party trackers. Questions: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script><script>document.getElementById('pr').onclick=()=>print();</script>
+</body></html>

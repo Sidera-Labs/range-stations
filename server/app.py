@@ -1252,18 +1252,18 @@ def delete_me():
 def storyline_names():
     challenges(); seen = []
     for t in _data['tracks']:
-        if t['name'] not in seen: seen.append(t['name'])
+        if t['name'] not in seen and not t['name'].startswith('Capstone: '): seen.append(t['name'])   # capstones come with their storyline
     return seen
 
 def tracks_for(storyline):
     challenges()
-    return ','.join(t['id'] for t in _data['tracks'] if t['name'] == storyline) if storyline else ''
+    return ','.join(t['id'] for t in _data['tracks'] if t['name'] in (storyline, 'Capstone: ' + storyline)) if storyline else ''   # the storyline plus its capstone
 
 def storylines_of(e):
     challenges(); ids = set((e['tracks'] or '').split(','))
     out = []
     for t in _data['tracks']:
-        if t['id'] in ids and t['name'] not in out: out.append(t['name'])
+        if t['id'] in ids and t['name'] not in out and not t['name'].startswith('Capstone: '): out.append(t['name'])
     return out
 
 # ---------------------------------------------------------------- monthly live events (server/monthly.json)
@@ -1285,8 +1285,12 @@ def sync_monthly(force=False):
             y, mo, d = map(int, str(p['date']).split('-'))
             start = calendar.timegm((y, mo, d, hh, mm, 0)) + AZ; minutes = int(p.get('minutes', 120))
         except (KeyError, ValueError, TypeError): continue
-        if start + minutes * 60 < now() or db().execute('SELECT 1 FROM events WHERE sched=?', (key,)).fetchone(): continue
+        if start + minutes * 60 < now(): continue
         name = str(p.get('name') or 'Monthly live event')[:60]; tr = tracks_for(str(p.get('storyline', '')))
+        old = db().execute('SELECT tracks, starts FROM events WHERE sched=?', (key,)).fetchone()
+        if old:                                             # already scheduled: follow a storyline change, but only before it starts
+            if old['starts'] > now() and (old['tracks'] or '') != tr: db().execute('UPDATE events SET tracks=? WHERE sched=?', (tr, key))
+            continue
         pub = 0 if p.get('public') is False else 1          # "public": false = a private run (rehearsal); not on the home page
         nost = 1 if p.get('stats') is False else 0         # "stats": false = a test run kept out of the missions report
         want = re.sub(r'[^A-Z0-9]', '', str(p.get('code', '')).upper())[:8]
