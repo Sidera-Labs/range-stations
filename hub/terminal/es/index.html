@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="csp-wasm" content="1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computadora Linux de práctica - Cyber Range</title>
+<link rel="stylesheet" href="../../tools/practice.css">
+<link rel="stylesheet" href="../vm/xterm.css">
+<style>
+.termwrap{border:1px solid var(--line);border-radius:12px;background:#01040a;padding:8px;margin:0 0 10px;overflow:hidden}
+#screen{min-height:120px}
+#screen .xterm{padding:2px}
+#screen:empty{display:none}
+.startbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 10px}
+#status{font:15px var(--mono);color:var(--gr);margin:0}
+#status.err{color:var(--rd)}
+progress{width:220px;height:10px;accent-color:var(--cy)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.keys button{padding:5px 10px;font-size:14px}
+#cmdform{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:8px 0 0}
+#cmdform .field{flex:1 1 240px}
+.opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:10px 0 0}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 16px}
+.facts .box{padding:12px 14px;font-size:15.5px}
+.facts b{color:var(--cy);font-family:var(--mono);font-weight:400;display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+</style></head><body>
+<a class="skip" href="#start">Ir a la computadora de práctica</a>
+<div class="glow"></div>
+<main>
+<div class="top"><a href="/es/">&lt; inicio</a><span><a href="../" lang="en">English</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs"><a href="/es/">inicio</a> / <a href="../../tools/es/">herramientas</a> / terminal</div>
+<h1>Computadora Linux de práctica</h1>
+<p class="lead">Una computadora Linux real dentro de la pestaña de tu navegador. Es el viejo servidor de archivos de Gila Flats Power Co., <b>gf-files</b>. Explora con comandos y luego resuelve los ejercicios de abajo. Los comandos y los archivos están en inglés, como en una computadora real.</p>
+
+<div class="facts">
+  <div class="box"><b>Linux real</b>El kernel de Alpine Linux y las herramientas de BusyBox, en un emulador llamado v86.</div>
+  <div class="box"><b>Segura</b>Nada sale de tu navegador, no tiene internet y no puedes romper nada. Vuelve a cargar la página para empezar de cero.</div>
+  <div class="box"><b>Descarga</b>Unos 12&nbsp;MB la primera vez. En un teléfono, mejor con wifi.</div>
+</div>
+
+<div class="startbox">
+  <button type="button" class="solid" id="start">encender la computadora</button>
+  <button type="button" id="restart" disabled>reiniciar</button>
+  <progress id="prog" max="100" value="0" hidden aria-label="Progreso de la descarga"></progress>
+  <p id="status" role="status" aria-live="polite">Todavía no arranca.</p>
+</div>
+
+<div class="termwrap"><div id="screen" aria-label="Terminal de Linux"></div>
+  <p class="small" id="howto" hidden>Haz clic en la pantalla negra y escribe. Presiona Enter para ejecutar un comando. <b>Tab</b> completa nombres de archivo, la <b>flecha hacia arriba</b> trae comandos anteriores, <b>q</b> sale de <code>less</code> y <b>Ctrl+C</b> detiene un comando.</p>
+</div>
+
+<form id="cmdform" hidden>
+  <div class="field"><label for="cmd">O escribe un comando aquí (útil en teléfonos y con lectores de pantalla)</label>
+  <input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="por ejemplo: ls -la"></div>
+  <button type="submit" class="solid">ejecutar</button>
+</form>
+<div class="keys" id="keys" hidden><span class="small">Teclas:</span>
+  <button type="button" data-k="tab">Tab</button>
+  <button type="button" data-k="up" aria-label="Flecha arriba (comando anterior)">↑</button>
+  <button type="button" data-k="down" aria-label="Flecha abajo (comando siguiente)">↓</button>
+  <button type="button" data-k="q" aria-label="q (salir de less)">q</button>
+  <button type="button" data-k="ctrlc">Ctrl+C</button>
+  <button type="button" data-k="clear">limpiar pantalla</button>
+</div>
+<div class="opts" id="opts" hidden>
+  <label><input type="checkbox" id="srmode"> modo lector de pantalla (lee en voz alta lo nuevo)</label>
+  <label><input type="checkbox" id="bigtext"> texto más grande</label>
+</div>
+
+<h2 id="ex">Ejercicios</h2>
+<p>Práctica solamente: no suman puntos. Si eres nuevo en la línea de comandos, empieza con <code>man intro</code> (las páginas de ayuda están en inglés).</p>
+<div id="practice"></div>
+
+<h2>Sobre esta computadora</h2>
+<p class="small">Funciona con <a href="https://github.com/copy/v86">v86</a> (BSD-2-Clause), SeaBIOS (LGPL-3.0), el kernel 6.12 de Alpine Linux 3.21 (GPL-2.0), BusyBox 1.37 (GPL-2.0) y musl (MIT). La terminal es <a href="https://xtermjs.org/">xterm.js</a> (MIT). Todo en gf-files es inventado para practicar. <a href="../vm/NOTICE.txt">Licencias y código fuente</a>.</p>
+</main>
+<script src="../../account/acct.js"></script>
+<script src="../../tools/practice.js"></script>
+<script src="../exercises.js"></script>
+<script src="../term.js"></script>
+</body></html>

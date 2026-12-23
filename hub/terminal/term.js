@@ -3,6 +3,18 @@
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
+  const ES = document.documentElement.lang === 'es', BASE = ES ? '../vm/' : 'vm/';
+  window.V86_YIELD_WORKER = BASE + 'yield-worker.js';
+  const M = ES ? { load: 'Cargando el emulador...', loadErr: 'No se pudieron cargar los archivos del emulador. Revisa tu conexión y vuelve a cargar la página.',
+      wasm: 'Este navegador no puede ejecutar WebAssembly, así que la computadora de práctica no puede arrancar aquí.',
+      off: 'La computadora de práctica está apagada en este servidor por ahora. Prueba las otras herramientas y vuelve pronto.',
+      start: 'Starting the Gila Flats file server (gf-files)...\r\n', dl: p => `Descargando la computadora... ${p}%`, dlErr: 'Falló una descarga. Revisa tu conexión y presiona reiniciar.',
+      boot: 'Arrancando Linux... (unos 10 a 30 segundos)', ready: 'Lista. Haz clic en la pantalla negra y escribe un comando, o usa la caja de abajo.', restarting: 'Reiniciando...', rterm: 'Restarting gf-files...\r\n' }
+    : { load: 'Loading the emulator...', loadErr: 'Could not load the emulator files. Check your connection and reload the page.',
+      wasm: 'This browser can\'t run WebAssembly, so the practice computer can\'t start here.',
+      off: 'The practice computer is switched off on this server right now. Try the packet and log tools in the toolbox, and check back soon.',
+      start: 'Starting the Gila Flats file server (gf-files)...\r\n', dl: p => `Downloading the computer... ${p}%`, dlErr: 'A download failed. Check your connection and press restart.',
+      boot: 'Booting Linux... (about 10-30 seconds)', ready: 'Ready. Click the black screen and type a command, or use the box below.', restarting: 'Restarting...', rterm: 'Restarting gf-files...\r\n' };
   const status = (msg, err) => { const s = $('status'); s.textContent = msg; s.classList.toggle('err', !!err); };
   let emu = null, term = null, ready = false, outBuf = [], flushing = false, seen = '';
 
@@ -36,12 +48,12 @@
   async function start() {
     $('start').disabled = true;
     try {
-      status('Loading the emulator...');
-      await load('vm/xterm.js'); await load('vm/libv86.js');
-    } catch (e) { status('Could not load the emulator files. Check your connection and reload the page.', true); $('start').disabled = false; return; }
-    if (typeof WebAssembly !== 'object') { status('This browser can\'t run WebAssembly, so the practice computer can\'t start here.', true); return; }
+      status(M.load);
+      await load(BASE + 'xterm.js'); await load(BASE + 'libv86.js');
+    } catch (e) { status(M.loadErr, true); $('start').disabled = false; return; }
+    if (typeof WebAssembly !== 'object') { status(M.wasm, true); return; }
     try { new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); }      // an empty module: fails if the site's security policy blocks WebAssembly
-    catch (e) { status('The practice computer is switched off on this server right now. Try the packet and log tools in the toolbox, and check back soon.', true); $('start').disabled = false; return; }
+    catch (e) { status(M.off, true); $('start').disabled = false; return; }
 
     const { cols, rows } = size();
     makeTerm(cols, rows);
@@ -56,7 +68,7 @@
       screenReaderMode: $('srmode').checked
     });
     term.open($('screen'));
-    term.write('Starting the Gila Flats file server (gf-files)...\r\n');
+    term.write(M.start);
     term.onData(d => { if (emu) emu.serial0_send(d); });
   }
 
@@ -64,13 +76,13 @@
     ready = false; seen = ''; outBuf = [];
     const prog = $('prog'); prog.hidden = false; prog.value = 0;
     emu = new V86({
-      wasm_path: 'vm/v86.wasm',
+      wasm_path: BASE + 'v86.wasm',
       memory_size: 96 * 1024 * 1024,
       vga_memory_size: 2 * 1024 * 1024,
-      bios: { url: 'vm/seabios.bin' },
-      vga_bios: { url: 'vm/vgabios.bin' },
-      bzimage: { url: 'vm/bzimage.bin' },
-      initrd: { url: 'vm/rootfs.cpio.gz' },
+      bios: { url: BASE + 'seabios.bin' },
+      vga_bios: { url: BASE + 'vgabios.bin' },
+      bzimage: { url: BASE + 'bzimage.bin' },
+      initrd: { url: BASE + 'rootfs.cpio.gz' },
       cmdline: `console=ttyS0 quiet loglevel=0 rdinit=/init tsc=reliable mitigations=off nowatchdog random.trust_cpu=on term_cols=${cols} term_rows=${rows}`,
       autostart: true,
       disable_keyboard: true,
@@ -80,11 +92,11 @@
     emu.add_listener('download-progress', e => {
       if (e.total) {
         const pct = Math.round(100 * (e.file_index + e.loaded / e.total) / e.file_count);
-        prog.value = pct; status(`Downloading the computer... ${pct}%`);
+        prog.value = pct; status(M.dl(pct));
       }
     });
-    emu.add_listener('download-error', () => status('A download failed. Check your connection and press restart.', true));
-    emu.add_listener('emulator-ready', () => { prog.hidden = true; status('Booting Linux... (about 10-30 seconds)'); });
+    emu.add_listener('download-error', () => status(M.dlErr, true));
+    emu.add_listener('emulator-ready', () => { prog.hidden = true; status(M.boot); });
     emu.add_listener('serial0-output-byte', b => {
       outBuf.push(b);
       if (!flushing) { flushing = true; requestAnimationFrame(flush); }
@@ -92,7 +104,7 @@
         seen = (seen + String.fromCharCode(b)).slice(-40);
         if (seen.includes('analyst@gf-files')) {
           ready = true;
-          status('Ready. Click the black screen and type a command, or use the box below.');
+          status(M.ready);
           ['cmdform', 'keys', 'opts', 'howto'].forEach(id => $(id).hidden = false);
           $('restart').disabled = false;
           term.focus();
@@ -106,11 +118,11 @@
   function restart() {
     if (!emu) return;
     $('restart').disabled = true;
-    status('Restarting...');
+    status(M.restarting);
     const old = emu; emu = null;
     try { old.destroy(); } catch (e) { /* already stopped */ }
     term.reset();
-    term.write('Restarting gf-files...\r\n');
+    term.write(M.rterm);
     boot(term.cols, term.rows);
   }
 
