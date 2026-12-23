@@ -116,7 +116,7 @@
     root.innerHTML = `<div class="bar"><p class="count" id="pcount" aria-live="polite"></p><button type="button" id="preset">${T.reset}</button></div>` + L.items.map((it, i) => `
 <article class="pex" id="ex-${it.id}"><h3><span class="num">${i + 1}.</span>${esc(g(it, 'title'))}<span class="lvl ${it.level}">${T.lvl[it.level]}</span><span class="tick" hidden>${T.solved}</span></h3>
 <p>${g(it, 'task')}</p><details><summary>${T.hint}</summary><p>${g(it, 'hint')}</p></details>
-<div class="tablewrap"><table><caption class="sr">${esc(g(it, 'title'))}: ${it.data.length} ${T.events}</caption><thead><tr>${it.fields.map(f => `<th scope="col">${f}</th>`).join('')}<th scope="col"><span class="sr">result</span></th></tr></thead>
+<div class="tablewrap" tabindex="0" role="region" aria-label="${esc(g(it, 'title'))}"><table><caption class="sr">${esc(g(it, 'title'))}: ${it.data.length} ${T.events}</caption><thead><tr>${it.fields.map(f => `<th scope="col">${f}</th>`).join('')}<th scope="col"><span class="sr">result</span></th></tr></thead>
 <tbody>${it.data.map((ev, j) => `<tr data-j="${j}">${it.fields.map(f => `<td>${esc(ev[f])}</td>`).join('')}<td class="flag"></td></tr>`).join('')}</tbody></table></div>
 <form data-i="${i}" novalidate><label for="rule-${it.id}">${T.rule}</label><textarea id="rule-${it.id}" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(it.starter || '')}</textarea>
 <button type="submit" class="solid">${T.run}</button></form><p class="res" role="status" aria-live="polite"></p></article>`).join('');

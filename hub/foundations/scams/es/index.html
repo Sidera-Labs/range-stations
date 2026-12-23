@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detectar estafas y phishing - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#ffb020}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../../es/"><span class="dot"></span>CYBER RANGE // FUNDAMENTOS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../../es/">inicio</a> / <a href="../../es/">fundamentos</a> / 3</span><a class="lang" href="../" lang="en" hreflang="en">English</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Detectar estafas y phishing</h1>
+<p class="meta">Paso 3 de 8 · unos 4 min de lectura</p>
+<p class="hook">El phishing es la forma más común en que empiezan los ataques. No necesita código, solo un mensaje que te haga actuar antes de pensar.</p>
+<div class="big"><span class="kick">La gran idea</span>Frena cuando un mensaje te apura, te asusta o te ofrece algo demasiado bueno para ser verdad. Revisa quién lo manda y adónde lleva el enlace antes de hacer clic.</div>
+<section><h2>Los trucos</h2><p>Los mensajes de estafa usan las mismas palancas una y otra vez:</p><ul><li><b>Prisa</b>: "Tu cuenta se borrará en 1 hora."</li><li><b>Miedo</b>: "Vimos un inicio de sesión desde otro país."</li><li><b>Codicia</b>: "¡Ganaste 10,000 monedas gratis!"</li><li><b>Autoridad</b>: "Habla tu director, tu banco o la policía."</li><li><b>Curiosidad</b>: "¿Eres tú en este video?"</li></ul></section><section><h2>Cómo revisar</h2><p>Mira la dirección real del remitente, no solo el nombre. Pasa el cursor (o mantén presionado) sobre un enlace para ver adónde lleva de verdad: <code>paypa1-support.example</code> no es PayPal.</p><p>Si dudas, no uses el mensaje para nada. Abre la app o escribe el sitio tú mismo, o pregúntale a un adulto. Reportar el phishing ayuda a proteger a los demás.</p></section>
+<section><h2>Palabras clave</h2><dl><dt>Phishing</dt><dd>Un mensaje falso que intenta que hagas clic, inicies sesión o compartas algo.</dd><dt>Smishing</dt><dd>Phishing por mensaje de texto.</dd><dt>Suplantación</dt><dd>Fingir quién manda un mensaje.</dd><dt>Dominio parecido</dt><dd>Una dirección web hecha para parecerse a una real, como rnicrosoft.example.</dd></dl></section>
+<section><h2>Míralo en acción</h2><div class="ex"><h3>El regalo de un aspecto gratis</h3><p>Un mensaje en el chat de un juego dice: "¡Aspecto legendario gratis para los primeros 100 jugadores! Entra aquí: game-rewards-claim.example"</p><ol><li>El remitente es una cuenta nuevecita, sin amigos.</li><li>El enlace no es el sitio oficial del juego.</li><li>Hay una cuenta regresiva para apurarte.</li><li>La página pide tu usuario y contraseña del juego: ese es el verdadero objetivo.</li></ol><p class="take"><b>Lo importante:</b> ¿Tres señales de alerta o más? Ciérralo y repórtalo.</p></div></section>
+<section><h2>Pruébalo en casa</h2><div class="tip"><ul><li>Revisa con un adulto la carpeta de spam y encuentra los trucos en un mensaje de estafa.</li><li>Practica con la lección y las misiones de Ingeniería social de este sitio.</li><li>Haz un cuestionario de "¿estafa o real?" para un amigo o hermano.</li></ul></div><div class="law"><b>Mantente dentro de la ley:</b> Aprender a detectar el phishing está muy bien. Mandar phishing a personas reales, aunque sea una broma, puede ser un delito.</div></section>
+<section><h2>Repaso rápido</h2><form id="quiz" data-lesson="f-scams"><fieldset class="q" data-a="1"><p>1. ¿Cuál es la señal de alerta más grande?</p><label><input type="radio" name="q0" value="0">El mensaje usa tu nombre</label><label><input type="radio" name="q0" value="1">Un enlace que lleva a un sitio distinto al de la empresa</label><label><input type="radio" name="q0" value="2">Llegó en la mañana</label><label><input type="radio" name="q0" value="3">Tiene un logotipo</label><div class="why"><b></b> Los nombres y logotipos se falsifican fácil. Lo que importa es adónde lleva el enlace.</div></fieldset><fieldset class="q" data-a="0"><p>2. "Tu cuenta se borrará en 30 minutos si no inicias sesión aquí." Esto usa...</p><label><input type="radio" name="q1" value="0">Prisa</label><label><input type="radio" name="q1" value="1">Codicia</label><label><input type="radio" name="q1" value="2">Curiosidad</label><label><input type="radio" name="q1" value="3">Nada sospechoso</label><div class="why"><b></b> La cuenta regresiva está ahí para que no pienses.</div></fieldset><fieldset class="q" data-a="2"><p>3. La forma más segura de revisar un mensaje sospechoso del banco es...</p><label><input type="radio" name="q2" value="0">Hacer clic para ver</label><label><input type="radio" name="q2" value="1">Responder y preguntar si es real</label><label><input type="radio" name="q2" value="2">Abrir la app del banco o escribir la dirección tú mismo</label><label><input type="radio" name="q2" value="3">Reenviarlo a tus amigos</label><div class="why"><b></b> Ve tú mismo al lugar real, nunca a través del mensaje.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Lo que sigue</h2><p>Ahora piensa en lo que revelan tus propias publicaciones.</p><div class="next"><a class="btn solid" href="../../privacy/es/">&gt; siguiente: Privacidad y compartir de más</a><a class="btn" href="../../es/">&gt; todos los fundamentos</a></div></section></main>
+<script src="../../../assets/rain.js"></script><script src="../../../account/acct.js"></script><script src="../../../lessons/lesson.js"></script>
+</body></html>

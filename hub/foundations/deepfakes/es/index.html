@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deepfakes y desinformación - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#ff6b78}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../../es/"><span class="dot"></span>CYBER RANGE // FUNDAMENTOS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../../es/">inicio</a> / <a href="../../es/">fundamentos</a> / 5</span><a class="lang" href="../" lang="en" hreflang="en">English</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Deepfakes y desinformación</h1>
+<p class="meta">Paso 5 de 8 · unos 4 min de lectura</p>
+<p class="hook">La IA ya puede hacer un video falso de una persona real o copiar una voz con unos segundos de audio. Los estafadores ya lo usan para pedirles dinero a las familias.</p>
+<div class="big"><span class="kick">La gran idea</span>Ver ya no es creer. Revisa la fuente, busca otros reportes confiables y confirma por otro medio cualquier petición sorprendente.</div>
+<section><h2>Qué son los deepfakes</h2><p>Un <b>deepfake</b> es una foto, video o voz creada o cambiada con IA para que parezca real. Algunos son bromas. Otros se usan para estafar, difundir mentiras o acosar a alguien.</p><p>Las pistas (manos raras, bordes borrosos, bocas que no coinciden con las palabras) son cada vez más difíciles de ver, así que la fuente importa más que los píxeles.</p></section><section><h2>Cómo revisar</h2><p>Pregúntate: ¿quién lo publicó primero? ¿Lo reportan también sitios de noticias confiables? Una <b>búsqueda inversa de imágenes</b> puede mostrar dónde apareció una foto antes.</p><p>Con las voces: si "un familiar" llama asustado pidiendo dinero o tarjetas de regalo, cuelga y devuélvele la llamada al número que ya conoces. Algunas familias acuerdan una palabra secreta para emergencias.</p></section>
+<section><h2>Palabras clave</h2><dl><dt>Deepfake</dt><dd>Una imagen, video o voz falsa hecha con IA para parecer real.</dd><dt>Información errónea</dt><dd>Información falsa que se comparte por error.</dd><dt>Desinformación</dt><dd>Información falsa que se comparte a propósito para engañar.</dd><dt>Búsqueda inversa de imágenes</dt><dd>Buscar con una foto para encontrar dónde más aparece.</dd></dl></section>
+<section><h2>Míralo en acción</h2><div class="ex"><h3>El video de "última hora"</h3><p>Un video dice que la escuela cerrará una semana. Se está compartiendo rapidísimo en un chat de grupo.</p><ol><li>La cuenta que lo publicó se creó ayer.</li><li>El sitio de la escuela y las noticias locales no dicen nada.</li><li>Una búsqueda inversa muestra que el fondo viene de un video viejo.</li><li>La voz del director suena un poco robótica.</li></ol><p class="take"><b>Lo importante:</b> Revisa la fuente antes de compartir, sobre todo si es emocionante o da miedo.</p></div></section>
+<section><h2>Pruébalo en casa</h2><div class="tip"><ul><li>Haz una búsqueda inversa con una foto que tomaste tú.</li><li>Habla con tu familia sobre una palabra secreta para llamadas de emergencia.</li><li>Lee la lección de Seguridad de IA de este sitio.</li></ul></div><div class="law"><b>Mantente dentro de la ley:</b> Nunca hagas un deepfake de una persona real sin su permiso. Las imágenes falsas de personas reales pueden lastimarlas y pueden ser ilegales.</div></section>
+<section><h2>Repaso rápido</h2><form id="quiz" data-lesson="f-deepfakes"><fieldset class="q" data-a="1"><p>1. Un video parece real, pero viene de una cuenta nueva y ningún sitio de noticias lo reporta. Debes...</p><label><input type="radio" name="q0" value="0">Compartirlo ya</label><label><input type="radio" name="q0" value="1">Tratarlo como no confirmado y revisar otras fuentes</label><label><input type="radio" name="q0" value="2">Creerlo porque es un video</label><label><input type="radio" name="q0" value="3">Comentarlo</label><div class="why"><b></b> Quién lo publicó y quién más lo reporta importan más que lo real que se vea.</div></fieldset><fieldset class="q" data-a="1"><p>2. "La abuela" llama llorando y pide códigos de tarjetas de regalo. Lo más seguro es...</p><label><input type="radio" name="q1" value="0">Comprar las tarjetas</label><label><input type="radio" name="q1" value="1">Colgar y llamarla al número que ya conoces</label><label><input type="radio" name="q1" value="2">Pedirle que mande una foto</label><label><input type="radio" name="q1" value="3">Mandar la mitad</label><div class="why"><b></b> La clonación de voz hace que devolver la llamada sea importante.</div></fieldset><fieldset class="q" data-a="0"><p>3. La desinformación es...</p><label><input type="radio" name="q2" value="0">Información falsa difundida a propósito</label><label><input type="radio" name="q2" value="1">Un error honesto</label><label><input type="radio" name="q2" value="2">Un tipo de contraseña</label><label><input type="radio" name="q2" value="3">Un sitio de noticias</label><div class="why"><b></b> La información errónea es un error; la desinformación es a propósito.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Lo que sigue</h2><p>Ahora mira qué pueden hacer las apps de tu teléfono.</p><div class="next"><a class="btn solid" href="../../apps/es/">&gt; siguiente: Apps del teléfono y permisos</a><a class="btn" href="../../es/">&gt; todos los fundamentos</a></div></section></main>
+<script src="../../../assets/rain.js"></script><script src="../../../account/acct.js"></script><script src="../../../lessons/lesson.js"></script>
+</body></html>

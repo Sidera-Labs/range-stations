@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacidad y compartir de más - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#c6a6ff}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../../es/"><span class="dot"></span>CYBER RANGE // FUNDAMENTOS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../../es/">inicio</a> / <a href="../../es/">fundamentos</a> / 4</span><a class="lang" href="../" lang="en" hreflang="en">English</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Privacidad y compartir de más</h1>
+<p class="meta">Paso 4 de 8 · unos 4 min de lectura</p>
+<p class="hook">Una sola foto puede mostrar tu escuela, tu calle y la hora en que sales de casa. Los investigadores usan ese tipo de detalles públicos todos los días, y los delincuentes también.</p>
+<div class="big"><span class="kick">La gran idea</span>Todo lo que publicas se puede reunir y combinar. Comparte menos, revisa tu configuración y piensa qué podría saber un desconocido.</div>
+<section><h2>Los pedacitos se suman</h2><p>Una publicación muestra la camiseta de tu equipo. Otra, el parque cerca de tu casa. Una tercera, el nombre de tu perro, que también es la respuesta para recuperar tu contraseña. Por separado parecen inofensivas; juntas le dicen mucho a un desconocido.</p><p>Esto se llama <b>agregación</b>, y es justo como trabajan los investigadores de OSINT (en este sitio, solo con personas inventadas).</p></section><section><h2>Configuraciones que ayudan</h2><p>Haz tus cuentas privadas, quita la ubicación de las fotos y borra publicaciones viejas que no quieras que vea un desconocido. Las fotos también pueden esconder <b>metadatos</b>: el modelo del teléfono, la fecha y a veces la ubicación GPS.</p><ul><li>¿Quién puede ver mis publicaciones?</li><li>¿Esta foto muestra mi escuela, mi calle o el número de mi casa?</li><li>¿Me parecería bien que un desconocido leyera esto?</li></ul></section>
+<section><h2>Palabras clave</h2><dl><dt>Huella digital</dt><dd>Todo lo que se puede encontrar sobre ti en internet.</dd><dt>Metadatos</dt><dd>Información escondida dentro de un archivo, como cuándo y dónde se tomó una foto.</dd><dt>Agregación</dt><dd>Juntar pequeños datos públicos para saber algo más grande.</dd><dt>Configuración de privacidad</dt><dd>Opciones que controlan quién ve lo que compartes.</dd></dl></section>
+<section><h2>Míralo en acción</h2><div class="ex"><h3>Lo que dijo una foto</h3><p>Una estudiante inventada publica una selfie en la parada del autobús con el texto "¡primer día!"</p><ol><li>El logotipo de la escuela está en la mochila.</li><li>Se lee el letrero de la calle detrás.</li><li>La hora de la publicación muestra cuándo pasa el autobús.</li><li>Los metadatos de la foto todavía tienen las coordenadas GPS.</li></ol><p class="take"><b>Lo importante:</b> Recorta, espera y quita la ubicación antes de publicar.</p></div></section>
+<section><h2>Pruébalo en casa</h2><div class="tip"><ul><li>Busca tu nombre en internet con un adulto y mira qué aparece.</li><li>Revisa la configuración de privacidad de una app que uses.</li><li>Desactiva la ubicación en la app de la cámara.</li></ul></div><div class="law"><b>Mantente dentro de la ley:</b> Usa estas habilidades para protegerte a ti y a tu familia. Reunir información de personas reales para avergonzarlas o seguirlas está mal y puede ser ilegal.</div></section>
+<section><h2>Repaso rápido</h2><form id="quiz" data-lesson="f-privacy"><fieldset class="q" data-a="1"><p>1. ¿Qué son los metadatos de una foto?</p><label><input type="radio" name="q0" value="0">El filtro de la foto</label><label><input type="radio" name="q0" value="1">Detalles escondidos como fecha, modelo del teléfono y a veces la ubicación</label><label><input type="radio" name="q0" value="2">El texto de la publicación</label><label><input type="radio" name="q0" value="3">La cantidad de "me gusta"</label><div class="why"><b></b> Muchas apps los quitan, pero no todas.</div></fieldset><fieldset class="q" data-a="2"><p>2. ¿Cuál publicación revela más?</p><label><input type="radio" name="q1" value="0">Una foto de tu almuerzo</label><label><input type="radio" name="q1" value="1">Una foto del atardecer</label><label><input type="radio" name="q1" value="2">Una foto frente a tu casa con el número visible</label><label><input type="radio" name="q1" value="3">Un meme</label><div class="why"><b></b> Un número de casa, junto con otras publicaciones, puede llevar a un desconocido hasta tu puerta.</div></fieldset><fieldset class="q" data-a="1"><p>3. Agregación significa...</p><label><input type="radio" name="q2" value="0">Borrar publicaciones viejas</label><label><input type="radio" name="q2" value="1">Combinar pequeños datos públicos en un panorama más grande</label><label><input type="radio" name="q2" value="2">Hacer privada una cuenta</label><label><input type="radio" name="q2" value="3">Cifrar mensajes</label><div class="why"><b></b> Los pedacitos se suman.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Lo que sigue</h2><p>Ahora aprende a cuestionar lo que ves: imágenes, voces y noticias falsas.</p><div class="next"><a class="btn solid" href="../../deepfakes/es/">&gt; siguiente: Deepfakes y desinformación</a><a class="btn" href="../../es/">&gt; todos los fundamentos</a></div></section></main>
+<script src="../../../assets/rain.js"></script><script src="../../../account/acct.js"></script><script src="../../../lessons/lesson.js"></script>
+</body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo funciona internet - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#2ef2ff}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../../es/"><span class="dot"></span>CYBER RANGE // FUNDAMENTOS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../../es/">inicio</a> / <a href="../../es/">fundamentos</a> / 1</span><a class="lang" href="../" lang="en" hreflang="en">English</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Cómo funciona internet</h1>
+<p class="meta">Paso 1 de 8 · unos 4 min de lectura</p>
+<p class="hook">Cada vez que abres un video, tu teléfono manda una petición al otro lado del mundo y recibe la respuesta en menos de un segundo. Entender ese viaje es la primera habilidad de cualquier trabajo en ciberseguridad.</p>
+<div class="big"><span class="kick">La gran idea</span>Internet es un sistema de reparto: cada aparato tiene una dirección, los nombres se convierten en direcciones y los puertos deciden qué programa recibe el mensaje.</div>
+<section><h2>Direcciones: IP</h2><p>Cada aparato en una red tiene una <b>dirección IP</b>, como <code>203.0.113.45</code>. Es como la dirección de una casa, pero para computadoras. Los datos se cortan en pedacitos llamados <b>paquetes</b>, y cada paquete lleva la dirección de origen y la de destino.</p><p>Las direcciones que empiezan con <code>10.</code> o <code>192.168.</code> son <b>privadas</b>: solo funcionan dentro de una casa u oficina, detrás del router. Por eso muchas reglas de seguridad preguntan "¿esta dirección es de adentro o de afuera?"</p></section><section><h2>Nombres: DNS</h2><p>Las personas recuerdan nombres; las computadoras usan números. El <b>DNS</b> (Sistema de Nombres de Dominio) es la guía telefónica de internet: escribes <code>shop.example</code> y el DNS responde con la dirección IP a visitar.</p><p>A los atacantes les encantan los nombres parecidos, como <code>rn</code> en lugar de <code>m</code>, porque el DNS te lleva a cualquier nombre que escribas.</p></section><section><h2>Puertas: puertos</h2><p>Una computadora ejecuta muchos programas a la vez. El número de <b>puerto</b> dice para qué programa es un paquete: 443 para sitios seguros (HTTPS), 80 para sitios sin cifrar, 22 para entrar a la línea de comandos a distancia (SSH), 53 para DNS.</p><p>Un <b>puerto abierto</b> es una puerta que contesta. Gran parte de la seguridad es cerrar las puertas que nadie necesita.</p><ul><li>80 y 443: sitios web</li><li>22: acceso remoto SSH</li><li>53: DNS</li><li>25: correo entre servidores</li></ul></section>
+<section><h2>Palabras clave</h2><dl><dt>Dirección IP</dt><dd>Un número que identifica a un aparato en una red.</dd><dt>Paquete</dt><dd>Un pedacito de datos con dirección de origen y de destino.</dd><dt>DNS</dt><dd>El sistema que convierte nombres como shop.example en direcciones IP.</dd><dt>Puerto</dt><dd>Un número que elige qué programa de la computadora recibe los datos.</dd><dt>Router</dt><dd>El aparato que conecta la red de una casa u oficina con internet.</dd></dl></section>
+<section><h2>Míralo en acción</h2><div class="ex"><h3>Abrir shop.example</h3><p>Escribes shop.example en el navegador, conectado al wifi de tu casa.</p><ol><li>Tu laptop (dirección privada 192.168.1.23) le pregunta al DNS: "¿cuál es la dirección de shop.example?"</li><li>El DNS responde: 203.0.113.80.</li><li>Tu laptop manda paquetes a 203.0.113.80 por el puerto 443, la puerta de HTTPS.</li><li>El router cambia tu dirección privada por la dirección pública de tu casa y envía los paquetes.</li><li>El servidor de la tienda responde y los paquetes regresan a tu laptop.</li></ol><p class="take"><b>Lo importante:</b> Dirección, nombre y puerta: si puedes seguir esas tres, puedes leer casi cualquier evidencia de red.</p></div></section>
+<section><h2>Pruébalo en casa</h2><div class="tip"><ul><li>En una computadora, abre la línea de comandos y escribe <code>nslookup example.com</code> para preguntarle una dirección al DNS.</li><li>Busca la dirección IP de tu aparato en la configuración del wifi. ¿Empieza con 192.168 o con 10?</li><li>Abre el <a href="/tools/packets/">visor de paquetes</a> y encuentra una consulta de DNS.</li></ul></div><div class="law"><b>Mantente dentro de la ley:</b> Buscar direcciones y revisar tu propia configuración está bien. Escanear las computadoras de otras personas sin permiso, no.</div></section>
+<section><h2>Repaso rápido</h2><form id="quiz" data-lesson="f-internet"><fieldset class="q" data-a="1"><p>1. ¿Qué hace el DNS?</p><label><input type="radio" name="q0" value="0">Cifra tu contraseña</label><label><input type="radio" name="q0" value="1">Convierte nombres en direcciones IP</label><label><input type="radio" name="q0" value="2">Bloquea virus</label><label><input type="radio" name="q0" value="3">Acelera el wifi</label><div class="why"><b></b> El DNS es la guía telefónica: entra un nombre, sale una dirección.</div></fieldset><fieldset class="q" data-a="2"><p>2. Un sitio seguro (HTTPS) normalmente usa el puerto...</p><label><input type="radio" name="q1" value="0">22</label><label><input type="radio" name="q1" value="1">53</label><label><input type="radio" name="q1" value="2">443</label><label><input type="radio" name="q1" value="3">25</label><div class="why"><b></b> 443 es la puerta de HTTPS. El 80 es HTTP sin cifrar.</div></fieldset><fieldset class="q" data-a="1"><p>3. La dirección 10.20.3.57 es...</p><label><input type="radio" name="q2" value="0">Una dirección pública que cualquiera puede alcanzar</label><label><input type="radio" name="q2" value="1">Una dirección privada dentro de una red</label><label><input type="radio" name="q2" value="2">Un nombre de DNS</label><label><input type="radio" name="q2" value="3">Un número de puerto</label><div class="why"><b></b> Las direcciones que empiezan con 10. o 192.168. son privadas.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Lo que sigue</h2><p>Ahora aprende por qué fallan las contraseñas y cómo te salva un segundo factor.</p><div class="next"><a class="btn solid" href="../../passwords/es/">&gt; siguiente: Contraseñas y doble factor</a><a class="btn" href="../../es/">&gt; todos los fundamentos</a></div></section></main>
+<script src="../../../assets/rain.js"></script><script src="../../../account/acct.js"></script><script src="../../../lessons/lesson.js"></script>
+</body></html>

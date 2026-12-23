@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El permiso y la ley - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#ff4d5e}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../../es/"><span class="dot"></span>CYBER RANGE // FUNDAMENTOS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../../es/">inicio</a> / <a href="../../es/">fundamentos</a> / 8</span><a class="lang" href="../" lang="en" hreflang="en">English</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">El permiso y la ley</h1>
+<p class="meta">Paso 8 de 8 · unos 4 min de lectura</p>
+<p class="hook">Las mismas habilidades pueden convertirte en héroe o hacer que te arresten. La diferencia no es la herramienta, es el permiso.</p>
+<div class="big"><span class="kick">La gran idea</span>Solo prueba lo que es tuyo o lo que tienes permiso por escrito para probar. La curiosidad no es permiso.</div>
+<section><h2>Dónde está la línea</h2><p>En Estados Unidos, la Ley de Fraude y Abuso Informático (CFAA) hace que entrar sin autorización a computadoras o cuentas sea un delito. La mayoría de los países tiene leyes parecidas. "Solo estaba mirando" y "no rompí nada" no sirven como defensa.</p><p>Los profesionales firman un acuerdo que dice exactamente qué pueden probar y cuándo (el <b>alcance</b>). Los sitios de práctica como este, picoCTF y las imágenes de CyberPatriot están hechos para que los ataques.</p></section><section><h2>Si encuentras un problema</h2><p>Si notas por accidente un problema de seguridad en un sitio real, detente, no sigas investigando y avísale a un adulto. Muchas empresas tienen una página para "reportar una vulnerabilidad" o un archivo <code>security.txt</code> que explica cómo reportar de forma segura. Este sitio también tiene uno.</p></section>
+<section><h2>Palabras clave</h2><dl><dt>Autorización</dt><dd>El permiso del dueño para usar o probar un sistema.</dd><dt>Alcance</dt><dd>La lista por escrito de lo que puedes probar.</dd><dt>Divulgación responsable</dt><dd>Reportar un problema de seguridad en privado para que lo arreglen.</dd><dt>CFAA</dt><dd>La Ley de Fraude y Abuso Informático de Estados Unidos.</dd></dl></section>
+<section><h2>Míralo en acción</h2><div class="ex"><h3>Dos estudiantes, la misma habilidad</h3><p>Dos estudiantes notan que el portal de la escuela muestra las calificaciones de otros si cambias un número en la dirección web.</p><ol><li>El estudiante A cambia el número para ver las calificaciones de un compañero y les enseña a sus amigos cómo hacerlo.</li><li>La estudiante B se detiene de inmediato y le avisa a una maestra, que lo reporta al distrito.</li><li>El estudiante A enfrenta sanciones y posiblemente la ley.</li><li>A la estudiante B le dan las gracias, y el hueco se arregla.</li></ol><p class="take"><b>Lo importante:</b> Detente, no investigues más, avísale a alguien.</p></div></section>
+<section><h2>Pruébalo en casa</h2><div class="tip"><ul><li>Lee la <a href="/security/es/">página de seguridad</a> de este sitio para ver cómo funcionan los reportes.</li><li>Únete a un sitio de práctica hecho para hackear, como picoCTF, con permiso de un adulto.</li><li>Lee la lección de Derecho cibernético de este sitio.</li></ul></div><div class="law"><b>Mantente dentro de la ley:</b> Si no estás seguro de que algo esté permitido, no lo está. Pregunta primero.</div></section>
+<section><h2>Repaso rápido</h2><form id="quiz" data-lesson="f-permission"><fieldset class="q" data-a="1"><p>1. ¿Qué hace legal una prueba de seguridad?</p><label><input type="radio" name="q0" value="0">Usar herramientas profesionales</label><label><input type="radio" name="q0" value="1">El permiso por escrito del dueño</label><label><input type="radio" name="q0" value="2">No romper nada</label><label><input type="radio" name="q0" value="3">Hacerla de noche</label><div class="why"><b></b> La autorización es la línea.</div></fieldset><fieldset class="q" data-a="1"><p>2. Encuentras por accidente un error en un sitio real. Debes...</p><label><input type="radio" name="q1" value="0">Explorarlo para aprender más</label><label><input type="radio" name="q1" value="1">Detenerte y avisarle a un adulto o reportarlo como se debe</label><label><input type="radio" name="q1" value="2">Publicarlo</label><label><input type="radio" name="q1" value="3">Enseñarles a tus amigos</label><div class="why"><b></b> La divulgación responsable logra que lo arreglen sin lastimar a nadie.</div></fieldset><fieldset class="q" data-a="2"><p>3. ¿Cuál de estos está hecho para que lo hackees?</p><label><input type="radio" name="q2" value="0">El portal de calificaciones de tu escuela</label><label><input type="radio" name="q2" value="1">El wifi de un vecino</label><label><input type="radio" name="q2" value="2">picoCTF y este sitio</label><label><input type="radio" name="q2" value="3">El servidor de un juego</label><div class="why"><b></b> Los sitios de práctica te dan permiso desde el principio.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Lo que sigue</h2><p>Terminaste los fundamentos. Encuentra la carrera que va contigo y empieza sus misiones.</p><div class="next"><a class="btn solid" href="../../../careers/es/">&gt; encuentra tu carrera</a><a class="btn" href="../../es/">&gt; todos los fundamentos</a></div></section></main>
+<script src="../../../assets/rain.js"></script><script src="../../../account/acct.js"></script><script src="../../../lessons/lesson.js"></script>
+</body></html>

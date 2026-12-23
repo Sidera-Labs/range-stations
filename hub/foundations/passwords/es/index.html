@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contraseñas y doble factor - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#7cf0b0}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../../es/"><span class="dot"></span>CYBER RANGE // FUNDAMENTOS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../../es/">inicio</a> / <a href="../../es/">fundamentos</a> / 2</span><a class="lang" href="../" lang="en" hreflang="en">English</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Contraseñas y doble factor</h1>
+<p class="meta">Paso 2 de 8 · unos 4 min de lectura</p>
+<p class="hook">La mayoría de las cuentas robadas no se "hackean" con código complicado. Alguien adivinó, reutilizó o engañó para conseguir la contraseña.</p>
+<div class="big"><span class="kick">La gran idea</span>Usa una contraseña larga y distinta para cada cuenta, guárdalas en un administrador de contraseñas y activa un segundo factor.</div>
+<section><h2>Por qué caen las contraseñas</h2><p>Los atacantes prueban primero las contraseñas más comunes, luego palabras con números al final y después contraseñas filtradas de otros sitios. Si usas la misma en todas partes, una sola filtración abre todas las puertas.</p><p>El largo le gana a los trucos: <code>correct horse battery staple</code> es mucho más difícil de adivinar que <code>Tr0ub4dor&amp;3</code>, y mucho más fácil de recordar.</p></section><section><h2>El segundo factor</h2><p>La <b>autenticación de dos factores</b> (2FA) pide algo que tienes (un código de una app o una llave de seguridad) además de algo que sabes (la contraseña). Aunque tengan tu contraseña, sin tu teléfono o tu llave no pueden entrar.</p><p>Los códigos por mensaje de texto son mejor que nada. Las apps de autenticación y las llaves de seguridad son más fuertes. Nunca le leas un código a alguien que te llama o te escribe: las empresas reales no lo piden.</p></section>
+<section><h2>Palabras clave</h2><dl><dt>Administrador de contraseñas</dt><dd>Una app que crea y recuerda una contraseña fuerte y distinta para cada cuenta.</dd><dt>Doble factor (2FA)</dt><dd>Una segunda prueba, como un código de tu teléfono, además de la contraseña.</dd><dt>Relleno de credenciales</dt><dd>Probar contraseñas filtradas de un sitio en muchos otros sitios.</dd><dt>Frase de contraseña</dt><dd>Una contraseña hecha de varias palabras al azar.</dd></dl></section>
+<section><h2>Míralo en acción</h2><div class="ex"><h3>Una filtración, tres cuentas</h3><p>Sam usaba "pizza2012" en un juego, en su correo y en el portal de la escuela. El sitio del juego filtró sus contraseñas.</p><ol><li>Un delincuente compra la lista filtrada.</li><li>Un bot prueba el correo de Sam con "pizza2012" en sitios populares.</li><li>El correo se abre. El bot pide en el portal escolar cambiar la contraseña, y el enlace llega a ese correo.</li><li>Con 2FA en el correo, el paso 3 se habría detenido: el bot tenía la contraseña, pero no el teléfono de Sam.</li></ol><p class="take"><b>Lo importante:</b> Las contraseñas distintas evitan que una filtración se extienda. El 2FA evita que una contraseña robada funcione.</p></div></section>
+<section><h2>Pruébalo en casa</h2><div class="tip"><ul><li>Prueba el <a href="/tools/passwords/es/">laboratorio de contraseñas y hash</a> y compara una frase con una contraseña "ingeniosa".</li><li>Con tu mamá, papá o tutor, activa el 2FA en una cuenta que uses todos los días.</li><li>Pregunta en casa si usan un administrador de contraseñas.</li></ul></div><div class="law"><b>Mantente dentro de la ley:</b> Nunca intentes entrar a la cuenta de otra persona, ni en broma ni con una contraseña que te haya dicho.</div></section>
+<section><h2>Repaso rápido</h2><form id="quiz" data-lesson="f-passwords"><fieldset class="q" data-a="2"><p>1. ¿Cuál contraseña es la más fuerte?</p><label><input type="radio" name="q0" value="0">Summer2026!</label><label><input type="radio" name="q0" value="1">P@ssw0rd</label><label><input type="radio" name="q0" value="2">nutria arce cohete cañón</label><label><input type="radio" name="q0" value="3">qwerty123</label><div class="why"><b></b> Cuatro palabras al azar forman una frase larga y difícil de adivinar.</div></fieldset><fieldset class="q" data-a="1"><p>2. Te escriben: "Te mandamos un código, léelo para verificar tu cuenta." Debes...</p><label><input type="radio" name="q1" value="0">Leerlo rápido</label><label><input type="radio" name="q1" value="1">No compartirlo: las empresas reales nunca piden tu código</label><label><input type="radio" name="q1" value="2">Publicarlo</label><label><input type="radio" name="q1" value="3">Responder ALTO y luego compartirlo</label><div class="why"><b></b> El código es el segundo factor. Compartirlo es entregar la cuenta.</div></fieldset><fieldset class="q" data-a="1"><p>3. ¿Por qué es un problema reutilizar una contraseña?</p><label><input type="radio" name="q2" value="0">Es difícil de escribir</label><label><input type="radio" name="q2" value="1">Una filtración abre todas las cuentas que la usan</label><label><input type="radio" name="q2" value="2">Los sitios no la aceptan</label><label><input type="radio" name="q2" value="3">Caduca más rápido</label><div class="why"><b></b> Así funciona el relleno de credenciales.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Lo que sigue</h2><p>Ahora practica cómo detectar los mensajes que intentan robar contraseñas.</p><div class="next"><a class="btn solid" href="../../scams/es/">&gt; siguiente: Detectar estafas y phishing</a><a class="btn" href="../../es/">&gt; todos los fundamentos</a></div></section></main>
+<script src="../../../assets/rain.js"></script><script src="../../../account/acct.js"></script><script src="../../../lessons/lesson.js"></script>
+</body></html>

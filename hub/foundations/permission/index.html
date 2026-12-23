@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Permission and the law - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#ff4d5e}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../"><span class="dot"></span>CYBER RANGE // FOUNDATIONS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../">home</a> / <a href="../">foundations</a> / 8</span><a class="lang" href="es/" lang="es" hreflang="es">Español</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Permission and the law</h1>
+<p class="meta">Step 8 of 8 · about 4 min read</p>
+<p class="hook">The same skills can make you a hero or get you arrested. The difference is not the tool, it is permission.</p>
+<div class="big"><span class="kick">The big idea</span>Only test what you own or have written permission to test. Curiosity is not permission.</div>
+<section><h2>Where the line is</h2><p>In the U.S., the Computer Fraud and Abuse Act makes it a crime to access computers or accounts without authorization. Most other countries have similar laws. "I was just looking" and "I didn't break anything" are not defenses.</p><p>Professionals get a signed agreement that says exactly what they may test and when (the <b>scope</b>). Practice sites like this range, picoCTF and CyberPatriot images are built for you to attack.</p></section><section><h2>If you find a problem</h2><p>If you notice a security problem on a real website by accident, stop, do not dig further, and tell an adult. Many companies have a "report a vulnerability" page or a <code>security.txt</code> file that says how to report safely. This range has one too.</p></section>
+<section><h2>Words to know</h2><dl><dt>Authorization</dt><dd>Permission from the owner to use or test a system.</dd><dt>Scope</dt><dd>The written list of what you are allowed to test.</dd><dt>Responsible disclosure</dt><dd>Reporting a security problem privately so it can be fixed.</dd><dt>CFAA</dt><dd>The U.S. Computer Fraud and Abuse Act.</dd></dl></section>
+<section><h2>See it in action</h2><div class="ex"><h3>Two students, same skill</h3><p>Two students notice the school portal shows other students' grades if you change a number in the web address.</p><ol><li>Student A changes the number to see a classmate's grades, then tells friends how.</li><li>Student B stops immediately and tells a teacher, who reports it to the district.</li><li>Student A faces discipline and possibly the law.</li><li>Student B gets thanked, and the hole gets fixed.</li></ol><p class="take"><b>Takeaway:</b> Stop, don't dig, tell someone.</p></div></section>
+<section><h2>Try it at home</h2><div class="tip"><ul><li>Read this range's <a href="/security/">security page</a> to see how reports work.</li><li>Join a practice site built for hacking, like picoCTF, with a parent's OK.</li><li>Read the Cyber Law lesson on this range.</li></ul></div><div class="law"><b>Stay legal:</b> When you are not sure whether something is allowed, it is not. Ask first.</div></section>
+<section><h2>Quick check</h2><form id="quiz" data-lesson="f-permission"><fieldset class="q" data-a="1"><p>1. What makes a security test legal?</p><label><input type="radio" name="q0" value="0">Using professional tools</label><label><input type="radio" name="q0" value="1">Written permission from the owner</label><label><input type="radio" name="q0" value="2">Not breaking anything</label><label><input type="radio" name="q0" value="3">Doing it late at night</label><div class="why"><b></b> Authorization is the line.</div></fieldset><fieldset class="q" data-a="1"><p>2. You notice a real website bug by accident. You should...</p><label><input type="radio" name="q1" value="0">Explore it to learn more</label><label><input type="radio" name="q1" value="1">Stop and tell an adult or report it properly</label><label><input type="radio" name="q1" value="2">Post it online</label><label><input type="radio" name="q1" value="3">Show your friends how</label><div class="why"><b></b> Responsible disclosure gets it fixed without hurting anyone.</div></fieldset><fieldset class="q" data-a="2"><p>3. Which of these is built for you to hack?</p><label><input type="radio" name="q2" value="0">Your school's grade portal</label><label><input type="radio" name="q2" value="1">A neighbor's Wi-Fi</label><label><input type="radio" name="q2" value="2">picoCTF and this range</label><label><input type="radio" name="q2" value="3">A game server</label><div class="why"><b></b> Practice sites give permission up front.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Next</h2><p>You finished the foundations. Find the career that fits you and start its missions.</p><div class="next"><a class="btn solid" href="../../careers/">&gt; find your cyber career</a><a class="btn" href="../">&gt; all foundations</a></div></section></main>
+<script src="../../assets/rain.js"></script><script src="../../account/acct.js"></script><script src="../../lessons/lesson.js"></script>
+</body></html>

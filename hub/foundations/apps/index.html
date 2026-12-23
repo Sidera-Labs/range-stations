@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone apps and permissions - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#39ff88}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../"><span class="dot"></span>CYBER RANGE // FOUNDATIONS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../">home</a> / <a href="../">foundations</a> / 6</span><a class="lang" href="es/" lang="es" hreflang="es">Español</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Phone apps and permissions</h1>
+<p class="meta">Step 6 of 8 · about 4 min read</p>
+<p class="hook">When an app asks to use your camera, contacts or location, you are giving it real power. Some apps ask for far more than they need.</p>
+<div class="big"><span class="kick">The big idea</span>Give apps only the permissions their job needs, install from official stores, and delete apps you no longer use.</div>
+<section><h2>Permissions</h2><p>A <b>permission</b> lets an app use part of your phone: camera, microphone, location, contacts, photos. A map app needs location. A flashlight app does not need your contacts.</p><p>Phones let you choose "only while using the app" for location, and let you turn permissions off later in settings.</p></section><section><h2>Fake and risky apps</h2><p>Criminals publish fake apps that copy famous ones, or "free" versions of paid games and cheats. These can steal accounts or show endless ads. Stick to the official app store, check the developer name and reviews, and be suspicious of apps that ask for everything at once.</p></section>
+<section><h2>Words to know</h2><dl><dt>Permission</dt><dd>Access an app asks for, like the camera or location.</dd><dt>Malicious app</dt><dd>An app made to steal data or cause harm.</dd><dt>Sideloading</dt><dd>Installing an app from outside the official store.</dd><dt>Least privilege</dt><dd>Giving only the access that is really needed.</dd></dl></section>
+<section><h2>See it in action</h2><div class="ex"><h3>The flashlight that wanted everything</h3><p>A made-up flashlight app asks for: camera (for the light), contacts, microphone and precise location.</p><ol><li>Camera: needed, the flash is part of the camera.</li><li>Contacts: not needed for a flashlight.</li><li>Microphone: not needed.</li><li>Location: not needed. A real flashlight app has no reason to know where you are.</li></ol><p class="take"><b>Takeaway:</b> If a permission does not match the app's job, say no or pick another app.</p></div></section>
+<section><h2>Try it at home</h2><div class="tip"><ul><li>With a parent, open your phone's privacy settings and look at which apps can see your location.</li><li>Delete one app you have not opened in months.</li><li>Before installing an app, read its list of permissions.</li></ul></div><div class="law"><b>Stay legal:</b> Never install apps on someone else's phone to watch what they do. Secretly tracking people is harmful and can be illegal.</div></section>
+<section><h2>Quick check</h2><form id="quiz" data-lesson="f-apps"><fieldset class="q" data-a="2"><p>1. Which permission makes sense for a calculator app?</p><label><input type="radio" name="q0" value="0">Contacts</label><label><input type="radio" name="q0" value="1">Location</label><label><input type="radio" name="q0" value="2">None of these</label><label><input type="radio" name="q0" value="3">Microphone</label><div class="why"><b></b> A calculator needs none of them.</div></fieldset><fieldset class="q" data-a="1"><p>2. Least privilege means...</p><label><input type="radio" name="q1" value="0">Giving apps every permission so they work</label><label><input type="radio" name="q1" value="1">Giving only the access that is really needed</label><label><input type="radio" name="q1" value="2">Using the cheapest phone</label><label><input type="radio" name="q1" value="3">Turning off the phone</label><div class="why"><b></b> It is a rule security people use everywhere.</div></fieldset><fieldset class="q" data-a="1"><p>3. A website offers a "free" version of a paid game as a download. The risk is...</p><label><input type="radio" name="q2" value="0">None</label><label><input type="radio" name="q2" value="1">It may be a malicious app that steals data</label><label><input type="radio" name="q2" value="2">It will run slower</label><label><input type="radio" name="q2" value="3">It needs more storage</label><div class="why"><b></b> "Free" cracked apps are a favorite way to spread malware.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Next</h2><p>Next, read your first few lines of code.</p><div class="next"><a class="btn solid" href="../code/">&gt; next: Your first look at code</a><a class="btn" href="../">&gt; all foundations</a></div></section></main>
+<script src="../../assets/rain.js"></script><script src="../../account/acct.js"></script><script src="../../lessons/lesson.js"></script>
+</body></html>

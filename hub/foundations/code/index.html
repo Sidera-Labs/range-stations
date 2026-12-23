@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first look at code - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+    main{max-width:820px}
+    .crumbs{font:13px var(--mono);color:var(--soft);margin-bottom:6px}.crumbs a{color:var(--cy)}
+    .meta{font:14px var(--mono);color:var(--c);margin:0 0 18px}
+    .hook{font-size:20px;color:#d9ecf7;margin:0 0 18px}
+    .big{border-left:4px solid var(--c);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;font-size:19px;margin:0 0 8px}
+    .big .kick{color:var(--c);display:block;margin-bottom:4px}
+    section h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+    section p{margin:0 0 12px}
+    main p,main li,dd,dt,.q label{overflow-wrap:anywhere}
+    section ul,.ex ol{margin:0 0 12px;padding-left:22px}section li,.ex li{margin:0 0 8px}
+    code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff;word-break:break-word}
+    dl{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 16px;margin:0}
+    dt{font:700 15px var(--mono);color:var(--c)}dd{margin:0;color:#c2d6e2}
+    .ex{border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);margin-top:12px}
+    .ex h3{font:700 20px "Chakra Petch",sans-serif;margin:0 0 6px}.ex .take{border-top:1px dashed var(--line);padding-top:10px;margin:6px 0 0;color:var(--gr)}
+    .tip{border:1px dashed var(--gr);border-radius:12px;padding:14px 18px;margin-top:12px}.tip ul{margin:6px 0 0;padding-left:22px}
+    .law{border:1px solid var(--am);border-radius:12px;padding:12px 18px;margin-top:12px;color:#ffe2a8}
+    .q{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 12px;background:var(--panel)}
+    .q p{margin:0 0 8px;font-weight:600}
+    .q label{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 6px;cursor:pointer}
+    .q label:hover{border-color:var(--c)}.q input{margin-right:8px}
+    .q .why{display:none;margin:6px 0 0;font-size:15.5px}.q.answered .why{display:block}
+    .q.right{border-color:var(--gr)}.q.wrong{border-color:#ff4d5e}
+    .q.right .why b{color:var(--gr)}.q.wrong .why b{color:#ff7a85}
+    #score{font:16px var(--mono);color:var(--gr);margin:6px 0 0;min-height:1.4em}
+    .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    @media(max-width:560px){dl{grid-template-columns:1fr}dd{margin-bottom:8px}}
+    :root{--c:#4da3ff}.tip a,.law a,section p a{color:var(--cy)}.crumbs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lang{color:var(--cy);border:1px solid var(--line);border-radius:999px;padding:1px 10px;text-decoration:none}.lang:hover,.lang:focus{border-color:var(--cy)}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><a href="../../"><span class="dot"></span>CYBER RANGE // FOUNDATIONS</a><span class="acct" id="acct"></span></div>
+<div class="crumbs"><span><a href="../../">home</a> / <a href="../">foundations</a> / 7</span><a class="lang" href="es/" lang="es" hreflang="es">Español</a></div>
+<h1 style="font-size:clamp(30px,7vw,50px)">Your first look at code</h1>
+<p class="meta">Step 7 of 8 · about 4 min read</p>
+<p class="hook">Security people write small programs to do boring work fast: count failed logins, check thousands of files, decode a message. You can read one already.</p>
+<div class="big"><span class="kick">The big idea</span>Code is a list of instructions. Reading a few lines lets you automate the boring parts and understand what an attacker's script does.</div>
+<section><h2>Reading Python</h2><p>Python is the most popular language in cyber. Here is a script that counts failed sign-ins in a log:</p><p><code>failed = 0</code><br><code>for line in open("auth.log"):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;if "FAILED" in line:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;failed = failed + 1</code><br><code>print(failed)</code></p><p>Line by line: start a counter at 0; go through every line of the file; if the line contains FAILED, add 1; at the end, print the count.</p></section><section><h2>Why it matters</h2><p>A person checking 50,000 log lines by hand would take days. This script takes a second. The same idea powers the detection rules SOC analysts write.</p><p>Reading code also protects you: never run a command or script someone sends you unless you understand what it does.</p></section>
+<section><h2>Words to know</h2><dl><dt>Variable</dt><dd>A named box that holds a value, like failed.</dd><dt>Loop</dt><dd>Code that repeats for every item, like every line in a file.</dd><dt>If statement</dt><dd>Code that only runs when something is true.</dd><dt>Script</dt><dd>A short program that automates a task.</dd></dl></section>
+<section><h2>See it in action</h2><div class="ex"><h3>Predict the output</h3><p>auth.log has five lines: OK, FAILED, OK, FAILED, FAILED.</p><ol><li>failed starts at 0.</li><li>Line 2 contains FAILED: failed becomes 1.</li><li>Lines 4 and 5 add 1 each: failed becomes 3.</li><li>print(failed) shows 3.</li></ol><p class="take"><b>Takeaway:</b> If you can predict what a script prints, you can read it.</p></div></section>
+<section><h2>Try it at home</h2><div class="tip"><ul><li>Try the <a href="/terminal/">practice computer</a>: <code>grep -c FAILED</code> does the same count in one command.</li><li>Learn more Python for free with a parent's OK (for example on picoCTF's learning pages).</li><li>Write the script above in your own words as steps.</li></ul></div><div class="law"><b>Stay legal:</b> Only run scripts on your own computer or on practice systems like this range. Never paste commands from strangers into your computer.</div></section>
+<section><h2>Quick check</h2><form id="quiz" data-lesson="f-code"><fieldset class="q" data-a="1"><p>1. In the script, what does failed = failed + 1 do?</p><label><input type="radio" name="q0" value="0">Deletes the log</label><label><input type="radio" name="q0" value="1">Adds 1 to the counter</label><label><input type="radio" name="q0" value="2">Prints the line</label><label><input type="radio" name="q0" value="3">Stops the program</label><div class="why"><b></b> It increases the count each time a FAILED line is found.</div></fieldset><fieldset class="q" data-a="1"><p>2. If auth.log has 2 lines with FAILED and 4 without, what is printed?</p><label><input type="radio" name="q1" value="0">0</label><label><input type="radio" name="q1" value="1">2</label><label><input type="radio" name="q1" value="2">4</label><label><input type="radio" name="q1" value="3">6</label><div class="why"><b></b> Only lines containing FAILED add to the count.</div></fieldset><fieldset class="q" data-a="1"><p>3. A stranger in a chat says "paste this command to get free coins". You should...</p><label><input type="radio" name="q2" value="0">Paste it</label><label><input type="radio" name="q2" value="1">Not run commands you do not understand</label><label><input type="radio" name="q2" value="2">Run it on a friend's computer</label><label><input type="radio" name="q2" value="3">Ask for a longer command</label><div class="why"><b></b> Commands can install malware or steal accounts.</div></fieldset></form><p id="score" role="status"></p></section>
+<section><h2>Next</h2><p>Last step: the rule that separates a security professional from a criminal.</p><div class="next"><a class="btn solid" href="../permission/">&gt; next: Permission and the law</a><a class="btn" href="../">&gt; all foundations</a></div></section></main>
+<script src="../../assets/rain.js"></script><script src="../../account/acct.js"></script><script src="../../lessons/lesson.js"></script>
+</body></html>
