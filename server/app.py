@@ -332,9 +332,13 @@ def _squash(s): return re.sub(r'(.)\1+', r'\1', s)
 
 def name_forms(name):
     """The spellings a name is checked in (lower case, underscores and allowed words removed)."""
-    low = re.sub(r'[^a-z0-9@$!|+]', '', str(name).lower())
+    low = re.sub(r'[^a-z0-9@$!|+_]', '', str(name).lower())
     for w in ALLOW: low = low.replace(w, '')
-    forms = {low, low.translate(LEET), low.replace('1', 'l').translate(LEET), low.replace('ph', 'f').translate(LEET)}
+    parts = [x for x in re.split(r'_+', low) if x]
+    def tr(f):   # number/symbol swaps only inside parts that have letters: "007_175" stays a number
+        return ''.join(f(x) if re.search(r'[a-z]', x) else x for x in parts)
+    low = ''.join(parts)
+    forms = {low, tr(lambda x: x.translate(LEET)), tr(lambda x: x.replace('1', 'l').translate(LEET)), tr(lambda x: x.replace('ph', 'f').translate(LEET))}
     forms |= {_squash(f) for f in forms}
     return forms
 
@@ -343,7 +347,9 @@ def name_is_rude(name):
     if any(b in f or (len(_squash(b)) >= 4 and _squash(b) in f) for f in forms for b in BAD): return True
     words = set()
     for part in re.split(r'[_\s]+|(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])|(?<=[a-z])(?=[A-Z])', str(name)):
-        p = part.lower(); words |= {p, p.translate(LEET), _squash(p.translate(LEET))}
+        p = part.lower()
+        if p.isdigit(): continue
+        words |= {p, p.translate(LEET), _squash(p.translate(LEET))}
     return bool(words & SHORT)
 
 def username_problem(u):

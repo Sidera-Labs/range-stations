@@ -1,16 +1,5 @@
 [
  {
-  "date": "2026-12-23",
-  "key": "2026-12-23-loadtest",
-  "time": "07:00",
-  "minutes": 45,
-  "name": "Load test (private)",
-  "storyline": "Operation Haboob",
-  "public": false,
-  "stats": false,
-  "code": "LOADT2"
- },
- {
   "date": "2027-01-09",
   "time": "10:00",
   "minutes": 120,
