@@ -1,0 +1,8 @@
+Draft blocklist the team is about to push to every firewall:
+
+update-svc.example          (malware server, seen in 3 reports)
+login-check.example         (phishing site, seen in 2 reports)
+cdn.rangelab.example        (added by mistake: this is Range Lab's own content server; blocking it breaks the website)
+203.0.113.90                (attacker IP from the government alert)
+
+Which entry must be removed before pushing?

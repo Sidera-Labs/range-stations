@@ -1,0 +1,5 @@
+Range Lab account lockout policy:
+  An account locks after 5 wrong passwords within 30 minutes. Locked accounts stop real employees from working.
+
+Your test plan: try common passwords against each account, staying safely UNDER the lockout limit.
+How many passwords can you try per account in each 30-minute window without locking anyone out?

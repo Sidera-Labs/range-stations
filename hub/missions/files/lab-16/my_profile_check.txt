@@ -1,0 +1,9 @@
+You're checking a (fictional) student's public profile with their permission, to help them stay safe.
+
+Name:          Lexi R.
+Bio:           robotics + soccer, go Javelinas!
+School:        Saguaro Wash High
+Schedule:      "walk home alone down Mesquite Rd every day at 3:15, then practice at Kiva Park 5-7"
+Favorite band: (a band)
+
+Which one field is the most dangerous to leave public?

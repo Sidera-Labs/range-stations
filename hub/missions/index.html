@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-XaODn4AnG4zccMTtK86lqLqJbDC2IAG2tCZCrcjXKzA='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-7Xnts91PQ1T7v9ChgoJ6fuYqQPf1h7xYn8HNP01Hja0='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Range Missions</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -119,7 +119,7 @@ table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
 <script>
 "use strict";
 const D = window.MISSIONS, $ = id => document.getElementById(id);
-const LV = {beginner:'#39ff88', advanced:'#ff4d5e'};
+const LV = {beginner:'#39ff88', intermediate:'#ffb020', advanced:'#ff4d5e'};
 let P = {}; try { P = JSON.parse(localStorage.getItem('ms_progress') || '{}'); } catch (e) {}
 function save(){ try { localStorage.setItem('ms_progress', JSON.stringify(P)); } catch (e) {} }
 // Practice websites live on their own address (sites.<domain>) so a deliberately weak page can't touch your sign-in.
@@ -135,12 +135,12 @@ let LANG = 'en'; try { LANG = localStorage.getItem('range_lang') === 'es' ? 'es'
 const UI = {
   es: { 'CYBER RANGE // MISSIONS':'CYBER RANGE // MISIONES', '< range home':'< inicio', 'new missions unlocked':'nuevas misiones desbloqueadas',
     'progress saved on this device':'progreso guardado en este dispositivo', 'challenges':'retos', 'Cyber range':'Misiones del', 'missions':'cyber range',
-    lead1:'Elige una estación y una misión. Cada misión tiene retos de nivel <b>principiante</b> y <b>avanzado</b>. Escribe tu respuesta para comprobarla al instante. ¿Te atoraste? Cada reto tiene dos pistas y una guía paso a paso (cada una resta algunos puntos de ese reto).',
+    lead1:'Elige una estación y una misión. Las historias tienen retos de nivel <b>principiante</b> y <b>avanzado</b>, y cada carrera tiene un <b>laboratorio</b> con retos intermedios y de "ahora arréglalo". Escribe tu respuesta para comprobarla al instante. ¿Te atoraste? Cada reto tiene dos pistas y una guía paso a paso (cada una resta algunos puntos de ese reto).',
     lead2:'Funciona en cualquier navegador. Lo mejor es una laptop o Chromebook: algunos retos te piden ver el código de una página, abrir una hoja de cálculo o usar <a href="{cc}" target="_blank" rel="noopener">CyberChef</a>.',
     'STATION':'ESTACIÓN', 'done':'listo', 'NEW':'NUEVO', foot1:'Operación Mesquite Springs, Cactus League y Pixel Heist son ficticios. Regla #1: solo hackea lo que tienes permiso de hackear.',
     'reset my progress on this device':'borrar mi progreso en este dispositivo', 'click again to erase your progress':'haz clic otra vez para borrar tu progreso',
     '< all missions':'< todas las misiones', 'Station':'Estación', 'new to this? read the 5-minute {k} lesson first':'¿eres nuevo? lee primero la lección de 5 minutos de {k}',
-    beginner:'principiante', advanced:'avanzado', 'Start here':'Empieza aquí', 'Ready for more?':'¿Listo para más?', 'All companies, people and events are fictional.':'Todas las empresas, personas y eventos son ficticios.',
+    beginner:'principiante', intermediate:'intermedio', advanced:'avanzado', 'Level up':'Sube de nivel', 'fix it':'arréglalo', 'Start here':'Empieza aquí', 'Ready for more?':'¿Listo para más?', 'All companies, people and events are fictional.':'Todas las empresas, personas y eventos son ficticios.',
     check:'comprobar', '&#10003; solved':'&#10003; resuelto', '&#10003; Correct!':'&#10003; ¡Correcto!', 'Type an answer first.':'Primero escribe una respuesta.',
     'Nice work, analyst.':'¡Buen trabajo, analista!', 'Close! Check the exact wording or format.':'¡Casi! Revisa las palabras exactas o el formato.',
     'Not quite. Try again, or open the hint.':'Todavía no. Intenta de nuevo o abre una pista.', 'progress: {d}/{n} challenges solved':'progreso: {d}/{n} retos resueltos', '  // MISSION COMPLETE':'  // MISIÓN COMPLETA',
@@ -158,7 +158,7 @@ const UI = {
     'ENABLED':'ACTIVADO', 'ON':'ENCENDIDO', 'OFF':'APAGADO', 'DISABLED':'DESACTIVADO', 'Access granted.':'Acceso concedido.', 'Access denied.':'Acceso denegado.', 'log in':'iniciar sesión', username:'usuario', password:'contraseña',
     'That step is unsafe right now. The system rolled back. Start over.':'Ese paso no es seguro ahora. El sistema volvió atrás. Empieza de nuevo.' }
 };
-function t(k, v){ let s = (LANG === 'es' && UI.es[k]) || ({lead1:'Pick a station and a mission. Every mission has <b>beginner</b> and <b>advanced</b> challenges. Type your answer to check it right away. Stuck? Each challenge has two hints and a step-by-step walkthrough (each one takes a few points off that challenge).',
+function t(k, v){ let s = (LANG === 'es' && UI.es[k]) || ({lead1:'Pick a station and a mission. Storylines have <b>beginner</b> and <b>advanced</b> challenges, and every career has a <b>lab</b> with intermediate and "now fix it" challenges. Type your answer to check it right away. Stuck? Each challenge has two hints and a step-by-step walkthrough (each one takes a few points off that challenge).',
   lead2:'Works in any browser. A laptop or Chromebook is best: some challenges need you to view a page\'s code, open a spreadsheet, or use <a href="{cc}" target="_blank" rel="noopener">CyberChef</a>.',
   foot1:'Operation Mesquite Springs, Cactus League and Pixel Heist are fictional. Rule #1: only hack what you have permission to hack.', lang:'Español'})[k] || k;
   if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
@@ -184,7 +184,7 @@ function merge(a, b){   // copy translated text onto the English widget, never i
 }
 function setLang(l){ LANG = l; try { localStorage.setItem('range_lang', l); } catch (e) {} location.reload(); }
 /* ---------- hints: hint 1 -10%, hint 2 -25%, walkthrough -50% of the challenge's points (only before it's solved) ---------- */
-const BASE = {beginner:100, advanced:200}, MULT = {0:1, 1:.9, 2:.75, 3:.5};
+const BASE = {beginner:100, intermediate:150, advanced:200}, MULT = {0:1, 1:.9, 2:.75, 3:.5};
 let H = {}; try { H = JSON.parse(localStorage.getItem('ms_hints') || '{}'); } catch (e) {}
 function saveH(){ try { localStorage.setItem('ms_hints', JSON.stringify(H)); } catch (e) {} }
 function worthOf(c){ return Math.round((BASE[c.level] || 100) * MULT[H[c.id] || 0]); }
@@ -228,7 +228,7 @@ function track(id){
   const s = stById(tr.station);
   const lv = L => tr.challenges.filter(c => c.level === L);
   const chHTML = c => `
-<div class="ch ${solved(c.id)?'solved':''}" id="c-${c.id}"><div class="chh"><span class="badge" style="--b:${LV[c.level]}">${t(c.level)}</span><h3>${esc(c.title)}</h3><span class="ok solvedtag" style="font:13px var(--mono)">${solved(c.id)?t('&#10003; solved'):''}</span></div>
+<div class="ch ${solved(c.id)?'solved':''}" id="c-${c.id}"><div class="chh"><span class="badge" style="--b:${LV[c.level]}">${t(c.level)}</span>${c.kind === 'fix' ? `<span class="badge" style="--b:#2ef2ff">${t('fix it')}</span>` : ''}<h3>${esc(c.title)}</h3><span class="ok solvedtag" style="font:13px var(--mono)">${solved(c.id)?t('&#10003; solved'):''}</span></div>
 ${c.story ? `<p>${c.story}</p>` : ''}<p class="task">&gt; ${c.task}</p>
 ${c.files && c.files.length ? `<div class="files">${c.files.map(f => fileBtn(f,tr)).join('')}</div>` : ''}
 ${c.widget ? `<div class="widget" id="w-${c.id}"></div>` : ''}
@@ -242,8 +242,7 @@ ${topBar(`${t('STATION')} ${s.n} // ${esc(s.k.toUpperCase())}`)}${acctBar()}${ev
 <section class="panel story" style="--c:${s.c}"><div class="kick">${t('Station')} ${s.n} · ${esc(s.career)}</div><h1 style="font-size:clamp(26px,6vw,40px);text-transform:none;margin:4px 0">${esc(tr.name)}</h1>${tr.intro}
 <p class="lessonlink"><a href="../lessons/${LESSON[s.n]}/${LANG === 'es' ? 'es/' : ''}">&gt; ${t('new to this? read the 5-minute {k} lesson first', {k: esc(s.k)})}</a></p>
 <div class="legend"><span class="progress" id="prog" role="status"></span></div></section>
-<div class="lvlhead"><span class="badge" style="--b:${LV.beginner}">${t('beginner')}</span><h2>${t('Start here')}</h2></div>${lv('beginner').map(chHTML).join('')}
-<div class="lvlhead"><span class="badge" style="--b:${LV.advanced}">${t('advanced')}</span><h2>${t('Ready for more?')}</h2></div>${lv('advanced').map(chHTML).join('')}
+${[['beginner', 'Start here'], ['intermediate', 'Level up'], ['advanced', 'Ready for more?']].filter(([L]) => lv(L).length).map(([L, h]) => `<div class="lvlhead"><span class="badge" style="--b:${LV[L]}">${t(L)}</span><h2>${t(h)}</h2></div>${lv(L).map(chHTML).join('')}`).join('')}
 <p class="foot">${t('All companies, people and events are fictional.')}</p>`;
   $('back').onclick = () => { location.hash = ''; };
   wireTop();

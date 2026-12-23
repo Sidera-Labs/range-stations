@@ -1,0 +1,9 @@
+Firewall rules are checked top to bottom. The first rule that matches wins.
+The website on 443 is unreachable even though there is an ALLOW rule for it.
+
+Rule  Action  From      To            Port
+1     ALLOW   any       web-server    80
+2     DENY    any       any           any
+3     ALLOW   any       web-server    443
+
+Which rule must move to the bottom of the list?

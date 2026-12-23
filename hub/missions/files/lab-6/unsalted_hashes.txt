@@ -1,0 +1,10 @@
+An old app stored passwords as plain SHA-256 with NO salt (shortened here). Same password = same hash.
+
+user      password hash
+alice     5e884898da28...721d1542d8
+bruno     8d969eef6eca...4c4ef12c63
+carmen    ef797c8118f0...a4e5b2fbbf
+diego     5e884898da28...721d1542d8
+elena     a665a45920422...a05cdfe4ec
+
+Which user has the same password as alice?

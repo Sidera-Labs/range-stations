@@ -1,0 +1,7 @@
+Password reset links sent today (the token is the number at the end):
+
+09:02  for ana_b     https://portal.rangelab.example/reset?token=100231
+09:15  for kevin_r   https://portal.rangelab.example/reset?token=100232
+09:31  for mari_g    https://portal.rangelab.example/reset?token=100233
+
+An attacker asks for a reset for the principal's account at 09:40. What token will the principal's link most likely have?

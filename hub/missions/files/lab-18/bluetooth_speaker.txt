@@ -1,0 +1,10 @@
+The lab's Bluetooth speaker settings:
+  Discoverable: always
+  Pairing PIN: 0000
+  Anyone can connect without pressing a button
+
+Which change fixes it best?
+  A  Change the speaker's name
+  B  Make it discoverable only when a staff member presses the pairing button, with a confirmation, then turn discovery off
+  C  Turn the volume down
+  D  Change the PIN to 1111

@@ -1,0 +1,5 @@
+A log on a seized laptop shows when a file was deleted, as a Unix timestamp (seconds since Jan 1, 1970, UTC):
+
+    deleted_at=1786140000
+
+What date (UTC) was the file deleted? Answer as YYYY-MM-DD.

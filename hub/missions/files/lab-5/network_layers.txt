@@ -1,0 +1,10 @@
+The Purdue model splits industrial networks into layers:
+
+Level 4-5   business network (email, internet)
+  ???       a buffer zone between business and control networks: nothing passes straight through
+Level 3     site operations (historian, patch server)
+Level 2     control (HMI screens)
+Level 1     controllers (PLCs)
+Level 0     physical process (pumps, valves)
+
+Right now the HMI at Level 2 connects straight to the internet. What is the name of the buffer zone that should sit between the business network and the control network?

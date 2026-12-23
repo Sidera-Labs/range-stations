@@ -1,0 +1,7 @@
+Storage inventory, Range Lab cloud account:
+
+Bucket                  Holds                          Encryption at rest
+lab-website-images      public pictures for the site   on
+lab-student-records     grades and contact info        off
+lab-backups             nightly database backups       on
+lab-logs                server logs                    on

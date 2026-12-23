@@ -1,0 +1,9 @@
+Factory default logins from device manuals (posted publicly by the makers):
+
+Maker / model             Default user   Default password
+GloString 3000            admin          Lanterns2019
+RiverSense RG-4           root           riversense
+KivaCam K2                admin          kiva1234
+MesaSense WX-200          (none)         (no login)
+
+Range Lab just installed a KivaCam K2 and didn't change anything. What password would an attacker try?

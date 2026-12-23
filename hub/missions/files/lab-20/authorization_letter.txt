@@ -1,0 +1,10 @@
+Draft authorization letter for a penetration test of Range Lab:
+
+  Testing company:  MesaSec LLC
+  Systems to test:  rangelab.example web servers (10.10.5.0/24)
+  Allowed methods:  scanning, web testing, password guessing under the lockout limit
+  Dates:            Aug 10-14, 2026, 9 AM-5 PM
+  Emergency contact: K. Chen, (520) 555-0142
+  Signed by Range Lab's owner or authorized leader:  ______________
+
+Which required part of the letter is still missing?

@@ -1,0 +1,10 @@
+Range Lab is training a spam filter. Volunteers labeled messages. Look for a volunteer who labeled obvious spam as "not_spam".
+
+message,label,labeled_by
+"Team meeting moved to 3 PM",not_spam,vol_ana
+"WIN A FREE PHONE!!! click now",spam,vol_ana
+"Your report card is ready in the portal",not_spam,vol_leo
+"FREE GIFT CARD claim within 1 hour",not_spam,vol_zed
+"Science fair sign-ups close Friday",not_spam,vol_leo
+"Cheap followers 10000 for $1",not_spam,vol_zed
+"Lunch menu for next week",not_spam,vol_ana

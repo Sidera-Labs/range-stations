@@ -1,0 +1,8 @@
+Alert "Many failed logins" fired 400 times this week. Breakdown by source:
+
+Source IP      Count   Note
+10.0.0.9       396     backup server: its saved password expired, it retries every 25 minutes (the IT team is fixing it)
+203.0.113.44   3       outside address, tried admin and root
+10.0.3.18      1       employee mistyped a password
+
+To make the alert useful, exclude ONLY the known, explained noise.

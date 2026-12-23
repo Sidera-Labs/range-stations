@@ -1,0 +1,7 @@
+Asset register. Every system must have an owner who is responsible for keeping it updated and secure.
+
+System            Owner          Holds
+grade-portal      M. Lopez       grades
+web-server        K. Chen        public website
+backup-server                    copies of everything
+lab-wifi          A. Begay       network access

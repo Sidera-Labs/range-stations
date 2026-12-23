@@ -1,0 +1,6 @@
+Authentication factors:
+  Something you KNOW   a password or PIN
+  Something you HAVE   a phone, a security key, a badge
+  Something you ARE    a fingerprint or face
+
+Range Lab's new door reader scans your fingerprint. Which factor is that? (answer: know, have or are)

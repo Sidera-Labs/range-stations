@@ -1,0 +1,9 @@
+Tank T-1 alarm settings (percent full). The tank overflows at 100%.
+Engineering spec: high-level alarm at 90%, high-high (shutdown) at 95%.
+
+Setting                 Current value
+LOW alarm               15%
+HIGH alarm              105%
+HIGH-HIGH shutdown      95%
+
+The HIGH alarm can never go off, because the tank overflows first. What value should it be set to?

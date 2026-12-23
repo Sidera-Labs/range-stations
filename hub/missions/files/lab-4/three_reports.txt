@@ -1,0 +1,7 @@
+Three threat reports about the same crew. An indicator seen by several independent sources is more trustworthy.
+
+Report A (security company):   login-check.example, 198.51.100.7, update-svc.example
+Report B (government alert):   update-svc.example, 203.0.113.90
+Report C (another company):    update-svc.example, login-check.example, 192.0.2.15
+
+Which indicator appears in ALL THREE reports?

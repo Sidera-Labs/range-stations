@@ -1,0 +1,6 @@
+Control types:
+  Preventive   stops something bad from happening (a lock, MFA)
+  Detective    notices that something bad happened or is happening (an alarm, a log alert)
+  Corrective   fixes things after something bad happened (restoring a backup)
+
+Range Lab installs a security camera that records the server room door. Which type of control is the camera?

@@ -1,0 +1,7 @@
+Range Lab VLAN plan:
+  VLAN 10  staff computers
+  VLAN 20  student devices
+  VLAN 30  cameras, sensors and other IoT
+  VLAN 40  servers
+
+The security cameras are on VLAN 20 right now, so any student laptop can reach them. Which VLAN should they move to?

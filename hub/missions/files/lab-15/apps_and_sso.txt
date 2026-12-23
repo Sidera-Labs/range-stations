@@ -1,0 +1,10 @@
+Range Lab apps. "SSO" means staff sign in once with their Range Lab account (with MFA).
+
+App              Sign-in
+email            SSO
+grade-portal     SSO
+lab-calendar     SSO
+robot-scheduler  its own username and password (no MFA)
+file-share       SSO
+
+Which app should be moved behind SSO?

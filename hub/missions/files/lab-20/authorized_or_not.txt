@@ -1,0 +1,8 @@
+Under the US Computer Fraud and Abuse Act, it can be a crime to access a computer "without authorization"
+or to "exceed authorized access" (go beyond what you're allowed to do).
+
+Which person EXCEEDED their authorized access?
+  A  A teacher uses her own account to enter grades for her own class
+  B  A student helper allowed to update the club calendar uses the same login to look at other students' grades
+  C  A visitor uses the public guest Wi-Fi to check the weather
+  D  An IT admin resets a password after the user asked in person with ID

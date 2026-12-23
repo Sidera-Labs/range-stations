@@ -1,0 +1,6 @@
+Questions sent to the school's AI helper today. School rule: never paste a student's private information into an AI tool.
+
+P-101  "Write a fun quiz about the solar system for 6th grade"
+P-102  "Make this email to parents sound friendlier: Field trip is on Friday."
+P-103  "Summarize: Jordan Lee, 7th grade, ID 448812, lives at 12 Palo Verde Ave, has an IEP for reading"
+P-104  "Give me 5 ideas for a robotics club poster"

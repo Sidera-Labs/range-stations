@@ -1,0 +1,8 @@
+The club page shows comments like this, and someone posted a comment with a <script> tag:
+    page.innerHTML += "<p>" + comment + "</p>";
+
+Which fix makes the comment show as plain text instead of running as code?
+  A  page.innerHTML += "<p>" + comment.trim() + "</p>";
+  B  const p = document.createElement("p"); p.textContent = comment; page.appendChild(p);
+  C  page.innerHTML += "<p><b>" + comment + "</b></p>";
+  D  if (comment.length < 500) page.innerHTML += "<p>" + comment + "</p>";

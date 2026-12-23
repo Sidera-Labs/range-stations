@@ -1,0 +1,9 @@
+The lab network is 192.168.10.0/24: every address from 192.168.10.0 to 192.168.10.255.
+Devices that showed up on the switch:
+
+192.168.10.14
+192.168.10.200
+192.168.11.7
+192.168.10.99
+
+Which device's address is NOT in the lab network?

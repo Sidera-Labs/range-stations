@@ -1,0 +1,7 @@
+Proxy log: someone visited a malware site.
+  14:05:12  client=10.0.4.77  GET hxxp://free-robux-gen[.]example/claim
+
+DHCP log (which computer had which address, and when):
+  13:20  10.0.4.77  assigned to  LAB-PC-07  (until 14:00)
+  14:01  10.0.4.77  assigned to  LAB-PC-12  (until 15:00)
+  14:30  10.0.4.80  assigned to  LAB-PC-07

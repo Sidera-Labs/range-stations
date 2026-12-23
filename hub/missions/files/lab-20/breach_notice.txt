@@ -1,0 +1,7 @@
+Range Lab is in Arizona. Arizona's data breach law (A.R.S. 18-552) says that after an organization finds out about a breach
+of personal information, it must notify the affected people within a set number of days.
+
+What the law requires (simplified): notify affected people within 45 days after determining that a breach occurred.
+(Notice can be delayed if police say it would hurt a criminal investigation.)
+
+How many days does Range Lab have to notify affected people?

@@ -1,0 +1,8 @@
+Modbus register map for pump P-2 at the Range Lab water plant (values are sent in hex):
+
+Register   Meaning               Value read
+40001      pump on/off           0x0001   (1 = on)
+40010      pump speed (RPM)      0x01F4
+40011      outlet pressure (PSI) 0x003C
+
+What is the pump's speed in RPM (as a normal decimal number)?

@@ -1,0 +1,8 @@
+Vulnerable line:
+    db.execute("SELECT * FROM students WHERE name = '" + name + "'")
+
+Which replacement fixes the SQL injection?
+  A  db.execute("SELECT * FROM students WHERE name = '" + name.upper() + "'")
+  B  db.execute("SELECT * FROM students WHERE name = ?", (name,))
+  C  db.execute("SELECT * FROM students WHERE name = '" + name.replace(" ", "") + "'")
+  D  db.execute("SELECT * FROM students WHERE name = \"" + name + "\"")

@@ -1,0 +1,9 @@
+Every rare item in the game gets a unique serial number when it is created. The same serial should never appear twice.
+
+Owner        Item              Serial
+pixel_pat    Golden Saguaro    GS-00417
+mesa_max     Golden Saguaro    GS-00418
+nova_nina    Golden Saguaro    GS-00417
+kiva_kai     Golden Saguaro    GS-00420
+
+Which serial number was duplicated (a sign of an item-copying bug)?

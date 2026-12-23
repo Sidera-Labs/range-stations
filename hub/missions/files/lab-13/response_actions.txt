@@ -1,0 +1,10 @@
+Incident response phases:
+  Containment   stop the damage from spreading (isolate, block)
+  Eradication   remove the attacker's tools and access completely
+  Recovery      bring systems back to normal and watch them
+
+Which action is ERADICATION?
+  A  Unplug the infected laptop from the network
+  B  Delete the malware, remove its scheduled task and reset the stolen passwords
+  C  Restore the laptop from a clean backup and monitor it for a week
+  D  Block the attacker's IP at the firewall

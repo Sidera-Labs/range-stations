@@ -1,0 +1,9 @@
+Last month a "repair person" walked into the server room. Current visitor rules:
+  - Visitors sign in at the front desk
+  - Visitors get a sticker that says VISITOR
+
+Which new rule would have stopped him?
+  A  Visitors must also wear a hat
+  B  Visitors are escorted by a staff member the whole time and only go where their visit requires
+  C  Visitors sign in twice
+  D  The sticker is a brighter color

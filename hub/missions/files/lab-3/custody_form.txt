@@ -1,0 +1,6 @@
+Chain of custody form for EVIDENCE ITEM #7 (a USB drive). Every handoff needs all four fields.
+
+Date/time         Released by       Received by       Reason
+Aug 9, 10:15      Ofc. Ramos        Det. Kim          transport to lab
+Aug 9, 11:40      Det. Kim                            stored in evidence locker
+Aug 12, 09:05     Evidence locker   Examiner Patel    forensic imaging

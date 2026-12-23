@@ -1,0 +1,9 @@
+Current rule:   event = login_failed AND user = admin AND src_ip startswith 203.
+Goal:           catch password guessing from the internet against ANY account.
+
+Last night's attack (the rule missed all of it):
+  login_failed  user=jsmith   src_ip=203.0.113.44
+  login_failed  user=mlopez   src_ip=203.0.113.44
+  login_failed  user=kchen    src_ip=203.0.113.44
+
+Which one condition should be removed so the rule catches attacks on every account?

@@ -1,0 +1,9 @@
+A few MITRE ATT&CK techniques (a shared list of attacker behaviors):
+
+T1566  Phishing                           sending messages to trick people into clicking or opening something
+T1078  Valid Accounts                     logging in with stolen real usernames and passwords
+T1059  Command and Scripting Interpreter  running commands or scripts (PowerShell, bash)
+T1486  Data Encrypted for Impact          encrypting the victim's files so they can't use them (ransomware)
+
+What happened at the end of the attack: "The crew encrypted every file on the file server and left a ransom note."
+Which technique ID matches?

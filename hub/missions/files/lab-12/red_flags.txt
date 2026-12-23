@@ -1,0 +1,14 @@
+Warning signs of phishing:
+  1. Urgent deadline or threat
+  2. Sender's domain doesn't match the real one
+  3. Asks for a password, code or payment
+  4. Too-good-to-be-true prize
+  5. Link text doesn't match where it really goes
+
+The email:
+  From: "Range Lab IT" <it@rangelab-support.example>     (the real domain is rangelab.example)
+  Subject: Your account will be deleted TODAY
+  Body: "Confirm your password within 2 hours at the link below or lose all your files."
+        Link text: https://portal.rangelab.example   (really goes to https://rangelab-support.example/login)
+
+How many of the five warning signs appear in this email?

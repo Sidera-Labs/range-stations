@@ -1,0 +1,10 @@
+A rogue access point named "FreeLabWiFi" appeared. You walked around the building with a phone and wrote down its signal.
+Closer to the transmitter = stronger signal (a number closer to 0; -40 is stronger than -80).
+
+Room                 Signal (dBm)
+Front office         -78
+Library              -66
+Robotics room        -41
+Gym                  -83
+
+Which room is the rogue access point most likely in?

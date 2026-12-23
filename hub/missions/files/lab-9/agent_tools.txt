@@ -1,0 +1,9 @@
+Range Lab is giving its AI assistant some tools it can use on its own.
+
+Tool                   What it does
+search_lab_docs        searches the lab's public help pages
+read_calendar          reads the lab's event calendar
+summarize_text         shortens a piece of text
+send_email_to_anyone   sends an email from the lab's address to any address
+
+Which tool should require a human to approve every use?

@@ -1,0 +1,10 @@
+ARP table on LAB-PC-03 (which MAC address the computer thinks belongs to each IP).
+The real gateway (10.0.10.1) has MAC 00:1B:2C:AA:00:01.
+
+IP           MAC address
+10.0.10.1    66:77:88:99:AA:BB
+10.0.10.5    00:1B:2C:AA:00:05
+10.0.10.23   66:77:88:99:AA:BB
+10.0.10.40   3C:52:82:11:22:33
+
+Two IPs share the same MAC. Which IP really owns that MAC (the attacker's computer)?

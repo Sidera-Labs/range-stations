@@ -1,0 +1,8 @@
+Lessons learned: the lab's web server was hacked through an old plugin that had a fix available for 8 months.
+Nobody was assigned to install updates for the web server.
+
+Which action fixes the ROOT cause so this doesn't happen again?
+  A  Restore the server from backup
+  B  Change the web server's admin password
+  C  Assign an owner for the web server and set up a monthly update check with reminders
+  D  Block the attacker's IP address

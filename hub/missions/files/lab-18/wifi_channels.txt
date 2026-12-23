@@ -1,0 +1,10 @@
+In 2.4 GHz Wi-Fi, only channels 1, 6 and 11 don't overlap with each other. Access points on other channels
+interfere with their neighbors and slow everyone down.
+
+Access point    Channel
+LAB-AP-1        1
+LAB-AP-2        6
+LAB-AP-3        4
+LAB-AP-4        11
+
+Which access point is on an overlapping channel?

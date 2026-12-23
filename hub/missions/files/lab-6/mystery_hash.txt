@@ -1,0 +1,11 @@
+A password database stores this hash for the user "coach_r":
+
+    0b9c2625dc21ef05f6ad4ddf47c5f203837aa32c
+
+Hash lengths (in hex characters):
+  MD5       32
+  SHA-1     40
+  SHA-256   64
+  SHA-512   128
+
+Which algorithm made this hash?

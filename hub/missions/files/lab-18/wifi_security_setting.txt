@@ -1,0 +1,11 @@
+Range Lab staff Wi-Fi router setting:
+
+Security mode:  WPA (TKIP)
+
+Options the router offers:
+  WEP              (broken since the early 2000s)
+  WPA (TKIP)       (old, weak)
+  WPA2 (AES)
+  WPA3 (SAE)       (newest, strongest; all lab devices support it)
+
+Which security mode should the router be set to?

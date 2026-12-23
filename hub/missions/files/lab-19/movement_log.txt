@@ -1,0 +1,10 @@
+Server log of one player's speed in a racing game, checked 10 times per second. The game's maximum speed is 10.
+
+Tick   Player       Speed
+1001   zoom_zoe     9.8
+1002   zoom_zoe     9.9
+1003   zoom_zoe     10.0
+1004   zoom_zoe     31.5
+1005   zoom_zoe     9.7
+
+At which tick did the player use a speed hack?

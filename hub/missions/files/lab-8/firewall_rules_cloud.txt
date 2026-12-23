@@ -1,0 +1,9 @@
+Cloud firewall rules (security group) for the lab web server.
+
+Rule  Port  Allowed from          Note
+SG-1  443   0.0.0.0/0             public website (HTTPS)
+SG-2  22    0.0.0.0/0             SSH for admins
+SG-3  22    203.0.113.0/24        SSH from the Range Lab office
+SG-4  5432  10.20.0.0/16          database, only from inside the cloud network
+
+0.0.0.0/0 means every address on the internet. Which rule opens an admin port to the whole internet?

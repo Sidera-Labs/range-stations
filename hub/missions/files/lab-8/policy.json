@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "s3:*",
+    "Resource": "arn:aws:s3:::lab-website-images/*"
+  }]
+}
+
+The website robot only needs to READ (download) images from the bucket.
+s3:* means every action, including deleting the bucket's files. Which single action should replace s3:*?
+  s3:GetObject     read a file
+  s3:PutObject     write a file
+  s3:DeleteObject  delete a file

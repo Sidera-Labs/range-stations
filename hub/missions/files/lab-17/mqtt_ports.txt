@@ -1,0 +1,6 @@
+The lab's sensors send data with MQTT. Two common ports:
+
+1883   MQTT without encryption (anyone on the network path can read it)
+8883   MQTT over TLS (encrypted)
+
+The sensors send temperature AND the lab door's unlock code. Which port should they use?

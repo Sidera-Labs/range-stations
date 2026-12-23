@@ -1,0 +1,9 @@
+Traffic Light Protocol (TLP 2.0) labels tell readers who they may share a report with:
+
+TLP:RED            only the people in the meeting or on the email
+TLP:AMBER          the reader's organization, and its clients only if needed
+TLP:GREEN          the reader's community (for example other schools or cities), not public
+TLP:CLEAR          anyone; may be posted publicly
+
+Range Lab wrote a tip sheet for parents about the phishing site and wants it posted on the website for anyone to read.
+It is currently marked TLP:RED. Which label should it have?

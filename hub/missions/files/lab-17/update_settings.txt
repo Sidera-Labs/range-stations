@@ -1,0 +1,7 @@
+Smart light controller update settings:
+
+update_server = http://update.glostring.example/firmware.bin
+check_signature = yes
+auto_update = weekly
+
+The download isn't encrypted, so someone on the network could tamper with it in transit. Which URL scheme should update_server use instead of http? (one word)

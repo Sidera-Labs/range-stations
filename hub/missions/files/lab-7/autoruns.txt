@@ -1,0 +1,7 @@
+Programs set to start automatically on LAB-PC-04 (from the registry Run key):
+
+Name               Path
+OneDrive           C:\Program Files\Microsoft OneDrive\OneDrive.exe /background
+SecurityHealth     C:\Windows\System32\SecurityHealthSystray.exe
+WinUpdateHelper    C:\Users\ana\AppData\Local\Temp\wuh.exe -silent
+Zoom               C:\Program Files\Zoom\bin\Zoom.exe --autostart

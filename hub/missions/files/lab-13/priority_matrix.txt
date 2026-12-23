@@ -1,0 +1,8 @@
+Range Lab incident priority matrix:
+
+                  Urgency HIGH    Urgency LOW
+Impact HIGH       P1              P2
+Impact LOW        P3              P4
+
+Incident: the lab's file server was hacked last month (HIGH impact: student records copied), but the attacker
+was already removed weeks ago and nothing is happening now (LOW urgency). What priority should the report get?

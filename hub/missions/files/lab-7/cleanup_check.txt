@@ -1,0 +1,10 @@
+Sandbox report: what the malware created on LAB-PC-04
+  1. File  C:\Users\ana\AppData\Local\Temp\wuh.exe
+  2. Run key  WinUpdateHelper
+  3. Scheduled task  "WUH Daily Check"  (runs wuh.exe every day at noon)
+
+Cleanup log from the help desk:
+  - deleted wuh.exe
+  - deleted Run key WinUpdateHelper
+
+What did the cleanup miss? (type its name)

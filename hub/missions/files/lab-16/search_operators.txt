@@ -1,0 +1,8 @@
+Search engine operators help investigators narrow results:
+
+  "exact words"   only pages with that exact phrase
+  site:           only results from one website (example: site:rangelab.example)
+  filetype:       only one kind of file (example: filetype:pdf)
+  -word           leave out pages with that word
+
+Which operator limits results to one website? (type it with its colon)

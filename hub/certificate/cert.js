@@ -31,7 +31,7 @@
       left.forEach(c => { (byTrack[c.track] = byTrack[c.track] || { name: c.trackName, items: [] }).items.push(c); });
       return `<li class="cc locked" style="--c:${s.c}" id="s${s.n}"><div class="kick">${S.station} ${s.n} · ${RN.esc(nm.k)}</div><h3>${RN.esc(nm.career)}</h3>
 <p class="stat">${S.left(s.solved, s.total)}</p><div class="bar" aria-hidden="true"><i style="width:${s.total ? Math.round(100 * s.solved / s.total) : 0}%"></i></div>
-<details><summary>${S.what}</summary>${Object.entries(byTrack).map(([tid, t]) => `<p class="tr"><a href="${root}missions/#${encodeURIComponent(tid)}">${RN.esc(t.name)}</a> &gt; ${S.play}</p><ul>${t.items.map(c => `<li><span class="lv ${c.level}">${es ? ({ beginner: 'principiante', advanced: 'avanzado' }[c.level] || c.level) : c.level}</span> ${RN.esc(c.title)}</li>`).join('')}</ul>`).join('')}</details></li>`;
+<details><summary>${S.what}</summary>${Object.entries(byTrack).map(([tid, t]) => `<p class="tr"><a href="${root}missions/#${encodeURIComponent(tid)}">${RN.esc(t.name)}</a> &gt; ${S.play}</p><ul>${t.items.map(c => `<li><span class="lv ${c.level}">${es ? ({ beginner: 'principiante', intermediate: 'intermedio', advanced: 'avanzado' }[c.level] || c.level) : c.level}</span> ${RN.esc(c.title)}</li>`).join('')}</ul>`).join('')}</details></li>`;
     }).join('');
     document.querySelectorAll('#list button[data-n]').forEach(b => b.addEventListener('click', () => { location.hash = 's' + b.dataset.n + '-print'; }));
   }

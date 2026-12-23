@@ -1,0 +1,6 @@
+The examiner imaged a drive and recorded its hash. Later, a second examiner checked the image and got a "different" hash.
+
+Examiner 1 (at imaging):  SHA-256  9f2c4e...b71a (64 hex characters)
+Examiner 2 (later):       MD5      4a1d07...e93c (32 hex characters)
+
+The image was not changed. Why don't the hashes match, and which algorithm should Examiner 2 use to check it?

@@ -1,0 +1,9 @@
+A suspicious file from a student laptop has this SHA-256 hash (first and last characters shown):
+
+    sample: 3fa9c1...07be22
+
+Range Lab's malware database:
+  hash             family          what it does
+  91d0aa...5c11e0  RedLine-ish     steals saved browser passwords
+  3fa9c1...07be22  CoinMule        mines cryptocurrency, slows the computer
+  c7e2b4...aa9013  KeyPeek         records key presses

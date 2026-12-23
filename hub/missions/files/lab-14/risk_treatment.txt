@@ -1,0 +1,7 @@
+Four ways to handle a risk:
+  Avoid      stop doing the risky thing
+  Mitigate   add controls to make it less likely or less harmful
+  Transfer   pay someone else to carry some of the cost (for example insurance)
+  Accept     decide the risk is small enough to live with
+
+Range Lab buys cyber insurance to cover the cost if it gets hit by ransomware. Which way of handling the risk is that?
