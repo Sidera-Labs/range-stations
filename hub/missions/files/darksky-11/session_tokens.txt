@@ -1,0 +1,9 @@
+Two session tokens (JWTs) seen in the Ground Control logs. Real tokens are signed with HS256.
+
+Token A:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoidm9sdW50ZWVyX3NhbSIsInJvbGUiOiJ2aWV3ZXIifQ.Qm9ndXNTaWduYXR1cmVGb3JQcmFjdGljZQ
+
+Token B:
+eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJ1c2VyIjoiZGlyZWN0b3Jfa2ltIiwicm9sZSI6ImZsaWdodF9kaXJlY3RvciJ9.
+
+The server accepted both.

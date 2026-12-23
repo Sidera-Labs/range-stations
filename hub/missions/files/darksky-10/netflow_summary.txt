@@ -1,0 +1,7 @@
+Traffic summary (NetFlow), Aug 14, 2:00-4:00 AM. Normal night traffic is under 50 MB per device.
+
+Source         Destination        Bytes sent   Note
+10.60.0.21     10.60.0.2          2 MB         DNS
+10.60.0.30     10.60.0.21         15 MB        antenna status
+10.60.0.40     198.51.100.200     4.1 GB       unknown outside address
+10.60.0.50     203.0.113.10       3 MB         weather service

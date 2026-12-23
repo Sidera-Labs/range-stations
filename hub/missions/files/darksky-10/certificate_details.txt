@@ -1,0 +1,7 @@
+A volunteer opened the mission control site at https://missioncontrol.pinyonridge.example and the browser showed a warning.
+They clicked "details" and copied this:
+
+Issued to (Common Name):   missi0ncontrol-pinyonridge.example
+Issued by:                 missi0ncontrol-pinyonridge.example   (self-signed)
+Valid from:                2026-08-13
+Valid until:               2027-08-13

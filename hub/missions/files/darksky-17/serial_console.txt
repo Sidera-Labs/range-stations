@@ -1,0 +1,9 @@
+A student opened the weather station's case and connected to its serial (UART) port, a debug connection on the circuit board.
+This is what it printed while starting up:
+
+MesaSense WX-200 bootloader v1.1
+Loading kernel... OK
+[ 2.31] wifi: connecting to SSID "PinyonObs-IoT" with psk "dustdevil-night-88"
+[ 3.02] mqtt: broker 10.60.0.70:1883
+[ 4.40] starting shell on console
+# (root shell, no password asked)

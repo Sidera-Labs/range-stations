@@ -1,0 +1,8 @@
+Someone jammed SAGUARO-1's radio signal from near the festival. The team wants to report it to the US agency
+that licenses radio transmitters and enforces the rules against jamming.
+
+Agencies:
+  FAA   Federal Aviation Administration     airplanes, drones and airspace
+  FCC   Federal Communications Commission   radio, TV, satellite and phone signals, and radio licenses
+  FTC   Federal Trade Commission            scams, unfair business and consumer privacy
+  NASA  National Aeronautics and Space Administration   space exploration and research

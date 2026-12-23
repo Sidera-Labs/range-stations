@@ -1,0 +1,8 @@
+Security alerts from Friday night. Most alerts turn out to be harmless (false positives). Find the real incident.
+
+ID     Alert                                              What the analyst found
+A-11   Many failed logins on the festival Wi-Fi portal      a family kept typing the Wi-Fi password wrong
+A-12   New program installed on stream-pc                   OBS update, installed by the stream volunteer during the day
+A-13   Port scan from 10.60.0.99                            the IT team's own weekly scan, on the calendar
+A-14   gs-console-1 sending commands to the satellite at 3 AM   nobody was in the trailer; the camera shows it empty
+A-15   Antivirus blocked a test file named EICAR            a volunteer testing the antivirus, as planned

@@ -1,0 +1,8 @@
+Commands SAGUARO-1 received during the 10:00 pass. The satellite accepts any correctly formatted command (no password, no signature).
+Only the Pinyon Ridge ground station (callsign KJ7PRG) should send commands.
+
+Time    From station   Command
+10:03   KJ7PRG         PING
+10:04   KJ7PRG         SEND_TELEMETRY
+10:05   N0CALL         SET_TX_POWER 0
+10:05   KJ7PRG         SEND_PHOTO 12

@@ -1,0 +1,8 @@
+Accounts in the ground station system and their roles. Rule: each person gets only the role their job needs.
+
+Account      Person            Job                          Role(s)
+lortiz       Dr. Lena Ortiz    observatory director         viewer
+kim_d        Diego Kim         flight director (teacher)    flight_director
+ana_s        Ana Soto          student, radio operator      operator
+jules_v      Jules Vega        summer intern, posts photos  viewer, operator, flight_director, system_admin
+pete_n       Pete Nakai        student, website             viewer

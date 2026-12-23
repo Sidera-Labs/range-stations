@@ -1,0 +1,9 @@
+What the Ground Control web app showed after someone typed a single quote ( ' ) into the satellite name search:
+
+Internal Server Error
+Traceback (most recent call last):
+  File "/srv/groundctl/app.py", line 88, in search
+    rows = db.execute("SELECT * FROM satellites WHERE name LIKE '%" + q + "%'")
+psycopg2.errors.SyntaxError: unterminated quoted string
+Connection: host=db.internal port=5432 dbname=groundctl user=gc_admin
+App version: GroundControl 3.2.1 (debug mode ON)

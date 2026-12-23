@@ -1,0 +1,7 @@
+Investigators made copies (images) of three ECLIPSE drives and recorded each image's SHA-256 hash when it was made.
+Before trial, they hashed each image again. If a hash changed, the image was changed and may not be trusted.
+
+Image        Hash when made (first 12 characters)   Hash today (first 12 characters)
+IMG-01       4f9a0c71b2e8                          4f9a0c71b2e8
+IMG-02       a13be9d40c55                          a13be9d40c55
+IMG-03       7c20f18e9ad3                          7c20f1ae9ad3

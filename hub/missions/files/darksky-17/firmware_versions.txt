@@ -1,0 +1,10 @@
+Observatory devices and their firmware versions.
+
+Device             Maker         Firmware
+dome-ctl           AstroMotion   1.2.0
+mount-ctl-1        StarTrack     4.6.1
+weather-stn        MesaSense     2.9.0
+allsky-cam         NightEye      3.3.2
+
+Security advisory: AstroMotion dome controllers with firmware 1.0.0 through 1.3.1 let anyone open or close the dome without logging in.
+Fixed in 1.3.2.

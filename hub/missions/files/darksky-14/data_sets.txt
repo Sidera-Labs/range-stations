@@ -1,0 +1,11 @@
+Festival data classification levels:
+  Public        anyone can see it
+  Internal      festival staff only
+  Confidential  harm if leaked; only people who need it
+  Restricted    serious harm if leaked (for example kids' medical or legal information); strictest protection
+
+Data sets:
+  talk_schedule          the public list of talks
+  volunteer_shifts       who works which shift
+  sponsor_contracts      money deals with sponsors
+  student_medical_forms  allergies and medicines of the CubeSat students (all under 18)

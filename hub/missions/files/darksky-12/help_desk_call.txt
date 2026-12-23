@@ -1,0 +1,9 @@
+Recording notes of a call to the festival help desk. Help desk rule: before resetting a password, hang up and call the person back
+on the number in the staff directory.
+
+10:41  Caller: "Hi, it's Dr. Lena Ortiz, observatory director. I'm about to go live and I'm locked out!"
+10:41  Help desk: "Oh no. Can you tell me your staff ID?"
+10:42  Caller: "It's on my badge, which is in my car. Please, the stream starts in 3 minutes."
+10:43  Help desk: "OK, I'll make an exception." Resets the password and reads the new one over the phone.
+10:44  Caller hangs up.
+10:58  The real Dr. Ortiz calls from her office: she never called and is not locked out.

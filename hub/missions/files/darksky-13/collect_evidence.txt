@@ -1,0 +1,9 @@
+gs-console-1 is still running. You want to collect evidence before anything changes.
+Some evidence disappears fast (it is volatile). Collect the most volatile first.
+
+  - Backups from last week (stored offsite)
+  - Files on the hard drive
+  - What is in memory (RAM): running programs, open network connections
+  - Logs sent to the central log server
+
+Which should be collected FIRST?

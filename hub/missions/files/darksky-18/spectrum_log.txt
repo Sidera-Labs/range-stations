@@ -1,0 +1,10 @@
+Signal strength on the satellite's downlink frequency during the 10:00 pass (higher numbers = louder).
+Normal background noise is about -120 dBm. The satellite signal is about -105 dBm.
+
+Time    Level (dBm)   Note
+10:02   -118          waiting for the satellite
+10:04   -104          satellite heard
+10:05   -105          satellite heard
+10:06   -42           whole band suddenly loud, satellite lost
+10:07   -41           still loud
+10:09   -119          quiet again, satellite already gone

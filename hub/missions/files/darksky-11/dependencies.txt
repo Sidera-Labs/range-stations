@@ -1,0 +1,10 @@
+Libraries the Ground Control app uses (from its requirements file):
+
+starlog==2.14.0
+flask==3.0.3
+orbitcalc==1.8.2
+requests==2.32.3
+
+Security advisories this month:
+  starlog     versions 2.0.0 to 2.14.x   lets attackers run code by putting a special text in any message that gets logged. Fixed in 2.15.0.
+  orbitcalc   versions below 1.5.0       wrong math for satellite passes near the poles. Fixed in 1.5.0.

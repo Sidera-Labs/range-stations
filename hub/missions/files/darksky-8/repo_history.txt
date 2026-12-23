@@ -1,0 +1,12 @@
+git log -p for the festival website (newest first, shortened)
+
+commit 9e41c7a  "remove key, oops"
+-  CLOUD_SECRET = "dsk_live_7f3b...a91"
++  CLOUD_SECRET = os.environ["CLOUD_SECRET"]
+
+commit 3b8d02f  "add livestream upload"
++  CLOUD_SECRET = "dsk_live_7f3b...a91"
++  upload(video, CLOUD_SECRET)
+
+commit 1a77e90  "first version of the site"
++  print("Welcome to Star Party!")

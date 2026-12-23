@@ -1,0 +1,7 @@
+An internet device search engine (like the ones researchers use) found these Pinyon Ridge observatory devices online:
+
+IP              Port   What answered
+198.51.100.31   443    "Observatory livestream" (HTTPS)
+198.51.100.32   23     "DomeCtl login:" (Telnet)
+198.51.100.33   443    "Weather station dashboard" (HTTPS, login required)
+198.51.100.34   8883   MQTT over TLS (certificate required)

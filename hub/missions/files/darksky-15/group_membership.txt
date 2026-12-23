@@ -1,0 +1,8 @@
+Groups can be inside other groups. Anyone in a group is also in every group that contains it.
+
+Group "Telescope-Admins" contains:   group "Dome-Operators", user lortiz
+Group "Dome-Operators" contains:     group "Night-Crew"
+Group "Night-Crew" contains:         user ana_s, user rbrooks
+Group "Photo-Volunteers" contains:   user pete_n, user jules_v
+
+Question: which user is a Telescope-Admin WITHOUT being listed directly, and is NOT a student? (ana_s is a student.)

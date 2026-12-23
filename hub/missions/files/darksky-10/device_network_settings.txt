@@ -1,0 +1,8 @@
+Network settings of the computers in the ground station trailer. The festival's DNS server is 10.60.0.2.
+
+Device          IP           Gateway      DNS server
+gs-console-1    10.60.0.21   10.60.0.1    10.60.0.2
+gs-console-2    10.60.0.22   10.60.0.1    10.60.0.2
+antenna-ctrl    10.60.0.30   10.60.0.1    10.60.0.2
+stream-pc       10.60.0.40   10.60.0.1    203.0.113.53
+weather-pc      10.60.0.50   10.60.0.1    10.60.0.2

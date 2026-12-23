@@ -1,0 +1,11 @@
+Indicators of compromise (IOCs) from gs-console-1:
+  file hash (SHA-256 ends in): ...a9f30c
+  domain: relay.eclipse-ops.example
+
+Results of searching every festival computer for them:
+Host            File hash ...a9f30c   Contacted relay.eclipse-ops.example
+gs-console-1    yes                   yes
+gs-console-2    no                    no
+antenna-ctrl    no                    yes
+stream-pc       no                    no
+weather-pc      no                    no

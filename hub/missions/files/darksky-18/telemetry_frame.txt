@@ -1,0 +1,6 @@
+SAGUARO-1 sends a short status message (telemetry) every 30 seconds on an amateur radio frequency.
+The ground station decoded one frame. Here it is in hex:
+
+    44 45 20 4B 4A 37 53 41 47 20 42 41 54 54 20 37 2E 39 56 20 54 45 4D 50 20 31 32 43 20 4D 4F 44 45 20 4E 4F 52 4D 41 4C
+
+Amateur radio stations must send their callsign, a license ID given by the government, so everyone knows who is transmitting.

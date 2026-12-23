@@ -1,0 +1,12 @@
+The NIST Cybersecurity Framework (CSF 2.0) sorts security work into six functions:
+Govern, Identify, Protect, Detect, Respond, Recover.
+
+The festival's current security controls, each labeled with its function:
+  Security policy approved by the festival board .............. Govern
+  List of every computer and account ........................... Identify
+  MFA on all staff accounts .................................... Protect
+  Antivirus and firewall on ground station computers ........... Protect
+  Alerts when the satellite gets commands at odd hours ......... Detect
+  Incident response phone tree ................................. Respond
+
+Which function has NO controls yet?

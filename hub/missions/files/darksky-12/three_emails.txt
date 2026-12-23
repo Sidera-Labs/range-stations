@@ -1,0 +1,5 @@
+Three emails asking the CubeSat team to "update the ground station password". The observatory's real email domain is pinyonridge-observatory.example.
+
+Email 1   From: it-help@pinyonridge-observatory.example     "Reminder: change your password on the usual staff portal, never by email"
+Email 2   From: it-help@pinyonridge-observatory.co.example  "URGENT: reply with your current password to keep your account"
+Email 3   From: it-help@pinyonridgeobservatory.example      "Click here to update your ground station password today"

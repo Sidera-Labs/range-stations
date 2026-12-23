@@ -1,0 +1,7 @@
+One ECLIPSE member lives in another country, and the evidence is on a server there. US investigators can't just
+go and take it. Which tool is meant for one country to ask another for legal help collecting evidence?
+
+  MLAT       Mutual Legal Assistance Treaty: an agreement where countries help each other gather evidence for criminal cases
+  NDA        Non-disclosure agreement: a contract to keep something secret
+  DMCA       a US copyright law about taking down copied content
+  Hack back  breaking into the server yourself (illegal)

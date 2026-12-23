@@ -1,0 +1,8 @@
+The festival wants to post photos of the CubeSat team on its website. Its rule: students under 18 need a signed
+photo release from a parent or guardian before their photo is posted.
+
+Student        Age   Parent photo release
+Ana Soto       16    signed
+Pete Nakai     15    signed
+Maya Chen      14    not returned
+Leo Begay      18    (adult, signed his own)

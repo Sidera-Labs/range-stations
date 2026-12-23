@@ -1,0 +1,8 @@
+Cloud bill, first 10 days of August. The festival only runs things in region us-west-3.
+
+Region          Service                 Cost
+us-west-3       Livestream encoder      $41.20
+us-west-3       Storage                 $6.85
+us-west-3       Website                 $3.10
+asia-south-2    64 x GPU servers        $3,912.00   (started Aug 7, 02:14, by key "ci-deploy")
+us-west-3       Email                   $1.00

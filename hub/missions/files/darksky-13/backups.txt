@@ -1,0 +1,8 @@
+Ransomware encrypted the ground station files on Aug 15 at 02:10. The attacker first got in on Aug 13 at 23:40.
+Choose the newest backup that is from BEFORE the attacker got in, so the restore doesn't bring the attacker back.
+
+Backup ID   Taken              Status
+BK-0812     Aug 12, 01:00      complete
+BK-0813     Aug 13, 01:00      complete
+BK-0814     Aug 14, 01:00      complete
+BK-0815     Aug 15, 01:00      complete

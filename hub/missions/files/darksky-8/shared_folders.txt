@@ -1,0 +1,8 @@
+Folders in the festival's cloud drive and who can open them.
+
+Folder                         Sharing                    What's inside
+Star Party Schedule            Anyone with the link       times, talks, map
+Livestream Graphics            Anyone with the link       logos, overlays
+Student Permission Slips       Anyone with the link       signed forms with students' names, birthdays, parents' phones
+Volunteer Sign-ups             Festival staff only        names and shifts
+Ground Station Manuals         CubeSat team only          how to run the antenna

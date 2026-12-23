@@ -1,0 +1,7 @@
+Programs listening for connections on gs-console-1 (netstat). The ground station software uses 22 (SSH) and 8443 (web console).
+
+Proto  Local address     State     Program
+tcp    0.0.0.0:22        LISTEN    sshd
+tcp    0.0.0.0:8443      LISTEN    groundctl
+tcp    127.0.0.1:5432    LISTEN    postgres      (database, only reachable from this computer)
+tcp    0.0.0.0:4444      LISTEN    svchost_upd

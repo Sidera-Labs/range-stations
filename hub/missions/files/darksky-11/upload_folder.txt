@@ -1,0 +1,8 @@
+Files in the "Share your astrophotos" upload folder. The site only checks that the name CONTAINS .jpg or .png.
+The web server runs any file whose name ENDS in .php.
+
+File name                      Size      Uploaded by
+andromeda.jpg                  2.1 MB    stargazer_ana
+milky_way_over_ridge.png       3.4 MB    pinyon_pete
+telescope.jpg.php              4 KB      dark_moon
+saturn_rings.jpg               1.8 MB    kiva_kid

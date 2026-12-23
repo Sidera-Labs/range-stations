@@ -1,0 +1,9 @@
+The CIA triad is the three things security protects:
+  Confidentiality  keeping secrets secret (only the right people can see data)
+  Integrity        keeping data correct (nobody changes it without permission)
+  Availability     keeping systems working when people need them
+
+What happened: ECLIPSE flooded the observatory livestream with fake traffic. Nothing was stolen or changed,
+but nobody could watch the launch for 40 minutes.
+
+Which part of the triad did the attack hurt?
