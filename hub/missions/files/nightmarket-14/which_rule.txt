@@ -1,0 +1,8 @@
+Cheat sheet: a few US security and privacy rules (simplified)
+
+PCI DSS   Anyone who takes, stores or sends payment card numbers must protect them (set by the card companies)
+HIPAA     Doctors, clinics and health insurers must protect health records
+FERPA     Schools must protect student education records
+COPPA     Websites and apps for kids under 13 need a parent's permission before collecting their personal information
+
+Situation: The Night Market's wristbands are linked to customers' credit cards, and the market's server keeps the card numbers.

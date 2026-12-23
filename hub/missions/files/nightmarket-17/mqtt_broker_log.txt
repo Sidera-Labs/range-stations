@@ -1,0 +1,8 @@
+The lights, speakers and wristband readers talk through an MQTT message broker. It has no passwords turned on.
+Topics are like channels. Each line shows a client (device) sending a message.
+
+20:30:01  client=light-ctrl-01     publish  market/lights/status        "on"
+20:30:05  client=reader-booth-14   publish  market/payments/heartbeat   "ok"
+20:31:44  client=pp-laptop-xx      subscribe  market/#                  (listening to every topic)
+20:32:10  client=pp-laptop-xx      publish  market/lights/all/set       "off"
+20:32:11  client=light-ctrl-01     publish  market/lights/status        "off"

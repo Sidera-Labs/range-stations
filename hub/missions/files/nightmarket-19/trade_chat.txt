@@ -1,0 +1,8 @@
+Direct messages in the arcade tournament's game, saved by a player who almost fell for it:
+
+[20:22] trader_pro_x: yo nice skin!! ill trade u my Golden Saguaro for it (worth 10x more)
+[20:22] trader_pro_x: but first u gotta verify ur account so the trade is safe
+[20:23] trader_pro_x: just log in here real quick -> https://pixelplaza-trade-verify.example/login
+[20:23] trader_pro_x: hurry offer ends in 5 min
+[20:24] player: the game has its own trade window though?
+[20:24] trader_pro_x: thats broken today lol use the link

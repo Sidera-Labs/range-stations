@@ -1,0 +1,10 @@
+Night Market privacy policy (posted on the website):
+  "We keep customer data only as long as we need it. Wristband tap locations are deleted after 30 days.
+   Order history is kept for 1 year for refunds. We never sell your data."
+
+Data inventory (what is actually stored, from the IT audit):
+  Data set                   What's in it                         Oldest record
+  order_history              orders and refunds                   11 months ago
+  wristband_taps             where and when each wristband tapped 14 months ago
+  vendor_contacts            vendor names, phones, emails         3 years ago
+  newsletter_list            emails of people who signed up       2 years ago

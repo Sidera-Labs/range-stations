@@ -1,0 +1,7 @@
+Market staff scanned the "Order here!" QR codes taped on the picnic tables. The real NightBite site is nightbite.example.
+
+Table  Where the QR code goes                              Note
+1      https://nightbite.example/order?table=1
+2      https://nightbite.example/order?table=2
+3      https://nightbite-pay.example/order?table=3         sticker looks a little crooked, printed on shinier paper
+4      https://nightbite.example/order?table=4

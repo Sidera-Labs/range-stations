@@ -1,0 +1,8 @@
+NightBite order log, Friday 8-9 PM (the app sends the cart to the server, and the server adds it up)
+
+Order   Customer      Items (name x quantity @ price)                       Total
+5101    jlopez        Elote x 2 @ 4.00, Horchata x 1 @ 3.50                 11.50
+5102    kfranco       Street tacos x 3 @ 3.00                                9.00
+5103    p0cket_pro    Churros x 1 @ 5.00, Gift card x -10 @ 5.00            -45.00
+5104    abegay        Sonoran dog x 2 @ 7.00                                14.00
+5105    mtran         Raspado x 1 @ 4.50                                     4.50

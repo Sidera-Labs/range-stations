@@ -1,0 +1,8 @@
+A cheater uses a memory scanner on the arcade tournament game (we're showing how it works so defenders understand it).
+They search the game's memory for their health value after each hit:
+
+Scan 1 (health = 100): 0x1A20  0x2B44  0x3C10  0x4D08  0x5E3C
+Scan 2 (health = 85):  0x1A20  0x3C10  0x4D08  0x6F00
+Scan 3 (health = 60):  0x2B44  0x3C10  0x7A18
+
+Only one address held the right health value in all three scans. That's where the game keeps health.

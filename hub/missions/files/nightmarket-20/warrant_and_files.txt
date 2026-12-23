@@ -1,0 +1,8 @@
+A judge signed a search warrant for a PICKPOCKET suspect's laptop. It allows investigators to look for:
+  "records of copying payment wristbands or making fake QR codes, created between June 1, 2026 and July 31, 2026."
+
+Files the examiner opened, with the date each was created:
+  qr_sticker_batch.png        2026-06-20   fake NightBite QR stickers
+  wristband_clone_notes.txt   2026-07-02   steps for copying wristbands
+  tax_return_2024.pdf         2025-03-14   the suspect's old tax return
+  reader_mods.txt             2026-07-15   notes on "fixing" card readers

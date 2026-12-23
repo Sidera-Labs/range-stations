@@ -1,0 +1,8 @@
+Wristband tap log. Booths are spread out: the arcade tent is about 300 meters from the churro cart.
+
+Time       Wristband ID   Booth              Amount
+20:15:02   04:A2:19:7C    Elote Express      $8.00
+20:15:40   04:B7:33:01    Raspados Lupita    $4.50
+20:16:11   04:9F:0E:5D    Arcade tent        $10.00
+20:16:12   04:9F:0E:5D    Churro Cart        $5.00
+20:17:30   04:C1:58:22    Sonoran Hot Dog    $14.00

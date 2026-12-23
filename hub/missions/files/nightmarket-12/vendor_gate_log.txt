@@ -1,0 +1,9 @@
+Vendor-only back gate, 6:00-6:30 PM. Each badge swipe should let in ONE person.
+The camera counts people who walk through after each swipe.
+
+Time    Badge    Vendor                People through
+18:02   VB-114   Elote Express         1
+18:07   VB-201   Raspados Lupita       1
+18:11   VB-087   Sonoran Hot Dog Co.   3
+18:19   VB-150   Churro Cart           1
+18:26   VB-201   Raspados Lupita       1

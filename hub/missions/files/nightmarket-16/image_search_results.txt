@@ -1,0 +1,7 @@
+PICKPOCKET runs a fake food truck page, "Tacos El Fantasma", to collect card payments for "pre-orders".
+A reverse image search of their main food photo found these older copies:
+
+Result  Site                                       Date found   Page title
+1       foodblog.example/best-birria-2021           2021-08-12   "Best birria in the Southwest: Birrieria Don Chuy"
+2       pinboard.example/pin/88123                  2023-01-03   (re-post of result 1, no credit)
+3       tacos-el-fantasma.example                   2026-06-27   "Tacos El Fantasma - order ahead!"

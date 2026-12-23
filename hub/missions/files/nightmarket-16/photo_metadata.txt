@@ -1,0 +1,12 @@
+PICKPOCKET posted a photo of a "card reader we fixed up". Its hidden metadata (EXIF) was not removed:
+
+Camera: Pixel 8a
+Date/time: 2026-07-10 20:14:52
+GPS latitude: 33.40170
+GPS longitude: -111.82150
+
+Night Market stall map (GPS of the middle of each stall):
+  Stall 12  Elote Express         33.40110, -111.82210
+  Stall 14  Sonoran Hot Dog Co.   33.40170, -111.82150
+  Stall 16  Raspados Lupita       33.40230, -111.82090
+  Stall 18  Churro Cart           33.40290, -111.82030

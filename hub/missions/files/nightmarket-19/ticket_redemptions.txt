@@ -1,0 +1,7 @@
+Arcade tent prize counter. Each machine prints at most 500 tickets per game, and a game takes at least 2 minutes.
+
+Time    Player          Machine         Tickets redeemed   Games played
+19:40   ana_b           Skee-Ball 2     380                3
+19:52   kevin.r         Coin Pusher 1   120                4
+20:05   lucky_lalo      Skee-Ball 1     9999               1
+20:11   mari_g          Whack-a-Mole    450                2

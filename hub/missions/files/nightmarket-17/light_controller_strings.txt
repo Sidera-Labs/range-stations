@@ -1,0 +1,11 @@
+Readable text pulled from the firmware of the "GloString 3000" controller that runs the market's string lights:
+
+GloString 3000 v2.1.4
+Copyright 2019 GloString Lighting Co.
+Starting web server on port 80
+/api/lights/set
+/api/lights/schedule
+user=admin
+pass=Lanterns2019
+Connecting to Wi-Fi...
+Update server: update.glostring.example (HTTP)

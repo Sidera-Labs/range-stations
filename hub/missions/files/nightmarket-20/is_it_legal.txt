@@ -1,0 +1,7 @@
+Which of these is legal? (In the US, the Computer Fraud and Abuse Act makes it a crime to access a computer
+without authorization, and states have similar laws.)
+
+A  A student tests the NightBite app for bugs without asking, "just to help"
+B  A vendor logs into another vendor's NightBite account with a password they saw over the counter
+C  A security company tests NightBite after the market signs a written contract that says what they may test and when
+D  A player uses a memory scanner on the online arcade tournament to win prizes

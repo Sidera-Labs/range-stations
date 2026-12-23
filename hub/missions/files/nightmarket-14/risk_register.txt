@@ -1,0 +1,8 @@
+Night Market risk register. Score = likelihood (1-5) x impact (1-5). Highest score gets fixed first.
+
+ID    Risk                                                        Likelihood  Impact
+R1    Food truck generator runs out of fuel                       3           2
+R2    Fake QR codes stuck on tables steal card payments           4           4
+R3    NightBite app is down for 10 minutes                        2           3
+R4    Wristband readers lose Wi-Fi and stop taking payments       3           3
+R5    Server with card numbers is hacked                          2           5

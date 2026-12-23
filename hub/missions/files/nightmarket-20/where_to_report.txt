@@ -1,0 +1,9 @@
+The market lost about $8,000 to fake QR code payments and the fake "Tacos El Fantasma" page. Where should it report the online fraud?
+
+Options the market manager found:
+  - IC3: the FBI's Internet Crime Complaint Center, which takes reports of online fraud and scams (ic3.gov)
+  - The NightBite app store review page
+  - A post on the market's social media page
+  - The local newspaper's letters section
+
+(Local police should also get a report, and the bank should be told right away.)
