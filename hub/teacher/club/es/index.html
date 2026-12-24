@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-xMKQla/DLvAvP/smwJ+em00HZkF0EQBdFW7zkqfY8VE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit para clubes - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/teacher/club/es/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+.plan h2{font:700 22px "Chakra Petch",sans-serif;color:var(--cy);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.plan ol li,.plan ul li{margin:0 0 6px}.plan dt{font-weight:700;color:var(--gr)}.plan dd{margin:0 0 8px 0;color:#d3e4ee}
+.time{font:13px var(--mono);color:var(--am);white-space:nowrap}.printbtn{margin:0 0 14px}.lines{border-bottom:1px solid #9aa;height:26px}
+@media print{body{background:#fff!important;color:#000!important;font-size:12pt}body::after,.glow,.top,.foot,.printbtn,.skip{display:none!important}
+main{max-width:none;padding:0}h1,h1 span,.plan h2,.plan dt,.time,th,.kick,.boot{color:#000!important;text-shadow:none!important}.box{background:#fff!important;border:1px solid #999}
+.prose p,.prose li,.plan dd,td,.lead,.small,code{color:#000!important;background:none!important}a{color:#000!important}.ticket{break-before:page}}.brk,.wk{break-before:page}.wk h2{margin-top:30px}.say{border-left:4px solid var(--gr);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 16px;margin:0 0 12px}.say p{margin:0}.pp td:first-child{white-space:nowrap;font:14px var(--mono);color:var(--am)}.toc{columns:2}@media(max-width:560px){.toc{columns:1}}.sig{display:flex;flex-wrap:wrap;gap:26px;margin:18px 0 0}.sig span{flex:1 1 220px;border-top:1px solid #9aa;padding-top:4px;font-size:14px}@media print{.say{background:#fff!important;border:1px solid #999;border-left:4px solid #000}.pp td:first-child{color:#000!important}.sig span{color:#000}}</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/es/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/es/">acerca de</a><a href="/privacy/es/">privacidad</a><a href="/security/es/">¿encontraste un error?</a><a href="/verify/es/">verificar un certificado</a><a href="/standards/es/">para maestros</a><a href="/teacher/club/" lang="en" class="keephash">English</a><a href="/account/">iniciar sesión &gt;</a></nav></div>
+<p class="boot">&gt; kit para clubes<br>&gt; seis reuniones de 60 minutos. no necesitas saber de ciberseguridad.</p>
+<h1>Dirige un <span>club</span> de ciber</h1>
+<p class="lead">Un plan de seis semanas para maestros, familias, bibliotecarios o líderes de grupo. Tú diriges la sala; el sitio enseña.</p>
+<p class="printbtn"><button class="go" id="pr" type="button">imprimir este kit</button></p>
+<div class="plan prose">
+<h2>Qué necesitas</h2>
+<ul><li>De 4 a 25 estudiantes, de 12 a 18 años. Los de 12 a 14 trabajan mejor en parejas.</li>
+<li>Una laptop o Chromebook por pareja y Wi-Fi. Las tabletas sirven para la mayoría de las misiones. No hay que instalar nada.</li>
+<li>Un proyector o una pantalla grande para las lecciones.</li>
+<li>Un adulto en la sala todo el tiempo, más lo que pida tu escuela o grupo.</li></ul>
+<h2>Una semana antes</h2>
+<ol><li>Escribe a <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> para pedir tres cosas gratis: un <b>código de clase</b>, tu <b>enlace privado de maestro</b> para ver el progreso y la <b>guía del facilitador</b> con las respuestas (en inglés).</li>
+<li>Pide a quien maneja tu red que permita <b>cyberstartline.com</b> y las direcciones que terminan así. Los filtros escolares a veces bloquean páginas sobre hackeo.</li>
+<li>Juega las misiones de la semana 1. Si te atoras, usa la guía paso a paso. Así se van a sentir tus estudiantes, y ayuda saberlo.</li>
+<li>Manda a las familias la nota del final de este kit e imprime las reglas del club.</li></ol>
+<h2>Las seis semanas</h2><ol class="toc"><li><a href="#w1">La regla #1 y encontrar lo tuyo</a></li><li><a href="#w2">Detecta el truco</a></li><li><a href="#w3">Detectives digitales</a></li><li><a href="#w4">Atrápalos en el acto</a></li><li><a href="#w5">Ahora arréglalo</a></li><li><a href="#w6">Reto final y presentación</a></li></ol>
+<h2 class="brk">Cuando alguien se atora</h2><dl><dt>&quot;No entiendo.&quot;</dt><dd>Pídele que lea la tarea en voz alta. Luego: &quot;¿Qué tienes y qué te está pidiendo?&quot; Después abran juntos la pista 1.</dd><dt>Atorado más de 10 minutos</dt><dd>Usen la guía paso a paso. Cuesta unos puntos y enseña la habilidad. Vale la pena.</dd><dt>La respuesta está bien pero dice que no</dt><dd>Revisa si hay palabras de más. El texto gris de la caja muestra el formato que espera.</dd><dt>&quot;¿Puedo probar esto en el sitio de mi escuela?&quot;</dt><dd>No. Sin permiso por escrito va contra la ley, aunque sea solo para ver. Todo en el range fue hecho para ser atacado.</dd><dt>Una pregunta que no puedes contestar</dt><dd>&quot;No sé. ¿Cómo lo averiguamos?&quot; es una respuesta perfecta. También es lo que hacen los profesionales todo el día.</dd><dt>Alguien termina antes</dt><dd>Mándalo a las misiones avanzadas, o pídele que ayude a otra pareja usando solo preguntas.</dd><dt>Un estudiante te cuenta algo que le da miedo en internet</dt><dd>Escucha, mantén la calma y agradécele que te lo cuente. Sigue las reglas de seguridad de tu escuela u organización y avisa a su familia o a un consejero.</dd></dl>
+<section class="wk" id="w1"><h2>Semana 1: La regla #1 y encontrar lo tuyo</h2>
+<p><b>Meta:</b> Todos pueden entrar, conocen la regla del permiso y resolvieron una misión.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Di esto</div><p>&quot;A los hackers con permiso les pagan por encontrar problemas antes que los criminales. La única diferencia entre un trabajo y un delito es el permiso. Por eso nuestra regla #1 es: solo hackea lo que tienes permiso de hackear.&quot;</p></div>
+<p><b>Abre esto:</b> <a href="/careers/es/">prueba de carreras</a> · <a href="/foundations/permission/es/">lección sobre el permiso</a> · <a href="/missions/#aftermath-2">Analista de SOC: Mesquite Springs: Las consecuencias</a></p>
+<table class="pp"><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody><tr><td>0-10 min</td><td>Bienvenida. Lee la regla #1 en voz alta y que todos firmen las reglas del club (están al final de este kit).</td></tr><tr><td>10-20 min</td><td>Crear cuentas: un apodo y una contraseña, sin correo. Recuérdales: nada de nombres reales. Agreguen el código de clase.</td></tr><tr><td>20-35 min</td><td>Prueba de carreras y luego abrir &quot;Mi camino&quot; desde el resultado.</td></tr><tr><td>35-55 min</td><td>En parejas: las dos misiones de principiante del primer grupo.</td></tr><tr><td>55-60 min</td><td>En círculo: ¿qué carrera te tocó? ¿Te queda?</td></tr></tbody></table>
+<p><b>Antes de la próxima (opcional):</b> Terminar la lección de cinco minutos sobre el permiso.</p></section><section class="wk" id="w2"><h2>Semana 2: Detecta el truco</h2>
+<p><b>Meta:</b> Los estudiantes pueden nombrar tres señales de una estafa y explicar qué hace fuerte a una contraseña.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Di esto</div><p>&quot;Muchos ataques empiezan con una persona, no con una computadora. Alguien tuvo prisa, miedo o se sintió halagado e hizo clic. Hoy aprendemos cómo se siente ese truco para poder notarlo.&quot;</p></div>
+<p><b>Abre esto:</b> <a href="/lessons/socialeng/es/">lección: Especialista en concientización de seguridad</a> · <a href="/missions/#socialeng-12">Especialista en concientización de seguridad: Operación Pixel Heist</a> · <a href="/missions/#lab-12">Especialista en concientización de seguridad: Laboratorio de la carrera</a> · <a href="/tools/passwords/es/">laboratorio de contraseñas</a></p>
+<table class="pp"><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody><tr><td>0-5 min</td><td>Para empezar: &quot;¿Cuál es el peor mensaje falso que has visto?&quot; (No lean mensajes privados en voz alta.)</td></tr><tr><td>5-15 min</td><td>Lean juntos la lección de Ingeniería Social en el proyector.</td></tr><tr><td>15-40 min</td><td>Las parejas juegan el grupo de misiones. Quien termine antes hace el laboratorio de la carrera.</td></tr><tr><td>40-55 min</td><td>Laboratorio de contraseñas: intenten crear una que tarde siglos en adivinarse. Usen inventadas, nunca la suya de verdad.</td></tr><tr><td>55-60 min</td><td>Cada persona dice una señal de una estafa.</td></tr></tbody></table>
+<p><b>Antes de la próxima (opcional):</b> Enseñarle a un adulto en casa cómo detectar un mensaje falso.</p></section><section class="wk" id="w3"><h2>Semana 3: Detectives digitales</h2>
+<p><b>Meta:</b> Los estudiantes pueden encontrar detalles ocultos en un archivo y una foto, y explicar qué es compartir de más.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Di esto</div><p>&quot;Todo lo que haces en un aparato deja un rastro. Los detectives leen ese rastro. La misma habilidad te protege: cuando ves lo que revela una foto, publicas de otra manera.&quot;</p></div>
+<p><b>Abre esto:</b> <a href="/lessons/forensics/es/">lección: Investigador forense digital</a> · <a href="/missions/#aftermath-3">Investigador forense digital: Mesquite Springs: Las consecuencias</a> · <a href="/missions/#osint-16">Investigador OSINT: Operación Pixel Heist</a> · <a href="/missions/#lab-16">Investigador OSINT: Laboratorio de la carrera</a></p>
+<table class="pp"><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody><tr><td>0-10 min</td><td>Lean juntos la lección de Forense.</td></tr><tr><td>10-35 min</td><td>Las parejas escogen: misiones de Forense o misiones de OSINT.</td></tr><tr><td>35-50 min</td><td>Todos hacen &quot;La foto antes de publicar&quot; en el laboratorio de OSINT. Usa una terminal de práctica: escriban exactamente lo que dice el paso.</td></tr><tr><td>50-60 min</td><td>Conversación: ¿qué sabría un extraño por tus últimas cinco publicaciones? (Piénsalo, no lo digas.)</td></tr></tbody></table>
+<p><b>Antes de la próxima (opcional):</b> Revisar si la cámara de tu teléfono guarda tu ubicación y decidir si lo quieres.</p></section><section class="wk" id="w4"><h2>Semana 4: Atrápalos en el acto</h2>
+<p><b>Meta:</b> Los estudiantes pueden escribir una regla de detección que atrape un ataque sin falsas alarmas.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Di esto</div><p>&quot;Un analista de seguridad mira miles de líneas y se pregunta: ¿cuál no pertenece aquí? Hoy le enseñan a la computadora a hacer esa pregunta por ustedes.&quot;</p></div>
+<p><b>Abre esto:</b> <a href="/lessons/blue/es/">lección: Analista de SOC</a> · <a href="/missions/#lab-2">Analista de SOC: Laboratorio de la carrera</a> · <a href="/missions/#lab-10">Ingeniero de seguridad de redes: Laboratorio de la carrera</a> · <a href="/missions/#network-10">Ingeniero de seguridad de redes: Mesquite Springs: Las consecuencias</a></p>
+<table class="pp"><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody><tr><td>0-10 min</td><td>Lean juntos la lección de Analista SOC.</td></tr><tr><td>10-30 min</td><td>Las parejas hacen el laboratorio de SOC. Las dos últimas misiones piden escribir una regla y probarla.</td></tr><tr><td>30-50 min</td><td>Laboratorio de Seguridad de Redes: arreglar el firewall. Luego las misiones de redes, si queda tiempo.</td></tr><tr><td>50-60 min</td><td>Conversación: ¿qué pasa si una alarma suena 400 veces al día?</td></tr></tbody></table>
+<p><b>Antes de la próxima (opcional):</b> Probar el laboratorio de reglas de detección en la caja de herramientas.</p></section><section class="wk" id="w5"><h2>Semana 5: Ahora arréglalo</h2>
+<p><b>Meta:</b> Cada estudiante repara algo descompuesto y puede explicar el arreglo en una frase.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Di esto</div><p>&quot;Encontrar un problema es la mitad del trabajo. La otra mitad es arreglarlo sin descomponer lo demás. Corran las pruebas, lean qué falló, cambien una cosa y vuelvan a probar.&quot;</p></div>
+<p><b>Abre esto:</b> <a href="/missions/#lab-11">Ingeniero de seguridad de aplicaciones: Laboratorio de la carrera</a> · <a href="/missions/#lab-9">Especialista en seguridad de IA: Laboratorio de la carrera</a> · <a href="/missions/#lab-19">Ingeniero de seguridad de videojuegos y anti-trampas: Laboratorio de la carrera</a> · <a href="/path/es/">mi camino</a></p>
+<table class="pp"><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody><tr><td>0-5 min</td><td>Cada estudiante escoge un laboratorio: Seguridad de Aplicaciones, Seguridad de IA, Seguridad de Videojuegos o el de su propio camino.</td></tr><tr><td>5-15 min</td><td>Leer la lección de esa carrera.</td></tr><tr><td>15-45 min</td><td>Hacer las cuatro misiones del laboratorio. Arreglar toma varios intentos, y eso es normal.</td></tr><tr><td>45-60 min</td><td>Demostraciones de un minuto: ¿qué estaba mal, qué cambiaste, cómo sabes que funciona?</td></tr></tbody></table>
+<p><b>Antes de la próxima (opcional):</b> Terminar un grupo más de misiones de tu carrera.</p></section><section class="wk" id="w6"><h2>Semana 6: Reto final y presentación</h2>
+<p><b>Meta:</b> Los equipos resuelven juntos un caso grande y cada estudiante se va con una página de portafolio.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Di esto</div><p>&quot;Este caso necesita tres habilidades distintas, así que nadie puede hacerlo solo. Repártanse la evidencia y luego júntenla, como lo hacen los equipos de verdad.&quot;</p></div>
+<p><b>Abre esto:</b> <a href="/missions/#capstone-aftermath">Reto final: Mesquite Springs: Las secuelas</a> · <a href="/portfolio/es/">portafolio</a> · <a href="/compete/es/">competencias</a></p>
+<table class="pp"><thead><tr><th>tiempo</th><th>qué pasa</th></tr></thead><tbody><tr><td>0-5 min</td><td>Formen equipos de tres. Cada persona toma un archivo de evidencia.</td></tr><tr><td>5-30 min</td><td>Los equipos resuelven el reto final. A los 15 minutos, avísales que pueden usar pistas.</td></tr><tr><td>30-45 min</td><td>Todos hacen su página de portafolio y la imprimen o la guardan como PDF.</td></tr><tr><td>45-60 min</td><td>Presentación: invita a las familias. Cada estudiante comparte una misión de la que está orgulloso. Vean juntos la página de competencias y decidan qué sigue.</td></tr></tbody></table>
+<p><b>Antes de la próxima (opcional):</b> Seguir adelante: terminar una carrera y ganar su certificado.</p></section>
+<section class="wk"><h2>Después de la semana seis</h2>
+<ul><li><b>Evento mensual en vivo:</b> la página de inicio muestra el siguiente. Tu club puede entrar como equipo.</li>
+<li><b>Tu propio evento:</b> escribe a <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> para pedir un evento privado con su propio marcador.</li>
+<li><b>Competir:</b> la <a href="/compete/es/">página de competencias</a> explica CyberPatriot, CyLab Security Academy (antes picoCTF) y otras, con una lista de práctica para cada una.</li>
+<li><b>Seguir reuniéndose:</b> usa un <a href="/standards/es/">paquete de lecciones</a> por historia, uno cada semana.</li></ul></section>
+<section class="wk box"><h2 style="margin-top:0">Reglas del club</h2><ol><li>Solo hackeo lo que tengo permiso de hackear. En el range, eso quiere decir las misiones de práctica y nada más.</li><li>Uso un apodo. No publico mi nombre real, escuela, fotos ni teléfono.</li><li>Nunca uso una contraseña real en una herramienta de práctica y nunca le pido la suya a nadie.</li><li>Ayudo con preguntas, no con respuestas.</li><li>Si encuentro un problema real en un sistema real, me detengo y le aviso a un adulto.</li></ol><div class="sig"><span>Estudiante (nombre o apodo)</span><span>Fecha</span></div></section>
+<section class="wk box"><h2 style="margin-top:0">Nota para las familias</h2>
+<p>Estimada familia:</p>
+<p>Su estudiante está invitado a un club de ciberseguridad de seis semanas. Usaremos Cyber Start Line (cyberstartline.com), un sitio de práctica gratis para jóvenes de 12 a 18 años. Los estudiantes aprenden cómo funcionan las estafas y los ataques para protegerse y proteger a otros, y exploran carreras en este campo.</p>
+<ul><li><b>Privacidad:</b> los estudiantes usan un apodo y una contraseña. El sitio no pide nombre real ni correo, y no tiene anuncios.</li>
+<li><b>Seguridad:</b> todas las empresas y personas de las misiones son inventadas. Los estudiantes solo practican en sistemas hechos para eso, y enseñamos que hackear sin permiso es ilegal.</li>
+<li><b>Pruébenlo juntos:</b> la prueba de carreras toma unos minutos, y las misiones están en inglés y español.</li></ul>
+<p>Días y hora: ____________________ &nbsp; Lugar: ____________________ &nbsp; Contacto: ____________________</p>
+<p>&#9744; Mi estudiante puede participar.</p><div class="sig"><span>Madre, padre o tutor</span><span>Fecha</span></div></section>
+</div>
+<p class="foot">Cyber Start Line es gratis y no tiene anuncios ni rastreadores de terceros. Preguntas: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script><script>document.getElementById('pr').onclick=()=>print();</script>
+</body></html>

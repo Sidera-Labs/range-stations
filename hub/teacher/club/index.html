@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-xMKQla/DLvAvP/smwJ+em00HZkF0EQBdFW7zkqfY8VE='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club kit - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
+<link rel="canonical" href="https://cyberstartline.com/teacher/club/">
+<style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+main{max-width:860px}
+.top{flex-wrap:wrap}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose p,.prose li{color:#d3e4ee}
+.prose ul{padding-left:22px}.prose li{margin:0 0 6px}
+.prose a{color:var(--gr)}
+.box{margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
+.grid2 .box h3{font:700 19px "Chakra Petch",sans-serif;margin:0 0 6px;color:var(--cy)}
+.grid2 .box p{margin:0;color:#c2d6e2;font-size:16px}
+.grid2 .box a,.lead a{color:var(--gr)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--cy);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+input[type=text]{width:100%;max-width:360px;font:18px var(--mono);color:var(--ink);background:#020409;border:1px solid var(--line);border-radius:8px;padding:10px;letter-spacing:.06em}
+button.go{font:15px var(--mono);color:#04070d;background:var(--cy);border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin-top:10px}
+.ok{color:var(--gr)}.no{color:#ff4d5e}.wa{color:var(--am)}
+.cert{border:2px solid var(--gr);border-radius:14px;padding:18px 20px;background:rgba(57,255,136,.06)}
+.cert b{color:var(--gr)}
+.event{border-color:var(--am);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.foot{font:13px var(--mono);color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.foot a{color:var(--cy)}
+code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#bff6ff}
+.plan h2{font:700 22px "Chakra Petch",sans-serif;color:var(--cy);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.plan ol li,.plan ul li{margin:0 0 6px}.plan dt{font-weight:700;color:var(--gr)}.plan dd{margin:0 0 8px 0;color:#d3e4ee}
+.time{font:13px var(--mono);color:var(--am);white-space:nowrap}.printbtn{margin:0 0 14px}.lines{border-bottom:1px solid #9aa;height:26px}
+@media print{body{background:#fff!important;color:#000!important;font-size:12pt}body::after,.glow,.top,.foot,.printbtn,.skip{display:none!important}
+main{max-width:none;padding:0}h1,h1 span,.plan h2,.plan dt,.time,th,.kick,.boot{color:#000!important;text-shadow:none!important}.box{background:#fff!important;border:1px solid #999}
+.prose p,.prose li,.plan dd,td,.lead,.small,code{color:#000!important;background:none!important}a{color:#000!important}.ticket{break-before:page}}.brk,.wk{break-before:page}.wk h2{margin-top:30px}.say{border-left:4px solid var(--gr);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 16px;margin:0 0 12px}.say p{margin:0}.pp td:first-child{white-space:nowrap;font:14px var(--mono);color:var(--am)}.toc{columns:2}@media(max-width:560px){.toc{columns:1}}.sig{display:flex;flex-wrap:wrap;gap:26px;margin:18px 0 0}.sig span{flex:1 1 220px;border-top:1px solid #9aa;padding-top:4px;font-size:14px}@media print{.say{background:#fff!important;border:1px solid #999;border-left:4px solid #000}.pp td:first-child{color:#000!important}.sig span{color:#000}}</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow"></div>
+<main id="main">
+<div class="top"><a href="/about/"><span class="dot"></span>CYBER START LINE</a><nav aria-label="site"><a href="/about/">about</a><a href="/privacy/">privacy</a><a href="/security/">found a bug?</a><a href="/verify/">check a certificate</a><a href="/standards/">for teachers</a><a href="/teacher/club/es/" lang="es" class="keephash">Español</a><a href="/account/">sign in &gt;</a></nav></div>
+<p class="boot">&gt; club kit<br>&gt; six meetings, 60 minutes each. no cyber background needed.</p>
+<h1>Run a cyber <span>club</span></h1>
+<p class="lead">A six-week plan for a teacher, parent, librarian or troop leader. You run the room; the site does the teaching.</p>
+<p class="printbtn"><button class="go" id="pr" type="button">print this kit</button></p>
+<div class="plan prose">
+<h2>What you need</h2>
+<ul><li>4 to 25 students, ages 12-18. Ages 12-14 do best in pairs.</li>
+<li>One laptop or Chromebook per pair, and Wi-Fi. Tablets work for most missions. Nothing to install.</li>
+<li>A projector or a big screen for the lessons.</li>
+<li>One adult in the room the whole time, plus whatever your school or group requires.</li></ul>
+<h2>One week before</h2>
+<ol><li>Email <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> for three free things: a <b>class code</b>, your <b>private teacher link</b> to see progress, and the <b>facilitator guide</b> with the answers.</li>
+<li>Ask whoever runs your network to allow <b>cyberstartline.com</b> and the addresses that end in it. School filters sometimes block pages about hacking.</li>
+<li>Play the week 1 missions yourself. If you get stuck, use the walkthrough. That is how your students will feel, and it helps to know.</li>
+<li>Send families the note at the end of this kit, and print the club rules.</li></ol>
+<h2>The six weeks</h2><ol class="toc"><li><a href="#w1">Rule #1 and finding your fit</a></li><li><a href="#w2">Spot the trick</a></li><li><a href="#w3">Digital detectives</a></li><li><a href="#w4">Catch them in the act</a></li><li><a href="#w5">Now fix it</a></li><li><a href="#w6">Capstone and showcase</a></li></ol>
+<h2 class="brk">When somebody is stuck</h2><dl><dt>&quot;I don&#x27;t get it.&quot;</dt><dd>Ask them to read the task out loud. Then: &quot;What do you have, and what is it asking for?&quot; Then open hint 1 together.</dd><dt>Stuck for more than 10 minutes</dt><dd>Use the step-by-step walkthrough. It costs a few points and teaches the skill. That is a good trade.</dd><dt>The answer is right but it says no</dt><dd>Check for extra words. The grey text in the answer box shows the format it wants.</dd><dt>&quot;Can I try this on my school&#x27;s website?&quot;</dt><dd>No. Without written permission it is against the law, even just to look. Everything on the range was built to be attacked.</dd><dt>A question you can&#x27;t answer</dt><dd>&quot;I don&#x27;t know. How could we find out?&quot; is a perfect answer. It is also what professionals do all day.</dd><dt>Someone finishes early</dt><dd>Send them to the advanced missions, or ask them to coach another pair using questions only.</dd><dt>A student tells you about something scary online</dt><dd>Listen, stay calm and thank them for telling you. Follow your school or organization&#x27;s safety rules, and bring in a parent or counselor.</dd></dl>
+<section class="wk" id="w1"><h2>Week 1: Rule #1 and finding your fit</h2>
+<p><b>Goal:</b> Everyone can sign in, knows the permission rule, and has solved one mission.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Say this</div><p>&quot;Hackers with permission get paid to find problems before criminals do. The only difference between a job and a crime is permission. So our rule #1 is: only hack what you have permission to hack.&quot;</p></div>
+<p><b>Open these:</b> <a href="/careers/">career quiz</a> · <a href="/foundations/permission/">permission lesson</a> · <a href="/missions/#aftermath-2">SOC Analyst: Mesquite Springs: Aftermath</a></p>
+<table class="pp"><thead><tr><th>time</th><th>what happens</th></tr></thead><tbody><tr><td>0-10 min</td><td>Welcome. Read rule #1 out loud and have everyone sign the club rules (printed from the end of this kit).</td></tr><tr><td>10-20 min</td><td>Make accounts: a nickname and a password, no email. Remind them: no real names. Add the class code.</td></tr><tr><td>20-35 min</td><td>Career quiz, then open &quot;My path&quot; from the result.</td></tr><tr><td>35-55 min</td><td>In pairs: the two beginner missions in the first set.</td></tr><tr><td>55-60 min</td><td>Circle: which career did you get? Does it fit you?</td></tr></tbody></table>
+<p><b>Before next time (optional):</b> Finish the &quot;permission&quot; five-minute lesson.</p></section><section class="wk" id="w2"><h2>Week 2: Spot the trick</h2>
+<p><b>Goal:</b> Students can name three signs of a scam and explain what makes a password strong.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Say this</div><p>&quot;Many break-ins start with a person, not a computer. Somebody was rushed, scared or flattered into clicking. Today we learn how that trick feels, so we notice it.&quot;</p></div>
+<p><b>Open these:</b> <a href="/lessons/socialeng/">lesson: Security Awareness Specialist</a> · <a href="/missions/#socialeng-12">Security Awareness Specialist: Operation Pixel Heist</a> · <a href="/missions/#lab-12">Security Awareness Specialist: Career Lab</a> · <a href="/tools/passwords/">password lab</a></p>
+<table class="pp"><thead><tr><th>time</th><th>what happens</th></tr></thead><tbody><tr><td>0-5 min</td><td>Warm-up: &quot;What is the worst fake message you have seen?&quot; (No reading out private messages.)</td></tr><tr><td>5-15 min</td><td>Read the Social Engineering lesson together on the projector.</td></tr><tr><td>15-40 min</td><td>Pairs play the mission set. Early finishers do the Career Lab.</td></tr><tr><td>40-55 min</td><td>Password lab: try to build a password that takes centuries to guess. Use made-up ones, never your real one.</td></tr><tr><td>55-60 min</td><td>Each person says one sign of a scam.</td></tr></tbody></table>
+<p><b>Before next time (optional):</b> Show one adult at home how to spot a fake message.</p></section><section class="wk" id="w3"><h2>Week 3: Digital detectives</h2>
+<p><b>Goal:</b> Students can find hidden details in a file and photo, and explain what is too much to share.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Say this</div><p>&quot;Everything you do on a device leaves a trail. Detectives read that trail. The same skill protects you: once you see what a photo gives away, you post differently.&quot;</p></div>
+<p><b>Open these:</b> <a href="/lessons/forensics/">lesson: Forensics Investigator</a> · <a href="/missions/#aftermath-3">Forensics Investigator: Mesquite Springs: Aftermath</a> · <a href="/missions/#osint-16">OSINT Investigator: Operation Pixel Heist</a> · <a href="/missions/#lab-16">OSINT Investigator: Career Lab</a></p>
+<table class="pp"><thead><tr><th>time</th><th>what happens</th></tr></thead><tbody><tr><td>0-10 min</td><td>Read the Forensics lesson together.</td></tr><tr><td>10-35 min</td><td>Pairs choose: the Forensics missions or the OSINT missions.</td></tr><tr><td>35-50 min</td><td>Everyone does &quot;The photo before posting&quot; in the OSINT lab. It uses a practice terminal: type exactly what the step says.</td></tr><tr><td>50-60 min</td><td>Talk: what would a stranger learn from your last five posts? (Think it, don&#x27;t say it.)</td></tr></tbody></table>
+<p><b>Before next time (optional):</b> Check whether your phone&#x27;s camera saves your location, and decide if you want that.</p></section><section class="wk" id="w4"><h2>Week 4: Catch them in the act</h2>
+<p><b>Goal:</b> Students can write one detection rule that catches an attack without false alarms.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Say this</div><p>&quot;A security analyst looks at thousands of lines and asks: which one doesn&#x27;t belong? Today you teach the computer to ask that question for you.&quot;</p></div>
+<p><b>Open these:</b> <a href="/lessons/blue/">lesson: SOC Analyst</a> · <a href="/missions/#lab-2">SOC Analyst: Career Lab</a> · <a href="/missions/#lab-10">Network Security Engineer: Career Lab</a> · <a href="/missions/#network-10">Network Security Engineer: Mesquite Springs: Aftermath</a></p>
+<table class="pp"><thead><tr><th>time</th><th>what happens</th></tr></thead><tbody><tr><td>0-10 min</td><td>Read the SOC Analyst lesson together.</td></tr><tr><td>10-30 min</td><td>Pairs do the SOC Career Lab. The last two missions ask them to write a rule and run it.</td></tr><tr><td>30-50 min</td><td>Network Security lab: fix the firewall. Then the network missions, if there is time.</td></tr><tr><td>50-60 min</td><td>Talk: what happens if an alarm goes off 400 times a day?</td></tr></tbody></table>
+<p><b>Before next time (optional):</b> Try the detection-rule lab in the toolbox.</p></section><section class="wk" id="w5"><h2>Week 5: Now fix it</h2>
+<p><b>Goal:</b> Every student repairs something broken and can explain the fix in one sentence.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Say this</div><p>&quot;Finding a problem is half the job. The other half is fixing it without breaking everything else. Run the tests, read what failed, change one thing, and run them again.&quot;</p></div>
+<p><b>Open these:</b> <a href="/missions/#lab-11">Application Security Engineer: Career Lab</a> · <a href="/missions/#lab-9">AI Security Specialist: Career Lab</a> · <a href="/missions/#lab-19">Game Security &amp; Anti-Cheat Engineer: Career Lab</a> · <a href="/path/">my path</a></p>
+<table class="pp"><thead><tr><th>time</th><th>what happens</th></tr></thead><tbody><tr><td>0-5 min</td><td>Each student chooses a Career Lab: Application Security, AI Security, Game Security, or the lab for their own path.</td></tr><tr><td>5-15 min</td><td>Read that career&#x27;s lesson.</td></tr><tr><td>15-45 min</td><td>Do all four missions in the lab. Fixing takes several tries, and that is normal.</td></tr><tr><td>45-60 min</td><td>One-minute demos: what was broken, what did you change, how do you know it works?</td></tr></tbody></table>
+<p><b>Before next time (optional):</b> Finish one more mission set for your career.</p></section><section class="wk" id="w6"><h2>Week 6: Capstone and showcase</h2>
+<p><b>Goal:</b> Teams solve one big case together, and every student leaves with a portfolio page.</p>
+<div class="say"><div class="kick" style="color:var(--gr)">Say this</div><p>&quot;This case needs three different skills, so nobody can do it alone. Split up the evidence, then put it together, the way real teams do.&quot;</p></div>
+<p><b>Open these:</b> <a href="/missions/#capstone-aftermath">Capstone: Mesquite Springs: Aftermath</a> · <a href="/portfolio/">portfolio</a> · <a href="/compete/">competitions</a></p>
+<table class="pp"><thead><tr><th>time</th><th>what happens</th></tr></thead><tbody><tr><td>0-5 min</td><td>Make teams of three. Each person takes one evidence file.</td></tr><tr><td>5-30 min</td><td>Teams solve the capstone. At 15 minutes, tell them hints are allowed.</td></tr><tr><td>30-45 min</td><td>Everyone makes a portfolio page and prints it or saves it as a PDF.</td></tr><tr><td>45-60 min</td><td>Showcase: invite families. Each student shares one mission they are proud of. Look at the competitions page together and decide what comes next.</td></tr></tbody></table>
+<p><b>Before next time (optional):</b> Keep going: finish a career and earn its certificate.</p></section>
+<section class="wk"><h2>After week six</h2>
+<ul><li><b>Monthly live event:</b> the home page shows the next one. Your club can join as a team.</li>
+<li><b>Your own event:</b> email <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a> for a private event with its own scoreboard.</li>
+<li><b>Compete:</b> the <a href="/compete/">competitions page</a> explains CyberPatriot, CyLab Security Academy (formerly picoCTF) and others, with a practice list for each.</li>
+<li><b>Keep meeting:</b> use a <a href="/standards/">lesson pack</a> per storyline, one each week.</li></ul></section>
+<section class="wk box"><h2 style="margin-top:0">Club rules</h2><ol><li>I only hack what I have permission to hack. On the range, that means the practice missions and nothing else.</li><li>I use a nickname. I don&#x27;t post my real name, school, photos or phone number.</li><li>I never use a real password in a practice tool, and I never ask for anyone else&#x27;s.</li><li>I help with questions, not answers.</li><li>If I find a real problem in a real system, I stop and tell an adult.</li></ol><div class="sig"><span>Student (first name or nickname)</span><span>Date</span></div></section>
+<section class="wk box"><h2 style="margin-top:0">Note for families</h2>
+<p>Dear family,</p>
+<p>Your student is invited to a six-week cybersecurity club. We'll use Cyber Start Line (cyberstartline.com), a free practice site for ages 12-18. Students learn how scams and attacks work so they can protect themselves and others, and they explore careers in the field.</p>
+<ul><li><b>Privacy:</b> students use a nickname and a password. The site doesn't ask for a real name or email, and it has no ads.</li>
+<li><b>Safety:</b> every company and person in the missions is made up. Students only practice on systems built for it, and we teach that hacking without permission is illegal.</li>
+<li><b>Try it together:</b> the career quiz takes a few minutes, and the missions are in English and Spanish.</li></ul>
+<p>Days and time: ____________________ &nbsp; Place: ____________________ &nbsp; Contact: ____________________</p>
+<p>&#9744; My student may take part.</p><div class="sig"><span>Parent or guardian</span><span>Date</span></div></section>
+</div>
+<p class="foot">Cyber Start Line is free and has no ads or third-party trackers. Questions: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
+</main><script src="/account/acct.js"></script><script>document.getElementById('pr').onclick=()=>print();</script>
+</body></html>

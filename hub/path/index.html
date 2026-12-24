@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self'; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My path - Cyber Range</title><style>
+:root{--bg:#04070d;--panel:rgba(8,16,28,.9);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--am:#ffb020;--ink:#e6f6ff;--soft:#8fb3c9;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);z-index:5}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 45% at 50% 0%,rgba(46,242,255,.13),transparent 70%)}
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:13px var(--mono);color:var(--cy);letter-spacing:.06em;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top a{color:var(--cy);text-decoration:none}
+.acct{font:13px var(--mono);color:var(--soft)} .acct b{color:var(--gr)} .acct a{color:var(--cy)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);margin-right:6px;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.boot{font:14px/1.7 var(--mono);color:var(--gr);margin:0 0 14px}
+h1{font:700 clamp(34px,8vw,60px)/1.02 "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 12px;text-shadow:0 0 18px rgba(46,242,255,.5)}
+h1 span{color:var(--cy)}
+h2{font:700 26px/1.2 "Chakra Petch",sans-serif;margin:34px 0 12px}
+.lead{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:40em}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--panel)}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;padding:9px 14px;border:1px solid var(--c,var(--cy));border-radius:6px;color:var(--c,var(--cy));text-decoration:none;font:15px var(--mono);background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:var(--c,var(--cy));color:#04070d}
+a.btn.solid{background:var(--c,var(--cy));color:#04070d;font-weight:700}
+.rule{margin-top:26px;font:18px var(--mono);color:var(--gr)}
+.small{font:12px var(--mono);color:var(--soft);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cy);color:#04070d;padding:8px 12px;border-radius:6px;font:14px var(--mono)}.skip:focus{left:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+.lang{font:13px var(--mono);color:var(--cy);margin-left:12px}
+
+[hidden]{display:none!important}
+main{max-width:1040px}
+.note{color:var(--soft);font-size:15.5px;margin:0 0 12px}
+.sum{font:15px var(--mono);color:var(--gr);margin:0 0 18px}
+.bar{height:6px;border-radius:3px;background:#0d2233;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;width:0;background:var(--c)}
+.done{color:var(--gr)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+details summary{cursor:pointer;color:var(--cy);font:14px var(--mono)}
+
+.nextcard{--c:var(--cy);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid var(--c);border-radius:12px;padding:16px 20px;background:var(--panel);box-shadow:0 0 18px -6px var(--c);margin:0 0 14px}
+.nextcard h3{font:700 22px/1.2 "Chakra Petch",sans-serif;margin:4px 0 4px}.nextcard p{margin:0;color:#c2d6e2}
+.nextcard .btns{display:flex;flex-wrap:wrap;gap:8px}
+#next:empty{display:none}
+
+#pick{margin:0 0 16px}.pickb{font:14px var(--mono);color:var(--cy);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;margin:0 0 6px}.pickb[aria-pressed=true]{background:var(--cy);color:#04070d}
+.controls{display:flex;flex-wrap:wrap;gap:12px}.controls>div{flex:1 1 260px}.controls label{display:block;font:14px var(--mono);color:var(--cy);margin-bottom:4px}
+.controls select{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:#04070d;border:1px solid var(--line);border-radius:8px;padding:10px}
+#plan{list-style:none;margin:0;padding:0}#plan li{display:flex;gap:16px;border-left:2px solid var(--line);margin-left:19px;padding:0 0 22px 0}#plan li:last-child{border-color:transparent}
+#plan .n{flex:0 0 40px;height:40px;margin-left:-21px;border-radius:50%;border:2px solid var(--line);background:#04070d;display:grid;place-items:center;font:700 16px var(--mono);color:var(--soft)}
+#plan .ok .n{border-color:var(--gr);color:var(--gr)}#plan .ok{border-color:var(--gr)}#plan .cur .n{border-color:var(--c);color:#04070d;background:var(--c)}
+#plan li>div{flex:1;padding-top:4px}#plan h3{font:700 21px/1.25 "Chakra Petch",sans-serif;margin:0 0 4px}#plan p{margin:0 0 10px;color:#c2d6e2}
+.tag{font:12px var(--mono);color:var(--gr);border:1px solid;border-radius:4px;padding:1px 6px;vertical-align:3px;margin-left:6px}.tag.now{color:var(--c)}
+#pick a:not(.btn){color:var(--cy)}.tick{font-size:15.5px;color:#c2d6e2;padding:8px 0;cursor:pointer}.tick input{width:18px;height:18px;vertical-align:-3px;margin-right:6px;accent-color:var(--gr)}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+<main id="main"><div class="top"><span><a href="../"><span class="dot"></span>CYBER RANGE // MY PATH</a><a class="lang" href="es/" lang="es" hreflang="es">Español</a></span><span class="acct" id="acct"></span></div>
+<div class="crumbs noprint" style="font:13px var(--mono);color:var(--soft);margin-bottom:6px"><a style="color:var(--cy)" href="../">home</a> / my path</div>
+<h1>My <span>path</span></h1><p class="lead">A short plan made from your career quiz: learn the basics, play your first missions, fix something in a lab, then take on a capstone. Go at your own pace.</p><div id="pick"></div><p class="sum" id="sum" role="status"></p><ol id="plan"></ol><p class="small noprint">Your choices stay in this browser. Steps tick themselves off as you finish lessons and missions.</p></main>
+<script src="../assets/rain.js"></script><script src="../account/acct.js"></script><script src="../missions/data/tracks.js"></script><script src="../assets/next.js"></script><script src="../path/plan.js"></script>
+</body></html>
