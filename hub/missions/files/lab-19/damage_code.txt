@@ -1,9 +1,0 @@
-Current game code: the player's computer tells the server how much damage a hit did.
-    client sends:  {"action": "hit", "target": "boss", "damage": 9999}
-    server does:   boss.health -= message.damage
-
-Which fix is right?
-  A  The server only accepts damage values below 10000
-  B  The client sends only "I attacked the boss with weapon X"; the server works out the damage from its own weapon stats
-  C  Hide the damage number by encoding it in Base64
-  D  Ask players nicely not to cheat

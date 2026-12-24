@@ -72,6 +72,8 @@ CREATE TABLE IF NOT EXISTS mstats (month TEXT NOT NULL, item TEXT NOT NULL, trie
   wrong INTEGER NOT NULL DEFAULT 0, h1 INTEGER NOT NULL DEFAULT 0, h2 INTEGER NOT NULL DEFAULT 0, h3 INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (month, item));
 CREATE TABLE IF NOT EXISTS tstats (month TEXT NOT NULL, track TEXT NOT NULL, started INTEGER NOT NULL DEFAULT 0, finished INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (month, track));
+CREATE TABLE IF NOT EXISTS mfeedback (month TEXT NOT NULL, item TEXT NOT NULL, "easy" INTEGER NOT NULL DEFAULT 0, "right" INTEGER NOT NULL DEFAULT 0,
+  "hard" INTEGER NOT NULL DEFAULT 0, "confusing" INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (month, item));
 CREATE TABLE IF NOT EXISTS reviews (user_id INTEGER NOT NULL, career TEXT NOT NULL, stage INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL, PRIMARY KEY (user_id, career));
 CREATE TABLE IF NOT EXISTS survey (id INTEGER PRIMARY KEY, day TEXT NOT NULL, event TEXT, learned TEXT NOT NULL, back TEXT NOT NULL, note TEXT);
 CREATE TABLE IF NOT EXISTS certs (code TEXT PRIMARY KEY, user_id INTEGER NOT NULL, station INTEGER NOT NULL, issued INTEGER NOT NULL,
@@ -1557,7 +1559,13 @@ def admin_missions():
     for r in c.execute('SELECT item, SUM(tried) tried, SUM(solved) solved, SUM(wrong) wrong, SUM(h1) h1, SUM(h2) h2, SUM(h3) h3 FROM mstats WHERE month>=? GROUP BY item', (since,)):
         if r['item'] in ch and r['tried']: agg[r['item']] = dict(r)
     tagg = {r['track']: dict(r) for r in c.execute('SELECT track, SUM(started) started, SUM(finished) finished FROM tstats WHERE month>=? GROUP BY track', (since,))}
+    fb = {}
+    for r in c.execute('SELECT item, SUM("easy") easy, SUM("right") ok, SUM("hard") hard, SUM("confusing") conf FROM mfeedback WHERE month>=? GROUP BY item', (since,)):
+        if r['item'] in ch: fb[r['item']] = dict(r); fb[r['item']]['n'] = r['easy'] + r['ok'] + r['hard'] + r['conf']
     names = {t_['id']: t_ for t_ in _data['tracks']}
+    def said(cid):
+        f = fb.get(cid)
+        return f'{f["easy"]} / {f["ok"]} / {f["hard"]} / {f["conf"]}' if f else '-'
     def flag(a):
         if a['tried'] < 5: return '<span class="note">too few players to judge</span>'
         rate = a['solved'] / a['tried']; hint = a['h1'] / a['tried']
@@ -1569,8 +1577,8 @@ def admin_missions():
         info = ch[cid]; pct = round(100 * a['solved'] / a['tried']); st_ = _data['stations'].get(info['station'], {}).get('k', 'Weekly' if info['track'] == 'weekly' else '?')
         return (f'<tr><td>{html.escape(info["title"])}<br><span class="note">{html.escape(st_)} · {html.escape(names.get(info["track"], {}).get("name", info["track"]))} · {info["level"]}</span></td>'
                 f'<td>{a["solved"]}/{a["tried"]}<br><span class="bar" style="width:{pct * 0.8:.0f}px"></span> <span class="note">{pct}%</span></td>'
-                f'<td class="note">{a["wrong"]}</td><td class="note">{a["h1"]} / {a["h2"]} / {a["h3"]}</td><td>{flag(a)}</td></tr>')
-    head = '<tr><th>mission</th><th>solved / tried</th><th>wrong answers</th><th>hint 1 / hint 2 / walkthrough</th><th>note</th></tr>'
+                f'<td class="note">{a["wrong"]}</td><td class="note">{a["h1"]} / {a["h2"]} / {a["h3"]}</td><td class="note">{said(cid)}</td><td>{flag(a)}</td></tr>')
+    head = '<tr><th>mission</th><th>solved / tried</th><th>wrong answers</th><th>hint 1 / hint 2 / walkthrough</th><th>players said: too easy / just right / too hard / confusing</th><th>note</th></tr>'
     hard = sorted(agg.items(), key=lambda kv: (kv[1]['solved'] / kv[1]['tried'], -kv[1]['tried']))
     hard = [kv for kv in hard if kv[1]['tried'] >= 3 and kv[1]['solved'] < kv[1]['tried']][:12]
     # storylines: per career track, started vs finished, and the mission where most players stop
@@ -1590,12 +1598,16 @@ def admin_missions():
             st_ = _data['stations'].get(t_['station'], {}).get('k', '?')
             srows += (f'<tr><td><b>{html.escape(gname)}</b><br><span class="note">{html.escape(st_)}</span></td><td>{ta["started"]}</td><td>{ta["finished"]} <span class="note">({pct}%)</span></td>'
                       f'<td class="note">{html.escape(ch[stop]["title"]) + f" ({worst} stopped)" if stop and worst > 0 else "-"}</td></tr>')
+    top = sorted(fb.items(), key=lambda kv: (-(kv[1]['conf'] + kv[1]['hard']), -kv[1]['n']))[:25]
+    frows = ''.join(f'<tr><td>{html.escape(ch[k]["title"])}<br><span class="note">{html.escape(names.get(ch[k]["track"], {}).get("name", ch[k]["track"]))} · {ch[k]["level"]} · {html.escape(k)}</span></td><td>{f["easy"]}</td><td>{f["ok"]}</td><td>{f["hard"]}</td><td>{f["conf"]}</td></tr>' for k, f in top)
     pick = ''.join(f'<option value="{n}"{" selected" if n == months else ""}>last {n} months</option>' for n in (1, 3, 6, 12, 60))
     body_html = f'''<div class="panel"><form method="get" action="/api/admin/missions"><select name="months">{pick}</select> <button class="g">show</button></form>
 <p class="note">Counts only, from {since} on: no player names, and nothing that links back to a player. Every player is counted, including quick-play event players, and the
 counts stay after their accounts are deleted. "Tried" = players who answered, opened a hint or solved. Judge a mission only once 5 or more players have tried it.
 For one event or the account players' current progress, use <a href="/api/admin/progress">class progress</a>.</p></div>
-<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Hardest missions</h2><table>{head}{"".join(mrow(k, a) for k, a in hard) or '<tr><td colspan=5 class="note">No data yet.</td></tr>'}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Hardest missions</h2><table>{head}{"".join(mrow(k, a) for k, a in hard) or '<tr><td colspan=6 class="note">No data yet.</td></tr>'}</table></div>
+<div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">What players said</h2><p class="note">From the "How was this?" buttons. Anonymous: only these totals are kept. Sorted by the most "confusing" and "too hard" answers.</p>
+<table><tr><th>mission</th><th>too easy</th><th>just right</th><th>too hard</th><th>confusing</th></tr>{frows or '<tr><td colspan=5 class="note">No answers yet.</td></tr>'}</table></div>
 <div class="panel"><h2 style="margin:0 0 8px;font:700 20px sans-serif">Storylines: who starts and who finishes</h2>
 <table><tr><th>storyline / career</th><th>started</th><th>finished every mission</th><th>where most players stop</th></tr>{srows or '<tr><td colspan=4 class="note">No data yet.</td></tr>'}</table></div>
 <div class="panel"><details><summary style="cursor:pointer;color:#2ef2ff">every mission someone tried ({len(agg)})</summary><table>{head}{"".join(mrow(k, agg[k]) for k in sorted(agg, key=lambda k: (ch[k]['station'], ch[k]['track'], ch[k]['level'])))}</table></details></div>'''
@@ -1674,6 +1686,20 @@ def survey_submit():
     e = find_event(b.get('event'))
     db().execute('INSERT INTO survey (day, event, learned, back, note) VALUES (?, ?, ?, ?, ?)',
                  (time.strftime('%Y-%m-%d', time.gmtime()), e['code'] if e else None, ','.join(learned), back, note or None))
+    return jsonify(ok=True)
+
+FEEDBACK = ('easy', 'right', 'hard', 'confusing')
+
+@app.post('/api/feedback')
+def feedback():
+    """"How was this?" on a mission: adds one to a monthly total. Nothing about who tapped is stored."""
+    u = current_user()
+    if not (u or pass_ok(request.cookies.get(PASS_COOKIE))): return err('Sign in first.', 401)
+    b = body(); cid, v = str(b.get('id', '')), str(b.get('v', ''))
+    if cid not in challenges() or v not in FEEDBACK: return err('Unknown answer.')
+    if not take([(f'fb:{client_ip()}', 300, 3600)]): return err('Too many answers from here. Try again later.', 429)
+    if u and not stats_on(u['id']): return jsonify(ok=True)
+    db().execute(f'INSERT INTO mfeedback (month, item, "{v}") VALUES (?, ?, 1) ON CONFLICT(month, item) DO UPDATE SET "{v}"="{v}"+1', (time.strftime('%Y-%m', time.gmtime()), cid))
     return jsonify(ok=True)
 
 @app.get('/api/admin/survey')

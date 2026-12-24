@@ -1,7 +1,0 @@
-Firewall rule in front of the PLC (Modbus uses TCP port 502). Only the HMI (10.1.1.10) should be allowed to talk to the PLC.
-
-Rule  Action  Source        Destination      Port
-1     ALLOW   any           10.1.2.20 (PLC)  502
-2     DENY    any           any              any
-
-Which source address should rule 1 use instead of "any"?

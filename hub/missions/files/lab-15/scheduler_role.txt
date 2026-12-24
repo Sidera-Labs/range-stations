@@ -1,8 +1,0 @@
-Role "scheduler-bot" (used by the program that books lab time):
-
-Permissions:   *     (every permission in the system)
-
-What the program does: it only reads and writes calendar events.
-Available permissions: calendar.read, calendar.write, users.delete, grades.read, admin.all
-
-Which permission should be removed first? (it's the one that matters most to remove)

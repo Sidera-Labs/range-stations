@@ -1,5 +1,0 @@
-Rule: alert when one IP has MORE THAN N failed logins in an hour.
-Normal users last month: the most any user failed in one hour was 6.
-Last night's attacker: 25 failed logins per hour.
-
-Pick N from: 5, 10, 50, 100. It must catch the attacker and never alert on normal users.

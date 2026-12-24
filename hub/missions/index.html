@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-8Tf4e/0heEMf1F51hU5i8b6TqbxWClVxzKCHpFqJBBg='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-MTErR+vm9bkxOs8asFFHw5osxcgOP8nd43DlFwf2YuQ='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyber Range Missions</title>
 <style>
 :root{--bg:#04070d;--panel:rgba(8,16,28,.92);--line:#12334a;--cy:#2ef2ff;--gr:#39ff88;--ink:#e6f6ff;--soft:#9fc3d6;--warn:#ffb020;--bad:#ff4d5e;--mono:"Share Tech Mono",ui-monospace,Consolas,monospace}
@@ -108,6 +108,16 @@ table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
 .evonly{flex-basis:100%;font-size:14px;color:var(--soft)}.evonly a{color:var(--gr)}
 .evbar b{color:var(--gr)}.evbar .tl{font-size:18px;color:var(--gr)}.evbar .tl.low{color:var(--warn)}
 .langsw{color:var(--cy)}
+.fb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.fb[hidden]{display:none}
+.wlab{display:block;font:13px var(--mono);color:var(--soft);margin:8px 0 4px}
+.wedit{width:100%;box-sizing:border-box;font:14px/1.5 var(--mono);color:#d7f7e4;background:#04070d;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;overflow:auto;white-space:pre}
+.wtests{list-style:none;margin:6px 0 0;padding:0}.wtests li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.wtests b{font:13px var(--mono)}.wtests .ok b{color:var(--gr)}.wtests .no b{color:var(--no,#ff7a86)}.wtests span{color:#d7e8f0}
+.wtbl{overflow-x:auto}.wres .ok{color:var(--gr)}.wres p.no{color:#ff9aa3}.wres .wa,.wsort p{color:var(--warn)}.r-ok td{background:rgba(57,255,136,.14)}.r-miss td{background:rgba(255,77,94,.2)}.r-fa td{background:rgba(255,176,32,.2)}
+.wsort{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}.wsort label{display:block;color:#cfe1ea;margin-bottom:5px}.wsort p{margin:5px 0 0;font-size:14px}
+.wsort select{font:14px var(--mono);color:#e8f6ff;background:#04070d;border:1px solid var(--line);border-radius:7px;padding:6px 8px;max-width:100%}
+.wterm{font:13px/1.5 var(--mono);background:#04070d;color:#b8f5cf;border:1px solid var(--line);border-radius:8px;padding:10px;height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.widget code{overflow-wrap:anywhere}
 </style></head><body>
 <a class="skip" href="#app" id="skip">Skip to content</a>
 <canvas id="rain" aria-hidden="true"></canvas>
@@ -116,6 +126,7 @@ table.csv th{position:sticky;top:-12px;background:#0b1a2a;color:var(--cy)}
 <script src="../account/acct.js"></script>
 <script src="data/tracks.js"></script>
 <script src="data/hints2.js"></script>
+<script src="widgets.js"></script>
 <script>
 "use strict";
 const D = window.MISSIONS, $ = id => document.getElementById(id);
@@ -136,7 +147,7 @@ let LANG = 'en'; try { LANG = localStorage.getItem('range_lang') === 'es' ? 'es'
 const UI = {
   es: { 'CYBER RANGE // MISSIONS':'CYBER RANGE // MISIONES', '< range home':'< inicio', 'new missions unlocked':'nuevas misiones desbloqueadas',
     'progress saved on this device':'progreso guardado en este dispositivo', 'challenges':'retos', 'Cyber range':'Misiones del', 'missions':'cyber range',
-    lead1:'Elige una estación y una misión. Las historias tienen retos de nivel <b>principiante</b> y <b>avanzado</b>, y cada carrera tiene un <b>laboratorio</b> con retos intermedios y de "ahora arréglalo". Escribe tu respuesta para comprobarla al instante. ¿Te atoraste? Cada reto tiene dos pistas y una guía paso a paso (cada una resta algunos puntos de ese reto).',
+    lead1:'Elige una estación y una misión. Las historias tienen retos de nivel <b>principiante</b> y <b>avanzado</b>, y cada carrera tiene un <b>laboratorio</b> con retos intermedios y de "ahora arréglalo". Escribe tu respuesta para comprobarla al instante. ¿Te atoraste? Cada reto tiene dos pistas y una guía paso a paso (cada una resta algunos puntos de ese reto). Las misiones con archivos de texto también tienen un botón para <b>abrir en una terminal</b>, para buscar en ellos como los profesionales.',
     lead2:'Funciona en cualquier navegador. Lo mejor es una laptop o Chromebook: algunos retos te piden ver el código de una página, abrir una hoja de cálculo o usar <a href="{cc}" target="_blank" rel="noopener">CyberChef</a>.',
     'STATION':'ESTACIÓN', 'done':'listo', 'NEW':'NUEVO', foot1:'Operación Mesquite Springs, Cactus League y Pixel Heist son ficticios. Regla #1: solo hackea lo que tienes permiso de hackear.',
     'reset my progress on this device':'borrar mi progreso en este dispositivo', 'click again to erase your progress':'haz clic otra vez para borrar tu progreso',
@@ -156,12 +167,13 @@ const UI = {
     '{n} rows. Tip: download it and open it in Google Sheets or Excel to filter and sort.':'{n} filas. Consejo: descárgalo y ábrelo en Google Sheets o Excel para filtrar y ordenar.',
     'Done! Your answer code:':'¡Listo! Tu código de respuesta:', 'Done so far:':'Hecho hasta ahora:', 'nothing yet':'nada todavía', 'try again':'intentar de nuevo',
     'This path went badly.':'Este camino salió mal.', 'Your choices:':'Tus decisiones:', 'type a message to {n}':'escribe un mensaje a {n}', send:'enviar', 'Admin settings:':'Ajustes de administrador',
+    'How was this?':'¿Cómo estuvo?', 'Thanks for telling us!':'¡Gracias por decirnos!', fb_easy:'demasiado fácil', fb_right:'justo bien', fb_hard:'demasiado difícil', fb_confusing:'confuso',
     'ENABLED':'ACTIVADO', 'ON':'ENCENDIDO', 'OFF':'APAGADO', 'DISABLED':'DESACTIVADO', 'Access granted.':'Acceso concedido.', 'Access denied.':'Acceso denegado.', 'log in':'iniciar sesión', username:'usuario', password:'contraseña',
     'That step is unsafe right now. The system rolled back. Start over.':'Ese paso no es seguro ahora. El sistema volvió atrás. Empieza de nuevo.' }
 };
-function t(k, v){ let s = (LANG === 'es' && UI.es[k]) || ({lead1:'Pick a station and a mission. Storylines have <b>beginner</b> and <b>advanced</b> challenges, and every career has a <b>lab</b> with intermediate and "now fix it" challenges. Type your answer to check it right away. Stuck? Each challenge has two hints and a step-by-step walkthrough (each one takes a few points off that challenge).',
+function t(k, v){ let s = (LANG === 'es' && UI.es[k]) || ({lead1:'Pick a station and a mission. Storylines have <b>beginner</b> and <b>advanced</b> challenges, and every career has a <b>lab</b> with intermediate and "now fix it" challenges. Type your answer to check it right away. Stuck? Each challenge has two hints and a step-by-step walkthrough (each one takes a few points off that challenge). Missions with text files also have an <b>open in a terminal</b> button, so you can search them the way pros do.',
   lead2:'Works in any browser. A laptop or Chromebook is best: some challenges need you to view a page\'s code, open a spreadsheet, or use <a href="{cc}" target="_blank" rel="noopener">CyberChef</a>.',
-  foot1:'Operation Mesquite Springs, Cactus League and Pixel Heist are fictional. Rule #1: only hack what you have permission to hack.', lang:'Español'})[k] || k;
+  foot1:'Operation Mesquite Springs, Cactus League and Pixel Heist are fictional. Rule #1: only hack what you have permission to hack.', lang:'Español', fb_easy:'too easy', fb_right:'just right', fb_hard:'too hard', fb_confusing:'confusing'})[k] || k;
   if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
 function applySpanish(){
   const E = window.MISSIONS_ES; if (!E) return;
@@ -177,7 +189,7 @@ function applySpanish(){
     });
   });
 }
-const TEXT_KEYS = new Set(['title','label','prompt','text','greeting','fallback','reply','doneText','okText','failText','button','userLabel','passLabel','name','onText','offText','wrong']);
+const TEXT_KEYS = new Set(['title','label','prompt','text','greeting','fallback','reply','doneText','okText','failText','button','userLabel','passLabel','name','onText','offText','wrong','why','ok','bad']);
 function merge(a, b){   // copy translated text onto the English widget, never ids/codes/patterns
   if (Array.isArray(a)) return a.map((x, i) => (b && b[i] !== undefined) ? merge(x, b[i]) : x);
   if (a && typeof a === 'object') { const o = {}; for (const k in a) { o[k] = (b && b[k] !== undefined && (typeof a[k] === 'object' || TEXT_KEYS.has(k))) ? merge(a[k], b[k]) : a[k]; } if (b && Array.isArray(b.match_es)) o.match_es = b.match_es; return o; }
@@ -233,11 +245,13 @@ function track(id){
 <div class="ch ${solved(c.id)?'solved':''}" id="c-${c.id}"><div class="chh"><span class="badge" style="--b:${LV[c.level]}">${t(c.level)}</span>${c.kind === 'fix' ? `<span class="badge" style="--b:#2ef2ff">${t('fix it')}</span>` : ''}<h3>${esc(c.title)}</h3><span class="ok solvedtag" style="font:13px var(--mono)">${solved(c.id)?t('&#10003; solved'):''}</span></div>
 ${c.story ? `<p>${c.story}</p>` : ''}<p class="task">&gt; ${c.task}</p>
 ${c.files && c.files.length ? `<div class="files">${c.files.map(f => fileBtn(f,tr)).join('')}</div>` : ''}
+${!(c.widget && c.widget.type === 'shell') && W._terminal.can(c.files || []) ? `<div class="files"><button class="fbtn" data-term="${c.id}" aria-expanded="false" aria-controls="t-${c.id}">$ ${W._terminal.open}</button></div><div class="widget" id="t-${c.id}" hidden></div>` : ''}
 ${c.widget ? `<div class="widget" id="w-${c.id}"></div>` : ''}
 <div class="ans"><label for="a-${c.id}" class="skip">${esc(c.title)}</label><input id="a-${c.id}" placeholder="${esc(c.format || 'RANGE{...}')}" autocomplete="off" spellcheck="false"><button data-check="${c.id}">${t('check')}</button></div>
 <div class="msg" id="m-${c.id}" role="status" aria-live="polite"></div>
 <div class="why"><b class="ok">${t('&#10003; Correct!')}</b> ${c.why}</div>
-${hintsHTML(c)}</div>`;
+${hintsHTML(c)}
+${fbHTML(c)}</div>`;
   $('app').innerHTML = `
 ${topBar(s.n ? `${t('STATION')} ${s.n} // ${esc(s.k.toUpperCase())}` : esc(t('Capstone').toUpperCase()))}${acctBar()}${evBar()}
 <button class="back" id="back">${t('< all missions').replace('<','&lt;')}</button>
@@ -252,6 +266,8 @@ ${[['beginner', 'Start here'], ['intermediate', 'Level up'], ['advanced', 'Ready
   document.querySelectorAll('[data-check]').forEach(b => b.onclick = () => check(tr, b.dataset.check));
   document.querySelectorAll('.ans input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') check(tr, i.id.slice(2)); });
   document.querySelectorAll('.hbtn').forEach(b => b.onclick = () => openHint(tr, b));
+  document.querySelectorAll('[data-term]').forEach(b => b.onclick = () => openTerm(tr, b));
+  document.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => sendFb(b));
   tr.challenges.forEach(c => { if (c.widget) W[c.widget.type](c, $('w-'+c.id), s); });
   prog(tr); window.scrollTo(0,0);
 }
@@ -276,7 +292,7 @@ function openHint(tr, b){
       H[c.id] = n; saveH();
       if (window.RA && RA.signedIn()) RA.api('/hint', 'POST', {id: c.id, level: n}).catch(() => {});
     }
-    body.hidden = false; b.setAttribute('aria-expanded', 'true'); (OPEN[c.id] = OPEN[c.id] || []).push(n);
+    body.hidden = false; fbShow(c.id); b.setAttribute('aria-expanded', 'true'); (OPEN[c.id] = OPEN[c.id] || []).push(n);
     const w = $('wo-'+c.id); if (w && !solved(c.id)) w.textContent = t('worth {p} points', {p: worthOf(c)});
   }
   try { sessionStorage.setItem('ms_open', JSON.stringify(OPEN)); } catch (e) {}
@@ -290,10 +306,11 @@ async function check(tr, cid){
     if (window.RA) RA.record({kind:'m', id:cid, answer:inp.value});
     const el = $('c-'+cid); el.classList.add('solved'); el.querySelector('.solvedtag').innerHTML = t('&#10003; solved');
     const w = $('wo-'+cid); if (w) w.textContent = t('solved: hints are free now');
-    m.className='msg ok'; m.textContent = t('Nice work, analyst.'); prog(tr);
+    m.className='msg ok'; m.textContent = t('Nice work, analyst.'); prog(tr); fbShow(cid);
     if (live()) setTimeout(refreshEvent, 1200);
   }
   else {
+    TRIES[cid] = (TRIES[cid] || 0) + 1; fbShow(cid);
     m.className='msg no'; m.textContent = (c.close && c.close.some(x => v.includes(x))) ? t('Close! Check the exact wording or format.') : t('Not quite. Try again, or open the hint.');
     if (window.RA && RA.signedIn()) RA.api('/solve', 'POST', {id: cid, answer: inp.value}).catch(() => {});   // counts wrong tries for the class-progress view
   }
@@ -402,6 +419,25 @@ W.branch = (c, box) => {
   };
   draw();
 };
+Object.assign(W, MissionWidgets({esc, reveal, lang: LANG}));
+/* any mission with text files can also be worked in the practice shell */
+function openTerm(tr, b){
+  const c = tr.challenges.find(x => x.id === b.dataset.term), box = $('t-'+c.id);
+  if (!box.hidden) { box.hidden = true; b.textContent = '$ ' + W._terminal.open; b.setAttribute('aria-expanded', 'false'); return; }
+  box.hidden = false; b.textContent = '$ ' + W._terminal.hide; b.setAttribute('aria-expanded', 'true');
+  if (!box.firstChild) { box.textContent = t('loading...'); W._terminal.start(c.files, box, c.id).then(i => i.focus()); }
+}
+/* "how was this?": one tap, sent as a bare count with no name (see /privacy/) */
+let FB = {}; try { FB = JSON.parse(localStorage.getItem('ms_feedback') || '{}'); } catch (e) {}
+const TRIES = {};
+function fbReady(id){ return solved(id) || (H[id] || 0) >= 3 || (TRIES[id] || 0) >= 3; }
+function fbHTML(c){ return `<div class="fb" id="fb-${c.id}" role="group" aria-label="${t('How was this?')}" ${fbReady(c.id) ? '' : 'hidden'}>${FB[c.id] ? `<span class="worth">${t('Thanks for telling us!')}</span>` : `<span class="worth">${t('How was this?')}</span>${['easy','right','hard','confusing'].map(v => `<button class="hbtn" data-fb="${c.id}" data-v="${v}">${t('fb_' + v)}</button>`).join('')}`}</div>`; }
+function fbShow(id){ const e = $('fb-'+id); if (e && fbReady(id)) e.hidden = false; }
+function sendFb(b){
+  const id = b.dataset.fb, v = b.dataset.v, box = $('fb-'+id); FB[id] = v; try { localStorage.setItem('ms_feedback', JSON.stringify(FB)); } catch (e) {}
+  box.innerHTML = `<span class="worth" role="status" tabindex="-1">${t('Thanks for telling us!')}</span>`; box.firstChild.focus();
+  if (window.RA) RA.api('/feedback', 'POST', {id, v}).catch(() => {});
+}
 function route(){ const h = decodeURIComponent(location.hash.slice(1)); if (h) track(h); else home(); if (window.RA) RA.wire($('app')); tickEvent(); }
 /* ---------- optional accounts: guests keep everything local; signed-in players also save to the server ---------- */
 function acctBar(){ return window.RA ? `<div class="acctbar">${RA.barHTML()}</div>` : ''; }

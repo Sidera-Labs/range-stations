@@ -1,8 +1,0 @@
-Item-copying bug report: if two trade windows are confirmed at the exact same moment, the same item ends up in both.
-The trade code checks "does the player own the item?" and then, a moment later, moves it.
-
-Which fix stops the copying?
-  A  Make the trade window prettier
-  B  Do the check and the move as one step that can't be interrupted (a database transaction with a lock)
-  C  Add a 5-second countdown before trades
-  D  Only allow trades on weekends

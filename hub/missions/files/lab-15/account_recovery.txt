@@ -1,8 +1,0 @@
-How staff recover a locked account today: answer "What is your pet's name?" and "What city were you born in?"
-Many staff post their pets and hometowns online.
-
-Which replacement is safest?
-  A  Add a third question: "What is your favorite color?"
-  B  Recovery with a second factor they already set up (authenticator app or security key), or in person with ID at the help desk
-  C  Let users pick their own questions
-  D  Email the password to the user

@@ -1,6 +1,0 @@
-Draft phishing playbook (steps are in the wrong order). Which step should come FIRST?
-
-  A  Delete the phishing email from every inbox
-  B  Write the lessons-learned report
-  C  Find out who received and who clicked the email
-  D  Reset passwords for anyone who typed theirs in

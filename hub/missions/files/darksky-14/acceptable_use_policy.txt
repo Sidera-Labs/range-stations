@@ -5,7 +5,7 @@ Star Party volunteer acceptable use policy (short version)
   4. Report lost badges and strange messages right away.
 
 Which volunteer broke the policy?
-  A  Kai reported a weird text asking for his badge number
-  B  Rosa used a festival laptop to update the talk schedule
-  C  Theo told another volunteer his password so she could cover his shift
-  D  Mia charged her phone with a wall plug, not a computer
+  - Kai reported a weird text asking for his badge number
+  - Rosa used a festival laptop to update the talk schedule
+  - Theo told another volunteer his password so she could cover his shift
+  - Mia charged her phone with a wall plug, not a computer
