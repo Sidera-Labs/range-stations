@@ -49,11 +49,12 @@
   (async () => {
     const el = document.getElementById('monthly'); if (!el) return;
     try {
-      const j = await (await fetch('/api/event/next', { credentials: 'omit' })).json(); const e = j && j.event; if (!e) return;
+      const j = await (await fetch('/api/event/next' + (es ? '?lang=es' : ''), { credentials: 'omit' })).json(); const e = j && j.event; if (!e) return;
       const x = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const when = e.state === 'live' ? (es ? '¡En vivo ahora!' : 'Live right now!') : x(e.when).replace('Arizona time', es ? 'hora de Arizona' : 'Arizona time');
       el.innerHTML = `<div class="nextcard" style="--c:#ffb020"><div><div class="kick" style="color:#ffb020">${es ? 'Evento mensual en vivo' : 'Monthly live event'}</div>` +
-        `<h3>${x(e.name)}</h3><p>${when}${e.storylines.length ? ' · ' + x(e.storylines.join(', ')) : ''} · ${es ? 'código' : 'code'} <b>${x(e.code)}</b></p></div>` +
+        `<h3>${x(e.name)}</h3><p>${when}${e.storylines.length ? ' · ' + x(e.storylines.join(', ')) : ''} · ${es ? 'código' : 'code'} <b>${x(e.code)}</b></p>` +
+        (e.state !== 'live' && e.cal ? `<p class="calrow">${es ? 'Agregar al calendario' : 'Add to calendar'}: <a href="${x(e.cal.ics)}">${es ? 'Apple, Outlook y otros' : 'Apple, Outlook, other'}</a> · <a href="${x(e.cal.google)}" target="_blank" rel="noopener noreferrer">Google</a></p>` : '') + '</div>' +
         `<div class="btns"><a class="btn solid" style="--c:#ffb020" href="/event/join/?code=${encodeURIComponent(e.code)}">&gt; ${es ? 'unirme' : 'join'}</a></div></div>`;
       el.hidden = false;
     } catch (err) {}

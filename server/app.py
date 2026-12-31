@@ -1310,7 +1310,46 @@ def event_next():
     e = db().execute('SELECT * FROM events WHERE public=1 AND closed=0 AND ends>? ORDER BY starts LIMIT 1', (now(),)).fetchone()
     if not e: return jsonify(ok=True, event=None)
     return jsonify(ok=True, event=dict(code=e['code'], name=e['name'], state=event_state(e), starts=e['starts'], ends=e['ends'],
-                                       when=az_time(e['starts']), storylines=storylines_of(e), now=now()))
+                                       when=az_time(e['starts']), storylines=storylines_of(e), now=now(), cal=calendar_links(e, cal_lang())))
+
+def cal_lang(): return 'es' if request.args.get('lang') == 'es' else 'en'
+
+def calendar_text(e, lang):
+    """(title, details, address) of a public event for someone's calendar. No player data."""
+    url = f'{PUBLIC_URL}/event/join/?code={e["code"]}'; story = ', '.join(storylines_of(e))
+    if lang == 'es': lines = ['Evento gratis en línea.', story and f'Historia: {story}', f'Código para unirte: {e["code"]}', f'Únete aquí: {url}']
+    else: lines = ['Free online event.', story and f'Storyline: {story}', f'Join code: {e["code"]}', f'Join here: {url}']
+    return f'Cyber Start Line: {e["name"]}', '\n'.join(x for x in lines if x), url
+
+def cal_stamp(t): return time.strftime('%Y%m%dT%H%M%SZ', time.gmtime(t))
+
+def calendar_links(e, lang):
+    """Links for the "add to calendar" buttons: a calendar file (Apple, Outlook, most others) and Google Calendar."""
+    from urllib.parse import urlencode
+    title, details, url = calendar_text(e, lang)
+    return dict(ics=f'/api/event/calendar.ics?code={e["code"]}' + ('&lang=es' if lang == 'es' else ''),
+                google='https://calendar.google.com/calendar/render?' + urlencode(dict(action='TEMPLATE', text=title, dates=f'{cal_stamp(e["starts"])}/{cal_stamp(e["ends"])}', details=details, location=url)))
+
+def ics_line(name, value, esc=True):
+    """One iCalendar line (RFC 5545): special characters escaped, folded so no line is over 75 bytes."""
+    if esc: value = value.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\r', '').replace('\n', '\\n')
+    out, cur = [], ''
+    for ch in f'{name}:{value}':
+        if len((cur + ch).encode()) > 74: out.append(cur); cur = ' '
+        cur += ch
+    return '\r\n'.join(out + [cur]) + '\r\n'
+
+@app.get('/api/event/calendar.ics')
+def event_calendar():
+    """A public event as a calendar file. Private events are not served, so a code can't be checked here."""
+    code = re.sub(r'[^A-Z0-9]', '', str(request.args.get('code') or '').upper())[:12]
+    e = db().execute('SELECT * FROM events WHERE code=? AND public=1 AND closed=0 AND ends>?', (code, now())).fetchone()
+    if not e: return err("That event isn't on the calendar.", 404)
+    title, details, url = calendar_text(e, cal_lang())
+    body_ = ''.join([ics_line('BEGIN', 'VCALENDAR'), ics_line('VERSION', '2.0'), ics_line('PRODID', '-//Cyber Start Line//Events//EN'), ics_line('METHOD', 'PUBLISH'), ics_line('BEGIN', 'VEVENT'),
+        ics_line('UID', f'{e["code"]}@cyberstartline.com'), ics_line('DTSTAMP', cal_stamp(now())), ics_line('DTSTART', cal_stamp(e['starts'])), ics_line('DTEND', cal_stamp(e['ends'])),
+        ics_line('SUMMARY', title), ics_line('DESCRIPTION', details), ics_line('LOCATION', url), ics_line('URL', url, False), ics_line('END', 'VEVENT'), ics_line('END', 'VCALENDAR')])
+    return app.response_class(body_, content_type='text/calendar; charset=utf-8', headers={'Content-Disposition': 'inline; filename="cyber-start-line-event.ics"'})
 
 # ---------------------------------------------------------------- classes (teachers and clubs)
 CLASS_MAX = 5

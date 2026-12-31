@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-h4J1eDA8bZ5ykF5YtqaQCutJC0bPRrE2mbJ9Y6f9x08='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-uYZwJPAX9cZ7xMcbOAT9aJSA5bvgwZQiy7C/YgwAE4U='; script-src-attr 'none'; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Acerca de - Cyber Start Line</title><meta name="description" content="Cyber Start Line: free, hands-on cybersecurity careers practice for ages 12-18.">
 <link rel="canonical" href="https://cyberstartline.com/about/es/">
 <style>
@@ -88,11 +88,12 @@ code{font:15px var(--mono);background:#0b1b2a;border:1px solid var(--line);borde
 <p><a class="btn solid" href="/account/">&gt; empezar (iniciar sesión o jugar como invitado)</a></p>
 <p class="foot">Cyber Start Line es gratis y no tiene anuncios ni rastreadores de terceros. Preguntas: <a href="mailto:security@cyberstartline.com">security@cyberstartline.com</a></p>
 </main><script src="/account/acct.js"></script><script>(async()=>{const el=document.getElementById('next-ev');if(!el)return;const es=document.documentElement.lang==='es';
-try{const r=await fetch('/api/event/next',{credentials:'omit'});const j=await r.json();const e=j&&j.event;if(!e)return;
+try{const r=await fetch('/api/event/next'+(es?'?lang=es':''),{credentials:'omit'});const j=await r.json();const e=j&&j.event;if(!e)return;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const when=e.state==='live'?(es?'¡En vivo ahora!':'Live right now!'):esc(e.when).replace('Arizona time',es?'hora de Arizona':'Arizona time');
 el.innerHTML=`<div class="box event"><div class="kick" style="color:var(--am)">${es?'Próximo evento en vivo':'Next live event'}</div><h3 style="margin:6px 0">${esc(e.name)}</h3>`+
 `<p style="margin:0 0 6px">${when}${e.storylines.length?' · '+esc(e.storylines.join(', ')):''}</p>`+
 `<p style="margin:0 0 10px">${es?'Código para unirte':'Join code'}: <b style="font:700 22px var(--mono);color:var(--gr);letter-spacing:.1em">${esc(e.code)}</b></p>`+
-`<a class="btn solid" style="--c:var(--am)" href="/event/join/?code=${encodeURIComponent(e.code)}">&gt; ${es?'unirme al evento':'join the event'}</a></div>`;el.hidden=false;}catch(x){}})();</script>
+`<a class="btn solid" style="--c:var(--am)" href="/event/join/?code=${encodeURIComponent(e.code)}">&gt; ${es?'unirme al evento':'join the event'}</a>`+
+(e.state!=='live'&&e.cal?`<p style="margin:12px 0 0">${es?'Agregar al calendario':'Add to calendar'}: <a style="color:var(--cy)" href="${esc(e.cal.ics)}">${es?'Apple, Outlook y otros':'Apple, Outlook, other'}</a> · <a style="color:var(--cy)" href="${esc(e.cal.google)}" target="_blank" rel="noopener noreferrer">Google</a></p>`:'')+`</div>`;el.hidden=false;if(location.hash==='#next-ev')el.scrollIntoView({block:'center'});}catch(x){}})();</script>
 </body></html>
