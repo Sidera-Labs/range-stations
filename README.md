@@ -49,16 +49,17 @@ Answer keys are not in this repo.
 ## Domain: cyberstartline.com (behind Cloudflare)
 
 Live at https://cyberstartline.com since Dec 2026. Cloudflare proxies every name; the API reads the visitor's address from
-`CF-Connecting-IP` only when the request comes from a Cloudflare edge address. Old `*.2-24-65-48.sslip.io` links forward to
-the same page on the new domain. `deploy/docker-compose.yml` is kept under the 8 KB Docker Manager limit, so its notes live in
+`CF-Connecting-IP` only when the request comes from a Cloudflare edge address. Old `*.2-24-65-48.sslip.io` links
+forwarded to the new domain until 2 Jan 2027. `deploy/docker-compose.yml` is kept under the 8 KB Docker Manager limit, so its notes live in
 `deploy/docker-compose.annotated.yml` (keep both in step).
 
 The career quiz lives at https://quiz.cyberstartline.com (Docker Manager project `cyber-quiz`, routed by the small
 `quiz-route` project, which also forwards the old `cyberquiz.2-24-65-48.sslip.io` address).
 
-**Cloudflare-only origin (planned for 2 Jan 2027):** the range server's Hostinger firewall group `srv1638560-web-ssh`
-will allow ports 80 and 443 only from Cloudflare's IPv4 ranges (`deploy/cloudflare-ips-v4.txt`); SSH and ping stay open.
-After that, the old sslip addresses stop working and a direct connection to 2.24.65.48 times out. The uptime workflow
+**Cloudflare-only origin (since 2 Jan 2027):** the range server's Hostinger firewall group `srv1638560-web-ssh`
+allows ports 80 and 443 only from Cloudflare's IPv4 ranges (`deploy/cloudflare-ips-v4.txt`); SSH and ping stay open.
+The old sslip addresses no longer work and a direct connection to 2.24.65.48 times out (checked from a GitHub runner).
+To undo: set 80 and 443 back to source "any" in that group and sync. The uptime workflow
 compares that file with Cloudflare's published list and fails if they drift: update the firewall rules and the file together.
 
 ## Public pages, classes, certificates, monthly events, traffic (Dec 2026)
